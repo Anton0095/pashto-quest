@@ -67,9 +67,10 @@ for (const [route, seed, width] of [['normal', 2, 1280], ['early', 1, 375]]) {
     assert.equal(rows.length, 25);
     const families = [...new Set(rows.map(row => row.answer.proof?.family).filter(Boolean))].sort();
     if (!baseline) {
-      assert(families.includes('coordinated_present'), `${route} seed ${seed} must still teach coordination`);
+      for (const family of ['present_transitive', 'present_compound_transitive', 'coordinated_present'])
+        assert(families.includes(family), `${route} seed ${seed} must still assess ${family}`);
       for (const row of rows) {
-        if(row.kind==='sentence') assert(row.rendered.options.length>=2);
+        if(row.kind==='sentence') assert.equal(row.rendered.options.length,4);
         for (const item of [row.answer, ...row.options].filter(item => item.proof)) {
           assert(!/\b(?:opens? (?:an? |the )?open|cleans? (?:an? |the )?clean|closes? (?:an? |the )?closed)\b/i.test(item.english), item.english);
           if (item.proof.family === 'coordinated_present') {
