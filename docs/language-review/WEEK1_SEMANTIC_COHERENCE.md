@@ -36,4 +36,5 @@ Each route had 25 questions before and after, and every sentence selection displ
 - `node tests/generated-dialogue.test.mjs` passed, including the exact disconnected pen/book example, the historic “You open open doors” proof, its fresh distractor exclusion and the positive “He/she closes the open door” case.
 - `node tests/typing-bilal-browser.test.mjs` passed at 1280 and 390 pixels. The test played the earlier optional conversation, obtained its completion flag and checked Day 5 with and without it.
 - `node tests/week1-semantics-browser.test.mjs` passed the matched 20-word profiles at 1280 and 375 pixels. Both scored 25/25 and resumed a locked question after reload.
-- Full verification is running. Physical-device pronunciation and independent language review are pending.
+- `python3 tools/verify.py` passed all 243 checks, including the full Week 1 RPG playthrough and the fourteen-day browser matrix across ten profiles. The refreshed audit verified 6,281 rendered generated sentence surfaces. [Instructional delivery report](../grammar/INSTRUCTIONAL_DELIVERY_REPORT.md)
+- Physical-device pronunciation and independent language review remain pending.
