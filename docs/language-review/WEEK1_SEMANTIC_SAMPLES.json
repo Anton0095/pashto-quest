@@ -1,0 +1,2849 @@
+[
+  {
+    "stage": "before",
+    "releaseSha256": "29a06f7180edf106e63efeb4d04622139407a79dfde75d7f5cd77a241290d155",
+    "route": "normal",
+    "seed": 2,
+    "pace": 20,
+    "viewportWidth": 1280,
+    "assessed": 25,
+    "targetFamilies": {
+      "equative_descriptor": 1,
+      "present_transitive": 9,
+      "coordinated_present": 3,
+      "present_compound_transitive": 3
+    },
+    "questions": [
+      {
+        "number": 9,
+        "direction": "ps-en",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct English meaning",
+          "prompt": "What does this sentence mean?",
+          "text": "زه پټي لرم او زه مڼې وینم.",
+          "roman": "za paṭí laram aw za maṇe weenum.",
+          "options": [
+            "I read an open book.",
+            "He/she has clean doors.",
+            "I have fields, and I see apples.",
+            "Muhammad Jan carries an useful book."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:expansion:noun:field:research:direct:plural:527a613f&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:variant:1",
+          "pashto": "زه پټي لرم او زه مڼې وینم.",
+          "roman": "za paṭí laram aw za maṇe weenum.",
+          "english": "I have fields, and I see apples.",
+          "proof": {
+            "origin": "productive_engine",
+            "frameId": "coordinate-present",
+            "family": "coordinated_present",
+            "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:expansion:noun:field:research:direct:plural:527a613f&lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:variant:1",
+            "slots": {
+              "left_subject": {
+                "lemmaId": "lemma:universal:pronouns-0",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              "left_verb": {
+                "lemmaId": "lemma:v-have",
+                "formId": "lemma:v-have:1sg"
+              },
+              "left_noun": {
+                "lemmaId": "lemma:expansion:noun:field",
+                "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+              },
+              "right_subject": {
+                "lemmaId": "lemma:universal:pronouns-0",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              "right_verb": {
+                "lemmaId": "lemma:v-see",
+                "formId": "lemma:v-see:present:0"
+              },
+              "right_noun": {
+                "lemmaId": "lemma:n-apple",
+                "formId": "lemma:n-apple:variant:1"
+              },
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-3",
+              "grammar-day-5"
+            ],
+            "terminals": [],
+            "sourceId": null,
+            "outputKind": "composed_draft",
+            "reviewStatus": "needs_native_review",
+            "userVerified": false,
+            "subjects": [
+              {
+                "person": 1,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              {
+                "person": 1,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-0:citation"
+              }
+            ],
+            "ast": {
+              "kind": "clause_coordination",
+              "left": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+              "right": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:variant:1",
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "formEvidenceSourceIds": [
+              "s1-read",
+              "reviewed-form:lemma:v-have:1sg",
+              "lemma:expansion:noun:field:research:direct:plural:527a613f",
+              "s1-see",
+              "w2-d9-market-2",
+              "w7-compound-read"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:attributive-sov:lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:0|lemma:a-open-state:form:0",
+            "pashto": "زه خلاص کتاب لولم.",
+            "roman": "za khlaas kitaab lolum.",
+            "english": "I read an open book.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:0|lemma:a-open-state:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-read",
+                  "formId": "lemma:v-read:present:0"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-open-state",
+                  "formId": "lemma:a-open-state:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-3"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s1-read",
+                "s3-new",
+                "s-it-shop"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "I",
+                "verb": "To read — first person",
+                "noun": "book",
+                "adjective": "open"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:pronoun:third-person:form:0|lemma:v-have:3sg|lemma:n-door:variant:1|lemma:a-clean:licensed:2",
+            "pashto": "هغه پاکې دروازې لري.",
+            "roman": "hagha paake darwaaze lari.",
+            "english": "He/she has clean doors.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:pronoun:third-person:form:0|lemma:v-have:3sg|lemma:n-door:variant:1|lemma:a-clean:licensed:2",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:pronoun:third-person",
+                  "formId": "lemma:pronoun:third-person:form:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:3sg"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-door",
+                  "formId": "lemma:n-door:variant:1"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-clean",
+                  "formId": "lemma:a-clean:licensed:2"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-5"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s3-read",
+                "reviewed-form:lemma:v-have:3sg",
+                "w2-d9-house-3",
+                "s1-clean"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:pronoun:third-person:form:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "He/she",
+                "verb": "To have",
+                "noun": "Door",
+                "adjective": "clean"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:expansion:noun:field:research:direct:plural:527a613f&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:variant:1",
+            "pashto": "زه پټي لرم او زه مڼې وینم.",
+            "roman": "za paṭí laram aw za maṇe weenum.",
+            "english": "I have fields, and I see apples.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "coordinate-present",
+              "family": "coordinated_present",
+              "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:expansion:noun:field:research:direct:plural:527a613f&lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:variant:1",
+              "slots": {
+                "left_subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "left_verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:1sg"
+                },
+                "left_noun": {
+                  "lemmaId": "lemma:expansion:noun:field",
+                  "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+                },
+                "right_subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "right_verb": {
+                  "lemmaId": "lemma:v-see",
+                  "formId": "lemma:v-see:present:0"
+                },
+                "right_noun": {
+                  "lemmaId": "lemma:n-apple",
+                  "formId": "lemma:n-apple:variant:1"
+                },
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-4",
+                "grammar-day-2",
+                "grammar-day-3",
+                "grammar-day-5"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "subjects": [
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                }
+              ],
+              "ast": {
+                "kind": "clause_coordination",
+                "left": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+                "right": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:variant:1",
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "formEvidenceSourceIds": [
+                "s1-read",
+                "reviewed-form:lemma:v-have:1sg",
+                "lemma:expansion:noun:field:research:direct:plural:527a613f",
+                "s1-see",
+                "w2-d9-market-2",
+                "w7-compound-read"
+              ]
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:muhammad-jan:licensed:0|lemma:v-carry3:present:2|lemma:n-book:form:0|lemma:a-useful:form:0",
+            "pashto": "محمد جان ګټور کتاب وړي.",
+            "roman": "muhammad jaan gaṭwar kitaab wree.",
+            "english": "Muhammad Jan carries an useful book.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:muhammad-jan:licensed:0|lemma:v-carry3:present:2|lemma:n-book:form:0|lemma:a-useful:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:muhammad-jan",
+                  "formId": "lemma:person:muhammad-jan:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-carry3",
+                  "formId": "lemma:v-carry3:present:2"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-useful",
+                  "formId": "lemma:a-useful:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w2-d13-house-3",
+                "s2-market-bag",
+                "s3-new",
+                "s5-useful"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:muhammad-jan:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Muhammad Jan",
+                "verb": "To carry / take — third person",
+                "noun": "book",
+                "adjective": "useful"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "You carry a book, and I have shops.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "زه خوږه مڼه وینم.",
+            "هغوی تیږه وړي.",
+            "هغه خلاص دوکان خلاصوي.",
+            "ته کتاب وړې او زه دکانونه لرم."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-book:form:0&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:n-shop:research:direct:plural:6539af70",
+          "pashto": "ته کتاب وړې او زه دکانونه لرم.",
+          "roman": "ta kitaab wrey aw za dukānúna laram.",
+          "english": "You carry a book, and I have shops.",
+          "proof": {
+            "origin": "productive_engine",
+            "frameId": "coordinate-present",
+            "family": "coordinated_present",
+            "bindingId": "lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-book:form:0&lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:n-shop:research:direct:plural:6539af70",
+            "slots": {
+              "left_subject": {
+                "lemmaId": "lemma:universal:pronouns-1",
+                "formId": "lemma:universal:pronouns-1:citation"
+              },
+              "left_verb": {
+                "lemmaId": "lemma:v-carry3",
+                "formId": "lemma:v-carry3:present:1"
+              },
+              "left_noun": {
+                "lemmaId": "lemma:n-book",
+                "formId": "lemma:n-book:form:0"
+              },
+              "right_subject": {
+                "lemmaId": "lemma:universal:pronouns-0",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              "right_verb": {
+                "lemmaId": "lemma:v-have",
+                "formId": "lemma:v-have:1sg"
+              },
+              "right_noun": {
+                "lemmaId": "lemma:n-shop",
+                "formId": "lemma:n-shop:research:direct:plural:6539af70"
+              },
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-3",
+              "grammar-day-5"
+            ],
+            "terminals": [],
+            "sourceId": null,
+            "outputKind": "composed_draft",
+            "reviewStatus": "needs_native_review",
+            "userVerified": false,
+            "subjects": [
+              {
+                "person": 2,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-1:citation"
+              },
+              {
+                "person": 1,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-0:citation"
+              }
+            ],
+            "ast": {
+              "kind": "clause_coordination",
+              "left": "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-book:form:0",
+              "right": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:n-shop:research:direct:plural:6539af70",
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "formEvidenceSourceIds": [
+              "s2-read",
+              "s4-market-basket",
+              "s3-new",
+              "s1-read",
+              "reviewed-form:lemma:v-have:1sg",
+              "lemma:n-shop:research:direct:plural:6539af70",
+              "w7-compound-read"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:attributive-sov:lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:form:0|lemma:a-sweet:variant:1",
+            "pashto": "زه خوږه مڼه وینم.",
+            "roman": "za khoga maṇa weenum.",
+            "english": "I see a sweet apple.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:form:0|lemma:a-sweet:variant:1",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-see",
+                  "formId": "lemma:v-see:present:0"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-apple",
+                  "formId": "lemma:n-apple:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-sweet",
+                  "formId": "lemma:a-sweet:variant:1"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-3"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s1-read",
+                "s1-see",
+                "w2-d8-market-1",
+                "s4-sweet"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "I",
+                "verb": "To see — first person",
+                "noun": "apple",
+                "adjective": "sweet"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:sov:lemma:universal:pronouns-2:citation|lemma:v-carry3:licensed:6|lemma:n-stone2:form:0",
+            "pashto": "هغوی تیږه وړي.",
+            "roman": "haghoy teegha wree.",
+            "english": "They carry a stone.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "sov",
+              "family": "present_transitive",
+              "bindingId": "lemma:universal:pronouns-2:citation|lemma:v-carry3:licensed:6|lemma:n-stone2:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-2",
+                  "formId": "lemma:universal:pronouns-2:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-carry3",
+                  "formId": "lemma:v-carry3:licensed:6"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-stone2",
+                  "formId": "lemma:n-stone2:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-7"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w7-school-books",
+                "w7-market-baskets",
+                "w2-d8-river-5"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "plural",
+                  "formId": "lemma:universal:pronouns-2:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "They",
+                "verb": "To carry / take",
+                "noun": "stone"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:pronoun:third-person:form:0|lemma:v-open:present:2|lemma:n-shop:form:0|lemma:a-open-state:form:0",
+            "pashto": "هغه خلاص دوکان خلاصوي.",
+            "roman": "hagha khlaas dukaan khlaasawi.",
+            "english": "He/she opens the open shop.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:pronoun:third-person:form:0|lemma:v-open:present:2|lemma:n-shop:form:0|lemma:a-open-state:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:pronoun:third-person",
+                  "formId": "lemma:pronoun:third-person:form:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-open",
+                  "formId": "lemma:v-open:present:2"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-shop",
+                  "formId": "lemma:n-shop:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-open-state",
+                  "formId": "lemma:a-open-state:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s3-read",
+                "s3-door",
+                "s-it-shop"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:pronoun:third-person:form:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "He/she",
+                "verb": "To open — third person",
+                "noun": "shop",
+                "adjective": "open"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-book:form:0&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:n-shop:research:direct:plural:6539af70",
+            "pashto": "ته کتاب وړې او زه دکانونه لرم.",
+            "roman": "ta kitaab wrey aw za dukānúna laram.",
+            "english": "You carry a book, and I have shops.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "coordinate-present",
+              "family": "coordinated_present",
+              "bindingId": "lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-book:form:0&lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:n-shop:research:direct:plural:6539af70",
+              "slots": {
+                "left_subject": {
+                  "lemmaId": "lemma:universal:pronouns-1",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                },
+                "left_verb": {
+                  "lemmaId": "lemma:v-carry3",
+                  "formId": "lemma:v-carry3:present:1"
+                },
+                "left_noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "right_subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "right_verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:1sg"
+                },
+                "right_noun": {
+                  "lemmaId": "lemma:n-shop",
+                  "formId": "lemma:n-shop:research:direct:plural:6539af70"
+                },
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-4",
+                "grammar-day-2",
+                "grammar-day-3",
+                "grammar-day-5"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "subjects": [
+                {
+                  "person": 2,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                },
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                }
+              ],
+              "ast": {
+                "kind": "clause_coordination",
+                "left": "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-book:form:0",
+                "right": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:n-shop:research:direct:plural:6539af70",
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "formEvidenceSourceIds": [
+                "s2-read",
+                "s4-market-basket",
+                "s3-new",
+                "s1-read",
+                "reviewed-form:lemma:v-have:1sg",
+                "lemma:n-shop:research:direct:plural:6539af70",
+                "w7-compound-read"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "before",
+    "releaseSha256": "29a06f7180edf106e63efeb4d04622139407a79dfde75d7f5cd77a241290d155",
+    "route": "early",
+    "seed": 1,
+    "pace": 20,
+    "viewportWidth": 375,
+    "assessed": 25,
+    "targetFamilies": {
+      "equative_descriptor": 1,
+      "present_transitive": 9,
+      "present_compound_transitive": 1,
+      "coordinated_present": 4
+    },
+    "questions": [
+      {
+        "number": 10,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "Edris has fields.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "ادریس پټي لري.",
+            "ته خلاصه دروازه خلاصوې.",
+            "هغوی یو ځای دروازې خلاصوي.",
+            "دینه درس لولي."
+          ]
+        },
+        "answer": {
+          "id": "generated:sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+          "pashto": "ادریس پټي لري.",
+          "roman": "edrees paṭí lari.",
+          "english": "Edris has fields.",
+          "proof": {
+            "origin": "productive_engine",
+            "frameId": "sov",
+            "family": "present_transitive",
+            "bindingId": "lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+            "slots": {
+              "subject": {
+                "lemmaId": "lemma:person:edris",
+                "formId": "lemma:person:edris:licensed:0"
+              },
+              "verb": {
+                "lemmaId": "lemma:v-have",
+                "formId": "lemma:v-have:3sg"
+              },
+              "noun": {
+                "lemmaId": "lemma:expansion:noun:field",
+                "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+              }
+            },
+            "requiredGrammarIds": [
+              "grammar-day-2",
+              "grammar-day-5"
+            ],
+            "terminals": [],
+            "sourceId": null,
+            "outputKind": "composed_draft",
+            "formEvidenceSourceIds": [
+              "w2-d13-market-2",
+              "reviewed-form:lemma:v-have:3sg",
+              "lemma:expansion:noun:field:research:direct:plural:527a613f"
+            ],
+            "answerType": null,
+            "subjects": [
+              {
+                "person": 3,
+                "number": "singular",
+                "formId": "lemma:person:edris:licensed:0"
+              }
+            ],
+            "semanticArguments": {
+              "subject": "Edris",
+              "verb": "To have",
+              "noun": "field"
+            },
+            "speaker": "Player",
+            "addressee": "Ms Hameed",
+            "register": null,
+            "reviewStatus": "needs_native_review",
+            "userVerified": false,
+            "pronunciationStatus": "provisional_authored_span"
+          }
+        },
+        "options": [
+          {
+            "id": "generated:sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+            "pashto": "ادریس پټي لري.",
+            "roman": "edrees paṭí lari.",
+            "english": "Edris has fields.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "sov",
+              "family": "present_transitive",
+              "bindingId": "lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:edris",
+                  "formId": "lemma:person:edris:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:3sg"
+                },
+                "noun": {
+                  "lemmaId": "lemma:expansion:noun:field",
+                  "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-5"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w2-d13-market-2",
+                "reviewed-form:lemma:v-have:3sg",
+                "lemma:expansion:noun:field:research:direct:plural:527a613f"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:edris:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Edris",
+                "verb": "To have",
+                "noun": "field"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:universal:pronouns-1:citation|lemma:v-open:present:1|lemma:n-door:form:0|lemma:a-open-state:feminine",
+            "pashto": "ته خلاصه دروازه خلاصوې.",
+            "roman": "ta khlaasa darwaaza khlaasawe.",
+            "english": "You open the open door.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:universal:pronouns-1:citation|lemma:v-open:present:1|lemma:n-door:form:0|lemma:a-open-state:feminine",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-1",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-open",
+                  "formId": "lemma:v-open:present:1"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-door",
+                  "formId": "lemma:n-door:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-open-state",
+                  "formId": "lemma:a-open-state:feminine"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-4"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s2-read",
+                "s2-door",
+                "s-it-door"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 2,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "You",
+                "verb": "To open — second informal person",
+                "noun": "door",
+                "adjective": "open"
+              },
+              "speaker": "Player",
+              "addressee": "Deena",
+              "register": "informal",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:together-sov:lemma:universal:pronouns-2:citation|lemma:v-open:licensed:6|lemma:w6-together:form:0|lemma:n-door:variant:1",
+            "pashto": "هغوی یو ځای دروازې خلاصوي.",
+            "roman": "haghoy yaw dzay darwaaze khlaasawee.",
+            "english": "They open doors together.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "together-sov",
+              "family": "present_joint_action",
+              "bindingId": "lemma:universal:pronouns-2:citation|lemma:v-open:licensed:6|lemma:w6-together:form:0|lemma:n-door:variant:1",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-2",
+                  "formId": "lemma:universal:pronouns-2:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-open",
+                  "formId": "lemma:v-open:licensed:6"
+                },
+                "adverb": {
+                  "lemmaId": "lemma:w6-together",
+                  "formId": "lemma:w6-together:form:0"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-door",
+                  "formId": "lemma:n-door:variant:1"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-6",
+                "grammar-day-7",
+                "grammar-day-2",
+                "grammar-day-5"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w7-school-books",
+                "w7-house-door",
+                "w6-we-run",
+                "w2-d9-house-3"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "plural",
+                  "formId": "lemma:universal:pronouns-2:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "They",
+                "verb": "To open",
+                "adverb": "together",
+                "noun": "Door"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:sov:lemma:person:saleha:licensed:0|lemma:v-read:present:2|lemma:n-lesson:form:0",
+            "pashto": "دینه درس لولي.",
+            "roman": "deena dars lolee.",
+            "english": "Deena reads a lesson.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "sov",
+              "family": "present_transitive",
+              "bindingId": "lemma:person:saleha:licensed:0|lemma:v-read:present:2|lemma:n-lesson:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:saleha",
+                  "formId": "lemma:person:saleha:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-read",
+                  "formId": "lemma:v-read:present:2"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-lesson",
+                  "formId": "lemma:n-lesson:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "name-update:w2-d13-river-2",
+                "s3-read",
+                "s2-good"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:saleha:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Deena",
+                "verb": "To read — third person",
+                "noun": "lesson"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "direction": "ps-en",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct English meaning",
+          "prompt": "What does this sentence mean?",
+          "text": "زه کتاب اخلم او زه اوبه څښم.",
+          "roman": "za kitaab akhlum aw za oba ts-khum.",
+          "options": [
+            "They open the new shop.",
+            "Edris has the small shop.",
+            "I buy a book, and I drink water.",
+            "Muhammad Jan closes the open shop."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-book:form:0&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-drink:present:0|lemma:n-water:form:0",
+          "pashto": "زه کتاب اخلم او زه اوبه څښم.",
+          "roman": "za kitaab akhlum aw za oba ts-khum.",
+          "english": "I buy a book, and I drink water.",
+          "proof": {
+            "origin": "productive_engine",
+            "frameId": "coordinate-present",
+            "family": "coordinated_present",
+            "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-book:form:0&lemma:universal:pronouns-0:citation|lemma:v-drink:present:0|lemma:n-water:form:0",
+            "slots": {
+              "left_subject": {
+                "lemmaId": "lemma:universal:pronouns-0",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              "left_verb": {
+                "lemmaId": "lemma:v-buy",
+                "formId": "lemma:v-buy:present:0"
+              },
+              "left_noun": {
+                "lemmaId": "lemma:n-book",
+                "formId": "lemma:n-book:form:0"
+              },
+              "right_subject": {
+                "lemmaId": "lemma:universal:pronouns-0",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              "right_verb": {
+                "lemmaId": "lemma:v-drink",
+                "formId": "lemma:v-drink:present:0"
+              },
+              "right_noun": {
+                "lemmaId": "lemma:n-water",
+                "formId": "lemma:n-water:form:0"
+              },
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-3"
+            ],
+            "terminals": [],
+            "sourceId": null,
+            "outputKind": "composed_draft",
+            "reviewStatus": "needs_native_review",
+            "userVerified": false,
+            "subjects": [
+              {
+                "person": 1,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              {
+                "person": 1,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-0:citation"
+              }
+            ],
+            "ast": {
+              "kind": "clause_coordination",
+              "left": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-book:form:0",
+              "right": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-drink:present:0|lemma:n-water:form:0",
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "formEvidenceSourceIds": [
+              "s1-read",
+              "s1-buy",
+              "s3-new",
+              "s1-water",
+              "s3-cold",
+              "w7-compound-read"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:attributive-sov:lemma:universal:pronouns-2:citation|lemma:v-open:licensed:6|lemma:n-shop:form:0|lemma:a-new:form:0",
+            "pashto": "هغوی نوی دوکان خلاصوي.",
+            "roman": "haghoy naway dukaan khlaasawee.",
+            "english": "They open the new shop.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:universal:pronouns-2:citation|lemma:v-open:licensed:6|lemma:n-shop:form:0|lemma:a-new:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-2",
+                  "formId": "lemma:universal:pronouns-2:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-open",
+                  "formId": "lemma:v-open:licensed:6"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-shop",
+                  "formId": "lemma:n-shop:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-new",
+                  "formId": "lemma:a-new:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-7"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w7-school-books",
+                "w7-house-door",
+                "s-it-shop",
+                "s3-new"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "plural",
+                  "formId": "lemma:universal:pronouns-2:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "They",
+                "verb": "To open",
+                "noun": "shop",
+                "adjective": "new"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:n-shop:form:0|lemma:a-small:form:0",
+            "pashto": "ادریس کوچنی دوکان لري.",
+            "roman": "edrees kochnay dukaan lari.",
+            "english": "Edris has the small shop.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:n-shop:form:0|lemma:a-small:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:edris",
+                  "formId": "lemma:person:edris:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:3sg"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-shop",
+                  "formId": "lemma:n-shop:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-small",
+                  "formId": "lemma:a-small:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w2-d13-market-2",
+                "reviewed-form:lemma:v-have:3sg",
+                "s-it-shop",
+                "w2-d8-river-3"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:edris:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Edris",
+                "verb": "To have",
+                "noun": "shop",
+                "adjective": "small"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-book:form:0&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-drink:present:0|lemma:n-water:form:0",
+            "pashto": "زه کتاب اخلم او زه اوبه څښم.",
+            "roman": "za kitaab akhlum aw za oba ts-khum.",
+            "english": "I buy a book, and I drink water.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "coordinate-present",
+              "family": "coordinated_present",
+              "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-book:form:0&lemma:universal:pronouns-0:citation|lemma:v-drink:present:0|lemma:n-water:form:0",
+              "slots": {
+                "left_subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "left_verb": {
+                  "lemmaId": "lemma:v-buy",
+                  "formId": "lemma:v-buy:present:0"
+                },
+                "left_noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "right_subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "right_verb": {
+                  "lemmaId": "lemma:v-drink",
+                  "formId": "lemma:v-drink:present:0"
+                },
+                "right_noun": {
+                  "lemmaId": "lemma:n-water",
+                  "formId": "lemma:n-water:form:0"
+                },
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-4",
+                "grammar-day-2",
+                "grammar-day-3"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "subjects": [
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                }
+              ],
+              "ast": {
+                "kind": "clause_coordination",
+                "left": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-book:form:0",
+                "right": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-drink:present:0|lemma:n-water:form:0",
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "formEvidenceSourceIds": [
+                "s1-read",
+                "s1-buy",
+                "s3-new",
+                "s1-water",
+                "s3-cold",
+                "w7-compound-read"
+              ]
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:muhammad-jan:licensed:0|lemma:v-close2:present:2|lemma:n-shop:form:0|lemma:a-open-state:form:0",
+            "pashto": "محمد جان خلاص دوکان بندوي.",
+            "roman": "muhammad jaan khlaas dukaan bandawi.",
+            "english": "Muhammad Jan closes the open shop.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:muhammad-jan:licensed:0|lemma:v-close2:present:2|lemma:n-shop:form:0|lemma:a-open-state:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:muhammad-jan",
+                  "formId": "lemma:person:muhammad-jan:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-close2",
+                  "formId": "lemma:v-close2:present:2"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-shop",
+                  "formId": "lemma:n-shop:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-open-state",
+                  "formId": "lemma:a-open-state:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w2-d13-house-3",
+                "s2-school-close",
+                "s-it-shop"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:muhammad-jan:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Muhammad Jan",
+                "verb": "To close — third person",
+                "noun": "shop",
+                "adjective": "open"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "after",
+    "releaseSha256": "d3fe23d44a13a3e1874c6770c1f4a721eeef94ddda038e240dd3aa02423141b9",
+    "route": "normal",
+    "seed": 2,
+    "pace": 20,
+    "viewportWidth": 1280,
+    "assessed": 25,
+    "targetFamilies": {
+      "equative_descriptor": 1,
+      "present_transitive": 9,
+      "present_compound_transitive": 3,
+      "coordinated_present": 2
+    },
+    "questions": [
+      {
+        "number": 18,
+        "direction": "ps-en",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct English meaning",
+          "prompt": "What does this sentence mean?",
+          "text": "ته کتابونه لولې او زه کتابونه لولم.",
+          "roman": "ta kitaaboona lole aw za kitaaboona lolum.",
+          "options": [
+            "We open a big book.",
+            "You clean the room.",
+            "You read books, and I read books.",
+            "Deena reads big books."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-1:citation|lemma:v-read:present:1|lemma:n-book:form:1&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:1",
+          "pashto": "ته کتابونه لولې او زه کتابونه لولم.",
+          "roman": "ta kitaaboona lole aw za kitaaboona lolum.",
+          "english": "You read books, and I read books.",
+          "proof": {
+            "origin": "productive_engine",
+            "frameId": "coordinate-present",
+            "family": "coordinated_present",
+            "bindingId": "lemma:universal:pronouns-1:citation|lemma:v-read:present:1|lemma:n-book:form:1&lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:1",
+            "slots": {
+              "left_subject": {
+                "lemmaId": "lemma:universal:pronouns-1",
+                "formId": "lemma:universal:pronouns-1:citation"
+              },
+              "left_verb": {
+                "lemmaId": "lemma:v-read",
+                "formId": "lemma:v-read:present:1"
+              },
+              "left_noun": {
+                "lemmaId": "lemma:n-book",
+                "formId": "lemma:n-book:form:1"
+              },
+              "right_subject": {
+                "lemmaId": "lemma:universal:pronouns-0",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              "right_verb": {
+                "lemmaId": "lemma:v-read",
+                "formId": "lemma:v-read:present:0"
+              },
+              "right_noun": {
+                "lemmaId": "lemma:n-book",
+                "formId": "lemma:n-book:form:1"
+              },
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-5",
+              "grammar-day-3"
+            ],
+            "terminals": [],
+            "sourceId": null,
+            "outputKind": "composed_draft",
+            "reviewStatus": "needs_native_review",
+            "userVerified": false,
+            "subjects": [
+              {
+                "person": 2,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-1:citation"
+              },
+              {
+                "person": 1,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-0:citation"
+              }
+            ],
+            "ast": {
+              "kind": "clause_coordination",
+              "left": "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-read:present:1|lemma:n-book:form:1",
+              "right": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:1",
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "formEvidenceSourceIds": [
+              "s2-read",
+              "w2-d9-school-2",
+              "s1-read",
+              "w7-compound-read"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:attributive-sov:lemma:w6-we:form:0|lemma:v-open:present:3|lemma:n-book:form:0|lemma:a-big:form:0",
+            "pashto": "موږ لوی کتاب خلاصوو.",
+            "roman": "moong loy kitaab khlaasawo.",
+            "english": "We open a big book.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:w6-we:form:0|lemma:v-open:present:3|lemma:n-book:form:0|lemma:a-big:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:w6-we",
+                  "formId": "lemma:w6-we:form:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-open",
+                  "formId": "lemma:v-open:present:3"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-big",
+                  "formId": "lemma:a-big:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-6"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w6-we-run",
+                "name-update:w6-house-mina-door",
+                "s3-new",
+                "s3-house"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 1,
+                  "number": "plural",
+                  "formId": "lemma:w6-we:form:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "We",
+                "verb": "To open — first person",
+                "noun": "book",
+                "adjective": "big"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-clean:present:1|lemma:n-room:form:0",
+            "pashto": "ته کوټه پاکوې.",
+            "roman": "ta koṭa paakawe.",
+            "english": "You clean the room.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "sov",
+              "family": "present_transitive",
+              "bindingId": "lemma:universal:pronouns-1:citation|lemma:v-clean:present:1|lemma:n-room:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-1",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-clean",
+                  "formId": "lemma:v-clean:present:1"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-room",
+                  "formId": "lemma:n-room:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-4"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s2-read",
+                "s2-table",
+                "s-it-room"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 2,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "You",
+                "verb": "To clean — second informal person",
+                "noun": "room"
+              },
+              "speaker": "Player",
+              "addressee": "Deena",
+              "register": "informal",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-1:citation|lemma:v-read:present:1|lemma:n-book:form:1&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:1",
+            "pashto": "ته کتابونه لولې او زه کتابونه لولم.",
+            "roman": "ta kitaaboona lole aw za kitaaboona lolum.",
+            "english": "You read books, and I read books.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "coordinate-present",
+              "family": "coordinated_present",
+              "bindingId": "lemma:universal:pronouns-1:citation|lemma:v-read:present:1|lemma:n-book:form:1&lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:1",
+              "slots": {
+                "left_subject": {
+                  "lemmaId": "lemma:universal:pronouns-1",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                },
+                "left_verb": {
+                  "lemmaId": "lemma:v-read",
+                  "formId": "lemma:v-read:present:1"
+                },
+                "left_noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:1"
+                },
+                "right_subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "right_verb": {
+                  "lemmaId": "lemma:v-read",
+                  "formId": "lemma:v-read:present:0"
+                },
+                "right_noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:1"
+                },
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-4",
+                "grammar-day-2",
+                "grammar-day-5",
+                "grammar-day-3"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "subjects": [
+                {
+                  "person": 2,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                },
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                }
+              ],
+              "ast": {
+                "kind": "clause_coordination",
+                "left": "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-read:present:1|lemma:n-book:form:1",
+                "right": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:1",
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "formEvidenceSourceIds": [
+                "s2-read",
+                "w2-d9-school-2",
+                "s1-read",
+                "w7-compound-read"
+              ]
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:saleha:licensed:0|lemma:v-read:present:2|lemma:n-book:form:1|lemma:a-big:licensed:1",
+            "pashto": "دینه لوی کتابونه لولي.",
+            "roman": "deena loy kitaaboona lolee.",
+            "english": "Deena reads big books.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:saleha:licensed:0|lemma:v-read:present:2|lemma:n-book:form:1|lemma:a-big:licensed:1",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:saleha",
+                  "formId": "lemma:person:saleha:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-read",
+                  "formId": "lemma:v-read:present:2"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:1"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-big",
+                  "formId": "lemma:a-big:licensed:1"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-5"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "name-update:w2-d13-river-2",
+                "s3-read",
+                "w2-d9-school-2",
+                "w2-d9-house-4"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:saleha:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Deena",
+                "verb": "To read — third person",
+                "noun": "Books",
+                "adjective": "big"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "You learn a lesson.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "ته درس زده کوې.",
+            "مدینه مهم کتاب لري.",
+            "هغه کړکۍ بندوي.",
+            "زه کتاب وړم."
+          ]
+        },
+        "answer": {
+          "id": "generated:compound-sov:lemma:universal:pronouns-1:citation|lemma:v-learn:present:1|lemma:n-lesson:form:0",
+          "pashto": "ته درس زده کوې.",
+          "roman": "ta dars zda kawe.",
+          "english": "You learn a lesson.",
+          "proof": {
+            "origin": "productive_engine",
+            "frameId": "compound-sov",
+            "family": "present_compound_transitive",
+            "bindingId": "lemma:universal:pronouns-1:citation|lemma:v-learn:present:1|lemma:n-lesson:form:0",
+            "slots": {
+              "subject": {
+                "lemmaId": "lemma:universal:pronouns-1",
+                "formId": "lemma:universal:pronouns-1:citation"
+              },
+              "verb": {
+                "lemmaId": "lemma:v-learn",
+                "formId": "lemma:v-learn:present:1"
+              },
+              "noun": {
+                "lemmaId": "lemma:n-lesson",
+                "formId": "lemma:n-lesson:form:0"
+              }
+            },
+            "requiredGrammarIds": [
+              "grammar-day-2",
+              "grammar-day-4"
+            ],
+            "terminals": [],
+            "sourceId": null,
+            "outputKind": "composed_draft",
+            "formEvidenceSourceIds": [
+              "s2-read",
+              "s2-learn",
+              "s2-good"
+            ],
+            "answerType": null,
+            "subjects": [
+              {
+                "person": 2,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-1:citation"
+              }
+            ],
+            "semanticArguments": {
+              "subject": "You",
+              "verb": "learn",
+              "noun": "lesson"
+            },
+            "speaker": "Player",
+            "addressee": "Deena",
+            "register": "informal",
+            "reviewStatus": "needs_native_review",
+            "userVerified": false,
+            "pronunciationStatus": "provisional_authored_span"
+          }
+        },
+        "options": [
+          {
+            "id": "generated:compound-sov:lemma:universal:pronouns-1:citation|lemma:v-learn:present:1|lemma:n-lesson:form:0",
+            "pashto": "ته درس زده کوې.",
+            "roman": "ta dars zda kawe.",
+            "english": "You learn a lesson.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "compound-sov",
+              "family": "present_compound_transitive",
+              "bindingId": "lemma:universal:pronouns-1:citation|lemma:v-learn:present:1|lemma:n-lesson:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-1",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-learn",
+                  "formId": "lemma:v-learn:present:1"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-lesson",
+                  "formId": "lemma:n-lesson:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-4"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s2-read",
+                "s2-learn",
+                "s2-good"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 2,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "You",
+                "verb": "learn",
+                "noun": "lesson"
+              },
+              "speaker": "Player",
+              "addressee": "Deena",
+              "register": "informal",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-book:form:0|lemma:a-important:form:0",
+            "pashto": "مدینه مهم کتاب لري.",
+            "roman": "madeena mohem kitaab lari.",
+            "english": "Medina has an important book.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-book:form:0|lemma:a-important:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:mina",
+                  "formId": "lemma:person:mina:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:3sg"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-important",
+                  "formId": "lemma:a-important:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-6"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "name-update:w2-d13-river-1",
+                "reviewed-form:lemma:v-have:3sg",
+                "s3-new",
+                "s6-important"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:mina:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Medina",
+                "verb": "To have",
+                "noun": "book",
+                "adjective": "important"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:sov:lemma:pronoun:third-person:form:0|lemma:v-close2:present:2|lemma:n-window:form:0",
+            "pashto": "هغه کړکۍ بندوي.",
+            "roman": "hagha kiṛkay bandawi.",
+            "english": "He/she closes the window.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "sov",
+              "family": "present_transitive",
+              "bindingId": "lemma:pronoun:third-person:form:0|lemma:v-close2:present:2|lemma:n-window:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:pronoun:third-person",
+                  "formId": "lemma:pronoun:third-person:form:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-close2",
+                  "formId": "lemma:v-close2:present:2"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-window",
+                  "formId": "lemma:n-window:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s3-read",
+                "s2-school-close",
+                "w2-d8-house-2"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:pronoun:third-person:form:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "He/she",
+                "verb": "To close — third person",
+                "noun": "window"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-carry3:present:0|lemma:n-book:form:0",
+            "pashto": "زه کتاب وړم.",
+            "roman": "za kitaab wṛum.",
+            "english": "I carry a book.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "sov",
+              "family": "present_transitive",
+              "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-carry3:present:0|lemma:n-book:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-carry3",
+                  "formId": "lemma:v-carry3:present:0"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-3"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s1-read",
+                "s1-bag",
+                "s3-new"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "I",
+                "verb": "To carry / take — first person",
+                "noun": "book"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "after",
+    "releaseSha256": "d3fe23d44a13a3e1874c6770c1f4a721eeef94ddda038e240dd3aa02423141b9",
+    "route": "early",
+    "seed": 1,
+    "pace": 20,
+    "viewportWidth": 375,
+    "assessed": 25,
+    "targetFamilies": {
+      "equative_descriptor": 1,
+      "present_transitive": 11,
+      "present_compound_transitive": 1,
+      "coordinated_present": 5
+    },
+    "questions": [
+      {
+        "number": 10,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "Edris has fields.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "ادریس پټي لري.",
+            "ادریس نوی کتاب خلاصوي.",
+            "مدینه لوی کورونه لري.",
+            "محمد جان کوچنی کور لري."
+          ]
+        },
+        "answer": {
+          "id": "generated:sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+          "pashto": "ادریس پټي لري.",
+          "roman": "edrees paṭí lari.",
+          "english": "Edris has fields.",
+          "proof": {
+            "origin": "productive_engine",
+            "frameId": "sov",
+            "family": "present_transitive",
+            "bindingId": "lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+            "slots": {
+              "subject": {
+                "lemmaId": "lemma:person:edris",
+                "formId": "lemma:person:edris:licensed:0"
+              },
+              "verb": {
+                "lemmaId": "lemma:v-have",
+                "formId": "lemma:v-have:3sg"
+              },
+              "noun": {
+                "lemmaId": "lemma:expansion:noun:field",
+                "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+              }
+            },
+            "requiredGrammarIds": [
+              "grammar-day-2",
+              "grammar-day-5"
+            ],
+            "terminals": [],
+            "sourceId": null,
+            "outputKind": "composed_draft",
+            "formEvidenceSourceIds": [
+              "w2-d13-market-2",
+              "reviewed-form:lemma:v-have:3sg",
+              "lemma:expansion:noun:field:research:direct:plural:527a613f"
+            ],
+            "answerType": null,
+            "subjects": [
+              {
+                "person": 3,
+                "number": "singular",
+                "formId": "lemma:person:edris:licensed:0"
+              }
+            ],
+            "semanticArguments": {
+              "subject": "Edris",
+              "verb": "To have",
+              "noun": "field"
+            },
+            "speaker": "Player",
+            "addressee": "Ms Hameed",
+            "register": null,
+            "reviewStatus": "needs_native_review",
+            "userVerified": false,
+            "pronunciationStatus": "provisional_authored_span"
+          }
+        },
+        "options": [
+          {
+            "id": "generated:sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+            "pashto": "ادریس پټي لري.",
+            "roman": "edrees paṭí lari.",
+            "english": "Edris has fields.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "sov",
+              "family": "present_transitive",
+              "bindingId": "lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:edris",
+                  "formId": "lemma:person:edris:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:3sg"
+                },
+                "noun": {
+                  "lemmaId": "lemma:expansion:noun:field",
+                  "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-5"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w2-d13-market-2",
+                "reviewed-form:lemma:v-have:3sg",
+                "lemma:expansion:noun:field:research:direct:plural:527a613f"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:edris:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Edris",
+                "verb": "To have",
+                "noun": "field"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:edris:licensed:0|lemma:v-open:present:2|lemma:n-book:form:0|lemma:a-new:form:0",
+            "pashto": "ادریس نوی کتاب خلاصوي.",
+            "roman": "edrees naway kitaab khlaasawi.",
+            "english": "Edris opens a new book.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:edris:licensed:0|lemma:v-open:present:2|lemma:n-book:form:0|lemma:a-new:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:edris",
+                  "formId": "lemma:person:edris:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-open",
+                  "formId": "lemma:v-open:present:2"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-new",
+                  "formId": "lemma:a-new:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w2-d13-market-2",
+                "s3-door",
+                "s3-new"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:edris:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Edris",
+                "verb": "To open — third person",
+                "noun": "book",
+                "adjective": "new"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-house:licensed:1|lemma:a-big:licensed:1",
+            "pashto": "مدینه لوی کورونه لري.",
+            "roman": "madeena loy koroona lari.",
+            "english": "Medina has big houses.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-house:licensed:1|lemma:a-big:licensed:1",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:mina",
+                  "formId": "lemma:person:mina:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:3sg"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-house",
+                  "formId": "lemma:n-house:licensed:1"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-big",
+                  "formId": "lemma:a-big:licensed:1"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-6",
+                "grammar-day-5"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "name-update:w2-d13-river-1",
+                "reviewed-form:lemma:v-have:3sg",
+                "w2-d9-house-4"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:mina:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Medina",
+                "verb": "To have",
+                "noun": "House",
+                "adjective": "big"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:muhammad-jan:licensed:0|lemma:v-have:3sg|lemma:n-house:form:0|lemma:a-small:form:0",
+            "pashto": "محمد جان کوچنی کور لري.",
+            "roman": "muhammad jaan kochnay kor lari.",
+            "english": "Muhammad Jan has a small house.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:muhammad-jan:licensed:0|lemma:v-have:3sg|lemma:n-house:form:0|lemma:a-small:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:muhammad-jan",
+                  "formId": "lemma:person:muhammad-jan:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:3sg"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-house",
+                  "formId": "lemma:n-house:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-small",
+                  "formId": "lemma:a-small:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "w2-d13-house-3",
+                "reviewed-form:lemma:v-have:3sg",
+                "s3-house",
+                "w2-d8-river-3"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:muhammad-jan:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Muhammad Jan",
+                "verb": "To have",
+                "noun": "house",
+                "adjective": "small"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "I buy a pen, and you carry a pen.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "تاسې یو ځای کتاب خلاصوئ.",
+            "مدینه ستونزمن کتاب لري.",
+            "دینه ښه کتاب بندوي.",
+            "زه قلم اخلم او ته قلم وړې."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0&generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-pen:form:0",
+          "pashto": "زه قلم اخلم او ته قلم وړې.",
+          "roman": "za qalam akhlum aw ta qalam wrey.",
+          "english": "I buy a pen, and you carry a pen.",
+          "proof": {
+            "origin": "productive_engine",
+            "frameId": "coordinate-present",
+            "family": "coordinated_present",
+            "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0&lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-pen:form:0",
+            "slots": {
+              "left_subject": {
+                "lemmaId": "lemma:universal:pronouns-0",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              "left_verb": {
+                "lemmaId": "lemma:v-buy",
+                "formId": "lemma:v-buy:present:0"
+              },
+              "left_noun": {
+                "lemmaId": "lemma:n-pen",
+                "formId": "lemma:n-pen:form:0"
+              },
+              "right_subject": {
+                "lemmaId": "lemma:universal:pronouns-1",
+                "formId": "lemma:universal:pronouns-1:citation"
+              },
+              "right_verb": {
+                "lemmaId": "lemma:v-carry3",
+                "formId": "lemma:v-carry3:present:1"
+              },
+              "right_noun": {
+                "lemmaId": "lemma:n-pen",
+                "formId": "lemma:n-pen:form:0"
+              },
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-3"
+            ],
+            "terminals": [],
+            "sourceId": null,
+            "outputKind": "composed_draft",
+            "reviewStatus": "needs_native_review",
+            "userVerified": false,
+            "subjects": [
+              {
+                "person": 1,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-0:citation"
+              },
+              {
+                "person": 2,
+                "number": "singular",
+                "formId": "lemma:universal:pronouns-1:citation"
+              }
+            ],
+            "ast": {
+              "kind": "clause_coordination",
+              "left": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0",
+              "right": "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-pen:form:0",
+              "connector": {
+                "lemmaId": "lemma:universal:connectors-0",
+                "formId": "lemma:universal:connectors-0:citation"
+              }
+            },
+            "formEvidenceSourceIds": [
+              "s1-read",
+              "s1-buy",
+              "w2-d8-school-3",
+              "s2-read",
+              "s4-market-basket",
+              "w7-compound-read"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:together-sov:lemma:w6-you-all:form:0|lemma:v-open:present:4|lemma:w6-together:form:0|lemma:n-book:form:0",
+            "pashto": "تاسې یو ځای کتاب خلاصوئ.",
+            "roman": "taase yaw dzay kitaab khlaasawey.",
+            "english": "You open a book together. (polite/plural)",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "together-sov",
+              "family": "present_joint_action",
+              "bindingId": "lemma:w6-you-all:form:0|lemma:v-open:present:4|lemma:w6-together:form:0|lemma:n-book:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:w6-you-all",
+                  "formId": "lemma:w6-you-all:form:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-open",
+                  "formId": "lemma:v-open:present:4"
+                },
+                "adverb": {
+                  "lemmaId": "lemma:w6-together",
+                  "formId": "lemma:w6-together:form:0"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-6",
+                "grammar-day-5",
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "s5-read",
+                "s5-home-door",
+                "w6-we-run",
+                "s3-new"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 2,
+                  "number": "plural",
+                  "formId": "lemma:w6-you-all:form:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "You",
+                "verb": "To open — second respectful person",
+                "adverb": "together",
+                "noun": "book"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": "polite_or_plural",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-book:form:0|lemma:a-difficult:form:0",
+            "pashto": "مدینه ستونزمن کتاب لري.",
+            "roman": "madeena stoonzman kitaab lari.",
+            "english": "Medina has a difficult book.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-book:form:0|lemma:a-difficult:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:mina",
+                  "formId": "lemma:person:mina:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-have",
+                  "formId": "lemma:v-have:3sg"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-difficult",
+                  "formId": "lemma:a-difficult:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2",
+                "grammar-day-6"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "name-update:w2-d13-river-1",
+                "reviewed-form:lemma:v-have:3sg",
+                "s3-new",
+                "s4-hard"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:mina:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Medina",
+                "verb": "To have",
+                "noun": "book",
+                "adjective": "difficult"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:saleha:licensed:0|lemma:v-close2:present:2|lemma:n-book:form:0|lemma:a-good:form:0",
+            "pashto": "دینه ښه کتاب بندوي.",
+            "roman": "deena kha kitaab bandawi.",
+            "english": "Deena closes a good book.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "attributive-sov",
+              "family": "present_attributive",
+              "bindingId": "lemma:person:saleha:licensed:0|lemma:v-close2:present:2|lemma:n-book:form:0|lemma:a-good:form:0",
+              "slots": {
+                "subject": {
+                  "lemmaId": "lemma:person:saleha",
+                  "formId": "lemma:person:saleha:licensed:0"
+                },
+                "verb": {
+                  "lemmaId": "lemma:v-close2",
+                  "formId": "lemma:v-close2:present:2"
+                },
+                "noun": {
+                  "lemmaId": "lemma:n-book",
+                  "formId": "lemma:n-book:form:0"
+                },
+                "adjective": {
+                  "lemmaId": "lemma:a-good",
+                  "formId": "lemma:a-good:form:0"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-2"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "formEvidenceSourceIds": [
+                "name-update:w2-d13-river-2",
+                "s2-school-close",
+                "s3-new",
+                "s2-good"
+              ],
+              "answerType": null,
+              "subjects": [
+                {
+                  "person": 3,
+                  "number": "singular",
+                  "formId": "lemma:person:saleha:licensed:0"
+                }
+              ],
+              "semanticArguments": {
+                "subject": "Deena",
+                "verb": "To close — third person",
+                "noun": "book",
+                "adjective": "good"
+              },
+              "speaker": "Player",
+              "addressee": "Ms Hameed",
+              "register": null,
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "pronunciationStatus": "provisional_authored_span"
+            }
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0&generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-pen:form:0",
+            "pashto": "زه قلم اخلم او ته قلم وړې.",
+            "roman": "za qalam akhlum aw ta qalam wrey.",
+            "english": "I buy a pen, and you carry a pen.",
+            "proof": {
+              "origin": "productive_engine",
+              "frameId": "coordinate-present",
+              "family": "coordinated_present",
+              "bindingId": "lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0&lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-pen:form:0",
+              "slots": {
+                "left_subject": {
+                  "lemmaId": "lemma:universal:pronouns-0",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                "left_verb": {
+                  "lemmaId": "lemma:v-buy",
+                  "formId": "lemma:v-buy:present:0"
+                },
+                "left_noun": {
+                  "lemmaId": "lemma:n-pen",
+                  "formId": "lemma:n-pen:form:0"
+                },
+                "right_subject": {
+                  "lemmaId": "lemma:universal:pronouns-1",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                },
+                "right_verb": {
+                  "lemmaId": "lemma:v-carry3",
+                  "formId": "lemma:v-carry3:present:1"
+                },
+                "right_noun": {
+                  "lemmaId": "lemma:n-pen",
+                  "formId": "lemma:n-pen:form:0"
+                },
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "requiredGrammarIds": [
+                "grammar-day-4",
+                "grammar-day-2",
+                "grammar-day-3"
+              ],
+              "terminals": [],
+              "sourceId": null,
+              "outputKind": "composed_draft",
+              "reviewStatus": "needs_native_review",
+              "userVerified": false,
+              "subjects": [
+                {
+                  "person": 1,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-0:citation"
+                },
+                {
+                  "person": 2,
+                  "number": "singular",
+                  "formId": "lemma:universal:pronouns-1:citation"
+                }
+              ],
+              "ast": {
+                "kind": "clause_coordination",
+                "left": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0",
+                "right": "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-pen:form:0",
+                "connector": {
+                  "lemmaId": "lemma:universal:connectors-0",
+                  "formId": "lemma:universal:connectors-0:citation"
+                }
+              },
+              "formEvidenceSourceIds": [
+                "s1-read",
+                "s1-buy",
+                "w2-d8-school-3",
+                "s2-read",
+                "s4-market-basket",
+                "w7-compound-read"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

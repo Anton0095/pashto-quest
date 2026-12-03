@@ -16,7 +16,7 @@ Inventory: 473 lemmas / 665 forms; 214 composition-eligible forms. 29 typed temp
 | equative_noun | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 124 | 124 | 124 | 124 | 124 | 124 | 124 |
 | present_transitive | 0 | 140 | 275 | 384 | 987 | 1542 | 1683 | 1683 | 1683 | 1683 | 1683 | 1683 | 1683 | 1683 |
 | present_compound_transitive | 0 | 0 | 0 | 1 | 4 | 10 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | 12 |
-| present_attributive | 0 | 300 | 980 | 1345 | 2759 | 4417 | 4817 | 4817 | 4817 | 4817 | 4817 | 4817 | 4817 | 4817 |
+| present_attributive | 0 | 284 | 944 | 1291 | 2655 | 4241 | 4623 | 4623 | 4623 | 4623 | 4623 | 4623 | 4623 | 4623 |
 | present_intransitive | 0 | 0 | 1 | 1 | 7 | 14 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
 | present_compound_predicate | 0 | 0 | 0 | 0 | 0 | 18 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
 | demonstrative_transitive | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3366 | 3366 | 3366 | 3366 | 3366 | 3366 | 3366 |
@@ -37,30 +37,30 @@ Inventory: 473 lemmas / 665 forms; 214 composition-eligible forms. 29 typed temp
 | present_transitive_adverb | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5713 | 5713 |
 | present_joint_action | 0 | 0 | 0 | 0 | 0 | 380 | 484 | 484 | 484 | 484 | 484 | 484 | 484 | 484 |
 | count_location | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 142 | 142 | 142 |
-| coordinated_present | 0 | 0 | 0 | 13340 | 69432 | 69432 | 69432 | 69432 | 69432 | 69432 | 69432 | 69432 | 69432 | 69432 |
+| coordinated_present | 0 | 0 | 0 | 76 | 152 | 152 | 152 | 152 | 152 | 152 | 152 | 152 | 152 | 152 |
 
-Coordinated-present counts are ordered pairs of distinct independently licensed singular first/second-person SOV clauses, joined by the studied conjunction. They are compiled on request and restored from an AST; no complete clause-pair list is embedded.
+Coordinated-present counts are ordered pairs of distinct singular first/second-person SOV clauses with the same object form and either a shared action or a linked action sequence. They are compiled on request and restored from an AST; no complete clause-pair list is embedded.
 
 ## New texts versus archival matches
 
-The JSON also separates new texts and exact archival-text matches for every base family/day. Both are generated from form bindings; neither is a fixed fallback. Coordinated-clause novelty is left unclaimed because its capacity is algebraic.
+The JSON also separates new texts and exact archival-text matches for every base family/day. Both are generated from form bindings; neither is a fixed fallback. Coordinated-clause novelty is outside the archival comparison.
 
 | Day | Base distinct Pashto | New texts | Archival text matches | Fixed authored fallbacks |
 |---:|---:|---:|---:|---:|
 | 1 | 28 | 17 | 11 | 0 |
-| 2 | 468 | 447 | 21 | 0 |
-| 3 | 1315 | 1279 | 36 | 0 |
-| 4 | 1798 | 1750 | 48 | 0 |
-| 5 | 3869 | 3811 | 58 | 0 |
-| 6 | 6497 | 6423 | 74 | 0 |
-| 7 | 7148 | 7062 | 86 | 0 |
-| 8 | 11102 | 10976 | 126 | 0 |
-| 9 | 12937 | 12806 | 131 | 0 |
-| 10 | 13201 | 13057 | 144 | 0 |
-| 11 | 14734 | 14573 | 161 | 0 |
-| 12 | 15299 | 15130 | 169 | 0 |
-| 13 | 20680 | 20505 | 175 | 0 |
-| 14 | 20680 | 20505 | 175 | 0 |
+| 2 | 452 | 431 | 21 | 0 |
+| 3 | 1279 | 1243 | 36 | 0 |
+| 4 | 1744 | 1696 | 48 | 0 |
+| 5 | 3765 | 3707 | 58 | 0 |
+| 6 | 6321 | 6247 | 74 | 0 |
+| 7 | 6954 | 6868 | 86 | 0 |
+| 8 | 10908 | 10782 | 126 | 0 |
+| 9 | 12743 | 12612 | 131 | 0 |
+| 10 | 13007 | 12863 | 144 | 0 |
+| 11 | 14540 | 14379 | 161 | 0 |
+| 12 | 15105 | 14936 | 169 | 0 |
+| 13 | 20486 | 20311 | 175 | 0 |
+| 14 | 20486 | 20311 | 175 | 0 |
 
 ## Blocked combinations
 

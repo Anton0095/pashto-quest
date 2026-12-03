@@ -45,6 +45,13 @@ const SentenceEngine = (() => {
         (key === "person" ? item?.value.composition.subjectPerson : null));
   const intersects = (a, b) =>
     Array.isArray(a) && Array.isArray(b) && a.some((x) => b.includes(x));
+  // Already being in the result state makes these literal actions unsuitable
+  // as isolated practice. This admission rule does not change frozen proofs.
+  const resultStates = new Map([["open", "open"], ["close", "closed"], ["clean", "clean"]]);
+  function plausibleObjectState(verb, adjective) {
+    const result = resultStates.get(verb?.entry.generationSemantics?.base);
+    return !result || result !== adjective?.value.composition.english;
+  }
   function licensed(item, spec) {
     if (!item) return false;
     const { entry: e, value: f, attestation } = item,
@@ -424,6 +431,7 @@ const SentenceEngine = (() => {
       function visit(i) {
         if (i === candidates.length) {
           // Candidate lists already establish slot licensing and exact references.
+          if (!plausibleObjectState(slots.verb, slots.adjective)) return;
           const resolved = resolveSlots(frame, slots);
           const card = resolved && renderResolved(data, frame, resolved, attestations, lazy, lookup);
           if (
@@ -449,6 +457,40 @@ const SentenceEngine = (() => {
     return out;
   }
   const eligible = (p, data, frames, day) => catalog(data, frames, p, day);
+  const linkedActions = new Map([["write", "read"], ["open", "close"], ["buy", "carry"]]);
+  const sharedActivities = new Set(["see", "eat", "drink", "read", "write"]);
+  function linkedClauses(a, b, lookup) {
+    if (a.noun.formId !== b.noun.formId) return false;
+    const leftSense = lookup.get(a.verb.formId).entry.generationSemantics.base;
+    const rightSense = lookup.get(b.verb.formId).entry.generationSemantics.base;
+    return linkedActions.get(leftSense) === rightSense ||
+      (leftSense === rightSense && sharedActivities.has(leftSense) && a.subject.lemmaId !== b.subject.lemmaId);
+  }
+  function* coordinatedPairs(data, cards) {
+    const lookup = index(data), groups = new Map();
+    for (const card of cards) {
+      if (card.generated.family !== "present_transitive") continue;
+      const {subject, noun} = card.generated.slots;
+      const item = lookup.get(subject.formId);
+      if (item.entry.partOfSpeech !== "pronoun" || feature(item, "number") !== "singular" ||
+          ![1, 2].includes(feature(item, "person"))) continue;
+      if (!groups.has(noun.formId)) groups.set(noun.formId, []);
+      groups.get(noun.formId).push(card);
+    }
+    for (const group of groups.values()) {
+      for (const left of group) for (const right of group) {
+        if (left.ps !== right.ps && linkedClauses(left.generated.slots, right.generated.slots, lookup))
+          yield [left, right];
+      }
+    }
+  }
+  function plausibleCandidate(card, lookup) {
+    const {slots, ast} = card.generated;
+    if (ast?.kind !== "clause_coordination")
+      return plausibleObjectState(lookup.get(slots.verb?.formId), lookup.get(slots.adjective?.formId));
+    const clause = side => Object.fromEntries(["subject", "verb", "noun"].map(role => [role, slots[side + "_" + role]]));
+    return linkedClauses(clause("left"), clause("right"), lookup);
+  }
   function coordinate(data, frames, left, right, connectorRef) {
     const frame = frames.compositeFrames?.find(
       (f) => f.id === "coordinate-present",
@@ -569,7 +611,7 @@ const SentenceEngine = (() => {
             ) &&
             Object.values(card.generated.slots).every((r) =>
               formAvailable(p, lookup.get(r.formId), day),
-            ),
+            ) && plausibleCandidate(card, lookup),
         )
       : data.eligibleCache.cards;
     if (!data.generatedCatalog && data.eligibleCache.available) return data.eligibleCache.available;
@@ -580,20 +622,9 @@ const SentenceEngine = (() => {
         formAvailable(p, x, day),
     );
     if (!connector) return base;
-    const clauses = base.filter(
-      (c) =>
-        c.generated.family === "present_transitive" &&
-        [1, 2].includes(
-          feature(lookup.get(c.generated.slots.subject.formId), "person"),
-        ) &&
-        feature(lookup.get(c.generated.slots.subject.formId), "number") ===
-          "singular",
-    );
     const extra = [],
       seen = new Set();
-    for (let i = 0; i < Math.min(32, clauses.length); i++) {
-      const left = clauses[(i * 17) % clauses.length],
-        right = clauses[(i * 29 + 1) % clauses.length];
+    for (const [left, right] of coordinatedPairs(data, base)) {
       const c = coordinate(data, frames, left, right, {
         lemmaId: connector.entry.lemmaId,
         formId: connector.value.formId,
@@ -601,6 +632,7 @@ const SentenceEngine = (() => {
       if (c && !seen.has(c.id)) {
         extra.push(c);
         seen.add(c.id);
+        if (extra.length === 32) break;
       }
     }
     const result = [...base, ...extra];
@@ -634,7 +666,7 @@ const SentenceEngine = (() => {
             ) &&
             Object.values(card.generated.slots).every((r) =>
               formAvailable(p, lookup.get(r.formId), day),
-            ),
+            ) && plausibleCandidate(card, lookup),
         )
       : available(p, data, frames, day);
     // Draw licensed cards directly, cycling families before repeating one.
@@ -816,6 +848,7 @@ const SentenceEngine = (() => {
     compatible,
     dialogues,
     coordinate,
+    coordinatedPairs,
     restoreCard,
     restoreId,
   };

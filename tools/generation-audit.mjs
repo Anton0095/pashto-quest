@@ -26,15 +26,11 @@ for (let day = 1; day <= 14; day++) {
           .length,
       ]),
     );
-  const clauses = cards.filter(
-    (c) =>
-      c.generated.family === "present_transitive" &&
-      c.generated.subjects.some(
-        (s) => [1, 2].includes(s.person) && s.number === "singular",
-      ),
-  );
-  const clauseCount = unique(clauses.map((c) => c.ps)).length;
-  byFamily.coordinated_present = day < 4 ? 0 : clauseCount * (clauseCount - 1);
+  const pairs = new Set();
+  if (day >= 4) {
+    for (const [left, right] of S.coordinatedPairs(data, cards)) pairs.add(left.ps + "\0" + right.ps);
+  }
+  byFamily.coordinated_present = pairs.size;
   days.push({
     day,
     baseBindings: cards.length,
@@ -73,7 +69,7 @@ for (let day = 1; day <= 14; day++) {
             fixedAuthoredFallbacks: 0,
             note:
               family === "coordinated_present"
-                ? "Algebraic capacity; novelty against archive is not claimed without enumerating pairs."
+                ? "Distinct semantically linked ordered clause pairs before the runtime sampling limit."
                 : "Archival text matches are independently compiled, never fetched as targets.",
           },
         ];
@@ -226,11 +222,11 @@ const lines = [
     (f) => `| ${f} | ${days.map((d) => d.byFamily[f]).join(" | ")} |`,
   ),
   "",
-  "Coordinated-present counts are ordered pairs of distinct independently licensed singular first/second-person SOV clauses, joined by the studied conjunction. They are compiled on request and restored from an AST; no complete clause-pair list is embedded.",
+  "Coordinated-present counts are ordered pairs of distinct singular first/second-person SOV clauses with the same object form and either a shared action or a linked action sequence. They are compiled on request and restored from an AST; no complete clause-pair list is embedded.",
   "",
   "## New texts versus archival matches",
   "",
-  "The JSON also separates new texts and exact archival-text matches for every base family/day. Both are generated from form bindings; neither is a fixed fallback. Coordinated-clause novelty is left unclaimed because its capacity is algebraic.",
+  "The JSON also separates new texts and exact archival-text matches for every base family/day. Both are generated from form bindings; neither is a fixed fallback. Coordinated-clause novelty is outside the archival comparison.",
   "",
   "| Day | Base distinct Pashto | New texts | Archival text matches | Fixed authored fallbacks |",
   "|---:|---:|---:|---:|---:|",

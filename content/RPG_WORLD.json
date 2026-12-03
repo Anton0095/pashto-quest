@@ -5127,7 +5127,8 @@
         "context": "Optional authored Lake conversation; never an assessed phrase or language unlock",
         "reference": "docs/rpg/SLEEP_AND_CONVERSATIONS.md#language-review"
       },
-      "actions": []
+      "actions": [],
+      "guidance": "Choose the Pashto reply that means “The water is cold.”"
     },
     "bilal-day-2": {
       "speaker": "Bilal",
@@ -5207,7 +5208,8 @@
         "context": "Optional authored Lake conversation; never an assessed phrase or language unlock",
         "reference": "docs/rpg/SLEEP_AND_CONVERSATIONS.md#language-review"
       },
-      "actions": []
+      "actions": [],
+      "guidance": "Reply to Bilal and the other villagers. Choose the Pashto for “You see a fish,” addressing the group."
     },
     "bilal-day-6": {
       "speaker": "Bilal",
@@ -5502,17 +5504,17 @@
       "speaker": "Bilal",
       "characterId": "bilal",
       "lines": [
-        "کب بېرته اوبو ته لاړ."
+        "کب لرې لاړ."
       ],
       "pashto": {
-        "ps": "کب بېرته اوبو ته لاړ.",
-        "roman": "kab berta obo ta laaṛ.",
+        "ps": "کب لرې لاړ.",
+        "roman": "kab lare laaṛ.",
         "audioId": "bilal-day-3-conclusion"
       },
       "languageReview": {
         "status": "editorial_narrative_draft",
         "userVerified": false,
-        "englishReviewOnly": "The fish went back into the water.",
+        "englishReviewOnly": "The fish went away.",
         "context": "Optional authored Lake conversation; never an assessed phrase or language unlock",
         "reference": "docs/rpg/SLEEP_AND_CONVERSATIONS.md#language-review"
       },
@@ -5645,17 +5647,17 @@
       "speaker": "Bilal",
       "characterId": "bilal",
       "lines": [
-        "هو، موږ کب وینو. د هغه عجیب کب په اړه مو هم خبرې کړې دي."
+        "هو، موږ کب وینو."
       ],
       "pashto": {
-        "ps": "هو، موږ کب وینو. د هغه عجیب کب په اړه مو هم خبرې کړې دي.",
-        "roman": "ho, moong kab weeno. du hagha ajeeb kab pu ara mo ham khabare kaṛe dee.",
+        "ps": "هو، موږ کب وینو.",
+        "roman": "ho, moong kab weeno.",
         "audioId": "bilal-day-5-correct"
       },
       "languageReview": {
         "status": "editorial_narrative_draft",
         "userVerified": false,
-        "englishReviewOnly": "Yes, we see a fish. We have also talked about that unusual fish.",
+        "englishReviewOnly": "Yes, we see a fish.",
         "context": "Optional authored Lake conversation; never an assessed phrase or language unlock",
         "reference": "docs/rpg/SLEEP_AND_CONVERSATIONS.md#language-review"
       },
@@ -5671,20 +5673,19 @@
       "speaker": "Bilal",
       "characterId": "bilal",
       "lines": [
-        "له دینې سره خبرې وکړه. هغه مرسته کوي."
+        "په اوبو کې یو کب دی."
       ],
       "pashto": {
-        "ps": "له دینې سره خبرې وکړه. هغه مرسته کوي.",
-        "roman": "la deene sara khabare wakra. hagha mrasta kawi.",
+        "ps": "په اوبو کې یو کب دی.",
+        "roman": "pu obo ke yaw kab dey.",
         "audioId": "bilal-day-5-redirect"
       },
       "languageReview": {
-        "status": "researched_editorial_draft_pending_native_review",
+        "status": "editorial_narrative_draft",
         "userVerified": false,
-        "englishReviewOnly": "Talk with Deena. She helps.",
+        "englishReviewOnly": "There is a fish in the water.",
         "context": "Optional authored Lake conversation; never an assessed phrase or language unlock",
-        "reference": "https://www.lingdocs.com/blog/pashto-compound-verbs/; https://dsal.uchicago.edu/dictionaries/heston/new_frontmatter.html",
-        "uncertainty": "Narrative only; imperative and name oblique analysis provisional; not an assessment/generator licence or Laghman certification."
+        "reference": "docs/rpg/SLEEP_AND_CONVERSATIONS.md#language-review"
       },
       "actions": [
         {
@@ -5698,17 +5699,17 @@
       "speaker": "Bilal",
       "characterId": "bilal",
       "lines": [
-        "لا هم نه پوهېږو چې هغه کب چېرته دی."
+        "کب اوس هم په اوبو کې دی."
       ],
       "pashto": {
-        "ps": "لا هم نه پوهېږو چې هغه کب چېرته دی.",
-        "roman": "laa ham na pohegu che hagha kab cherta dey.",
+        "ps": "کب اوس هم په اوبو کې دی.",
+        "roman": "kab os ham pu obo ke dey.",
         "audioId": "bilal-day-5-conclusion"
       },
       "languageReview": {
         "status": "editorial_narrative_draft",
         "userVerified": false,
-        "englishReviewOnly": "We still do not know where that fish is.",
+        "englishReviewOnly": "The fish is still in the water.",
         "context": "Optional authored Lake conversation; never an assessed phrase or language unlock",
         "reference": "docs/rpg/SLEEP_AND_CONVERSATIONS.md#language-review"
       },
