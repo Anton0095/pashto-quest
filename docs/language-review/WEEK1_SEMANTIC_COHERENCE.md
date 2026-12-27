@@ -2,7 +2,7 @@
 
 This branch starts from PR #42 at `052695cdf48c09d5195ca6ba82c5ffb84fe79ce2`. Day 1 and Day 5 now show an English task cue above Bilal’s speech. Day 1 explicitly asks the learner to choose the Pashto for “The water is cold,” preserving the licensed reply. Day 5 asks the learner to address Bilal and the villagers as a group, matching the existing polite/plural reply. The Day 5 spoken acknowledgment, redirection and conclusion work independently of the optional Day 4 exchange.
 
-## Pashto for owner review
+## Optional Pashto dialogue
 
 | Scene | Pashto | Transliteration | Intended English |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ This branch starts from PR #42 at `052695cdf48c09d5195ca6ba82c5ffb84fe79ce2`. Da
 | Day 5 redirection | په اوبو کې یو کب دی. | pu obo ke yaw kab dey. | There is a fish in the water. |
 | Day 5 conclusion | کب اوس هم په اوبو کې دی. | kab os ham pu obo ke dey. | The fish is still in the water. |
 
-These are narrative drafts awaiting owner review. The Day 3 ending uses “went away” so the event follows directly from the fish already being in the water. Day 5 does not refer to an earlier discussion. The changed lines carry `userVerified: false`.
+The [PR #43 editorial review](CURRENT_REVIEW.md) retains these narrative drafts for optional play. The Day 3 ending uses “went away” so the event follows directly from the fish already being in the water. Day 5 does not refer to an earlier discussion. The changed lines carry `userVerified: false`.
 
 ## Generated questions and attempts
 

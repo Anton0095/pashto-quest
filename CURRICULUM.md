@@ -7,13 +7,13 @@ Individual forms are formally taught only after their flashcard is acknowledged.
 Noun plurals begin on **Day 5**, with Day 9 quantity/number consolidation. The [254-noun audit](docs/grammar/NOUN_MORPHOLOGY_RESEARCH.md) records 53 added forms (28 productive, 25 reference-only); 209 nouns still have unresolved plural records. Dictionary attestation is provisional language evidence, never native Laghman certification or owner approval of inflections.
 
 
-Current world: [permanent Hills and the Day 6 invitation](docs/rpg/HILLS_EXPANSION.md). Follow the northern village path after onboarding on any playable day. Day 6 begins with Deena alone at Lake; accept her invitation and meet Medina in Hills. Hills remains a physical Nature scene; the School-first rules below govern lesson and challenge access.
+Current world: [permanent Hills and the Day 6 invitation](docs/rpg/HILLS_EXPANSION.md). Follow the northern village path after onboarding on any playable day. School may teach Medina’s name before the player meets her. On Day 6, Deena invites the player from the Lake to the Hills for their first meeting with Medina. Hills remains a physical Nature scene; the School-first rules below govern lesson and challenge access.
 
 
 Current behavior: [typed opt-out and Bilal completion repair](docs/rpg/TYPING_AND_BILAL_COMPLETION.md). Pashto and English typing are independently optional and default off. “Turn off Pashto/English typing” immediately converts unanswered typing questions in that answer language to selection, without changing scores or progress. Typing preferences are stored directly in the current schema; obsolete shared-setting migration has been removed. Bilal's Day 1–7 exchanges unlock after School or Lake completion, or a successful daily challenge, including sparse sentence pools.
 
 
-Also implemented: [Sleep/Dream transitions and authored Bilal Lake conversations](docs/rpg/SLEEP_AND_CONVERSATIONS.md) replace the earlier response sampler. The existing third-person “see” material is introduced in Day 2 Lake by explicit owner approval; first person remains Day 3. Narrative speech is an unverified editorial draft, and optional conversations grant no learning records or XP.
+Also implemented: [Sleep/Dream transitions and authored Bilal Lake conversations](docs/rpg/SLEEP_AND_CONVERSATIONS.md) replace the earlier response sampler. The existing third-person “see” material is introduced in Day 2 Lake by explicit owner approval; first person remains Day 3. Bilal’s optional conversations on Days 2–7 explain کب (kab, fish) in the prompt even when Fish is outside the current study plan. A conversation may earn its story tick but never grants study credit, mastery, assessment eligibility or XP. Narrative speech remains provisional.
 
 
 The [Library, Nayab, optional typing planner and Bilal dialogue](docs/rpg/QUEST_IMPROVEMENTS.md) remain available. The School-first progression below supersedes that historical follow-up’s optional-tutorial and early-entry rules. The four teaching locations, learning authorities and chapter boundary remain; educational saves now use schema 9.

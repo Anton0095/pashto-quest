@@ -30,6 +30,11 @@ for(const width of [1280,390]){
    const eligible=['school','lake','pass'].includes(route);assert.equal(await p.locator('[data-response-id]').count()>0,eligible,`day ${day} ${route}`);
    if(!eligible){await p.getByRole('button',{name:'Back to village',exact:true}).click();continue;}
    assert.equal(await p.locator('#rpgDialogue p').innerText(),data.events[spec.event].pashto.ps);assert.equal(await p.locator('#rpgDialogue .rpg-dialogue-roman').innerText(),data.events[spec.event].pashto.roman);
+   assert(await p.locator('#rpgDialogue .rpg-lesson-guidance').evaluate(el=>{
+    const hint=el.getBoundingClientRect(),panel=el.closest('dialog').getBoundingClientRect();
+    return hint.top>=panel.top && hint.bottom<=panel.bottom;
+   }),'Opening Bilal should show the task or vocabulary hint before the options');
+   if(day>=2)assert.match(await p.locator('#rpgDialogue .rpg-lesson-guidance').innerText(),/کب \(kab\) means “fish”/);
    if(day===1&&route==='school'){
     assert.match(await p.locator('#rpgDialogue .rpg-dialogue-roman').innerText(),/\bjheel\b/);
     assert.equal(await p.locator('#rpgDialogue .rpg-lesson-guidance').innerText(),'Choose the Pashto reply that means “The water is cold.”');
@@ -64,6 +69,20 @@ for(const width of [1280,390]){
    assert.equal(await p.locator('#rpgDialogue p').innerText(),'هو، موږ کب وینو.');
    await p.getByRole('button',{name:'Continue',exact:true}).click();
    assert.equal(await p.locator('#rpgDialogue p').innerText(),'کب اوس هم په اوبو کې دی.');
+  }
+  if(width===390){
+   for(const size of [{width:375,height:667},{width:667,height:375}]){
+    await p.setViewportSize(size);
+    await fixture(5,'school');
+    await p.locator('#rpgInteract').tap();
+    const panel=p.locator('#rpgDialogue');
+    assert(await panel.evaluate(d=>{
+     const r=d.getBoundingClientRect(),hint=d.querySelector('.rpg-lesson-guidance').getBoundingClientRect();
+     return r.top>=0 && r.bottom<=innerHeight && hint.top>=r.top && hint.bottom<=r.bottom && d.scrollWidth<=d.clientWidth;
+    }),'Bilal hint must be visible on touch screens in both orientations');
+    await panel.locator('[data-response-id]').filter({hasText:data.conversations.bilal.days[5].response.pashto}).tap();
+    assert.equal(await panel.locator('p').innerText(),'هو، موږ کب وینو.');
+   }
   }
   assert.deepEqual(b.errors,[]);console.log('PASS typing/Bilal browser',width,'all seven days × five eligibility routes, Pashto/audio, both reactions, reaction reload/repeat, no learning writes');
  }finally{await b.close();}

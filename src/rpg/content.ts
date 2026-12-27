@@ -71,5 +71,12 @@ export function createRPGDialogue({dialog,ui,onAction,onClose,onIndex,eligible,o
       actions.append(button);
     }
   }
-  return {open(event:StoryEvent|undefined,startIndex=0){if(dialog.open || !event)return;current=event;index=startIndex;render();if(event.interruptible)dialog.show();else dialog.showModal();actions.querySelector('button')?.focus();},dismiss(){if(!dialog.open)return;current=null;actionClose=true;dialog.close();onClose();},get isOpen(){return dialog.open;},dispose(){dialog.removeEventListener('close',closed);dialog.remove();}};
+  return {open(event:StoryEvent|undefined,startIndex=0){if(dialog.open || !event)return;current=event;index=startIndex;render();if(event.interruptible)dialog.show();else dialog.showModal();
+    // Start guided conversations at the speaker, before the prompt and answers.
+    if(event.guidance){
+      speaker.tabIndex=-1;
+      speaker.focus({preventScroll:true});
+      dialog.scrollTop=0;
+    }else actions.querySelector('button')?.focus();
+  },dismiss(){if(!dialog.open)return;current=null;actionClose=true;dialog.close();onClose();},get isOpen(){return dialog.open;},dispose(){dialog.removeEventListener('close',closed);dialog.remove();}};
 }

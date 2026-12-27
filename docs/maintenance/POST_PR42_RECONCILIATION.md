@@ -11,12 +11,12 @@
 | PQ-005 | Added in follow-up | The result screen waits for storage confirmation. A browser test holds the write lock and checks both successful release and quota failure with retry guidance. |
 | PQ-006 | Added in follow-up | Generation runs after School in a separate educational browser. Reject empty pools, missing question IDs and wrong assessment sizes. Retire pre-activation timings as described in the test README. |
 | PQ-007 | Existing draft | Bilal’s Day 5 exchange accommodates players who skipped the earlier conversation. Dialogue remains optional. |
-| PQ-008 | Provisional editorial decision | School can introduce Medina’s name before the invitation. The Hills encounter remains the first physical meeting. Keep the schedule and internal ID unchanged unless the name itself should be a surprise. |
+| PQ-008 | Editorial decision retained | School can introduce Medina’s name before the invitation. The Hills encounter remains the first physical meeting. Keep the schedule and internal ID unchanged for save continuity. |
 
 ## Evidence and remaining decisions
 
-The [delivery report](../grammar/INSTRUCTIONAL_DELIVERY_REPORT.md) covers 6,135 observed generated sentence surfaces in 350 visits and 140 assessments. The educational harness covers Days 1–14 at five paces on normal and School-only routes. The public RPG covers Days 1–7.
+The [delivery report](../grammar/INSTRUCTIONAL_DELIVERY_REPORT.md) records generated sentence observations across 350 visits and 140 assessments. The educational harness covers Days 1–14 at five paces on normal and School-only routes. The public RPG covers Days 1–7.
 
 A separate model run with seed 12345 covered 140 assessments. All 1,542 selection questions offered four unique choices with one accepted answer. This run did not exercise a shortage of choices. The corrected browser benchmark produced 15, 25 and 25 questions on Days 1, 7 and 14 respectively on desktop and simulated mobile. These checks establish sample validity only.
 
-Before promotion, review the [four Bilal drafts](../language-review/WEEK1_SEMANTIC_COHERENCE.md), the recall cues, early Fish exposure and Medina’s introduction. Keep native-language approval separate from automated results. Run the full verifier on a clean checkout and check physical devices. Longer profiling, broader seed coverage and historical save permutations remain open.
+The [editorial decisions](../language-review/CURRENT_REVIEW.md) cover the four Bilal drafts, recall cues, early Fish exposure and Medina’s introduction. Independent native review and physical device checks remain open. Longer profiling, broader seed coverage and historical save permutations remain open.
