@@ -27,12 +27,13 @@ function createQuestions({ state, content, progression, seedSource = QuestionEng
     random = Math.random,
   ) {
     const field = direction === "ps-en" ? "en" : "ps";
-    const peers = w.type === "sentence" ? available(day) : Object.values(content.wordById).filter(c =>
+    const sentence = w.type === "sentence";
+    const peers = sentence ? available(day) : Object.values(content.wordById).filter(c =>
       !["sentence", "profile"].includes(c.type) && (c.type !== "greeting" || w.type === "greeting") && !isUnstudied(c.id) &&
       (content.LIBRARY_DATA.phrases.some(p => p.id === c.id) || (content.LIBRARY_DATA.sourceMappings[c.id] || []).length) &&
       LibraryEngine.cardAllowed(content.LIBRARY_DATA, c.id, day));
     // Backup choices are display-only base forms, never an acquisition transaction.
-    const backup = content.LIBRARY_DATA.entries
+    const backup = sentence ? [] : content.LIBRARY_DATA.entries
       .filter(e => e.introduction.day === 1 && e.forms[0].firstAllowedDay === 1)
       .map(e => content.wordById["library-card:" + e.lemmaId]);
     const meanings = new Set(QuestionEngine.meaningKeys(w));
@@ -56,7 +57,7 @@ function createQuestions({ state, content, progression, seedSource = QuestionEng
       if (QuestionEngine.evaluate({kind:w.type === "sentence" ? "sentence" : "word", direction}, w, c[field])) continue;
       choices.push(c[field]);labels.add(label);forms.add(ps);keys.forEach(k => meanings.add(k));
     }
-    while (choices.length < 3) choices.push(["A different meaning", "Another response", "None of these"][choices.length]);
+    while (!sentence && choices.length < 3) choices.push(["A different meaning", "Another response", "None of these"][choices.length]);
     return QuestionEngine.shuffle([w[field], ...choices], random);
   }
   // Terminology-heavy editorial glosses are reference/study material, not

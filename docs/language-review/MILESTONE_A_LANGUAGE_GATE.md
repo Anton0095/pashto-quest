@@ -8,7 +8,7 @@ Milestone A comprises **language correctness**, **actual-device pronunciation**,
 
 | Gate | What it means | Current disposition |
 | --- | --- | --- |
-| `A0 — Pack prepared` | Reviewed-scope and exact source-derived queues exist; forms and narrative IDs trace to the repository; no approval implied | **Prepared in this documentation branch; pending merge** |
+| `A0 — Pack prepared` | Reviewed-scope and exact source-derived queues exist; forms and narrative IDs trace to the repository; no approval implied | **Merged in PR #41. Owner corrections merged in PR #42. See [current review differences](CURRENT_REVIEW.md)** |
 | `A1 — Internal language playtest` | High-risk Day 1–7 content has been sampled/reviewed, known provisional material clearly identified, active S0/S1 findings isolated or fixed; human testers told language is not yet certified | **Not signed off** |
 | `A2 — Week 1 native-language approved` | Every active, reachable Week-1 teaching/assessment/fixed-language item is reviewed or explicitly disabled; sampled generation coverage and adjudications are complete; native review evidence is recorded at exact IDs | **Not signed off** |
 | `A3 — Public release language gate` | A2 plus required native audio/physical-device results, reviewed build fingerprint, clean automated release baseline and closed high-impact language issues | **Not signed off** |

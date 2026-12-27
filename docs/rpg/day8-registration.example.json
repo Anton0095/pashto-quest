@@ -1,15 +1,17 @@
 {
   "active": false,
-  "notice": "Excluded from the builder. English narrative example; requires review, schedules and end-to-end tests before activation.",
+  "notice": "Inactive example. Require a passed Day 7 examination and sleep before Day 8. Start dialogue through NPC interaction. Recheck map positions, schedules, access and both routes before activation.",
   "days": {
     "8": {
       "id": "day-8",
       "day": 8,
       "name": "This One or That One?",
-      "intro": "Saleha describes nearby and distant objects at the Lake.",
+      "intro": "After graduation and sleep, start at School with Ms Hameed. Deena will help you describe objects at the Lake.",
       "maps": [
         "village",
-        "library"
+        "library",
+        "house",
+        "hills"
       ],
       "start": {
         "map": "village",
@@ -28,13 +30,12 @@
         "hameed",
         "mina"
       ],
-      "openingMode": "automatic",
       "openingEvent": "day8-opening",
       "lessons": [
+        "8-school",
         "8-residential",
         "8-nature",
-        "8-business",
-        "8-school"
+        "8-business"
       ],
       "challenge": {
         "day": 8,
@@ -42,7 +43,8 @@
         "map": "village",
         "location": "nature",
         "conditions": [
-          "afterTutorial"
+          "afterTutorial",
+          "complete:8-school"
         ]
       },
       "completion": {
@@ -51,7 +53,7 @@
       },
       "endingEvent": "day8-ending",
       "nextChapter": "day-9",
-      "objective": "Normal: begin with Saleha at the Lake. Early challenge remains available.",
+      "objective": "Complete School first. Next visit Home, Lake and Market in any order or take the early challenge.",
       "routes": {
         "normal": {
           "opening": "day8-opening",
@@ -68,7 +70,7 @@
   },
   "events": {
     "day8-opening": {
-      "speaker": "Saleha",
+      "speaker": "Deena",
       "listener": "Player",
       "lines": [
         "Let us practise nearby and distant objects."
@@ -83,7 +85,7 @@
       ]
     },
     "day8-finale": {
-      "speaker": "Saleha",
+      "speaker": "Deena",
       "listener": "Player",
       "lines": [
         "Use your licensed demonstrative forms in the existing assessment."
@@ -99,10 +101,10 @@
       ]
     },
     "day8-skip": {
-      "speaker": "Saleha",
+      "speaker": "Deena",
       "listener": "Player",
       "lines": [
-        "You can take the assessment without the visits."
+        "After School, you can take the assessment without visiting the other districts."
       ],
       "once": true,
       "actions": [
@@ -115,7 +117,7 @@
       ]
     },
     "day8-ending": {
-      "speaker": "Saleha",
+      "speaker": "Deena",
       "listener": "Player",
       "lines": [
         "Day 8 is complete."
@@ -132,7 +134,7 @@
       "speaker": "Muhammad Jan",
       "listener": "Player",
       "lines": [
-        "We can practise today\u2019s existing lesson here."
+        "We can practise today’s existing lesson here."
       ],
       "actions": [
         {
@@ -143,10 +145,10 @@
       ]
     },
     "day8-nature": {
-      "speaker": "Saleha",
+      "speaker": "Deena",
       "listener": "Player",
       "lines": [
-        "We can practise today\u2019s existing lesson here."
+        "We can practise today’s existing lesson here."
       ],
       "actions": [
         {
@@ -171,7 +173,7 @@
       "speaker": "Edris",
       "listener": "Player",
       "lines": [
-        "We can practise today\u2019s existing lesson here."
+        "We can practise today’s existing lesson here."
       ],
       "actions": [
         {
@@ -185,7 +187,7 @@
       "speaker": "Ms Hameed",
       "listener": "Player",
       "lines": [
-        "We can practise today\u2019s existing lesson here."
+        "We can practise today’s existing lesson here."
       ],
       "actions": [
         {

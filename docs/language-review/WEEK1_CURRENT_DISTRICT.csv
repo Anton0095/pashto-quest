@@ -1,0 +1,561 @@
+pace,day,district,order,lemma_id,pashto,romanisation,english,original_review_row,independent_review
+8,1,residential,1,lemma:n-house,کور,kor,House,present,pending
+8,1,residential,2,lemma:a-big,لوی,loy,Big,present,pending
+8,1,business,1,lemma:n-bread,ډوډۍ,ḍoḍay,Bread / food,present,pending
+8,1,business,2,lemma:a-fresh,تازه,taaza,Fresh,present,pending
+8,1,nature,1,lemma:n-water,اوبه,oba,Water,present,pending
+8,1,nature,2,lemma:a-cold,سوړ,soṛ,Cold,present,pending
+8,1,school,1,lemma:n-book,کتاب,kitaab,Book / Books,present,pending
+8,1,school,2,lemma:a-new,نوی,naway,New,present,pending
+8,2,residential,1,lemma:v-have,لرل,laral,To have,present,pending
+8,2,residential,2,lemma:v-open,خلاصول,khlaasawul,To open,present,pending
+8,2,business,1,lemma:v-eat,خوړل,khoṛal,To eat,present,pending
+8,2,business,2,lemma:v-sell2,خرڅول,khartsawul,To sell,present,pending
+8,2,nature,1,lemma:v-see,لیدل,leedal,To see,present,pending
+8,2,nature,2,lemma:v-drink,څښل,ts-khal,To drink,present,pending
+8,2,school,1,lemma:v-read,لوستل,lwastal,To read,present,pending
+8,2,school,2,lemma:v-write,لیکل,leekal,To write,present,pending
+8,3,residential,1,lemma:a-easy,اسانه,asaana,Easy,present,pending
+8,3,business,1,lemma:n-school,ښوونځی,khwunzay,School,present,pending
+8,3,business,2,lemma:n-pen,قلم,qalam,Pen,present,pending
+8,3,business,3,lemma:n-lesson,درس,dars,Lesson,present,pending
+8,3,business,4,lemma:expansion:noun:classroom,ټولګی,tolgay,Classroom,present,pending
+8,3,business,5,lemma:expansion:noun:timetable,مهالوېش,maaloesh,Timetable,present,pending
+8,3,nature,1,lemma:v-close2,بندول,bandawul,To close,present,pending
+8,3,nature,2,lemma:v-throw2,غورځول,ghurzawul,To throw,present,pending
+8,4,residential,1,lemma:a-cheap,ارزان,arzaan,Cheap / inexpensive,present,pending
+8,4,business,1,lemma:expansion:noun:aunt,ترور,tror,Aunt,present,pending
+8,4,business,2,lemma:expansion:noun:chalk,تباشير,tbashir,Chalk,present,pending
+8,4,business,3,lemma:expansion:noun:cousin,د تره زوی,d tra zoay,Cousin,present,pending
+8,4,business,4,lemma:expansion:noun:marker,مارکر,markr,Marker,present,pending
+8,4,business,5,lemma:expansion:noun:post-office,پوسته خانه,posta khana,Post Office,present,pending
+8,4,nature,1,lemma:v-carry3,وړل,wṛal,To carry / take / To carry,present,pending
+8,4,nature,2,lemma:v-walk3,ګرځېدل,garzedal,To walk / stroll,present,pending
+8,5,residential,1,lemma:a-sweet,خوږ,khog,Sweet,present,pending
+8,5,business,1,lemma:expansion:noun:grass,واښه,oakha,Grass,present,pending
+8,5,business,2,lemma:expansion:noun:sharpener,پنسل تراش,pnsl trash,Sharpener,present,pending
+8,5,business,3,lemma:expansion:noun:shelf,المارۍ,almarai,Shelf,present,pending
+8,5,business,4,lemma:expansion:noun:soil,خاوره,khaora,Soil,present,pending
+8,5,business,5,lemma:expansion:noun:mud,خټه,khta,Mud,present,pending
+8,5,nature,1,lemma:v-go,تلل,tlal,To go,present,pending
+8,5,nature,2,lemma:v-sell,پلورل,ploral,To sell,present,pending
+8,6,residential,1,lemma:a-ripe,پخه,pakha,Ripe / cooked (feminine),present,pending
+8,6,business,1,lemma:expansion:noun:husband,مېړه,mera,Husband,present,pending
+8,6,business,2,lemma:expansion:noun:ruler,خط کش,kht ksh,Ruler,present,pending
+8,6,business,3,lemma:expansion:noun:wife,مېرمن,merman,Wife,present,pending
+8,6,business,4,lemma:expansion:noun:kitchen,پخلنځی,pkhlndzay,Kitchen,present,pending
+8,6,business,5,lemma:expansion:noun:textbook,درسي کتاب,drsi ktab,Textbook,present,pending
+8,6,nature,1,lemma:vocab7-river-watch,کتل,katal,To watch,present,pending
+8,6,nature,2,lemma:expansion:verb:study,زده کړه کول,zda kra kol,Study,present,pending
+8,7,residential,1,lemma:a-important,مهم,mohem,Important,present,pending
+8,7,business,1,lemma:expansion:noun:page,مخ,mkh,Page,present,pending
+8,7,business,2,lemma:expansion:noun:valley,دره,dra,Valley,present,pending
+8,7,business,3,lemma:expansion:noun:bank,بانک,bank,Bank,present,pending
+8,7,business,4,lemma:expansion:noun:chapter,څپرکی,tsprkay,Chapter,present,pending
+8,7,business,5,lemma:expansion:noun:meadow,څړځای,tsrdzaay,Meadow,present,pending
+8,7,nature,1,lemma:expansion:verb:grow,وده کول,oda kol,Grow,present,pending
+8,7,nature,2,lemma:expansion:verb:bloom,غوړېدل,ghoredl,Bloom,present,pending
+12,1,residential,1,lemma:n-house,کور,kor,House,present,pending
+12,1,residential,2,lemma:a-big,لوی,loy,Big,present,pending
+12,1,residential,3,lemma:n-door,دروازه,darwaaza,Door,present,pending
+12,1,residential,4,lemma:a-open-state,خلاص,khlaas,Open,present,pending
+12,1,business,1,lemma:n-bread,ډوډۍ,ḍoḍay,Bread / food,present,pending
+12,1,business,2,lemma:a-fresh,تازه,taaza,Fresh,present,pending
+12,1,business,3,lemma:n-market,بازار,baazaar,Market,present,pending
+12,1,nature,1,lemma:n-water,اوبه,oba,Water,present,pending
+12,1,nature,2,lemma:a-cold,سوړ,soṛ,Cold,present,pending
+12,1,nature,3,lemma:n-river,سیند,seend,River,present,pending
+12,1,school,1,lemma:n-book,کتاب,kitaab,Book / Books,present,pending
+12,1,school,2,lemma:a-new,نوی,naway,New,present,pending
+12,2,residential,1,lemma:v-have,لرل,laral,To have,present,pending
+12,2,residential,2,lemma:v-open,خلاصول,khlaasawul,To open,present,pending
+12,2,residential,3,lemma:expansion:noun:brother,ورور,wror,Brother,present,pending
+12,2,residential,4,lemma:expansion:noun:sister,خور,khor,Sister,present,pending
+12,2,business,1,lemma:v-eat,خوړل,khoṛal,To eat,present,pending
+12,2,business,2,lemma:v-sell2,خرڅول,khartsawul,To sell,present,pending
+12,2,business,3,lemma:expansion:noun:bakery,نانوايي,nanoaii,Bakery,present,pending
+12,2,nature,1,lemma:v-see,لیدل,leedal,To see,present,pending
+12,2,nature,2,lemma:v-drink,څښل,ts-khal,To drink,present,pending
+12,2,nature,3,lemma:expansion:noun:forest,ځنګل,dzngl,Forest,present,pending
+12,2,school,1,lemma:v-read,لوستل,lwastal,To read,present,pending
+12,2,school,2,lemma:v-write,لیکل,leekal,To write,present,pending
+12,3,residential,1,lemma:a-easy,اسانه,asaana,Easy,present,pending
+12,3,residential,2,lemma:a-small,کوچنی,kochnay,Small,present,pending
+12,3,business,1,lemma:n-school,ښوونځی,khwunzay,School,present,pending
+12,3,business,2,lemma:n-pen,قلم,qalam,Pen,present,pending
+12,3,business,3,lemma:n-lesson,درس,dars,Lesson,present,pending
+12,3,business,4,lemma:expansion:noun:classroom,ټولګی,tolgay,Classroom,present,pending
+12,3,business,5,lemma:expansion:noun:timetable,مهالوېش,maaloesh,Timetable,present,pending
+12,3,business,6,lemma:expansion:noun:teacher,ښوونکی,khoonkay,Teacher,present,pending
+12,3,business,7,lemma:expansion:noun:principal,مدير,mdir,Principal,present,pending
+12,3,nature,1,lemma:v-close2,بندول,bandawul,To close,present,pending
+12,3,nature,2,lemma:v-throw2,غورځول,ghurzawul,To throw,present,pending
+12,3,nature,3,lemma:v-catch2,نیول,newul,To catch / hold,present,pending
+12,4,residential,1,lemma:a-cheap,ارزان,arzaan,Cheap / inexpensive,present,pending
+12,4,residential,2,lemma:a-good,ښه,kha,Good,present,pending
+12,4,business,1,lemma:expansion:noun:aunt,ترور,tror,Aunt,present,pending
+12,4,business,2,lemma:expansion:noun:chalk,تباشير,tbashir,Chalk,present,pending
+12,4,business,3,lemma:expansion:noun:cousin,د تره زوی,d tra zoay,Cousin,present,pending
+12,4,business,4,lemma:expansion:noun:marker,مارکر,markr,Marker,present,pending
+12,4,business,5,lemma:expansion:noun:post-office,پوسته خانه,posta khana,Post Office,present,pending
+12,4,business,6,lemma:expansion:noun:cafe,کافه,kafa,Cafe,present,pending
+12,4,business,7,lemma:expansion:noun:eraser,پاکوونکی,pakoonkay,Eraser,present,pending
+12,4,nature,1,lemma:v-carry3,وړل,wṛal,To carry / take / To carry,present,pending
+12,4,nature,2,lemma:v-walk3,ګرځېدل,garzedal,To walk / stroll,present,pending
+12,4,nature,3,lemma:v-sit3,کېناستل,kenastal,To sit,present,pending
+12,5,residential,1,lemma:a-sweet,خوږ,khog,Sweet,present,pending
+12,5,residential,2,lemma:a-difficult,ستونزمن,stoonzman,Difficult,present,pending
+12,5,business,1,lemma:expansion:noun:grass,واښه,oakha,Grass,present,pending
+12,5,business,2,lemma:expansion:noun:sharpener,پنسل تراش,pnsl trash,Sharpener,present,pending
+12,5,business,3,lemma:expansion:noun:shelf,المارۍ,almarai,Shelf,present,pending
+12,5,business,4,lemma:expansion:noun:soil,خاوره,khaora,Soil,present,pending
+12,5,business,5,lemma:expansion:noun:mud,خټه,khta,Mud,present,pending
+12,5,business,6,lemma:expansion:noun:receipt,رسيد,rsid,Receipt,present,pending
+12,5,business,7,lemma:expansion:noun:pebble,کاڼی,kanay,Pebble,present,pending
+12,5,nature,1,lemma:v-go,تلل,tlal,To go,present,pending
+12,5,nature,2,lemma:v-sell,پلورل,ploral,To sell,present,pending
+12,5,nature,3,lemma:v-play,لوبې کول,lobe kawul,To play,present,pending
+12,6,residential,1,lemma:a-ripe,پخه,pakha,Ripe / cooked (feminine),present,pending
+12,6,residential,2,lemma:a-useful,ګټور,gaṭwar,Useful,present,pending
+12,6,business,1,lemma:expansion:noun:husband,مېړه,mera,Husband,present,pending
+12,6,business,2,lemma:expansion:noun:ruler,خط کش,kht ksh,Ruler,present,pending
+12,6,business,3,lemma:expansion:noun:wife,مېرمن,merman,Wife,present,pending
+12,6,business,4,lemma:expansion:noun:kitchen,پخلنځی,pkhlndzay,Kitchen,present,pending
+12,6,business,5,lemma:expansion:noun:textbook,درسي کتاب,drsi ktab,Textbook,present,pending
+12,6,business,6,lemma:expansion:noun:bedroom,د خوب کوټه,d khob kota,Bedroom,present,pending
+12,6,business,7,lemma:expansion:noun:bill,بل,bl,Bill,present,pending
+12,6,nature,1,lemma:vocab7-river-watch,کتل,katal,To watch,present,pending
+12,6,nature,2,lemma:expansion:verb:study,زده کړه کول,zda kra kol,Study,present,pending
+12,6,nature,3,lemma:expansion:verb:pay,پيسې ورکول,pise orkol,Pay,present,pending
+12,7,residential,1,lemma:a-important,مهم,mohem,Important,present,pending
+12,7,residential,2,lemma:expansion:adjective:shallow,کم ژور,km zhor,Shallow,present,pending
+12,7,business,1,lemma:expansion:noun:page,مخ,mkh,Page,present,pending
+12,7,business,2,lemma:expansion:noun:valley,دره,dra,Valley,present,pending
+12,7,business,3,lemma:expansion:noun:bank,بانک,bank,Bank,present,pending
+12,7,business,4,lemma:expansion:noun:chapter,څپرکی,tsprkay,Chapter,present,pending
+12,7,business,5,lemma:expansion:noun:meadow,څړځای,tsrdzaay,Meadow,present,pending
+12,7,business,6,lemma:expansion:noun:field,پټی,ptay,Field,present,pending
+12,7,business,7,lemma:expansion:noun:wallet,بټوه,btoa,Wallet,present,pending
+12,7,nature,1,lemma:expansion:verb:grow,وده کول,oda kol,Grow,present,pending
+12,7,nature,2,lemma:expansion:verb:bloom,غوړېدل,ghoredl,Bloom,present,pending
+12,7,nature,3,lemma:expansion:verb:weigh,تلل,tll,Weigh,present,pending
+16,1,residential,1,lemma:n-house,کور,kor,House,present,pending
+16,1,residential,2,lemma:a-big,لوی,loy,Big,present,pending
+16,1,residential,3,lemma:n-door,دروازه,darwaaza,Door,present,pending
+16,1,residential,4,lemma:a-open-state,خلاص,khlaas,Open,present,pending
+16,1,residential,5,lemma:n-room,کوټه,koṭa,Room,present,pending
+16,1,business,1,lemma:n-bread,ډوډۍ,ḍoḍay,Bread / food,present,pending
+16,1,business,2,lemma:a-fresh,تازه,taaza,Fresh,present,pending
+16,1,business,3,lemma:n-market,بازار,baazaar,Market,present,pending
+16,1,business,4,lemma:a-expensive,ګران,graan,Expensive,present,pending
+16,1,business,5,lemma:n-shop,دوکان,dukaan,Shop,present,pending
+16,1,nature,1,lemma:n-water,اوبه,oba,Water,present,pending
+16,1,nature,2,lemma:a-cold,سوړ,soṛ,Cold,present,pending
+16,1,nature,3,lemma:n-river,سیند,seend,River,present,pending
+16,1,nature,4,lemma:a-clean,پاک,paak,Clean,present,pending
+16,1,school,1,lemma:n-book,کتاب,kitaab,Book / Books,present,pending
+16,1,school,2,lemma:a-new,نوی,naway,New,present,pending
+16,2,residential,1,lemma:v-have,لرل,laral,To have,present,pending
+16,2,residential,2,lemma:v-open,خلاصول,khlaasawul,To open,present,pending
+16,2,residential,3,lemma:expansion:noun:brother,ورور,wror,Brother,present,pending
+16,2,residential,4,lemma:expansion:noun:sister,خور,khor,Sister,present,pending
+16,2,residential,5,lemma:expansion:noun:baby,ماشوم,mashom,Baby,present,pending
+16,2,business,1,lemma:v-eat,خوړل,khoṛal,To eat,present,pending
+16,2,business,2,lemma:v-sell2,خرڅول,khartsawul,To sell,present,pending
+16,2,business,3,lemma:expansion:noun:bakery,نانوايي,nanoaii,Bakery,present,pending
+16,2,business,4,lemma:expansion:noun:butcher,قصاب,qsab,Butcher,present,pending
+16,2,business,5,lemma:expansion:noun:pharmacy,درملتون,drmlton,Pharmacy,present,pending
+16,2,nature,1,lemma:v-see,لیدل,leedal,To see,present,pending
+16,2,nature,2,lemma:v-drink,څښل,ts-khal,To drink,present,pending
+16,2,nature,3,lemma:expansion:noun:forest,ځنګل,dzngl,Forest,present,pending
+16,2,nature,4,lemma:expansion:noun:branch,څانګه,tsanga,Branch,present,pending
+16,2,school,1,lemma:v-read,لوستل,lwastal,To read,present,pending
+16,2,school,2,lemma:v-write,لیکل,leekal,To write,present,pending
+16,3,residential,1,lemma:a-easy,اسانه,asaana,Easy,present,pending
+16,3,residential,2,lemma:a-small,کوچنی,kochnay,Small,present,pending
+16,3,business,1,lemma:n-school,ښوونځی,khwunzay,School,present,pending
+16,3,business,2,lemma:n-pen,قلم,qalam,Pen,present,pending
+16,3,business,3,lemma:n-lesson,درس,dars,Lesson,present,pending
+16,3,business,4,lemma:expansion:noun:classroom,ټولګی,tolgay,Classroom,present,pending
+16,3,business,5,lemma:expansion:noun:timetable,مهالوېش,maaloesh,Timetable,present,pending
+16,3,business,6,lemma:expansion:noun:teacher,ښوونکی,khoonkay,Teacher,present,pending
+16,3,business,7,lemma:expansion:noun:principal,مدير,mdir,Principal,present,pending
+16,3,business,8,lemma:expansion:noun:desk,مېز,mez,Desk,present,pending
+16,3,business,9,lemma:expansion:noun:blackboard,توره تخته,tora tkhta,Blackboard,present,pending
+16,3,nature,1,lemma:v-close2,بندول,bandawul,To close,present,pending
+16,3,nature,2,lemma:v-throw2,غورځول,ghurzawul,To throw,present,pending
+16,3,nature,3,lemma:v-catch2,نیول,newul,To catch / hold,present,pending
+16,3,nature,4,lemma:v-clean,پاکول,paakawul,To clean,present,pending
+16,3,nature,5,lemma:v-live,اوسېدل,osedal,To live / reside,present,pending
+16,4,residential,1,lemma:a-cheap,ارزان,arzaan,Cheap / inexpensive,present,pending
+16,4,residential,2,lemma:a-good,ښه,kha,Good,present,pending
+16,4,business,1,lemma:expansion:noun:aunt,ترور,tror,Aunt,present,pending
+16,4,business,2,lemma:expansion:noun:chalk,تباشير,tbashir,Chalk,present,pending
+16,4,business,3,lemma:expansion:noun:cousin,د تره زوی,d tra zoay,Cousin,present,pending
+16,4,business,4,lemma:expansion:noun:marker,مارکر,markr,Marker,present,pending
+16,4,business,5,lemma:expansion:noun:post-office,پوسته خانه,posta khana,Post Office,present,pending
+16,4,business,6,lemma:expansion:noun:cafe,کافه,kafa,Cafe,present,pending
+16,4,business,7,lemma:expansion:noun:eraser,پاکوونکی,pakoonkay,Eraser,present,pending
+16,4,business,8,lemma:expansion:noun:neighbour,ګاونډی,gaonday,Neighbour,present,pending
+16,4,business,9,lemma:expansion:noun:pencil,پنسل,pnsl,Pencil,present,pending
+16,4,nature,1,lemma:v-carry3,وړل,wṛal,To carry / take / To carry,present,pending
+16,4,nature,2,lemma:v-walk3,ګرځېدل,garzedal,To walk / stroll,present,pending
+16,4,nature,3,lemma:v-sit3,کېناستل,kenastal,To sit,present,pending
+16,4,nature,4,lemma:v-swim,لامبو وهل,laambo wahal,To swim,present,pending
+16,4,nature,5,lemma:v-give,ورکول,warkawul,To give,present,pending
+16,5,residential,1,lemma:a-sweet,خوږ,khog,Sweet,present,pending
+16,5,residential,2,lemma:a-difficult,ستونزمن,stoonzman,Difficult,present,pending
+16,5,business,1,lemma:expansion:noun:grass,واښه,oakha,Grass,present,pending
+16,5,business,2,lemma:expansion:noun:sharpener,پنسل تراش,pnsl trash,Sharpener,present,pending
+16,5,business,3,lemma:expansion:noun:shelf,المارۍ,almarai,Shelf,present,pending
+16,5,business,4,lemma:expansion:noun:soil,خاوره,khaora,Soil,present,pending
+16,5,business,5,lemma:expansion:noun:mud,خټه,khta,Mud,present,pending
+16,5,business,6,lemma:expansion:noun:receipt,رسيد,rsid,Receipt,present,pending
+16,5,business,7,lemma:expansion:noun:pebble,کاڼی,kanay,Pebble,present,pending
+16,5,business,8,lemma:expansion:noun:mountain,غر,ghr,Mountain,present,pending
+16,5,business,9,lemma:n-pond,ډنډ,ḍanḍ,Pond,present,pending
+16,5,nature,1,lemma:v-go,تلل,tlal,To go,present,pending
+16,5,nature,2,lemma:v-sell,پلورل,ploral,To sell,present,pending
+16,5,nature,3,lemma:v-play,لوبې کول,lobe kawul,To play,present,pending
+16,5,nature,4,lemma:v-like,خوښول,khoshawul,To like,present,pending
+16,5,nature,5,lemma:w6-run,منډې وهل,mande wahal,To run,present,pending
+16,6,residential,1,lemma:a-ripe,پخه,pakha,Ripe / cooked (feminine),present,pending
+16,6,residential,2,lemma:a-useful,ګټور,gaṭwar,Useful,present,pending
+16,6,business,1,lemma:expansion:noun:husband,مېړه,mera,Husband,present,pending
+16,6,business,2,lemma:expansion:noun:ruler,خط کش,kht ksh,Ruler,present,pending
+16,6,business,3,lemma:expansion:noun:wife,مېرمن,merman,Wife,present,pending
+16,6,business,4,lemma:expansion:noun:kitchen,پخلنځی,pkhlndzay,Kitchen,present,pending
+16,6,business,5,lemma:expansion:noun:textbook,درسي کتاب,drsi ktab,Textbook,present,pending
+16,6,business,6,lemma:expansion:noun:bedroom,د خوب کوټه,d khob kota,Bedroom,present,pending
+16,6,business,7,lemma:expansion:noun:bill,بل,bl,Bill,present,pending
+16,6,business,8,lemma:expansion:noun:workbook,کاري کتاب,kari ktab,Workbook,present,pending
+16,6,business,9,lemma:expansion:noun:bathroom,تشناب,tshnab,Bathroom,present,pending
+16,6,nature,1,lemma:vocab7-river-watch,کتل,katal,To watch,present,pending
+16,6,nature,2,lemma:expansion:verb:study,زده کړه کول,zda kra kol,Study,present,pending
+16,6,nature,3,lemma:expansion:verb:pay,پيسې ورکول,pise orkol,Pay,present,pending
+16,6,nature,4,lemma:expansion:verb:practise,تمرین کول,tmrayn kol,Practise,present,pending
+16,6,nature,5,lemma:expansion:verb:exchange,بدلول,bdlol,Exchange,present,pending
+16,7,residential,1,lemma:a-important,مهم,mohem,Important,present,pending
+16,7,residential,2,lemma:expansion:adjective:shallow,کم ژور,km zhor,Shallow,present,pending
+16,7,business,1,lemma:expansion:noun:page,مخ,mkh,Page,present,pending
+16,7,business,2,lemma:expansion:noun:valley,دره,dra,Valley,present,pending
+16,7,business,3,lemma:expansion:noun:bank,بانک,bank,Bank,present,pending
+16,7,business,4,lemma:expansion:noun:chapter,څپرکی,tsprkay,Chapter,present,pending
+16,7,business,5,lemma:expansion:noun:meadow,څړځای,tsrdzaay,Meadow,present,pending
+16,7,business,6,lemma:expansion:noun:field,پټی,ptay,Field,present,pending
+16,7,business,7,lemma:expansion:noun:wallet,بټوه,btoa,Wallet,present,pending
+16,7,business,8,lemma:expansion:noun:orchard,بڼ,bn,Orchard,present,pending
+16,7,business,9,lemma:expansion:noun:purse,همياني,humyani,Purse,present,pending
+16,7,nature,1,lemma:expansion:verb:grow,وده کول,oda kol,Grow,present,pending
+16,7,nature,2,lemma:expansion:verb:bloom,غوړېدل,ghoredl,Bloom,present,pending
+16,7,nature,3,lemma:expansion:verb:weigh,تلل,tll,Weigh,present,pending
+16,7,nature,4,lemma:expansion:verb:climb,ختل,khtl,Climb,present,pending
+16,7,nature,5,lemma:expansion:verb:hike,غر ته تلل,ghr ta tll,Hike,present,pending
+20,1,residential,1,lemma:n-house,کور,kor,House,present,pending
+20,1,residential,2,lemma:a-big,لوی,loy,Big,present,pending
+20,1,residential,3,lemma:n-door,دروازه,darwaaza,Door,present,pending
+20,1,residential,4,lemma:a-open-state,خلاص,khlaas,Open,present,pending
+20,1,residential,5,lemma:n-room,کوټه,koṭa,Room,present,pending
+20,1,residential,6,lemma:n-window,کړکۍ,kəṛkəy,Window,present,pending
+20,1,business,1,lemma:n-bread,ډوډۍ,ḍoḍay,Bread / food,present,pending
+20,1,business,2,lemma:a-fresh,تازه,taaza,Fresh,present,pending
+20,1,business,3,lemma:n-market,بازار,baazaar,Market,present,pending
+20,1,business,4,lemma:a-expensive,ګران,graan,Expensive,present,pending
+20,1,business,5,lemma:n-shop,دوکان,dukaan,Shop,present,pending
+20,1,business,6,lemma:n-apple,مڼه,maṇa,Apple,present,pending
+20,1,nature,1,lemma:n-water,اوبه,oba,Water,present,pending
+20,1,nature,2,lemma:a-cold,سوړ,soṛ,Cold,present,pending
+20,1,nature,3,lemma:n-river,سیند,seend,River,present,pending
+20,1,nature,4,lemma:a-clean,پاک,paak,Clean,present,pending
+20,1,nature,5,lemma:n-fish,کب,kab,Fish,present,pending
+20,1,nature,6,lemma:a-blue,شین,sheen,Blue / green,present,pending
+20,1,school,1,lemma:n-book,کتاب,kitaab,Book / Books,present,pending
+20,1,school,2,lemma:a-new,نوی,naway,New,present,pending
+20,2,residential,1,lemma:v-have,لرل,laral,To have,present,pending
+20,2,residential,2,lemma:v-open,خلاصول,khlaasawul,To open,present,pending
+20,2,residential,3,lemma:expansion:noun:brother,ورور,wror,Brother,present,pending
+20,2,residential,4,lemma:expansion:noun:sister,خور,khor,Sister,present,pending
+20,2,residential,5,lemma:expansion:noun:baby,ماشوم,mashom,Baby,present,pending
+20,2,residential,6,lemma:expansion:noun:grandmother,انا,ana,Grandmother,present,pending
+20,2,business,1,lemma:v-eat,خوړل,khoṛal,To eat,present,pending
+20,2,business,2,lemma:v-sell2,خرڅول,khartsawul,To sell,present,pending
+20,2,business,3,lemma:expansion:noun:bakery,نانوايي,nanoaii,Bakery,present,pending
+20,2,business,4,lemma:expansion:noun:butcher,قصاب,qsab,Butcher,present,pending
+20,2,business,5,lemma:expansion:noun:pharmacy,درملتون,drmlton,Pharmacy,present,pending
+20,2,business,6,lemma:expansion:noun:tailor,خياط,khiat,Tailor,present,pending
+20,2,nature,1,lemma:v-see,لیدل,leedal,To see,present,pending
+20,2,nature,2,lemma:v-drink,څښل,ts-khal,To drink,present,pending
+20,2,nature,3,lemma:expansion:noun:forest,ځنګل,dzngl,Forest,present,pending
+20,2,nature,4,lemma:expansion:noun:branch,څانګه,tsanga,Branch,present,pending
+20,2,nature,5,lemma:expansion:noun:leaf,پاڼه,pana,Leaf,present,pending
+20,2,nature,6,lemma:expansion:noun:root,ريښه,rikha,Root,present,pending
+20,2,school,1,lemma:v-read,لوستل,lwastal,To read,present,pending
+20,2,school,2,lemma:v-write,لیکل,leekal,To write,present,pending
+20,3,residential,1,lemma:a-easy,اسانه,asaana,Easy,present,pending
+20,3,residential,2,lemma:a-small,کوچنی,kochnay,Small,present,pending
+20,3,residential,3,lemma:a-deep,ژور,zhor,Deep,present,pending
+20,3,business,1,lemma:n-school,ښوونځی,khwunzay,School,present,pending
+20,3,business,2,lemma:n-pen,قلم,qalam,Pen,present,pending
+20,3,business,3,lemma:n-lesson,درس,dars,Lesson,present,pending
+20,3,business,4,lemma:expansion:noun:classroom,ټولګی,tolgay,Classroom,present,pending
+20,3,business,5,lemma:expansion:noun:timetable,مهالوېش,maaloesh,Timetable,present,pending
+20,3,business,6,lemma:expansion:noun:teacher,ښوونکی,khoonkay,Teacher,present,pending
+20,3,business,7,lemma:expansion:noun:principal,مدير,mdir,Principal,present,pending
+20,3,business,8,lemma:expansion:noun:desk,مېز,mez,Desk,present,pending
+20,3,business,9,lemma:expansion:noun:blackboard,توره تخته,tora tkhta,Blackboard,present,pending
+20,3,business,10,lemma:expansion:noun:mechanic,ميخانيک,mikhanik,Mechanic,present,pending
+20,3,business,11,lemma:n-stone2,تیږه,tega,Stone,present,pending
+20,3,nature,1,lemma:v-close2,بندول,bandawul,To close,present,pending
+20,3,nature,2,lemma:v-throw2,غورځول,ghurzawul,To throw,present,pending
+20,3,nature,3,lemma:v-catch2,نیول,newul,To catch / hold,present,pending
+20,3,nature,4,lemma:v-clean,پاکول,paakawul,To clean,present,pending
+20,3,nature,5,lemma:v-live,اوسېدل,osedal,To live / reside,present,pending
+20,3,nature,6,lemma:v-buy,اخیستل,akheestal,To buy / take,present,pending
+20,4,residential,1,lemma:a-cheap,ارزان,arzaan,Cheap / inexpensive,present,pending
+20,4,residential,2,lemma:a-good,ښه,kha,Good,present,pending
+20,4,residential,3,lemma:a-happy,خوشحاله,khoshhaala,Happy,present,pending
+20,4,business,1,lemma:expansion:noun:aunt,ترور,tror,Aunt,present,pending
+20,4,business,2,lemma:expansion:noun:chalk,تباشير,tbashir,Chalk,present,pending
+20,4,business,3,lemma:expansion:noun:cousin,د تره زوی,d tra zoay,Cousin,present,pending
+20,4,business,4,lemma:expansion:noun:marker,مارکر,markr,Marker,present,pending
+20,4,business,5,lemma:expansion:noun:post-office,پوسته خانه,posta khana,Post Office,present,pending
+20,4,business,6,lemma:expansion:noun:cafe,کافه,kafa,Cafe,present,pending
+20,4,business,7,lemma:expansion:noun:eraser,پاکوونکی,pakoonkay,Eraser,present,pending
+20,4,business,8,lemma:expansion:noun:neighbour,ګاونډی,gaonday,Neighbour,present,pending
+20,4,business,9,lemma:expansion:noun:pencil,پنسل,pnsl,Pencil,present,pending
+20,4,business,10,lemma:expansion:noun:restaurant,رستورانت,rstorant,Restaurant,present,pending
+20,4,business,11,lemma:expansion:noun:seed,تخم,tkhm,Seed,present,pending
+20,4,nature,1,lemma:v-carry3,وړل,wṛal,To carry / take / To carry,present,pending
+20,4,nature,2,lemma:v-walk3,ګرځېدل,garzedal,To walk / stroll,present,pending
+20,4,nature,3,lemma:v-sit3,کېناستل,kenastal,To sit,present,pending
+20,4,nature,4,lemma:v-swim,لامبو وهل,laambo wahal,To swim,present,pending
+20,4,nature,5,lemma:v-give,ورکول,warkawul,To give,present,pending
+20,4,nature,6,lemma:v-learn,زده کول,zda kawul,To learn,present,pending
+20,5,residential,1,lemma:a-sweet,خوږ,khog,Sweet,present,pending
+20,5,residential,2,lemma:a-difficult,ستونزمن,stoonzman,Difficult,present,pending
+20,5,residential,3,lemma:a-dark,تیاره,tiyaara,Dark,present,pending
+20,5,business,1,lemma:expansion:noun:grass,واښه,oakha,Grass,present,pending
+20,5,business,2,lemma:expansion:noun:sharpener,پنسل تراش,pnsl trash,Sharpener,present,pending
+20,5,business,3,lemma:expansion:noun:shelf,المارۍ,almarai,Shelf,present,pending
+20,5,business,4,lemma:expansion:noun:soil,خاوره,khaora,Soil,present,pending
+20,5,business,5,lemma:expansion:noun:mud,خټه,khta,Mud,present,pending
+20,5,business,6,lemma:expansion:noun:receipt,رسيد,rsid,Receipt,present,pending
+20,5,business,7,lemma:expansion:noun:pebble,کاڼی,kanay,Pebble,present,pending
+20,5,business,8,lemma:expansion:noun:mountain,غر,ghr,Mountain,present,pending
+20,5,business,9,lemma:n-pond,ډنډ,ḍanḍ,Pond,present,pending
+20,5,business,10,lemma:n-potato3,کچالو,kachaaloo,Potatoes,present,pending
+20,5,business,11,lemma:n-onion3,پیاز,pyaaz,Onions,present,pending
+20,5,nature,1,lemma:v-go,تلل,tlal,To go,present,pending
+20,5,nature,2,lemma:v-sell,پلورل,ploral,To sell,present,pending
+20,5,nature,3,lemma:v-play,لوبې کول,lobe kawul,To play,present,pending
+20,5,nature,4,lemma:v-like,خوښول,khoshawul,To like,present,pending
+20,5,nature,5,lemma:w6-run,منډې وهل,mande wahal,To run,present,pending
+20,5,nature,6,lemma:vocab6-house-help,مرسته کول,mrasta kawal,To help,present,pending
+20,6,residential,1,lemma:a-ripe,پخه,pakha,Ripe / cooked (feminine),present,pending
+20,6,residential,2,lemma:a-useful,ګټور,gaṭwar,Useful,present,pending
+20,6,residential,3,lemma:a-loud,لوړ,loṛ,Loud / high,present,pending
+20,6,business,1,lemma:expansion:noun:husband,مېړه,mera,Husband,present,pending
+20,6,business,2,lemma:expansion:noun:ruler,خط کش,kht ksh,Ruler,present,pending
+20,6,business,3,lemma:expansion:noun:wife,مېرمن,merman,Wife,present,pending
+20,6,business,4,lemma:expansion:noun:kitchen,پخلنځی,pkhlndzay,Kitchen,present,pending
+20,6,business,5,lemma:expansion:noun:textbook,درسي کتاب,drsi ktab,Textbook,present,pending
+20,6,business,6,lemma:expansion:noun:bedroom,د خوب کوټه,d khob kota,Bedroom,present,pending
+20,6,business,7,lemma:expansion:noun:bill,بل,bl,Bill,present,pending
+20,6,business,8,lemma:expansion:noun:workbook,کاري کتاب,kari ktab,Workbook,present,pending
+20,6,business,9,lemma:expansion:noun:bathroom,تشناب,tshnab,Bathroom,present,pending
+20,6,business,10,lemma:expansion:noun:change,پاتې پيسې,pate pise,Change,present,pending
+20,6,business,11,lemma:expansion:noun:folder,دوسيه,dosia,Folder,present,pending
+20,6,nature,1,lemma:vocab7-river-watch,کتل,katal,To watch,present,pending
+20,6,nature,2,lemma:expansion:verb:study,زده کړه کول,zda kra kol,Study,present,pending
+20,6,nature,3,lemma:expansion:verb:pay,پيسې ورکول,pise orkol,Pay,present,pending
+20,6,nature,4,lemma:expansion:verb:practise,تمرین کول,tmrayn kol,Practise,present,pending
+20,6,nature,5,lemma:expansion:verb:exchange,بدلول,bdlol,Exchange,present,pending
+20,6,nature,6,lemma:expansion:verb:revise,بياکتنه کول,biaktna kol,Revise,present,pending
+20,7,residential,1,lemma:a-important,مهم,mohem,Important,present,pending
+20,7,residential,2,lemma:expansion:adjective:shallow,کم ژور,km zhor,Shallow,present,pending
+20,7,residential,3,lemma:expansion:adjective:steep,ځوړ,dzor,Steep,present,pending
+20,7,business,1,lemma:expansion:noun:page,مخ,mkh,Page,present,pending
+20,7,business,2,lemma:expansion:noun:valley,دره,dra,Valley,present,pending
+20,7,business,3,lemma:expansion:noun:bank,بانک,bank,Bank,present,pending
+20,7,business,4,lemma:expansion:noun:chapter,څپرکی,tsprkay,Chapter,present,pending
+20,7,business,5,lemma:expansion:noun:meadow,څړځای,tsrdzaay,Meadow,present,pending
+20,7,business,6,lemma:expansion:noun:field,پټی,ptay,Field,present,pending
+20,7,business,7,lemma:expansion:noun:wallet,بټوه,btoa,Wallet,present,pending
+20,7,business,8,lemma:expansion:noun:orchard,بڼ,bn,Orchard,present,pending
+20,7,business,9,lemma:expansion:noun:purse,همياني,humyani,Purse,present,pending
+20,7,business,10,lemma:expansion:noun:stream,وياله,oiala,Stream,present,pending
+20,7,business,11,lemma:expansion:noun:waterfall,آبشار,aabshar,Waterfall,present,pending
+20,7,nature,1,lemma:expansion:verb:grow,وده کول,oda kol,Grow,present,pending
+20,7,nature,2,lemma:expansion:verb:bloom,غوړېدل,ghoredl,Bloom,present,pending
+20,7,nature,3,lemma:expansion:verb:weigh,تلل,tll,Weigh,present,pending
+20,7,nature,4,lemma:expansion:verb:climb,ختل,khtl,Climb,present,pending
+20,7,nature,5,lemma:expansion:verb:hike,غر ته تلل,ghr ta tll,Hike,present,pending
+20,7,nature,6,lemma:expansion:verb:wake,ويښېدل,oikhedl,Wake,present,pending
+24,1,residential,1,lemma:n-house,کور,kor,House,present,pending
+24,1,residential,2,lemma:a-big,لوی,loy,Big,present,pending
+24,1,residential,3,lemma:n-door,دروازه,darwaaza,Door,present,pending
+24,1,residential,4,lemma:a-open-state,خلاص,khlaas,Open,present,pending
+24,1,residential,5,lemma:n-room,کوټه,koṭa,Room,present,pending
+24,1,residential,6,lemma:n-window,کړکۍ,kəṛkəy,Window,present,pending
+24,1,residential,7,lemma:expansion:noun:mother,مور,mor,Mother,present,pending
+24,1,residential,8,lemma:expansion:noun:father,پلار,plar,Father,present,pending
+24,1,business,1,lemma:n-bread,ډوډۍ,ḍoḍay,Bread / food,present,pending
+24,1,business,2,lemma:a-fresh,تازه,taaza,Fresh,present,pending
+24,1,business,3,lemma:n-market,بازار,baazaar,Market,present,pending
+24,1,business,4,lemma:a-expensive,ګران,graan,Expensive,present,pending
+24,1,business,5,lemma:n-shop,دوکان,dukaan,Shop,present,pending
+24,1,business,6,lemma:n-apple,مڼه,maṇa,Apple,present,pending
+24,1,business,7,lemma:n-milk2,شیدې,sheede,Milk,present,pending
+24,1,nature,1,lemma:n-water,اوبه,oba,Water,present,pending
+24,1,nature,2,lemma:a-cold,سوړ,soṛ,Cold,present,pending
+24,1,nature,3,lemma:n-river,سیند,seend,River,present,pending
+24,1,nature,4,lemma:a-clean,پاک,paak,Clean,present,pending
+24,1,nature,5,lemma:n-fish,کب,kab,Fish,present,pending
+24,1,nature,6,lemma:a-blue,شین,sheen,Blue / green,present,pending
+24,1,nature,7,lemma:expansion:noun:tree,ونه,wona,Tree,present,pending
+24,1,school,1,lemma:n-book,کتاب,kitaab,Book / Books,present,pending
+24,1,school,2,lemma:a-new,نوی,naway,New,present,pending
+24,2,residential,1,lemma:v-have,لرل,laral,To have,present,pending
+24,2,residential,2,lemma:v-open,خلاصول,khlaasawul,To open,present,pending
+24,2,residential,3,lemma:expansion:noun:brother,ورور,wror,Brother,present,pending
+24,2,residential,4,lemma:expansion:noun:sister,خور,khor,Sister,present,pending
+24,2,residential,5,lemma:expansion:noun:baby,ماشوم,mashom,Baby,present,pending
+24,2,residential,6,lemma:expansion:noun:grandmother,انا,ana,Grandmother,present,pending
+24,2,residential,7,lemma:expansion:noun:grandfather,نيکه,nika,Grandfather,present,pending
+24,2,residential,8,lemma:expansion:noun:uncle,تره,tra,Uncle,present,pending
+24,2,business,1,lemma:v-eat,خوړل,khoṛal,To eat,present,pending
+24,2,business,2,lemma:v-sell2,خرڅول,khartsawul,To sell,present,pending
+24,2,business,3,lemma:expansion:noun:bakery,نانوايي,nanoaii,Bakery,present,pending
+24,2,business,4,lemma:expansion:noun:butcher,قصاب,qsab,Butcher,present,pending
+24,2,business,5,lemma:expansion:noun:pharmacy,درملتون,drmlton,Pharmacy,present,pending
+24,2,business,6,lemma:expansion:noun:tailor,خياط,khiat,Tailor,present,pending
+24,2,business,7,lemma:expansion:noun:carpenter,ترکاڼ,trkan,Carpenter,present,pending
+24,2,nature,1,lemma:v-see,لیدل,leedal,To see,present,pending
+24,2,nature,2,lemma:v-drink,څښل,ts-khal,To drink,present,pending
+24,2,nature,3,lemma:expansion:noun:forest,ځنګل,dzngl,Forest,present,pending
+24,2,nature,4,lemma:expansion:noun:branch,څانګه,tsanga,Branch,present,pending
+24,2,nature,5,lemma:expansion:noun:leaf,پاڼه,pana,Leaf,present,pending
+24,2,nature,6,lemma:expansion:noun:root,ريښه,rikha,Root,present,pending
+24,2,nature,7,lemma:expansion:noun:flower,ګل,gul,Flower,present,pending
+24,2,school,1,lemma:v-read,لوستل,lwastal,To read,present,pending
+24,2,school,2,lemma:v-write,لیکل,leekal,To write,present,pending
+24,3,residential,1,lemma:a-easy,اسانه,asaana,Easy,present,pending
+24,3,residential,2,lemma:a-small,کوچنی,kochnay,Small,present,pending
+24,3,residential,3,lemma:a-deep,ژور,zhor,Deep,present,pending
+24,3,residential,4,lemma:a-old,زوړ,zoṛ,Old,present,pending
+24,3,business,1,lemma:n-school,ښوونځی,khwunzay,School,present,pending
+24,3,business,2,lemma:n-pen,قلم,qalam,Pen,present,pending
+24,3,business,3,lemma:n-lesson,درس,dars,Lesson,present,pending
+24,3,business,4,lemma:expansion:noun:classroom,ټولګی,tolgay,Classroom,present,pending
+24,3,business,5,lemma:expansion:noun:timetable,مهالوېش,maaloesh,Timetable,present,pending
+24,3,business,6,lemma:expansion:noun:teacher,ښوونکی,khoonkay,Teacher,present,pending
+24,3,business,7,lemma:expansion:noun:principal,مدير,mdir,Principal,present,pending
+24,3,business,8,lemma:expansion:noun:desk,مېز,mez,Desk,present,pending
+24,3,business,9,lemma:expansion:noun:blackboard,توره تخته,tora tkhta,Blackboard,present,pending
+24,3,business,10,lemma:expansion:noun:mechanic,ميخانيک,mikhanik,Mechanic,present,pending
+24,3,business,11,lemma:n-stone2,تیږه,tega,Stone,present,pending
+24,3,business,12,lemma:n-word3,کلمه,kalima,Word,present,pending
+24,3,business,13,lemma:expansion:noun:whiteboard,سپينه تخته,spina tkhta,Whiteboard,present,pending
+24,3,nature,1,lemma:v-close2,بندول,bandawul,To close,present,pending
+24,3,nature,2,lemma:v-throw2,غورځول,ghurzawul,To throw,present,pending
+24,3,nature,3,lemma:v-catch2,نیول,newul,To catch / hold,present,pending
+24,3,nature,4,lemma:v-clean,پاکول,paakawul,To clean,present,pending
+24,3,nature,5,lemma:v-live,اوسېدل,osedal,To live / reside,present,pending
+24,3,nature,6,lemma:v-buy,اخیستل,akheestal,To buy / take,present,pending
+24,3,nature,7,lemma:v-want3,غوښتل,ghwakhtal,To want,present,pending
+24,4,residential,1,lemma:a-cheap,ارزان,arzaan,Cheap / inexpensive,present,pending
+24,4,residential,2,lemma:a-good,ښه,kha,Good,present,pending
+24,4,residential,3,lemma:a-happy,خوشحاله,khoshhaala,Happy,present,pending
+24,4,residential,4,lemma:a-hot,تود,tod,Hot / warm,present,pending
+24,4,business,1,lemma:expansion:noun:aunt,ترور,tror,Aunt,present,pending
+24,4,business,2,lemma:expansion:noun:chalk,تباشير,tbashir,Chalk,present,pending
+24,4,business,3,lemma:expansion:noun:cousin,د تره زوی,d tra zoay,Cousin,present,pending
+24,4,business,4,lemma:expansion:noun:marker,مارکر,markr,Marker,present,pending
+24,4,business,5,lemma:expansion:noun:post-office,پوسته خانه,posta khana,Post Office,present,pending
+24,4,business,6,lemma:expansion:noun:cafe,کافه,kafa,Cafe,present,pending
+24,4,business,7,lemma:expansion:noun:eraser,پاکوونکی,pakoonkay,Eraser,present,pending
+24,4,business,8,lemma:expansion:noun:neighbour,ګاونډی,gaonday,Neighbour,present,pending
+24,4,business,9,lemma:expansion:noun:pencil,پنسل,pnsl,Pencil,present,pending
+24,4,business,10,lemma:expansion:noun:restaurant,رستورانت,rstorant,Restaurant,present,pending
+24,4,business,11,lemma:expansion:noun:seed,تخم,tkhm,Seed,present,pending
+24,4,business,12,lemma:expansion:noun:counter,کاونټر,kaontr,Counter,present,pending
+24,4,business,13,lemma:expansion:noun:pan,کړايي,kraii,Pan,additional,pending
+24,4,nature,1,lemma:v-carry3,وړل,wṛal,To carry / take / To carry,present,pending
+24,4,nature,2,lemma:v-walk3,ګرځېدل,garzedal,To walk / stroll,present,pending
+24,4,nature,3,lemma:v-sit3,کېناستل,kenastal,To sit,present,pending
+24,4,nature,4,lemma:v-swim,لامبو وهل,laambo wahal,To swim,present,pending
+24,4,nature,5,lemma:v-give,ورکول,warkawul,To give,present,pending
+24,4,nature,6,lemma:v-learn,زده کول,zda kawul,To learn,present,pending
+24,4,nature,7,lemma:v-talk,خبرې کول,khabare kawul,To talk,present,pending
+24,5,residential,1,lemma:a-sweet,خوږ,khog,Sweet,present,pending
+24,5,residential,2,lemma:a-difficult,ستونزمن,stoonzman,Difficult,present,pending
+24,5,residential,3,lemma:a-dark,تیاره,tiyaara,Dark,present,pending
+24,5,residential,4,lemma:a-calm,ارام,araam,Calm,present,pending
+24,5,business,1,lemma:expansion:noun:grass,واښه,oakha,Grass,present,pending
+24,5,business,2,lemma:expansion:noun:sharpener,پنسل تراش,pnsl trash,Sharpener,present,pending
+24,5,business,3,lemma:expansion:noun:shelf,المارۍ,almarai,Shelf,present,pending
+24,5,business,4,lemma:expansion:noun:soil,خاوره,khaora,Soil,present,pending
+24,5,business,5,lemma:expansion:noun:mud,خټه,khta,Mud,present,pending
+24,5,business,6,lemma:expansion:noun:receipt,رسيد,rsid,Receipt,present,pending
+24,5,business,7,lemma:expansion:noun:pebble,کاڼی,kanay,Pebble,present,pending
+24,5,business,8,lemma:expansion:noun:mountain,غر,ghr,Mountain,present,pending
+24,5,business,9,lemma:n-pond,ډنډ,ḍanḍ,Pond,present,pending
+24,5,business,10,lemma:n-potato3,کچالو,kachaaloo,Potatoes,present,pending
+24,5,business,11,lemma:n-onion3,پیاز,pyaaz,Onions,present,pending
+24,5,business,12,lemma:n-bag3,کڅوړه,katswaṛa,Bag,present,pending
+24,5,business,13,lemma:n-table,مېز,mez,Table,present,pending
+24,5,nature,1,lemma:v-go,تلل,tlal,To go,present,pending
+24,5,nature,2,lemma:v-sell,پلورل,ploral,To sell,present,pending
+24,5,nature,3,lemma:v-play,لوبې کول,lobe kawul,To play,present,pending
+24,5,nature,4,lemma:v-like,خوښول,khoshawul,To like,present,pending
+24,5,nature,5,lemma:w6-run,منډې وهل,mande wahal,To run,present,pending
+24,5,nature,6,lemma:vocab6-house-help,مرسته کول,mrasta kawal,To help,present,pending
+24,5,nature,7,lemma:vocab6-market-choose,غوره کول,ghwara kawal,To choose,present,pending
+24,6,residential,1,lemma:a-ripe,پخه,pakha,Ripe / cooked (feminine),present,pending
+24,6,residential,2,lemma:a-useful,ګټور,gaṭwar,Useful,present,pending
+24,6,residential,3,lemma:a-loud,لوړ,loṛ,Loud / high,present,pending
+24,6,residential,4,lemma:a-clear,روڼ,roṇ,Clear / bright,present,pending
+24,6,business,1,lemma:expansion:noun:husband,مېړه,mera,Husband,present,pending
+24,6,business,2,lemma:expansion:noun:ruler,خط کش,kht ksh,Ruler,present,pending
+24,6,business,3,lemma:expansion:noun:wife,مېرمن,merman,Wife,present,pending
+24,6,business,4,lemma:expansion:noun:kitchen,پخلنځی,pkhlndzay,Kitchen,present,pending
+24,6,business,5,lemma:expansion:noun:textbook,درسي کتاب,drsi ktab,Textbook,present,pending
+24,6,business,6,lemma:expansion:noun:bedroom,د خوب کوټه,d khob kota,Bedroom,present,pending
+24,6,business,7,lemma:expansion:noun:bill,بل,bl,Bill,present,pending
+24,6,business,8,lemma:expansion:noun:workbook,کاري کتاب,kari ktab,Workbook,present,pending
+24,6,business,9,lemma:expansion:noun:bathroom,تشناب,tshnab,Bathroom,present,pending
+24,6,business,10,lemma:expansion:noun:change,پاتې پيسې,pate pise,Change,present,pending
+24,6,business,11,lemma:expansion:noun:folder,دوسيه,dosia,Folder,present,pending
+24,6,business,12,lemma:expansion:noun:coin,سکه,ska,Coin,present,pending
+24,6,business,13,lemma:expansion:noun:courtyard,انګړ,angr,Courtyard,present,pending
+24,6,nature,1,lemma:vocab7-river-watch,کتل,katal,To watch,present,pending
+24,6,nature,2,lemma:expansion:verb:study,زده کړه کول,zda kra kol,Study,present,pending
+24,6,nature,3,lemma:expansion:verb:pay,پيسې ورکول,pise orkol,Pay,present,pending
+24,6,nature,4,lemma:expansion:verb:practise,تمرین کول,tmrayn kol,Practise,present,pending
+24,6,nature,5,lemma:expansion:verb:exchange,بدلول,bdlol,Exchange,present,pending
+24,6,nature,6,lemma:expansion:verb:revise,بياکتنه کول,biaktna kol,Revise,present,pending
+24,6,nature,7,lemma:expansion:verb:bargain,چنې وهل,chne oal,Bargain,present,pending
+24,7,residential,1,lemma:a-important,مهم,mohem,Important,present,pending
+24,7,residential,2,lemma:expansion:adjective:shallow,کم ژور,km zhor,Shallow,present,pending
+24,7,residential,3,lemma:expansion:adjective:steep,ځوړ,dzor,Steep,present,pending
+24,7,residential,4,lemma:expansion:adjective:stale,زړېدلی,zredlay,Stale,present,pending
+24,7,business,1,lemma:expansion:noun:page,مخ,mkh,Page,present,pending
+24,7,business,2,lemma:expansion:noun:valley,دره,dra,Valley,present,pending
+24,7,business,3,lemma:expansion:noun:bank,بانک,bank,Bank,present,pending
+24,7,business,4,lemma:expansion:noun:chapter,څپرکی,tsprkay,Chapter,present,pending
+24,7,business,5,lemma:expansion:noun:meadow,څړځای,tsrdzaay,Meadow,present,pending
+24,7,business,6,lemma:expansion:noun:field,پټی,ptay,Field,present,pending
+24,7,business,7,lemma:expansion:noun:wallet,بټوه,btoa,Wallet,present,pending
+24,7,business,8,lemma:expansion:noun:orchard,بڼ,bn,Orchard,present,pending
+24,7,business,9,lemma:expansion:noun:purse,همياني,humyani,Purse,present,pending
+24,7,business,10,lemma:expansion:noun:stream,وياله,oiala,Stream,present,pending
+24,7,business,11,lemma:expansion:noun:waterfall,آبشار,aabshar,Waterfall,present,pending
+24,7,business,12,lemma:n-money,پیسې,pese,Money,present,pending
+24,7,business,13,lemma:n-basket4,ټوکرۍ,tokaray,Basket / Baskets,present,pending
+24,7,nature,1,lemma:expansion:verb:grow,وده کول,oda kol,Grow,present,pending
+24,7,nature,2,lemma:expansion:verb:bloom,غوړېدل,ghoredl,Bloom,present,pending
+24,7,nature,3,lemma:expansion:verb:weigh,تلل,tll,Weigh,present,pending
+24,7,nature,4,lemma:expansion:verb:climb,ختل,khtl,Climb,present,pending
+24,7,nature,5,lemma:expansion:verb:hike,غر ته تلل,ghr ta tll,Hike,present,pending
+24,7,nature,6,lemma:expansion:verb:wake,ويښېدل,oikhedl,Wake,present,pending
+24,7,nature,7,lemma:expansion:verb:explain,تشريح کول,tshrih kol,Explain,present,pending

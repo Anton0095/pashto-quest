@@ -4,6 +4,8 @@
 
 **Frozen source baseline:** `main` commit `ef23d11e3408d019060530aa94321332acda7c29` (18 November 2026 inspection); generated release SHA-256 `22ca88de9568a70e9abe6570808251704ee4a33d7e88de1177d36feb3cab4fbf`. Every populated review worksheet has the source commit on each row. Refresh the worksheets against the newer commit if the lexicon, curriculum, dialogue or generation rules change. Do not silently carry verdicts to changed wording or forms.
 
+See [current review differences](CURRENT_REVIEW.md) for the updated schedule and draft dialogue.
+
 ## Scope and authority
 
 This is the **Week 1 (Days 1–7)** language component of Milestone A. It covers taught bases, their recorded forms, School grammar concepts, fixed expressions, onboarding questions, Bilal's optional dialogue, productive sentence constructions, and initial pronunciation review. It is intentionally distinct from physical-device testing and beginner usability testing, which are companion Milestone A workstreams.

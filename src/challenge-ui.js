@@ -66,7 +66,7 @@ function createChallengeUI({
     text.textContent =
       day === 6
         ? "Deena → Player: “Medina and I welcome you on our walk.” Medina → Player: “Tell us about the activities you remember, and respond when someone speaks to you.”"
-        : "Ms Hameed → Player: “This examination checks your first seven days: descriptions, pronouns, verb forms, sentence order, compounds and respectful conversations. Twenty correct answers out of twenty-five completes Week 1.”";
+        : "Ms Hameed → Player: “This examination checks your first seven days: descriptions, pronouns, verb forms, sentence order, compounds and respectful conversations. Answer 20 of the 25 questions correctly to complete Week 1.”";
     panel.append(text);
   }
   function startChallenge(day, snapshot = null) {
@@ -126,7 +126,7 @@ function createChallengeUI({
         : day === 3
           ? "Salaam! It is nearly dinnertime. Let us shop for dinner and practise fifteen questions."
           : day === 4
-            ? "Come in and sit down. We have talked as friends all day. Let us practise what YOU and I do, and join two clauses using او. When I say “you” informally, I am addressing you; when you do, you are addressing a familiar friend, not an elder."
+            ? "Come in and sit down. Imagine you are speaking to a close friend. Let us practise what YOU and I do, and join two clauses using او. When I say “you” informally, I am addressing you; when you do, you are addressing a familiar friend, not an elder."
             : day === 5
               ? "Welcome to our gathering near the lake! Deena, Edris, Ms Hameed and Muhammad Jan are all here. Listen to the speaker, look carefully at whom you are addressing, and choose informal ته or polite/plural تاسې."
               : `Welcome to Day ${day}! You need twelve correct answers to advance.`;
@@ -146,7 +146,7 @@ function createChallengeUI({
       ui.$("lessonName").textContent = "Muhammad Jan’s Library conversation";
       ui.$("guideMessage").textContent = state.progress.homeGranted
         ? "Welcome back to the Library. Your home award is already recorded."
-        : "Muhammad Jan → Player: Welcome to the Library. Twelve correct answers and I will give you the key to your home. You can take this challenge without any teaching visits.";
+        : "Muhammad Jan → Player: Welcome to the Library. Twelve correct answers and I will give you the key to your home. After School, you can skip the remaining visits.";
     }
     const categoryLabels={select:"Select the correct answer",build:"Build a sentence",type:"Type the correct answer"};
     const counts = items.reduce((out, question) => {
@@ -161,7 +161,7 @@ function createChallengeUI({
         .map(([kind, count]) => `${count} ${categoryLabels[kind]}`)
         .join(" · ")}`;
     const plan = state.progress.library.plans[day];
-    if (Object.values(plan.locationAssignments).some(ids => ids.length))
+    if (Object.entries(plan.locationAssignments).some(([location,ids]) => ids.length && !state.progress.complete[day+"-"+location]))
       ui.$("lessonDescription").textContent += " · Includes assigned vocabulary from unvisited or unfinished locations";
     let notice = ui.$("challengeMaterialNotice");
     if (!notice) {notice=ui.node("p");notice.id="challengeMaterialNotice";notice.setAttribute("role","status");ui.$("lessonDescription").after(notice);}

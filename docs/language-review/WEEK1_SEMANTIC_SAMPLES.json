@@ -1,0 +1,594 @@
+[
+  {
+    "stage": "before",
+    "releaseSha256": "29a06f7180edf106e63efeb4d04622139407a79dfde75d7f5cd77a241290d155",
+    "route": "normal",
+    "seed": 2,
+    "pace": 20,
+    "viewportWidth": 1280,
+    "assessed": 25,
+    "targetFamilies": {
+      "equative_descriptor": 1,
+      "present_transitive": 9,
+      "coordinated_present": 3,
+      "present_compound_transitive": 3
+    },
+    "questions": [
+      {
+        "number": 9,
+        "direction": "ps-en",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct English meaning",
+          "prompt": "What does this sentence mean?",
+          "text": "زه پټي لرم او زه مڼې وینم.",
+          "roman": "za paṭí laram aw za maṇe weenum.",
+          "options": [
+            "I read an open book.",
+            "He/she has clean doors.",
+            "I have fields, and I see apples.",
+            "Muhammad Jan carries an useful book."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:expansion:noun:field:research:direct:plural:527a613f&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:variant:1",
+          "pashto": "زه پټي لرم او زه مڼې وینم.",
+          "roman": "za paṭí laram aw za maṇe weenum.",
+          "english": "I have fields, and I see apples.",
+          "proof": {
+            "family": "coordinated_present",
+            "frameId": "coordinate-present",
+            "forms": {
+              "left_subject": "lemma:universal:pronouns-0:citation",
+              "left_verb": "lemma:v-have:1sg",
+              "left_noun": "lemma:expansion:noun:field:research:direct:plural:527a613f",
+              "right_subject": "lemma:universal:pronouns-0:citation",
+              "right_verb": "lemma:v-see:present:0",
+              "right_noun": "lemma:n-apple:variant:1",
+              "connector": "lemma:universal:connectors-0:citation"
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-3",
+              "grammar-day-5"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:attributive-sov:lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:0|lemma:a-open-state:form:0",
+            "pashto": "زه خلاص کتاب لولم.",
+            "roman": "za khlaas kitaab lolum.",
+            "english": "I read an open book."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:pronoun:third-person:form:0|lemma:v-have:3sg|lemma:n-door:variant:1|lemma:a-clean:licensed:2",
+            "pashto": "هغه پاکې دروازې لري.",
+            "roman": "hagha paake darwaaze lari.",
+            "english": "He/she has clean doors."
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:expansion:noun:field:research:direct:plural:527a613f&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:variant:1",
+            "pashto": "زه پټي لرم او زه مڼې وینم.",
+            "roman": "za paṭí laram aw za maṇe weenum.",
+            "english": "I have fields, and I see apples."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:muhammad-jan:licensed:0|lemma:v-carry3:present:2|lemma:n-book:form:0|lemma:a-useful:form:0",
+            "pashto": "محمد جان ګټور کتاب وړي.",
+            "roman": "muhammad jaan gaṭwar kitaab wree.",
+            "english": "Muhammad Jan carries an useful book."
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "You carry a book, and I have shops.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "زه خوږه مڼه وینم.",
+            "هغوی تیږه وړي.",
+            "هغه خلاص دوکان خلاصوي.",
+            "ته کتاب وړې او زه دکانونه لرم."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-book:form:0&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:n-shop:research:direct:plural:6539af70",
+          "pashto": "ته کتاب وړې او زه دکانونه لرم.",
+          "roman": "ta kitaab wrey aw za dukānúna laram.",
+          "english": "You carry a book, and I have shops.",
+          "proof": {
+            "family": "coordinated_present",
+            "frameId": "coordinate-present",
+            "forms": {
+              "left_subject": "lemma:universal:pronouns-1:citation",
+              "left_verb": "lemma:v-carry3:present:1",
+              "left_noun": "lemma:n-book:form:0",
+              "right_subject": "lemma:universal:pronouns-0:citation",
+              "right_verb": "lemma:v-have:1sg",
+              "right_noun": "lemma:n-shop:research:direct:plural:6539af70",
+              "connector": "lemma:universal:connectors-0:citation"
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-3",
+              "grammar-day-5"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:attributive-sov:lemma:universal:pronouns-0:citation|lemma:v-see:present:0|lemma:n-apple:form:0|lemma:a-sweet:variant:1",
+            "pashto": "زه خوږه مڼه وینم.",
+            "roman": "za khoga maṇa weenum.",
+            "english": "I see a sweet apple."
+          },
+          {
+            "id": "generated:sov:lemma:universal:pronouns-2:citation|lemma:v-carry3:licensed:6|lemma:n-stone2:form:0",
+            "pashto": "هغوی تیږه وړي.",
+            "roman": "haghoy teegha wree.",
+            "english": "They carry a stone."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:pronoun:third-person:form:0|lemma:v-open:present:2|lemma:n-shop:form:0|lemma:a-open-state:form:0",
+            "pashto": "هغه خلاص دوکان خلاصوي.",
+            "roman": "hagha khlaas dukaan khlaasawi.",
+            "english": "He/she opens the open shop."
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-book:form:0&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-have:1sg|lemma:n-shop:research:direct:plural:6539af70",
+            "pashto": "ته کتاب وړې او زه دکانونه لرم.",
+            "roman": "ta kitaab wrey aw za dukānúna laram.",
+            "english": "You carry a book, and I have shops."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "before",
+    "releaseSha256": "29a06f7180edf106e63efeb4d04622139407a79dfde75d7f5cd77a241290d155",
+    "route": "early",
+    "seed": 1,
+    "pace": 20,
+    "viewportWidth": 375,
+    "assessed": 25,
+    "targetFamilies": {
+      "equative_descriptor": 1,
+      "present_transitive": 9,
+      "present_compound_transitive": 1,
+      "coordinated_present": 4
+    },
+    "questions": [
+      {
+        "number": 10,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "Edris has fields.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "ادریس پټي لري.",
+            "ته خلاصه دروازه خلاصوې.",
+            "هغوی یو ځای دروازې خلاصوي.",
+            "دینه درس لولي."
+          ]
+        },
+        "answer": {
+          "id": "generated:sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+          "pashto": "ادریس پټي لري.",
+          "roman": "edrees paṭí lari.",
+          "english": "Edris has fields.",
+          "proof": {
+            "family": "present_transitive",
+            "frameId": "sov",
+            "forms": {
+              "subject": "lemma:person:edris:licensed:0",
+              "verb": "lemma:v-have:3sg",
+              "noun": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+            },
+            "requiredGrammarIds": [
+              "grammar-day-2",
+              "grammar-day-5"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+            "pashto": "ادریس پټي لري.",
+            "roman": "edrees paṭí lari.",
+            "english": "Edris has fields."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:universal:pronouns-1:citation|lemma:v-open:present:1|lemma:n-door:form:0|lemma:a-open-state:feminine",
+            "pashto": "ته خلاصه دروازه خلاصوې.",
+            "roman": "ta khlaasa darwaaza khlaasawe.",
+            "english": "You open the open door."
+          },
+          {
+            "id": "generated:together-sov:lemma:universal:pronouns-2:citation|lemma:v-open:licensed:6|lemma:w6-together:form:0|lemma:n-door:variant:1",
+            "pashto": "هغوی یو ځای دروازې خلاصوي.",
+            "roman": "haghoy yaw dzay darwaaze khlaasawee.",
+            "english": "They open doors together."
+          },
+          {
+            "id": "generated:sov:lemma:person:saleha:licensed:0|lemma:v-read:present:2|lemma:n-lesson:form:0",
+            "pashto": "دینه درس لولي.",
+            "roman": "deena dars lolee.",
+            "english": "Deena reads a lesson."
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "direction": "ps-en",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct English meaning",
+          "prompt": "What does this sentence mean?",
+          "text": "زه کتاب اخلم او زه اوبه څښم.",
+          "roman": "za kitaab akhlum aw za oba ts-khum.",
+          "options": [
+            "They open the new shop.",
+            "Edris has the small shop.",
+            "I buy a book, and I drink water.",
+            "Muhammad Jan closes the open shop."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-book:form:0&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-drink:present:0|lemma:n-water:form:0",
+          "pashto": "زه کتاب اخلم او زه اوبه څښم.",
+          "roman": "za kitaab akhlum aw za oba ts-khum.",
+          "english": "I buy a book, and I drink water.",
+          "proof": {
+            "family": "coordinated_present",
+            "frameId": "coordinate-present",
+            "forms": {
+              "left_subject": "lemma:universal:pronouns-0:citation",
+              "left_verb": "lemma:v-buy:present:0",
+              "left_noun": "lemma:n-book:form:0",
+              "right_subject": "lemma:universal:pronouns-0:citation",
+              "right_verb": "lemma:v-drink:present:0",
+              "right_noun": "lemma:n-water:form:0",
+              "connector": "lemma:universal:connectors-0:citation"
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-3"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:attributive-sov:lemma:universal:pronouns-2:citation|lemma:v-open:licensed:6|lemma:n-shop:form:0|lemma:a-new:form:0",
+            "pashto": "هغوی نوی دوکان خلاصوي.",
+            "roman": "haghoy naway dukaan khlaasawee.",
+            "english": "They open the new shop."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:n-shop:form:0|lemma:a-small:form:0",
+            "pashto": "ادریس کوچنی دوکان لري.",
+            "roman": "edrees kochnay dukaan lari.",
+            "english": "Edris has the small shop."
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-book:form:0&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-drink:present:0|lemma:n-water:form:0",
+            "pashto": "زه کتاب اخلم او زه اوبه څښم.",
+            "roman": "za kitaab akhlum aw za oba ts-khum.",
+            "english": "I buy a book, and I drink water."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:muhammad-jan:licensed:0|lemma:v-close2:present:2|lemma:n-shop:form:0|lemma:a-open-state:form:0",
+            "pashto": "محمد جان خلاص دوکان بندوي.",
+            "roman": "muhammad jaan khlaas dukaan bandawi.",
+            "english": "Muhammad Jan closes the open shop."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "after",
+    "releaseSha256": "d3fe23d44a13a3e1874c6770c1f4a721eeef94ddda038e240dd3aa02423141b9",
+    "route": "normal",
+    "seed": 2,
+    "pace": 20,
+    "viewportWidth": 1280,
+    "assessed": 25,
+    "targetFamilies": {
+      "equative_descriptor": 1,
+      "present_transitive": 9,
+      "present_compound_transitive": 3,
+      "coordinated_present": 2
+    },
+    "questions": [
+      {
+        "number": 18,
+        "direction": "ps-en",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct English meaning",
+          "prompt": "What does this sentence mean?",
+          "text": "ته کتابونه لولې او زه کتابونه لولم.",
+          "roman": "ta kitaaboona lole aw za kitaaboona lolum.",
+          "options": [
+            "We open a big book.",
+            "You clean the room.",
+            "You read books, and I read books.",
+            "Deena reads big books."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-1:citation|lemma:v-read:present:1|lemma:n-book:form:1&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:1",
+          "pashto": "ته کتابونه لولې او زه کتابونه لولم.",
+          "roman": "ta kitaaboona lole aw za kitaaboona lolum.",
+          "english": "You read books, and I read books.",
+          "proof": {
+            "family": "coordinated_present",
+            "frameId": "coordinate-present",
+            "forms": {
+              "left_subject": "lemma:universal:pronouns-1:citation",
+              "left_verb": "lemma:v-read:present:1",
+              "left_noun": "lemma:n-book:form:1",
+              "right_subject": "lemma:universal:pronouns-0:citation",
+              "right_verb": "lemma:v-read:present:0",
+              "right_noun": "lemma:n-book:form:1",
+              "connector": "lemma:universal:connectors-0:citation"
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-5",
+              "grammar-day-3"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:attributive-sov:lemma:w6-we:form:0|lemma:v-open:present:3|lemma:n-book:form:0|lemma:a-big:form:0",
+            "pashto": "موږ لوی کتاب خلاصوو.",
+            "roman": "moong loy kitaab khlaasawo.",
+            "english": "We open a big book."
+          },
+          {
+            "id": "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-clean:present:1|lemma:n-room:form:0",
+            "pashto": "ته کوټه پاکوې.",
+            "roman": "ta koṭa paakawe.",
+            "english": "You clean the room."
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-1:citation|lemma:v-read:present:1|lemma:n-book:form:1&generated:sov:lemma:universal:pronouns-0:citation|lemma:v-read:present:0|lemma:n-book:form:1",
+            "pashto": "ته کتابونه لولې او زه کتابونه لولم.",
+            "roman": "ta kitaaboona lole aw za kitaaboona lolum.",
+            "english": "You read books, and I read books."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:saleha:licensed:0|lemma:v-read:present:2|lemma:n-book:form:1|lemma:a-big:licensed:1",
+            "pashto": "دینه لوی کتابونه لولي.",
+            "roman": "deena loy kitaaboona lolee.",
+            "english": "Deena reads big books."
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "You learn a lesson.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "ته درس زده کوې.",
+            "مدینه مهم کتاب لري.",
+            "هغه کړکۍ بندوي.",
+            "زه کتاب وړم."
+          ]
+        },
+        "answer": {
+          "id": "generated:compound-sov:lemma:universal:pronouns-1:citation|lemma:v-learn:present:1|lemma:n-lesson:form:0",
+          "pashto": "ته درس زده کوې.",
+          "roman": "ta dars zda kawe.",
+          "english": "You learn a lesson.",
+          "proof": {
+            "family": "present_compound_transitive",
+            "frameId": "compound-sov",
+            "forms": {
+              "subject": "lemma:universal:pronouns-1:citation",
+              "verb": "lemma:v-learn:present:1",
+              "noun": "lemma:n-lesson:form:0"
+            },
+            "requiredGrammarIds": [
+              "grammar-day-2",
+              "grammar-day-4"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:compound-sov:lemma:universal:pronouns-1:citation|lemma:v-learn:present:1|lemma:n-lesson:form:0",
+            "pashto": "ته درس زده کوې.",
+            "roman": "ta dars zda kawe.",
+            "english": "You learn a lesson."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-book:form:0|lemma:a-important:form:0",
+            "pashto": "مدینه مهم کتاب لري.",
+            "roman": "madeena mohem kitaab lari.",
+            "english": "Medina has an important book."
+          },
+          {
+            "id": "generated:sov:lemma:pronoun:third-person:form:0|lemma:v-close2:present:2|lemma:n-window:form:0",
+            "pashto": "هغه کړکۍ بندوي.",
+            "roman": "hagha kiṛkay bandawi.",
+            "english": "He/she closes the window."
+          },
+          {
+            "id": "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-carry3:present:0|lemma:n-book:form:0",
+            "pashto": "زه کتاب وړم.",
+            "roman": "za kitaab wṛum.",
+            "english": "I carry a book."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "after",
+    "releaseSha256": "d3fe23d44a13a3e1874c6770c1f4a721eeef94ddda038e240dd3aa02423141b9",
+    "route": "early",
+    "seed": 1,
+    "pace": 20,
+    "viewportWidth": 375,
+    "assessed": 25,
+    "targetFamilies": {
+      "equative_descriptor": 1,
+      "present_transitive": 11,
+      "present_compound_transitive": 1,
+      "coordinated_present": 5
+    },
+    "questions": [
+      {
+        "number": 10,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "Edris has fields.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "ادریس پټي لري.",
+            "ادریس نوی کتاب خلاصوي.",
+            "مدینه لوی کورونه لري.",
+            "محمد جان کوچنی کور لري."
+          ]
+        },
+        "answer": {
+          "id": "generated:sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+          "pashto": "ادریس پټي لري.",
+          "roman": "edrees paṭí lari.",
+          "english": "Edris has fields.",
+          "proof": {
+            "family": "present_transitive",
+            "frameId": "sov",
+            "forms": {
+              "subject": "lemma:person:edris:licensed:0",
+              "verb": "lemma:v-have:3sg",
+              "noun": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+            },
+            "requiredGrammarIds": [
+              "grammar-day-2",
+              "grammar-day-5"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:sov:lemma:person:edris:licensed:0|lemma:v-have:3sg|lemma:expansion:noun:field:research:direct:plural:527a613f",
+            "pashto": "ادریس پټي لري.",
+            "roman": "edrees paṭí lari.",
+            "english": "Edris has fields."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:edris:licensed:0|lemma:v-open:present:2|lemma:n-book:form:0|lemma:a-new:form:0",
+            "pashto": "ادریس نوی کتاب خلاصوي.",
+            "roman": "edrees naway kitaab khlaasawi.",
+            "english": "Edris opens a new book."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-house:licensed:1|lemma:a-big:licensed:1",
+            "pashto": "مدینه لوی کورونه لري.",
+            "roman": "madeena loy koroona lari.",
+            "english": "Medina has big houses."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:muhammad-jan:licensed:0|lemma:v-have:3sg|lemma:n-house:form:0|lemma:a-small:form:0",
+            "pashto": "محمد جان کوچنی کور لري.",
+            "roman": "muhammad jaan kochnay kor lari.",
+            "english": "Muhammad Jan has a small house."
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "direction": "en-ps",
+        "kind": "sentence",
+        "rendered": {
+          "heading": "Choose the correct Pashto",
+          "prompt": "Which Pashto expression means this?",
+          "text": "I buy a pen, and you carry a pen.",
+          "roman": "Recall the Pashto expression",
+          "options": [
+            "تاسې یو ځای کتاب خلاصوئ.",
+            "مدینه ستونزمن کتاب لري.",
+            "دینه ښه کتاب بندوي.",
+            "زه قلم اخلم او ته قلم وړې."
+          ]
+        },
+        "answer": {
+          "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0&generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-pen:form:0",
+          "pashto": "زه قلم اخلم او ته قلم وړې.",
+          "roman": "za qalam akhlum aw ta qalam wrey.",
+          "english": "I buy a pen, and you carry a pen.",
+          "proof": {
+            "family": "coordinated_present",
+            "frameId": "coordinate-present",
+            "forms": {
+              "left_subject": "lemma:universal:pronouns-0:citation",
+              "left_verb": "lemma:v-buy:present:0",
+              "left_noun": "lemma:n-pen:form:0",
+              "right_subject": "lemma:universal:pronouns-1:citation",
+              "right_verb": "lemma:v-carry3:present:1",
+              "right_noun": "lemma:n-pen:form:0",
+              "connector": "lemma:universal:connectors-0:citation"
+            },
+            "requiredGrammarIds": [
+              "grammar-day-4",
+              "grammar-day-2",
+              "grammar-day-3"
+            ]
+          }
+        },
+        "options": [
+          {
+            "id": "generated:together-sov:lemma:w6-you-all:form:0|lemma:v-open:present:4|lemma:w6-together:form:0|lemma:n-book:form:0",
+            "pashto": "تاسې یو ځای کتاب خلاصوئ.",
+            "roman": "taase yaw dzay kitaab khlaasawey.",
+            "english": "You open a book together. (polite/plural)"
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:mina:licensed:0|lemma:v-have:3sg|lemma:n-book:form:0|lemma:a-difficult:form:0",
+            "pashto": "مدینه ستونزمن کتاب لري.",
+            "roman": "madeena stoonzman kitaab lari.",
+            "english": "Medina has a difficult book."
+          },
+          {
+            "id": "generated:attributive-sov:lemma:person:saleha:licensed:0|lemma:v-close2:present:2|lemma:n-book:form:0|lemma:a-good:form:0",
+            "pashto": "دینه ښه کتاب بندوي.",
+            "roman": "deena kha kitaab bandawi.",
+            "english": "Deena closes a good book."
+          },
+          {
+            "id": "generated:coordinate-present:generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0&generated:sov:lemma:universal:pronouns-1:citation|lemma:v-carry3:present:1|lemma:n-pen:form:0",
+            "pashto": "زه قلم اخلم او ته قلم وړې.",
+            "roman": "za qalam akhlum aw ta qalam wrey.",
+            "english": "I buy a pen, and you carry a pen."
+          }
+        ]
+      }
+    ]
+  }
+]
