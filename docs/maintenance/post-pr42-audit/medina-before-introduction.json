@@ -1,0 +1,63 @@
+{
+  "lesson": "6-school",
+  "required": [
+    {
+      "id": "library-card:lemma:person:mina",
+      "loop": 6,
+      "place": "school",
+      "type": "noun",
+      "audioContentId": null,
+      "ps": "مدینه",
+      "roman": "madeena",
+      "en": "Medina",
+      "acceptedEnglishAnswers": [
+        "Medina"
+      ],
+      "note": "Base content user-approved; grammar/forms remain provisional; no independent native certification."
+    }
+  ],
+  "introduced": {
+    "firstEncounteredDay": 6,
+    "firstEncounteredSource": "lesson-preview",
+    "firstEncounteredLocation": "school",
+    "encounteredFormIds": [
+      "lemma:person:mina:licensed:0"
+    ],
+    "availableFormIds": [
+      "lemma:person:mina:licensed:0"
+    ],
+    "practisedFormIds": [
+      "lemma:person:mina:licensed:0"
+    ],
+    "correctAttempts": 1,
+    "totalAttempts": 1,
+    "srsDueAt": 1798453140399,
+    "forms": {
+      "lemma:person:mina:licensed:0": {
+        "totalAttempts": 1,
+        "correctAttempts": 1,
+        "stage": 1,
+        "srsDueAt": 1798453140399
+      }
+    },
+    "encounteredSourceIds": [
+      "library-card:lemma:person:mina"
+    ],
+    "formUnlocks": {
+      "lemma:person:mina:licensed:0": {
+        "day": 6,
+        "source": "study",
+        "location": "universal",
+        "studiedDay": 6,
+        "studiedLesson": "6-school"
+      }
+    },
+    "unlock": {
+      "day": 6,
+      "source": "study",
+      "location": "universal"
+    },
+    "firstStudyLesson": "6-school",
+    "formallyIntroducedDay": 6
+  }
+}

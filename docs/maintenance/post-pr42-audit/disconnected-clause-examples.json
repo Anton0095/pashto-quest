@@ -1,0 +1,2092 @@
+[
+  {
+    "day": 4,
+    "pace": 8,
+    "skip": false,
+    "number": 8,
+    "en": "I have a house, and you carry bread.",
+    "ps": "زه کور لرم او ته ډوډۍ وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-house",
+        "formId": "lemma:n-house:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "ته نوی کور وینې.",
+      "زه قلم وړم.",
+      "ادریس نوی کتاب ویني.",
+      "زه کور لرم او ته ډوډۍ وړې."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 8,
+    "skip": false,
+    "number": 14,
+    "en": "You see a house, and you carry a book.",
+    "ps": "ته کور وینې او ته کتاب وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-house",
+        "formId": "lemma:n-house:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "Deena closes a big book.",
+      "Muhammad Jan reads an easy book.",
+      "Deena opens an easy book.",
+      "You see a house, and you carry a book."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 8,
+    "skip": false,
+    "number": 24,
+    "en": "You see a school, and I carry bread.",
+    "ps": "ته ښوونځی وینې او زه ډوډۍ وړم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-school",
+        "formId": "lemma:n-school:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "محمد جان مهم کتاب خلاصوي.",
+      "تاسې لوی کورونه لرئ.",
+      "مدینه نوي کورونه ویني.",
+      "ته ښوونځی وینې او زه ډوډۍ وړم."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 8,
+    "skip": true,
+    "number": 8,
+    "en": "You carry a pen, and I read a lesson.",
+    "ps": "ته قلم وړې او زه درس لولم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-read",
+        "formId": "lemma:v-read:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-lesson",
+        "formId": "lemma:n-lesson:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "هغه اسانه کتاب بندوي.",
+      "ته قلم وړې او زه درس لولم.",
+      "دینه سړې اوبه څښي.",
+      "محمد جان نوی قلم لري."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 8,
+    "skip": true,
+    "number": 11,
+    "en": "I drink water, and you carry a book.",
+    "ps": "زه اوبه څښم او ته کتاب وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-drink",
+        "formId": "lemma:v-drink:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-water",
+        "formId": "lemma:n-water:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 14,
+    "pace": 8,
+    "skip": true,
+    "number": 16,
+    "en": "I see a school, and I write a sentence.",
+    "ps": "زه ښوونځی وینم او زه جمله لیکم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-school",
+        "formId": "lemma:n-school:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-write",
+        "formId": "lemma:v-write:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-sentence4",
+        "formId": "lemma:n-sentence4:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "Deena sometimes opens books.",
+      "Edris always sees houses.",
+      "I see a school, and I write a sentence.",
+      "Muhammad Jan has the chair."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 12,
+    "skip": false,
+    "number": 10,
+    "en": "You see the door, and you carry a book.",
+    "ps": "ته دروازه وینې او ته کتاب وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-door",
+        "formId": "lemma:n-door:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "The book is small.",
+      "You see a market.",
+      "You see a big market.",
+      "You see the door, and you carry a book."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 12,
+    "skip": false,
+    "number": 13,
+    "en": "You see a house, and I carry bread.",
+    "ps": "ته کور وینې او زه ډوډۍ وړم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-house",
+        "formId": "lemma:n-house:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 5,
+    "pace": 12,
+    "skip": false,
+    "number": 3,
+    "en": "I open doors, and you have receipts.",
+    "ps": "زه دروازې خلاصوم او ته رسيدونه لرې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-door",
+        "formId": "lemma:n-door:variant:1"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:2sg"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:expansion:noun:receipt",
+        "formId": "lemma:expansion:noun:receipt:research:direct:plural:f9e20a3e"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 12,
+    "skip": false,
+    "number": 9,
+    "en": "You read a lesson, and I have fields.",
+    "ps": "ته درس لولې او زه پټي لرم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-read",
+        "formId": "lemma:v-read:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-lesson",
+        "formId": "lemma:n-lesson:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:expansion:noun:field",
+        "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 12,
+    "skip": false,
+    "number": 11,
+    "en": "You have fields, and I have receipts.",
+    "ps": "ته پټي لرې او زه رسيدونه لرم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:2sg"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:expansion:noun:field",
+        "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:expansion:noun:receipt",
+        "formId": "lemma:expansion:noun:receipt:research:direct:plural:f9e20a3e"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 4,
+    "pace": 12,
+    "skip": true,
+    "number": 8,
+    "en": "You carry a pen, and you open the door.",
+    "ps": "ته قلم وړې او ته دروازه خلاصوې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-door",
+        "formId": "lemma:n-door:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "هغه تازه ډوډۍ ویني.",
+      "ته قلم وړې او ته دروازه خلاصوې.",
+      "دینه خلاص کتاب ویني.",
+      "ته ښه کتاب وړې."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 12,
+    "skip": true,
+    "number": 14,
+    "en": "You carry a book, and you carry a pen.",
+    "ps": "ته کتاب وړې او ته قلم وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 12,
+    "skip": true,
+    "number": 18,
+    "en": "You open a book, and you drink water.",
+    "ps": "ته کتاب خلاصوې او ته اوبه څښې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-drink",
+        "formId": "lemma:v-drink:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-water",
+        "formId": "lemma:n-water:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "You open a book, and you drink water.",
+      "Deena sees an easy book.",
+      "Muhammad Jan sees a house.",
+      "Deena has a new pen."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 12,
+    "skip": true,
+    "number": 21,
+    "en": "You drink water, and you carry bread.",
+    "ps": "ته اوبه څښې او ته ډوډۍ وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-drink",
+        "formId": "lemma:v-drink:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-water",
+        "formId": "lemma:n-water:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "Muhammad Jan sees a school.",
+      "You drink water, and you carry bread.",
+      "We open doors together.",
+      "They eat bread."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 12,
+    "skip": true,
+    "number": 23,
+    "en": "You carry a pen, and I open the door.",
+    "ps": "ته قلم وړې او زه دروازه خلاصوم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-door",
+        "formId": "lemma:n-door:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 4,
+    "pace": 16,
+    "skip": false,
+    "number": 8,
+    "en": "You carry a pen, and I have a book.",
+    "ps": "ته قلم وړې او زه کتاب لرم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "ته قلم وړې او زه کتاب لرم.",
+      "هغه کوچنی دوکان بندوي.",
+      "دینه پاکه کوټه لري.",
+      "زه کوټه وینم."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 16,
+    "skip": false,
+    "number": 13,
+    "en": "You carry bread, and you carry a book.",
+    "ps": "ته ډوډۍ وړې او ته کتاب وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 16,
+    "skip": false,
+    "number": 20,
+    "en": "I have doors, and you see rooms.",
+    "ps": "زه دروازې لرم او ته کوټې وینې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-door",
+        "formId": "lemma:n-door:variant:1"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-room",
+        "formId": "lemma:n-room:licensed:1"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 16,
+    "skip": false,
+    "number": 22,
+    "en": "I have receipts, and you open shops.",
+    "ps": "زه رسيدونه لرم او ته دکانونه خلاصوې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:expansion:noun:receipt",
+        "formId": "lemma:expansion:noun:receipt:research:direct:plural:f9e20a3e"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-shop",
+        "formId": "lemma:n-shop:research:direct:plural:6539af70"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "I have receipts, and you open shops.",
+      "Medina sees cooked bread.",
+      "We clean rooms together.",
+      "I see an useful pen."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 16,
+    "skip": false,
+    "number": 24,
+    "en": "You see a pen, and I see a school.",
+    "ps": "ته قلم وینې او زه ښوونځی وینم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-school",
+        "formId": "lemma:n-school:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "ته خوږه ډوډۍ وینې.",
+      "هغوی دکانونه خلاصوي.",
+      "ته قلم وینې او زه ښوونځی وینم.",
+      "تاسې کوچنی قلم وینئ."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 16,
+    "skip": true,
+    "number": 8,
+    "en": "You carry a pen, and you carry a book.",
+    "ps": "ته قلم وړې او ته کتاب وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "ادریس نوی کتاب خلاصوي.",
+      "ته قلم وړې او ته کتاب وړې.",
+      "دینه ډوډۍ ویني.",
+      "ته ښه کتاب وړې."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 16,
+    "skip": true,
+    "number": 13,
+    "en": "I drink water, and you carry a pen.",
+    "ps": "زه اوبه څښم او ته قلم وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-drink",
+        "formId": "lemma:v-drink:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-water",
+        "formId": "lemma:n-water:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 16,
+    "skip": true,
+    "number": 14,
+    "en": "I open the shop, and you open a book.",
+    "ps": "زه دوکان خلاصوم او ته کتاب خلاصوې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-shop",
+        "formId": "lemma:n-shop:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 16,
+    "skip": true,
+    "number": 17,
+    "en": "I eat bread, and you carry a pen.",
+    "ps": "زه ډوډۍ خورم او ته قلم وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-eat",
+        "formId": "lemma:v-eat:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 16,
+    "skip": true,
+    "number": 24,
+    "en": "You open a book, and I open the door.",
+    "ps": "ته کتاب خلاصوې او زه دروازه خلاصوم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-door",
+        "formId": "lemma:n-door:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "هغه خلاص دوکان لري.",
+      "محمد جان دوکان بندوي.",
+      "هغه دوکان خلاصوي.",
+      "ته کتاب خلاصوې او زه دروازه خلاصوم."
+    ]
+  },
+  {
+    "day": 9,
+    "pace": 16,
+    "skip": true,
+    "number": 10,
+    "en": "You open a book, and you open the shop.",
+    "ps": "ته کتاب خلاصوې او ته دوکان خلاصوې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-shop",
+        "formId": "lemma:n-shop:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "You read a small book.",
+      "Edris sees shops.",
+      "You open a book, and you open the shop.",
+      "Edris writes this sentence."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 20,
+    "skip": false,
+    "number": 9,
+    "en": "You see a book, and you carry bread.",
+    "ps": "ته کتاب وینې او ته ډوډۍ وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 4,
+    "pace": 20,
+    "skip": false,
+    "number": 14,
+    "en": "You carry an apple, and I see a book.",
+    "ps": "ته مڼه وړې او زه کتاب وینم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-apple",
+        "formId": "lemma:n-apple:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "You see a new pen.",
+      "You carry an apple, and I see a book.",
+      "Deena carries a good pen.",
+      "The water is cold."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 20,
+    "skip": false,
+    "number": 9,
+    "en": "I have fields, and I see apples.",
+    "ps": "زه پټي لرم او زه مڼې وینم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:expansion:noun:field",
+        "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-apple",
+        "formId": "lemma:n-apple:variant:1"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 20,
+    "skip": false,
+    "number": 19,
+    "en": "You carry a book, and I have shops.",
+    "ps": "ته کتاب وړې او زه دکانونه لرم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-shop",
+        "formId": "lemma:n-shop:research:direct:plural:6539af70"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "مدینه پاکه کړکۍ بندوي.",
+      "مدینه نوي دکانونه پاکوي.",
+      "ته کتاب وړې او زه دکانونه لرم.",
+      "زه کورونه وینم."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 20,
+    "skip": false,
+    "number": 23,
+    "en": "You see the room, and I have the window.",
+    "ps": "ته کوټه وینې او زه کړکۍ لرم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-room",
+        "formId": "lemma:n-room:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-window",
+        "formId": "lemma:n-window:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 4,
+    "pace": 20,
+    "skip": true,
+    "number": 8,
+    "en": "You carry a pen, and you open a book.",
+    "ps": "ته قلم وړې او ته کتاب خلاصوې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "هغه ارزانه ډوډۍ ویني.",
+      "ته تازه مڼه وړې.",
+      "دینه لوی ښوونځی ویني.",
+      "ته قلم وړې او ته کتاب خلاصوې."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 20,
+    "skip": true,
+    "number": 12,
+    "en": "You open the window, and you carry a pen.",
+    "ps": "ته کړکۍ خلاصوې او ته قلم وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-window",
+        "formId": "lemma:n-window:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "Muhammad Jan sees a book.",
+      "He/she cleans the window.",
+      "You open the window, and you carry a pen.",
+      "The lesson is good."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 20,
+    "skip": true,
+    "number": 17,
+    "en": "You carry a stone, and I buy bread.",
+    "ps": "ته تیږه وړې او زه ډوډۍ اخلم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-stone2",
+        "formId": "lemma:n-stone2:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-buy",
+        "formId": "lemma:v-buy:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 20,
+    "skip": true,
+    "number": 21,
+    "en": "You open a book, and you carry bread.",
+    "ps": "ته کتاب خلاصوې او ته ډوډۍ وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "You open a book, and you carry bread.",
+      "Muhammad Jan opens the open shop.",
+      "Edris closes the clean door.",
+      "Deena sees a deep pond."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 20,
+    "skip": true,
+    "number": 25,
+    "en": "I eat an apple, and I eat bread.",
+    "ps": "زه مڼه خورم او زه ډوډۍ خورم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-eat",
+        "formId": "lemma:v-eat:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-apple",
+        "formId": "lemma:n-apple:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-eat",
+        "formId": "lemma:v-eat:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "زه مڼه خورم او زه ډوډۍ خورم.",
+      "موږ اوبه څښو.",
+      "ادریس کب ویني.",
+      "دینه نوی کتاب لولي."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 24,
+    "skip": false,
+    "number": 8,
+    "en": "You see a book, and you carry bread.",
+    "ps": "ته کتاب وینې او ته ډوډۍ وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bread",
+        "formId": "lemma:n-bread:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "ته کوټه وینې او ته درس لولې.",
+      "ته قلم لرې.",
+      "ته کتاب وینې او ته ډوډۍ وړې.",
+      "ادریس کوچنی کتاب لري."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 24,
+    "skip": false,
+    "number": 15,
+    "en": "You carry an apple, and I see a book.",
+    "ps": "ته مڼه وړې او زه کتاب وینم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-apple",
+        "formId": "lemma:n-apple:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "Deena buys an old book.",
+      "Deena buys expensive bread.",
+      "You carry an apple, and I see a book.",
+      "Deena carries a stone."
+    ]
+  },
+  {
+    "day": 6,
+    "pace": 24,
+    "skip": false,
+    "number": 3,
+    "en": "I have coins, and I see the table.",
+    "ps": "زه سکې لرم او زه مېز وینم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:expansion:noun:coin",
+        "formId": "lemma:expansion:noun:coin:research:direct:plural:0e4afc48"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-table",
+        "formId": "lemma:n-table:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 24,
+    "skip": false,
+    "number": 10,
+    "en": "I have fields, and you open a book.",
+    "ps": "زه پټي لرم او ته کتاب خلاصوې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:1sg"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:expansion:noun:field",
+        "formId": "lemma:expansion:noun:field:research:direct:plural:527a613f"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "ته نوی مېز پاکوې.",
+      "بازار زوړ دی.",
+      "تاسې تیږه وړئ.",
+      "زه پټي لرم او ته کتاب خلاصوې."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 24,
+    "skip": false,
+    "number": 12,
+    "en": "I carry baskets, and I open doors.",
+    "ps": "زه ټوکرۍ وړم او زه دروازې خلاصوم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-basket4",
+        "formId": "lemma:n-basket4:licensed:1"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-door",
+        "formId": "lemma:n-door:variant:1"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "We open the shop together.",
+      "I carry baskets, and I open doors.",
+      "You have the old table.",
+      "You carry bags together. (polite/plural)"
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 24,
+    "skip": false,
+    "number": 15,
+    "en": "You have baskets, and you see the bag.",
+    "ps": "ته ټوکرۍ لرې او ته کڅوړه وینې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-have",
+        "formId": "lemma:v-have:2sg"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-basket4",
+        "formId": "lemma:n-basket4:licensed:1"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-see",
+        "formId": "lemma:v-see:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bag3",
+        "formId": "lemma:n-bag3:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "ته ټوکرۍ لرې او ته کڅوړه وینې.",
+      "هغوی کوچنی ښوونځی ویني.",
+      "ادریس کوټه پاکوي.",
+      "محمد جان خوږه مڼه اخلي."
+    ]
+  },
+  {
+    "day": 4,
+    "pace": 24,
+    "skip": true,
+    "number": 6,
+    "en": "You carry a pen, and you open a book.",
+    "ps": "ته قلم وړې او ته کتاب خلاصوې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 4,
+    "pace": 24,
+    "skip": true,
+    "number": 11,
+    "en": "You open the window, and you carry a pen.",
+    "ps": "ته کړکۍ خلاصوې او ته قلم وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-window",
+        "formId": "lemma:n-window:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-pen",
+        "formId": "lemma:n-pen:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 5,
+    "pace": 24,
+    "skip": true,
+    "number": 11,
+    "en": "I open a book, and you carry the bag.",
+    "ps": "زه کتاب خلاصوم او ته کڅوړه وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-bag3",
+        "formId": "lemma:n-bag3:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 24,
+    "skip": true,
+    "number": 8,
+    "en": "I open a book, and you carry the basket.",
+    "ps": "زه کتاب خلاصوم او ته ټوکرۍ وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-basket4",
+        "formId": "lemma:n-basket4:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "I open a book, and you carry the basket.",
+      "Deena sees a small school.",
+      "He/she has shops.",
+      "You open an old book."
+    ]
+  },
+  {
+    "day": 7,
+    "pace": 24,
+    "skip": true,
+    "number": 14,
+    "en": "I open the shop, and I buy the basket.",
+    "ps": "زه دوکان خلاصوم او زه ټوکرۍ اخلم.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-shop",
+        "formId": "lemma:n-shop:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-buy",
+        "formId": "lemma:v-buy:present:0"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-basket4",
+        "formId": "lemma:n-basket4:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 24,
+    "skip": true,
+    "number": 17,
+    "en": "You carry the basket, and you carry a book.",
+    "ps": "ته ټوکرۍ وړې او ته کتاب وړې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-basket4",
+        "formId": "lemma:n-basket4:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-carry3",
+        "formId": "lemma:v-carry3:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-book",
+        "formId": "lemma:n-book:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": null
+  },
+  {
+    "day": 7,
+    "pace": 24,
+    "skip": true,
+    "number": 19,
+    "en": "I buy the basket, and you open the door.",
+    "ps": "زه ټوکرۍ اخلم او ته دروازه خلاصوې.",
+    "slots": {
+      "left_subject": {
+        "lemmaId": "lemma:universal:pronouns-0",
+        "formId": "lemma:universal:pronouns-0:citation"
+      },
+      "left_verb": {
+        "lemmaId": "lemma:v-buy",
+        "formId": "lemma:v-buy:present:0"
+      },
+      "left_noun": {
+        "lemmaId": "lemma:n-basket4",
+        "formId": "lemma:n-basket4:form:0"
+      },
+      "right_subject": {
+        "lemmaId": "lemma:universal:pronouns-1",
+        "formId": "lemma:universal:pronouns-1:citation"
+      },
+      "right_verb": {
+        "lemmaId": "lemma:v-open",
+        "formId": "lemma:v-open:present:1"
+      },
+      "right_noun": {
+        "lemmaId": "lemma:n-door",
+        "formId": "lemma:n-door:form:0"
+      },
+      "connector": {
+        "lemmaId": "lemma:universal:connectors-0",
+        "formId": "lemma:universal:connectors-0:citation"
+      }
+    },
+    "choices": [
+      "محمد جان کوچنی کور لري.",
+      "هغه اسانه کتاب لري.",
+      "زه ټوکرۍ اخلم او ته دروازه خلاصوې.",
+      "هغه کوټې ویني."
+    ]
+  }
+]

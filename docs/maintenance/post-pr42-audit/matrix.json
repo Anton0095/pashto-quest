@@ -1,0 +1,2499 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "assignments": {
+        "residential": [
+          "lemma:n-house",
+          "lemma:a-big",
+          "lemma:n-door",
+          "lemma:a-open-state",
+          "lemma:n-room",
+          "lemma:n-window",
+          "lemma:expansion:noun:mother",
+          "lemma:expansion:noun:father"
+        ],
+        "business": [
+          "lemma:n-bread",
+          "lemma:a-fresh",
+          "lemma:n-market",
+          "lemma:a-expensive",
+          "lemma:n-shop",
+          "lemma:n-apple",
+          "lemma:n-milk2"
+        ],
+        "nature": [
+          "lemma:n-water",
+          "lemma:a-cold",
+          "lemma:n-river",
+          "lemma:a-clean",
+          "lemma:n-fish",
+          "lemma:a-blue",
+          "lemma:expansion:noun:tree"
+        ],
+        "school": [
+          "lemma:n-book",
+          "lemma:a-new"
+        ]
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Village elder",
+        "name": "Muhammad Jan",
+        "face": "👴",
+        "description": "An older village leader, patient and wise."
+      },
+      "chapter": {
+        "openingEvent": "welcome",
+        "tutorialLessonId": "tutorial",
+        "lessons": [
+          "1-school",
+          "1-residential",
+          "1-nature",
+          "1-business"
+        ],
+        "challenge": {
+          "day": 1,
+          "npc": "jan-home",
+          "conditions": [
+            "afterTutorial"
+          ]
+        },
+        "completion": {
+          "challengePassed": 1,
+          "terminal": false
+        },
+        "id": "day-1",
+        "day": 1,
+        "name": "A first hello",
+        "maps": [
+          "village",
+          "library",
+          "house",
+          "hills"
+        ],
+        "start": {
+          "map": "village",
+          "x": 22,
+          "y": 18,
+          "facing": "right"
+        },
+        "prerequisites": [],
+        "mandatoryEvents": [],
+        "activeNPCs": [
+          "jan-welcome",
+          "jan-library",
+          "jan-home",
+          "saleha",
+          "edris",
+          "hameed",
+          "bilal",
+          "zamir",
+          "nayab",
+          "sara",
+          "omar",
+          "afiya",
+          "sanaa"
+        ],
+        "nextChapter": "day-2",
+        "objective": "Complete School, then Home, Nature and Market in any order. The explicit challenge shortcut opens after School.",
+        "endingEvent": "day1-ending",
+        "intro": "Complete Muhammad Jan’s four introductory activities at the Library, then School. Study Home, Nature and Market in any order before the daily challenge, or choose the shortcut after School.",
+        "presentation": {
+          "completeTitle": "Day 1 complete"
+        },
+        "guidance": {
+          "introLessonId": "1-school",
+          "destination": "School",
+          "character": "Ms Hameed",
+          "before": "Complete today’s School lesson with Ms Hameed first. You may explore and talk to everyone before studying.",
+          "after": "Study Home, Nature and Market in any order, then take the daily challenge. You can also choose “Skip to daily challenge”.",
+          "passed": "Today’s challenge is complete. Return home and sleep when you are ready."
+        },
+        "requiredLessons": [
+          "1-school",
+          "1-residential",
+          "1-nature",
+          "1-business"
+        ]
+      },
+      "npcs": [
+        {
+          "id": "jan-welcome",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 1,
+              "map": "village",
+              "x": 23,
+              "y": 18
+            }
+          ]
+        },
+        {
+          "id": "jan-library",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 1,
+              "map": "library",
+              "x": 6,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "id": "jan-home",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 1,
+              "map": "village",
+              "x": 10,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "id": "saleha",
+          "name": "Deena",
+          "schedule": [
+            {
+              "day": 1,
+              "map": "village",
+              "x": 66,
+              "y": 18
+            }
+          ]
+        },
+        {
+          "id": "edris",
+          "name": "Edris",
+          "schedule": [
+            {
+              "day": 1,
+              "map": "village",
+              "x": 20,
+              "y": 46
+            }
+          ]
+        },
+        {
+          "id": "hameed",
+          "name": "Ms Hameed",
+          "schedule": [
+            {
+              "day": 1,
+              "map": "village",
+              "x": 70,
+              "y": 44
+            }
+          ]
+        },
+        {
+          "id": "bilal",
+          "name": "Bilal",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 26
+          }
+        },
+        {
+          "id": "zamir",
+          "name": "Zamir",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 24,
+            "y": 41
+          }
+        },
+        {
+          "id": "nayab",
+          "name": "Nayab",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 68,
+            "y": 49
+          }
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 72,
+            "y": 49
+          }
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 50
+          }
+        },
+        {
+          "id": "afiya",
+          "name": "Afiya",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 70,
+            "y": 52
+          }
+        },
+        {
+          "id": "sanaa",
+          "name": "Sanaa",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 78,
+            "y": 52
+          }
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "assignments": {
+        "residential": [
+          "lemma:v-have",
+          "lemma:v-open",
+          "lemma:expansion:noun:brother",
+          "lemma:expansion:noun:sister",
+          "lemma:expansion:noun:baby",
+          "lemma:expansion:noun:grandmother",
+          "lemma:expansion:noun:grandfather",
+          "lemma:expansion:noun:uncle"
+        ],
+        "business": [
+          "lemma:v-eat",
+          "lemma:v-sell2",
+          "lemma:expansion:noun:bakery",
+          "lemma:expansion:noun:butcher",
+          "lemma:expansion:noun:pharmacy",
+          "lemma:expansion:noun:tailor",
+          "lemma:expansion:noun:carpenter"
+        ],
+        "nature": [
+          "lemma:v-see",
+          "lemma:v-drink",
+          "lemma:expansion:noun:forest",
+          "lemma:expansion:noun:branch",
+          "lemma:expansion:noun:leaf",
+          "lemma:expansion:noun:root",
+          "lemma:expansion:noun:flower"
+        ],
+        "school": [
+          "lemma:v-read",
+          "lemma:v-write"
+        ]
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Village elder",
+        "name": "Muhammad Jan",
+        "face": "👴",
+        "description": "An older village leader, patient and wise."
+      },
+      "chapter": {
+        "id": "day-2",
+        "day": 2,
+        "name": "Back to School",
+        "intro": "Complete School first each day. We will use he and she with the first action verbs, placing the subject, object and verb in their licensed order.",
+        "maps": [
+          "village",
+          "library",
+          "house",
+          "hills"
+        ],
+        "start": {
+          "map": "village",
+          "x": 70,
+          "y": 45,
+          "facing": "up"
+        },
+        "prerequisites": [
+          "afterTutorial"
+        ],
+        "mandatoryEvents": [],
+        "activeNPCs": [
+          "jan-home",
+          "saleha",
+          "edris",
+          "hameed",
+          "bilal",
+          "zamir",
+          "nayab",
+          "sara",
+          "omar",
+          "afiya",
+          "sanaa"
+        ],
+        "openingEvent": "day2-opening",
+        "lessons": [
+          "2-school",
+          "2-business",
+          "2-nature",
+          "2-residential"
+        ],
+        "challenge": {
+          "day": 2,
+          "npc": "jan-home",
+          "map": "village",
+          "conditions": [
+            "afterTutorial"
+          ],
+          "location": "residential"
+        },
+        "completion": {
+          "challengePassed": 2,
+          "terminal": false
+        },
+        "endingEvent": "day2-ending",
+        "nextChapter": "day-3",
+        "objective": "Complete School, then Home, Nature and Market in any order. The explicit challenge shortcut opens after School.",
+        "routes": {
+          "normal": {
+            "opening": "day2-opening",
+            "finale": "day2-finale"
+          },
+          "skip": {
+            "event": "day2-skip"
+          }
+        },
+        "presentation": {
+          "completeTitle": "Day 2 complete",
+          "terminalTitle": "Pashto Quest — Week 1 Complete"
+        },
+        "guidance": {
+          "introLessonId": "2-school",
+          "destination": "School",
+          "character": "Ms Hameed",
+          "before": "Complete today’s School lesson with Ms Hameed first. You may explore and talk to everyone before studying.",
+          "after": "Study Home, Nature and Market in any order, then take the daily challenge. You can also choose “Skip to daily challenge”.",
+          "passed": "Today’s challenge is complete. Return home and sleep when you are ready."
+        },
+        "requiredLessons": [
+          "2-school",
+          "2-business",
+          "2-nature",
+          "2-residential"
+        ]
+      },
+      "npcs": [
+        {
+          "id": "jan-home",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 2,
+              "map": "village",
+              "x": 10,
+              "y": 10,
+              "event": "day2-residential"
+            }
+          ]
+        },
+        {
+          "id": "saleha",
+          "name": "Deena",
+          "schedule": [
+            {
+              "day": 2,
+              "map": "village",
+              "x": 66,
+              "y": 18,
+              "event": "day2-nature"
+            }
+          ]
+        },
+        {
+          "id": "edris",
+          "name": "Edris",
+          "schedule": [
+            {
+              "day": 2,
+              "map": "village",
+              "x": 20,
+              "y": 46,
+              "event": "day2-business"
+            }
+          ]
+        },
+        {
+          "id": "hameed",
+          "name": "Ms Hameed",
+          "schedule": [
+            {
+              "day": 2,
+              "map": "village",
+              "x": 70,
+              "y": 44,
+              "event": "day2-school"
+            }
+          ]
+        },
+        {
+          "id": "bilal",
+          "name": "Bilal",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 26
+          }
+        },
+        {
+          "id": "zamir",
+          "name": "Zamir",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 24,
+            "y": 41
+          }
+        },
+        {
+          "id": "nayab",
+          "name": "Nayab",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 68,
+            "y": 49
+          }
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 72,
+            "y": 49
+          }
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 50
+          }
+        },
+        {
+          "id": "afiya",
+          "name": "Afiya",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 70,
+            "y": 52
+          }
+        },
+        {
+          "id": "sanaa",
+          "name": "Sanaa",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 78,
+            "y": 52
+          }
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "assignments": {
+        "residential": [
+          "lemma:a-easy",
+          "lemma:a-small",
+          "lemma:a-deep",
+          "lemma:a-old"
+        ],
+        "business": [
+          "lemma:n-school",
+          "lemma:n-pen",
+          "lemma:n-lesson",
+          "lemma:expansion:noun:classroom",
+          "lemma:expansion:noun:timetable",
+          "lemma:expansion:noun:teacher",
+          "lemma:expansion:noun:principal",
+          "lemma:expansion:noun:desk",
+          "lemma:expansion:noun:blackboard",
+          "lemma:expansion:noun:mechanic",
+          "lemma:n-stone2",
+          "lemma:n-word3",
+          "lemma:expansion:noun:whiteboard"
+        ],
+        "nature": [
+          "lemma:v-close2",
+          "lemma:v-throw2",
+          "lemma:v-catch2",
+          "lemma:v-clean",
+          "lemma:v-live",
+          "lemma:v-buy",
+          "lemma:v-want3"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Grocer",
+        "name": "Edris",
+        "face": "🧑‍🌾",
+        "description": "The grocer who loves a good chat."
+      },
+      "chapter": {
+        "id": "day-3",
+        "day": 3,
+        "name": "Speaking About Myself",
+        "intro": "Complete School first each day. Tell us about yourself using I and the first-person forms you study today.",
+        "maps": [
+          "village",
+          "library",
+          "house",
+          "hills"
+        ],
+        "start": {
+          "map": "village",
+          "x": 66,
+          "y": 19,
+          "facing": "up"
+        },
+        "prerequisites": [
+          "afterTutorial"
+        ],
+        "mandatoryEvents": [],
+        "activeNPCs": [
+          "jan-home",
+          "saleha",
+          "edris",
+          "hameed",
+          "bilal",
+          "zamir",
+          "nayab",
+          "sara",
+          "omar",
+          "afiya",
+          "sanaa"
+        ],
+        "openingEvent": "day3-opening",
+        "lessons": [
+          "3-school",
+          "3-nature",
+          "3-residential",
+          "3-business"
+        ],
+        "challenge": {
+          "day": 3,
+          "npc": "edris",
+          "map": "village",
+          "conditions": [
+            "afterTutorial"
+          ],
+          "location": "business"
+        },
+        "completion": {
+          "challengePassed": 3,
+          "terminal": false
+        },
+        "endingEvent": "day3-ending",
+        "nextChapter": "day-4",
+        "objective": "Complete School, then Home, Nature and Market in any order. The explicit challenge shortcut opens after School.",
+        "routes": {
+          "normal": {
+            "opening": "day3-opening",
+            "finale": "day3-finale"
+          },
+          "skip": {
+            "event": "day3-skip"
+          }
+        },
+        "presentation": {
+          "completeTitle": "Day 3 complete",
+          "terminalTitle": "Pashto Quest — Week 1 Complete"
+        },
+        "guidance": {
+          "introLessonId": "3-school",
+          "destination": "School",
+          "character": "Ms Hameed",
+          "before": "Complete today’s School lesson with Ms Hameed first. You may explore and talk to everyone before studying.",
+          "after": "Study Home, Nature and Market in any order, then take the daily challenge. You can also choose “Skip to daily challenge”.",
+          "passed": "Today’s challenge is complete. Return home and sleep when you are ready."
+        },
+        "requiredLessons": [
+          "3-school",
+          "3-nature",
+          "3-residential",
+          "3-business"
+        ]
+      },
+      "npcs": [
+        {
+          "id": "jan-home",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 3,
+              "map": "village",
+              "x": 10,
+              "y": 10,
+              "event": "day3-residential"
+            }
+          ]
+        },
+        {
+          "id": "saleha",
+          "name": "Deena",
+          "schedule": [
+            {
+              "day": 3,
+              "map": "village",
+              "x": 66,
+              "y": 18,
+              "event": "day3-nature"
+            }
+          ]
+        },
+        {
+          "id": "edris",
+          "name": "Edris",
+          "schedule": [
+            {
+              "day": 3,
+              "map": "village",
+              "x": 20,
+              "y": 46,
+              "event": "day3-business"
+            }
+          ]
+        },
+        {
+          "id": "hameed",
+          "name": "Ms Hameed",
+          "schedule": [
+            {
+              "day": 3,
+              "map": "village",
+              "x": 70,
+              "y": 44,
+              "event": "day3-school"
+            }
+          ]
+        },
+        {
+          "id": "bilal",
+          "name": "Bilal",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 26
+          }
+        },
+        {
+          "id": "zamir",
+          "name": "Zamir",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 24,
+            "y": 41
+          }
+        },
+        {
+          "id": "nayab",
+          "name": "Nayab",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 68,
+            "y": 49
+          }
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 72,
+            "y": 49
+          }
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 50
+          }
+        },
+        {
+          "id": "afiya",
+          "name": "Afiya",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 70,
+            "y": 52
+          }
+        },
+        {
+          "id": "sanaa",
+          "name": "Sanaa",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 78,
+            "y": 52
+          }
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "assignments": {
+        "residential": [
+          "lemma:a-cheap",
+          "lemma:a-good",
+          "lemma:a-happy",
+          "lemma:a-hot"
+        ],
+        "business": [
+          "lemma:expansion:noun:aunt",
+          "lemma:expansion:noun:chalk",
+          "lemma:expansion:noun:cousin",
+          "lemma:expansion:noun:marker",
+          "lemma:expansion:noun:post-office",
+          "lemma:expansion:noun:cafe",
+          "lemma:expansion:noun:eraser",
+          "lemma:expansion:noun:neighbour",
+          "lemma:expansion:noun:pencil",
+          "lemma:expansion:noun:restaurant",
+          "lemma:expansion:noun:seed",
+          "lemma:expansion:noun:counter",
+          "lemma:expansion:noun:pan"
+        ],
+        "nature": [
+          "lemma:v-carry3",
+          "lemma:v-walk3",
+          "lemma:v-sit3",
+          "lemma:v-swim",
+          "lemma:v-give",
+          "lemma:v-learn",
+          "lemma:v-talk"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Village elder",
+        "name": "Muhammad Jan",
+        "face": "👴",
+        "description": "An older village leader, patient and wise."
+      },
+      "chapter": {
+        "id": "day-4",
+        "day": 4,
+        "name": "Talking to a Friend",
+        "intro": "Complete School first each day. Practise speaking to one friend with informal you, and combine the licensed I and you clauses.",
+        "maps": [
+          "village",
+          "library",
+          "house",
+          "hills"
+        ],
+        "start": {
+          "map": "village",
+          "x": 10,
+          "y": 11,
+          "facing": "up"
+        },
+        "prerequisites": [
+          "afterTutorial"
+        ],
+        "mandatoryEvents": [],
+        "activeNPCs": [
+          "jan-home",
+          "saleha",
+          "edris",
+          "hameed",
+          "bilal",
+          "zamir",
+          "nayab",
+          "sara",
+          "omar",
+          "afiya",
+          "sanaa"
+        ],
+        "openingEvent": "day4-opening",
+        "lessons": [
+          "4-school",
+          "4-residential",
+          "4-nature",
+          "4-business"
+        ],
+        "challenge": {
+          "day": 4,
+          "npc": "jan-home",
+          "map": "village",
+          "conditions": [
+            "afterTutorial"
+          ],
+          "location": "residential"
+        },
+        "completion": {
+          "challengePassed": 4,
+          "terminal": false
+        },
+        "endingEvent": "day4-ending",
+        "nextChapter": "day-5",
+        "objective": "Complete School, then Home, Nature and Market in any order. The explicit challenge shortcut opens after School.",
+        "routes": {
+          "normal": {
+            "opening": "day4-opening",
+            "finale": "day4-finale"
+          },
+          "skip": {
+            "event": "day4-skip"
+          }
+        },
+        "presentation": {
+          "completeTitle": "Day 4 complete",
+          "terminalTitle": "Pashto Quest — Week 1 Complete"
+        },
+        "guidance": {
+          "introLessonId": "4-school",
+          "destination": "School",
+          "character": "Ms Hameed",
+          "before": "Complete today’s School lesson with Ms Hameed first. You may explore and talk to everyone before studying.",
+          "after": "Study Home, Nature and Market in any order, then take the daily challenge. You can also choose “Skip to daily challenge”.",
+          "passed": "Today’s challenge is complete. Return home and sleep when you are ready."
+        },
+        "requiredLessons": [
+          "4-school",
+          "4-residential",
+          "4-nature",
+          "4-business"
+        ]
+      },
+      "npcs": [
+        {
+          "id": "jan-home",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 4,
+              "map": "village",
+              "x": 10,
+              "y": 10,
+              "event": "day4-residential"
+            }
+          ]
+        },
+        {
+          "id": "saleha",
+          "name": "Deena",
+          "schedule": [
+            {
+              "day": 4,
+              "map": "village",
+              "x": 66,
+              "y": 18,
+              "event": "day4-nature"
+            }
+          ]
+        },
+        {
+          "id": "edris",
+          "name": "Edris",
+          "schedule": [
+            {
+              "day": 4,
+              "map": "village",
+              "x": 20,
+              "y": 46,
+              "event": "day4-business"
+            }
+          ]
+        },
+        {
+          "id": "hameed",
+          "name": "Ms Hameed",
+          "schedule": [
+            {
+              "day": 4,
+              "map": "village",
+              "x": 70,
+              "y": 44,
+              "event": "day4-school"
+            }
+          ]
+        },
+        {
+          "id": "bilal",
+          "name": "Bilal",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 26
+          }
+        },
+        {
+          "id": "zamir",
+          "name": "Zamir",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 24,
+            "y": 41
+          }
+        },
+        {
+          "id": "nayab",
+          "name": "Nayab",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 68,
+            "y": 49
+          }
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 72,
+            "y": 49
+          }
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 50
+          }
+        },
+        {
+          "id": "afiya",
+          "name": "Afiya",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 70,
+            "y": 52
+          }
+        },
+        {
+          "id": "sanaa",
+          "name": "Sanaa",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 78,
+            "y": 52
+          }
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "assignments": {
+        "residential": [
+          "lemma:a-sweet",
+          "lemma:a-difficult",
+          "lemma:a-dark",
+          "lemma:a-calm"
+        ],
+        "business": [
+          "lemma:expansion:noun:grass",
+          "lemma:expansion:noun:sharpener",
+          "lemma:expansion:noun:shelf",
+          "lemma:expansion:noun:soil",
+          "lemma:expansion:noun:mud",
+          "lemma:expansion:noun:receipt",
+          "lemma:expansion:noun:pebble",
+          "lemma:expansion:noun:mountain",
+          "lemma:n-pond",
+          "lemma:n-potato3",
+          "lemma:n-onion3",
+          "lemma:n-bag3",
+          "lemma:n-table"
+        ],
+        "nature": [
+          "lemma:v-go",
+          "lemma:v-sell",
+          "lemma:v-play",
+          "lemma:v-like",
+          "lemma:w6-run",
+          "lemma:vocab6-house-help",
+          "lemma:vocab6-market-choose"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Fellow student",
+        "name": "Deena",
+        "face": "👩‍🎓",
+        "description": "A fellow student from your school."
+      },
+      "chapter": {
+        "id": "day-5",
+        "day": 5,
+        "name": "Speaking Respectfully",
+        "intro": "Complete School first each day. Today we address elders and groups respectfully. The existing lesson teaches the approved peace greeting and response.",
+        "maps": [
+          "village",
+          "library",
+          "house",
+          "hills"
+        ],
+        "start": {
+          "map": "village",
+          "x": 70,
+          "y": 45,
+          "facing": "up"
+        },
+        "prerequisites": [
+          "afterTutorial"
+        ],
+        "mandatoryEvents": [],
+        "activeNPCs": [
+          "jan-home",
+          "saleha",
+          "edris",
+          "hameed",
+          "bilal",
+          "zamir",
+          "nayab",
+          "sara",
+          "omar",
+          "afiya",
+          "sanaa"
+        ],
+        "openingEvent": "day5-opening",
+        "lessons": [
+          "5-school",
+          "5-residential",
+          "5-nature",
+          "5-business"
+        ],
+        "challenge": {
+          "day": 5,
+          "npc": "saleha",
+          "map": "village",
+          "conditions": [
+            "afterTutorial"
+          ],
+          "location": "nature"
+        },
+        "completion": {
+          "challengePassed": 5,
+          "terminal": false
+        },
+        "endingEvent": "day5-ending",
+        "nextChapter": "day-6",
+        "objective": "Complete School, then Home, Nature and Market in any order. The explicit challenge shortcut opens after School.",
+        "routes": {
+          "normal": {
+            "opening": "day5-opening",
+            "finale": "day5-finale"
+          },
+          "skip": {
+            "event": "day5-skip"
+          }
+        },
+        "presentation": {
+          "completeTitle": "Day 5 complete",
+          "terminalTitle": "Pashto Quest — Week 1 Complete"
+        },
+        "guidance": {
+          "introLessonId": "5-school",
+          "destination": "School",
+          "character": "Ms Hameed",
+          "before": "Complete today’s School lesson with Ms Hameed first. You may explore and talk to everyone before studying.",
+          "after": "Study Home, Nature and Market in any order, then take the daily challenge. You can also choose “Skip to daily challenge”.",
+          "passed": "Today’s challenge is complete. Return home and sleep when you are ready."
+        },
+        "requiredLessons": [
+          "5-school",
+          "5-residential",
+          "5-nature",
+          "5-business"
+        ]
+      },
+      "npcs": [
+        {
+          "id": "jan-home",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 5,
+              "map": "village",
+              "x": 64,
+              "y": 19,
+              "event": "day5-residential"
+            }
+          ]
+        },
+        {
+          "id": "saleha",
+          "name": "Deena",
+          "schedule": [
+            {
+              "day": 5,
+              "map": "village",
+              "x": 66,
+              "y": 18,
+              "event": "day5-nature"
+            }
+          ]
+        },
+        {
+          "id": "edris",
+          "name": "Edris",
+          "schedule": [
+            {
+              "day": 5,
+              "map": "village",
+              "x": 68,
+              "y": 19,
+              "event": "day5-business"
+            }
+          ]
+        },
+        {
+          "id": "hameed",
+          "name": "Ms Hameed",
+          "schedule": [
+            {
+              "day": 5,
+              "map": "village",
+              "x": 65,
+              "y": 20,
+              "event": "day5-school",
+              "condition": "allLessons"
+            },
+            {
+              "day": 5,
+              "map": "village",
+              "x": 70,
+              "y": 44,
+              "event": "day5-school",
+              "condition": "not-allLessons"
+            }
+          ]
+        },
+        {
+          "id": "bilal",
+          "name": "Bilal",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 26
+          }
+        },
+        {
+          "id": "zamir",
+          "name": "Zamir",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 24,
+            "y": 41
+          }
+        },
+        {
+          "id": "nayab",
+          "name": "Nayab",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 68,
+            "y": 49
+          }
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 72,
+            "y": 49
+          }
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 50
+          }
+        },
+        {
+          "id": "afiya",
+          "name": "Afiya",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 70,
+            "y": 52
+          }
+        },
+        {
+          "id": "sanaa",
+          "name": "Sanaa",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 78,
+            "y": 52
+          }
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "assignments": {
+        "residential": [
+          "lemma:a-ripe",
+          "lemma:a-useful",
+          "lemma:a-loud",
+          "lemma:a-clear"
+        ],
+        "business": [
+          "lemma:expansion:noun:husband",
+          "lemma:expansion:noun:ruler",
+          "lemma:expansion:noun:wife",
+          "lemma:expansion:noun:kitchen",
+          "lemma:expansion:noun:textbook",
+          "lemma:expansion:noun:bedroom",
+          "lemma:expansion:noun:bill",
+          "lemma:expansion:noun:workbook",
+          "lemma:expansion:noun:bathroom",
+          "lemma:expansion:noun:change",
+          "lemma:expansion:noun:folder",
+          "lemma:expansion:noun:coin",
+          "lemma:expansion:noun:courtyard"
+        ],
+        "nature": [
+          "lemma:vocab7-river-watch",
+          "lemma:expansion:verb:study",
+          "lemma:expansion:verb:pay",
+          "lemma:expansion:verb:practise",
+          "lemma:expansion:verb:exchange",
+          "lemma:expansion:verb:revise",
+          "lemma:expansion:verb:bargain"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Fellow student",
+        "name": "Deena",
+        "face": "👩‍🎓",
+        "description": "A fellow student from your school."
+      },
+      "chapter": {
+        "id": "day-6",
+        "day": 6,
+        "name": "Together",
+        "intro": "Complete School first each day. Deena is waiting alone at the Lake. Accept her invitation, follow the northern trail to the Hills, and meet her younger sister Medina there.",
+        "maps": [
+          "village",
+          "library",
+          "hills",
+          "house"
+        ],
+        "start": {
+          "map": "house",
+          "x": 17,
+          "y": 10,
+          "facing": "left"
+        },
+        "prerequisites": [
+          "afterTutorial"
+        ],
+        "mandatoryEvents": [],
+        "activeNPCs": [
+          "jan-home",
+          "saleha",
+          "edris",
+          "hameed",
+          "mina",
+          "bilal",
+          "zamir",
+          "nayab",
+          "sara",
+          "omar",
+          "afiya",
+          "sanaa"
+        ],
+        "openingEvent": "day6-opening",
+        "lessons": [
+          "6-school",
+          "6-nature",
+          "6-residential",
+          "6-business"
+        ],
+        "challenge": {
+          "day": 6,
+          "npc": "saleha",
+          "map": "hills",
+          "conditions": [
+            "afterTutorial"
+          ],
+          "location": "hills"
+        },
+        "completion": {
+          "challengePassed": 6,
+          "terminal": false
+        },
+        "endingEvent": "day6-ending",
+        "nextChapter": "day-7",
+        "objective": "Complete School, then Home, Nature and Market in any order. The explicit challenge shortcut opens after School. Meet Deena at Lake for the invitation to Hills.",
+        "routes": {
+          "normal": {
+            "opening": "day6-opening",
+            "finale": "day6-finale"
+          },
+          "skip": {
+            "event": "day6-skip"
+          }
+        },
+        "presentation": {
+          "completeTitle": "Day 6 complete",
+          "terminalTitle": "Pashto Quest — Week 1 Complete"
+        },
+        "mapEvents": {
+          "hills": [
+            "day6-arrival"
+          ]
+        },
+        "guidance": {
+          "introLessonId": "6-school",
+          "destination": "School",
+          "character": "Ms Hameed",
+          "before": "Complete today’s School lesson with Ms Hameed first. You may explore and talk to everyone before studying.",
+          "after": "Study Home, Nature and Market in any order, then take the daily challenge. You can also choose “Skip to daily challenge”.",
+          "passed": "Today’s challenge is complete. Return home and sleep when you are ready."
+        },
+        "requiredLessons": [
+          "6-school",
+          "6-nature",
+          "6-residential",
+          "6-business"
+        ]
+      },
+      "npcs": [
+        {
+          "id": "jan-home",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 6,
+              "map": "village",
+              "x": 20,
+              "y": 46,
+              "event": "day6-business"
+            }
+          ]
+        },
+        {
+          "id": "saleha",
+          "name": "Deena",
+          "schedule": [
+            {
+              "day": 6,
+              "map": "village",
+              "x": 66,
+              "y": 18,
+              "event": "day6-nature",
+              "condition": "not-flag:day6-hills-invited"
+            },
+            {
+              "day": 6,
+              "map": "hills",
+              "x": 35,
+              "y": 23,
+              "event": "day6-hills",
+              "condition": "flag:day6-hills-invited"
+            }
+          ]
+        },
+        {
+          "id": "edris",
+          "name": "Edris",
+          "schedule": [
+            {
+              "day": 6,
+              "map": "village",
+              "x": 22,
+              "y": 46,
+              "event": "day6-edris-visit"
+            }
+          ]
+        },
+        {
+          "id": "hameed",
+          "name": "Ms Hameed",
+          "schedule": [
+            {
+              "day": 6,
+              "map": "village",
+              "x": 70,
+              "y": 44,
+              "event": "day6-school"
+            }
+          ]
+        },
+        {
+          "id": "mina",
+          "name": "Medina",
+          "schedule": [
+            {
+              "day": 6,
+              "map": "hills",
+              "x": 38,
+              "y": 23,
+              "event": "day6-hills-medina",
+              "condition": "flag:day6-hills-invited"
+            }
+          ]
+        },
+        {
+          "id": "bilal",
+          "name": "Bilal",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 26
+          }
+        },
+        {
+          "id": "zamir",
+          "name": "Zamir",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 24,
+            "y": 41
+          }
+        },
+        {
+          "id": "nayab",
+          "name": "Nayab",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 68,
+            "y": 49
+          }
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 72,
+            "y": 49
+          }
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 50
+          }
+        },
+        {
+          "id": "afiya",
+          "name": "Afiya",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 70,
+            "y": 52
+          }
+        },
+        {
+          "id": "sanaa",
+          "name": "Sanaa",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 78,
+            "y": 52
+          }
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "assignments": {
+        "residential": [
+          "lemma:a-important",
+          "lemma:expansion:adjective:shallow",
+          "lemma:expansion:adjective:steep",
+          "lemma:expansion:adjective:stale"
+        ],
+        "business": [
+          "lemma:expansion:noun:page",
+          "lemma:expansion:noun:valley",
+          "lemma:expansion:noun:bank",
+          "lemma:expansion:noun:chapter",
+          "lemma:expansion:noun:meadow",
+          "lemma:expansion:noun:field",
+          "lemma:expansion:noun:wallet",
+          "lemma:expansion:noun:orchard",
+          "lemma:expansion:noun:purse",
+          "lemma:expansion:noun:stream",
+          "lemma:expansion:noun:waterfall",
+          "lemma:n-money",
+          "lemma:n-basket4"
+        ],
+        "nature": [
+          "lemma:expansion:verb:grow",
+          "lemma:expansion:verb:bloom",
+          "lemma:expansion:verb:weigh",
+          "lemma:expansion:verb:climb",
+          "lemma:expansion:verb:hike",
+          "lemma:expansion:verb:wake",
+          "lemma:expansion:verb:explain"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        }
+      },
+      "host": {
+        "role": "Pashto teacher",
+        "name": "Ms Hameed",
+        "face": "👩‍🏫",
+        "description": "Your Pashto teacher at the village school."
+      },
+      "chapter": {
+        "id": "day-7",
+        "day": 7,
+        "name": "Becoming a Resident",
+        "intro": "Complete School first each day. Review what you have learned this week, including they and third-person plural, before Ms Hameed’s examination.",
+        "maps": [
+          "village",
+          "library",
+          "hills",
+          "house"
+        ],
+        "start": {
+          "map": "village",
+          "x": 20,
+          "y": 47,
+          "facing": "up"
+        },
+        "prerequisites": [
+          "afterTutorial"
+        ],
+        "mandatoryEvents": [],
+        "activeNPCs": [
+          "jan-home",
+          "saleha",
+          "edris",
+          "hameed",
+          "mina",
+          "bilal",
+          "zamir",
+          "nayab",
+          "sara",
+          "omar",
+          "afiya",
+          "sanaa"
+        ],
+        "openingEvent": "day7-opening",
+        "lessons": [
+          "7-school",
+          "7-business",
+          "7-residential",
+          "7-nature"
+        ],
+        "challenge": {
+          "day": 7,
+          "npc": "hameed",
+          "map": "village",
+          "conditions": [
+            "afterTutorial"
+          ],
+          "location": "school"
+        },
+        "completion": {
+          "challengePassed": 7,
+          "terminal": false
+        },
+        "endingEvent": "day7-ending",
+        "nextChapter": "day-8",
+        "objective": "Complete School, then Home, Nature and Market in any order. The explicit challenge shortcut opens after School.",
+        "routes": {
+          "normal": {
+            "opening": "day7-opening",
+            "finale": "day7-finale"
+          },
+          "skip": {
+            "event": "day7-skip"
+          }
+        },
+        "presentation": {
+          "completeTitle": "Week 1 completed",
+          "terminalTitle": "Pashto Quest — Week 1 Complete",
+          "milestoneTitle": "Pashto Quest — Week 1 Complete"
+        },
+        "guidance": {
+          "introLessonId": "7-school",
+          "destination": "School",
+          "character": "Ms Hameed",
+          "before": "Complete today’s School lesson with Ms Hameed first. You may explore and talk to everyone before studying.",
+          "after": "Study Home, Nature and Market in any order, then take the daily challenge. You can also choose “Skip to daily challenge”.",
+          "passed": "Today’s challenge is complete. Return home and sleep when you are ready."
+        },
+        "requiredLessons": [
+          "7-school",
+          "7-business",
+          "7-residential",
+          "7-nature"
+        ]
+      },
+      "npcs": [
+        {
+          "id": "jan-home",
+          "name": "Muhammad Jan",
+          "schedule": [
+            {
+              "day": 7,
+              "map": "village",
+              "x": 10,
+              "y": 10,
+              "event": "day7-residential"
+            }
+          ]
+        },
+        {
+          "id": "saleha",
+          "name": "Deena",
+          "schedule": [
+            {
+              "day": 7,
+              "map": "village",
+              "x": 70,
+              "y": 44,
+              "event": "day7-school",
+              "condition": "not-complete:7-school"
+            },
+            {
+              "day": 7,
+              "map": "village",
+              "x": 66,
+              "y": 18,
+              "event": "day7-saleha-visit",
+              "condition": "complete:7-school"
+            }
+          ]
+        },
+        {
+          "id": "edris",
+          "name": "Edris",
+          "schedule": [
+            {
+              "day": 7,
+              "map": "village",
+              "x": 20,
+              "y": 46,
+              "event": "day7-business"
+            }
+          ]
+        },
+        {
+          "id": "hameed",
+          "name": "Ms Hameed",
+          "schedule": [
+            {
+              "day": 7,
+              "map": "village",
+              "x": 65,
+              "y": 19,
+              "event": "day7-nature",
+              "condition": "not-allLessons"
+            },
+            {
+              "day": 7,
+              "map": "village",
+              "x": 70,
+              "y": 44,
+              "event": "day7-exam",
+              "condition": "allLessons"
+            }
+          ]
+        },
+        {
+          "id": "mina",
+          "name": "Medina",
+          "schedule": [
+            {
+              "day": 7,
+              "map": "village",
+              "x": 68,
+              "y": 18,
+              "event": "day7-nature"
+            }
+          ]
+        },
+        {
+          "id": "bilal",
+          "name": "Bilal",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 26
+          }
+        },
+        {
+          "id": "zamir",
+          "name": "Zamir",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 24,
+            "y": 41
+          }
+        },
+        {
+          "id": "nayab",
+          "name": "Nayab",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 68,
+            "y": 49
+          }
+        },
+        {
+          "id": "sara",
+          "name": "Sara",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 72,
+            "y": 49
+          }
+        },
+        {
+          "id": "omar",
+          "name": "Omar",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 76,
+            "y": 50
+          }
+        },
+        {
+          "id": "afiya",
+          "name": "Afiya",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 70,
+            "y": 52
+          }
+        },
+        {
+          "id": "sanaa",
+          "name": "Sanaa",
+          "schedule": [],
+          "default": {
+            "map": "village",
+            "x": 78,
+            "y": 52
+          }
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "assignments": {
+        "residential": [
+          "lemma:expansion:adjective:raw",
+          "lemma:expansion:adjective:available",
+          "lemma:expansion:adjective:slippery",
+          "lemma:expansion:adjective:correct"
+        ],
+        "business": [
+          "lemma:n-chair4",
+          "lemma:n-question4",
+          "lemma:n-sentence4",
+          "lemma:expansion:noun:roof",
+          "lemma:expansion:noun:paragraph",
+          "lemma:expansion:noun:wall",
+          "lemma:expansion:noun:ceiling",
+          "lemma:expansion:noun:letter",
+          "lemma:expansion:noun:alphabet",
+          "lemma:expansion:noun:floor",
+          "lemma:expansion:noun:price",
+          "lemma:expansion:noun:discount",
+          "lemma:expansion:noun:stair"
+        ],
+        "nature": [
+          "lemma:expansion:verb:sleep",
+          "lemma:expansion:verb:repeat",
+          "lemma:expansion:verb:rest",
+          "lemma:expansion:verb:ask",
+          "lemma:expansion:verb:cook",
+          "lemma:expansion:verb:pack",
+          "lemma:expansion:verb:answer"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Fellow student",
+        "name": "Deena",
+        "face": "👩‍🎓",
+        "description": "A fellow student from your school."
+      },
+      "npcs": []
+    },
+    {
+      "day": 9,
+      "assignments": {
+        "residential": [
+          "lemma:expansion:adjective:heavy",
+          "lemma:expansion:adjective:wild",
+          "lemma:expansion:adjective:cloudy",
+          "lemma:expansion:adjective:lightweight"
+        ],
+        "business": [
+          "lemma:expansion:noun:vowel",
+          "lemma:expansion:noun:consonant",
+          "lemma:expansion:noun:gate",
+          "lemma:expansion:noun:order",
+          "lemma:expansion:noun:spring",
+          "lemma:expansion:noun:delivery",
+          "lemma:expansion:noun:shore",
+          "lemma:expansion:noun:sum",
+          "lemma:expansion:noun:parcel",
+          "lemma:expansion:noun:riverbank",
+          "lemma:expansion:noun:box",
+          "lemma:expansion:noun:cloud",
+          "lemma:expansion:noun:fog"
+        ],
+        "nature": [
+          "lemma:expansion:verb:boil",
+          "lemma:expansion:verb:unpack",
+          "lemma:expansion:verb:compare",
+          "lemma:expansion:verb:float",
+          "lemma:expansion:verb:fry",
+          "lemma:expansion:verb:order",
+          "lemma:expansion:verb:classify"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Grocer",
+        "name": "Edris",
+        "face": "🧑‍🌾",
+        "description": "The grocer who loves a good chat."
+      },
+      "npcs": []
+    },
+    {
+      "day": 10,
+      "assignments": {
+        "residential": [
+          "lemma:expansion:adjective:muddy",
+          "lemma:expansion:adjective:windy",
+          "lemma:expansion:adjective:rocky",
+          "lemma:expansion:adjective:comfortable"
+        ],
+        "business": [
+          "lemma:expansion:noun:wind",
+          "lemma:n-family",
+          "lemma:n-tea",
+          "lemma:n-fruit",
+          "lemma:n-language",
+          "lemma:n-student",
+          "lemma:n-guest",
+          "lemma:n-rain",
+          "lemma:n-vegetables",
+          "lemma:n-notebook",
+          "lemma:expansion:noun:fence",
+          "lemma:expansion:noun:equation",
+          "lemma:expansion:noun:garden"
+        ],
+        "nature": [
+          "lemma:expansion:verb:deliver",
+          "lemma:expansion:verb:fly",
+          "lemma:expansion:verb:jump",
+          "lemma:expansion:verb:spend",
+          "lemma:expansion:verb:earn",
+          "lemma:expansion:verb:plant",
+          "lemma:expansion:verb:harvest"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "name": "Medina",
+          "face": "👧",
+          "role": "Deena’s sister"
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "name": "Medina",
+        "face": "👧",
+        "role": "Deena’s sister"
+      },
+      "npcs": []
+    },
+    {
+      "day": 11,
+      "assignments": {
+        "residential": [
+          "lemma:expansion:adjective:incorrect",
+          "lemma:expansion:adjective:soft",
+          "lemma:expansion:adjective:creative",
+          "lemma:expansion:adjective:quiet"
+        ],
+        "business": [
+          "lemma:expansion:noun:exam",
+          "lemma:expansion:noun:pillow",
+          "lemma:expansion:noun:blanket",
+          "lemma:expansion:noun:crate",
+          "lemma:expansion:noun:quiz",
+          "lemma:expansion:noun:bed",
+          "lemma:expansion:noun:homework",
+          "lemma:expansion:noun:sack",
+          "lemma:expansion:noun:grade",
+          "lemma:expansion:noun:mattress",
+          "lemma:expansion:noun:seller",
+          "lemma:expansion:noun:snow",
+          "lemma:expansion:noun:buyer"
+        ],
+        "nature": [
+          "lemma:expansion:verb:feed",
+          "lemma:expansion:verb:stir",
+          "lemma:expansion:verb:serve",
+          "lemma:expansion:verb:sort",
+          "lemma:expansion:verb:estimate",
+          "lemma:expansion:verb:wash",
+          "lemma:expansion:verb:calculate"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Village elder",
+        "name": "Muhammad Jan",
+        "face": "👴",
+        "description": "An older village leader, patient and wise."
+      },
+      "npcs": []
+    },
+    {
+      "day": 12,
+      "assignments": {
+        "residential": [
+          "lemma:expansion:adjective:absent",
+          "lemma:expansion:adjective:noisy",
+          "lemma:expansion:adjective:present",
+          "lemma:expansion:adjective:tidy"
+        ],
+        "business": [
+          "lemma:expansion:noun:ice",
+          "lemma:expansion:noun:mark",
+          "lemma:expansion:noun:queue",
+          "lemma:expansion:noun:sunlight",
+          "lemma:expansion:noun:scale",
+          "lemma:expansion:noun:shade",
+          "lemma:expansion:noun:star",
+          "lemma:expansion:noun:moon",
+          "lemma:n-children",
+          "lemma:n-bird3",
+          "lemma:n-people",
+          "lemma:w6-hills",
+          "lemma:vocab6-school-answers"
+        ],
+        "nature": [
+          "lemma:expansion:verb:charge",
+          "lemma:expansion:verb:rinse",
+          "lemma:expansion:verb:repair",
+          "lemma:expansion:verb:solve",
+          "lemma:expansion:verb:sweep",
+          "lemma:expansion:verb:bake",
+          "lemma:expansion:verb:dig"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Pashto teacher",
+        "name": "Ms Hameed",
+        "face": "👩‍🏫",
+        "description": "Your Pashto teacher at the village school."
+      },
+      "npcs": []
+    },
+    {
+      "day": 13,
+      "assignments": {
+        "residential": [
+          "lemma:expansion:adjective:finished",
+          "lemma:expansion:adjective:neat",
+          "lemma:expansion:adjective:grassy",
+          "lemma:expansion:adjective:messy"
+        ],
+        "business": [
+          "lemma:vocab7-market-customers",
+          "lemma:vocab7-market-stall",
+          "lemma:vocab7-river-bottles",
+          "lemma:expansion:noun:carpet",
+          "lemma:expansion:noun:mirror",
+          "lemma:expansion:noun:soap",
+          "lemma:expansion:noun:towel",
+          "lemma:expansion:noun:toothbrush",
+          "lemma:expansion:noun:toothpaste",
+          "lemma:expansion:noun:plate",
+          "lemma:expansion:noun:bowl",
+          "lemma:expansion:noun:spoon",
+          "lemma:expansion:noun:pot"
+        ],
+        "nature": [
+          "lemma:expansion:verb:fold",
+          "lemma:expansion:verb:tidy",
+          "lemma:expansion:verb:invite",
+          "lemma:expansion:verb:visit",
+          "lemma:expansion:verb:knock",
+          "lemma:expansion:verb:lock",
+          "lemma:expansion:verb:flow"
+        ],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Fellow student",
+        "name": "Deena",
+        "face": "👩‍🎓",
+        "description": "A fellow student from your school."
+      },
+      "npcs": []
+    },
+    {
+      "day": 14,
+      "assignments": {
+        "residential": [],
+        "business": [],
+        "nature": [],
+        "school": []
+      },
+      "teachers": {
+        "residential": {
+          "role": "Village elder",
+          "name": "Muhammad Jan",
+          "face": "👴",
+          "description": "An older village leader, patient and wise."
+        },
+        "nature": {
+          "role": "Fellow student",
+          "name": "Deena",
+          "face": "👩‍🎓",
+          "description": "A fellow student from your school."
+        },
+        "business": {
+          "role": "Grocer",
+          "name": "Edris",
+          "face": "🧑‍🌾",
+          "description": "The grocer who loves a good chat."
+        },
+        "school": {
+          "role": "Pashto teacher",
+          "name": "Ms Hameed",
+          "face": "👩‍🏫",
+          "description": "Your Pashto teacher at the village school."
+        }
+      },
+      "host": {
+        "role": "Pashto teacher",
+        "name": "Ms Hameed",
+        "face": "👩‍🏫",
+        "description": "Your Pashto teacher at the village school."
+      },
+      "npcs": []
+    }
+  ],
+  "reserve": {
+    "byCategory": {
+      "noun": 74,
+      "verb": 13,
+      "adjective": 1
+    },
+    "byTeachingDistrict": {
+      "business": 74,
+      "nature": 13,
+      "residential": 1
+    },
+    "byPrimaryDistrict": {
+      "residential": 14,
+      "nature": 22,
+      "business": 23,
+      "school": 29
+    }
+  },
+  "distinct": 312,
+  "composition": 214
+}

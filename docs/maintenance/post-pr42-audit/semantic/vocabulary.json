@@ -1,0 +1,89 @@
+{
+  "total": 473,
+  "forms": 665,
+  "composition": 0,
+  "categories": {
+    "district:noun": 249,
+    "district:verb": 98,
+    "district:adjective": 53,
+    "universal:adjective": 3,
+    "universal:pronoun": 9,
+    "universal:adverb": 14,
+    "universal:numeral": 21,
+    "universal:demonstrative": 2,
+    "universal:interrogative": 10,
+    "universal:adposition": 6,
+    "universal:conjunction": 4,
+    "universal:noun": 4
+  },
+  "duplicates": {
+    "displayLemmaPs": {
+      "دروازه": [
+        "lemma:n-door",
+        "lemma:expansion:noun:gate"
+      ],
+      "خلاصول": [
+        "lemma:v-open",
+        "lemma:expansion:verb:unpack"
+      ],
+      "مېز": [
+        "lemma:n-table",
+        "lemma:expansion:noun:desk"
+      ],
+      "لامبو وهل": [
+        "lemma:v-swim",
+        "lemma:expansion:verb:float"
+      ],
+      "تلل": [
+        "lemma:v-go",
+        "lemma:expansion:verb:weigh"
+      ],
+      "کتل": [
+        "lemma:vocab7-river-watch",
+        "lemma:expansion:verb:check"
+      ],
+      "هغه": [
+        "lemma:w2-d8-vocab-2",
+        "lemma:pronoun:third-person"
+      ],
+      "پرده": [
+        "lemma:expansion:noun:curtain",
+        "lemma:expansion:noun:screen"
+      ],
+      "پخول": [
+        "lemma:expansion:verb:cook",
+        "lemma:expansion:verb:bake"
+      ],
+      "سمول": [
+        "lemma:expansion:verb:tidy",
+        "lemma:expansion:verb:correct"
+      ],
+      "بکس": [
+        "lemma:expansion:noun:box",
+        "lemma:expansion:noun:backpack"
+      ]
+    },
+    "englishSenses": {
+      "To sell": [
+        "lemma:v-sell",
+        "lemma:v-sell2"
+      ],
+      "Lock": [
+        "lemma:expansion:noun:lock",
+        "lemma:expansion:verb:lock"
+      ],
+      "Tidy": [
+        "lemma:expansion:verb:tidy",
+        "lemma:expansion:adjective:tidy"
+      ],
+      "Order": [
+        "lemma:expansion:noun:order",
+        "lemma:expansion:verb:order"
+      ],
+      "Correct": [
+        "lemma:expansion:verb:correct",
+        "lemma:expansion:adjective:correct"
+      ]
+    }
+  }
+}

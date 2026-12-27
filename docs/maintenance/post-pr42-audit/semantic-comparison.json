@@ -1,0 +1,1265 @@
+{
+  "profiles": [
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 1,
+      "beforePool": 6,
+      "afterPool": 6,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 2,
+      "beforePool": 102,
+      "afterPool": 102,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 3,
+      "beforePool": 212,
+      "afterPool": 212,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 4,
+      "beforePool": 344,
+      "afterPool": 330,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 5,
+      "beforePool": 580,
+      "afterPool": 570,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 6,
+      "beforePool": 967,
+      "afterPool": 957,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 7,
+      "beforePool": 1141,
+      "afterPool": 1131,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 8,
+      "beforePool": 2157,
+      "afterPool": 2158,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 9,
+      "beforePool": 2405,
+      "afterPool": 2406,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 10,
+      "beforePool": 2711,
+      "afterPool": 2711,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 11,
+      "beforePool": 2893,
+      "afterPool": 2893,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 12,
+      "beforePool": 3021,
+      "afterPool": 3021,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 13,
+      "beforePool": 4681,
+      "afterPool": 4681,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": false,
+      "day": 14,
+      "beforePool": 4681,
+      "afterPool": 4681,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 1,
+      "beforePool": 6,
+      "afterPool": 6,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 2,
+      "beforePool": 102,
+      "afterPool": 102,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 3,
+      "beforePool": 183,
+      "afterPool": 183,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 4,
+      "beforePool": 225,
+      "afterPool": 217,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 5,
+      "beforePool": 315,
+      "afterPool": 303,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 6,
+      "beforePool": 401,
+      "afterPool": 389,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 7,
+      "beforePool": 470,
+      "afterPool": 462,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 8,
+      "beforePool": 1038,
+      "afterPool": 1030,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 9,
+      "beforePool": 1304,
+      "afterPool": 1298,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 10,
+      "beforePool": 1621,
+      "afterPool": 1621,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 11,
+      "beforePool": 1707,
+      "afterPool": 1708,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 12,
+      "beforePool": 1800,
+      "afterPool": 1801,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 13,
+      "beforePool": 2782,
+      "afterPool": 2783,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 8,
+      "skip": true,
+      "day": 14,
+      "beforePool": 2782,
+      "afterPool": 2783,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 1,
+      "beforePool": 10,
+      "afterPool": 10,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 2,
+      "beforePool": 162,
+      "afterPool": 154,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 3,
+      "beforePool": 357,
+      "afterPool": 347,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 4,
+      "beforePool": 593,
+      "afterPool": 572,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 5,
+      "beforePool": 943,
+      "afterPool": 920,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 6,
+      "beforePool": 1692,
+      "afterPool": 1657,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 7,
+      "beforePool": 1941,
+      "afterPool": 1904,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 8,
+      "beforePool": 3363,
+      "afterPool": 3327,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 9,
+      "beforePool": 3757,
+      "afterPool": 3721,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 10,
+      "beforePool": 4090,
+      "afterPool": 4054,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 11,
+      "beforePool": 4454,
+      "afterPool": 4418,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 12,
+      "beforePool": 4644,
+      "afterPool": 4608,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 13,
+      "beforePool": 6696,
+      "afterPool": 6660,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": false,
+      "day": 14,
+      "beforePool": 6696,
+      "afterPool": 6660,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 1,
+      "beforePool": 10,
+      "afterPool": 10,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 2,
+      "beforePool": 162,
+      "afterPool": 154,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 3,
+      "beforePool": 306,
+      "afterPool": 296,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 4,
+      "beforePool": 390,
+      "afterPool": 370,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 5,
+      "beforePool": 485,
+      "afterPool": 461,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 6,
+      "beforePool": 664,
+      "afterPool": 636,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 7,
+      "beforePool": 731,
+      "afterPool": 701,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 8,
+      "beforePool": 1504,
+      "afterPool": 1472,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 9,
+      "beforePool": 1814,
+      "afterPool": 1782,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 10,
+      "beforePool": 2031,
+      "afterPool": 1996,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 11,
+      "beforePool": 2336,
+      "afterPool": 2317,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 12,
+      "beforePool": 2760,
+      "afterPool": 2741,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 13,
+      "beforePool": 4036,
+      "afterPool": 4016,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 12,
+      "skip": true,
+      "day": 14,
+      "beforePool": 4036,
+      "afterPool": 4016,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 1,
+      "beforePool": 17,
+      "afterPool": 17,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 2,
+      "beforePool": 257,
+      "afterPool": 245,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 3,
+      "beforePool": 569,
+      "afterPool": 546,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 4,
+      "beforePool": 849,
+      "afterPool": 815,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 5,
+      "beforePool": 1387,
+      "afterPool": 1339,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 6,
+      "beforePool": 2137,
+      "afterPool": 2065,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 7,
+      "beforePool": 2838,
+      "afterPool": 2750,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 8,
+      "beforePool": 4946,
+      "afterPool": 4838,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 9,
+      "beforePool": 5562,
+      "afterPool": 5454,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 10,
+      "beforePool": 5956,
+      "afterPool": 5848,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 11,
+      "beforePool": 6516,
+      "afterPool": 6408,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 12,
+      "beforePool": 6764,
+      "afterPool": 6656,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 13,
+      "beforePool": 9667,
+      "afterPool": 9559,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": false,
+      "day": 14,
+      "beforePool": 9667,
+      "afterPool": 9559,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 1,
+      "beforePool": 17,
+      "afterPool": 17,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 2,
+      "beforePool": 257,
+      "afterPool": 245,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 3,
+      "beforePool": 485,
+      "afterPool": 462,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 4,
+      "beforePool": 574,
+      "afterPool": 540,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 5,
+      "beforePool": 732,
+      "afterPool": 685,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 6,
+      "beforePool": 975,
+      "afterPool": 918,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 7,
+      "beforePool": 1119,
+      "afterPool": 1055,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 8,
+      "beforePool": 2027,
+      "afterPool": 1958,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 9,
+      "beforePool": 2471,
+      "afterPool": 2399,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 10,
+      "beforePool": 2746,
+      "afterPool": 2673,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 11,
+      "beforePool": 3113,
+      "afterPool": 3040,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 12,
+      "beforePool": 3602,
+      "afterPool": 3547,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 13,
+      "beforePool": 5760,
+      "afterPool": 5705,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 16,
+      "skip": true,
+      "day": 14,
+      "beforePool": 5760,
+      "afterPool": 5705,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 1,
+      "beforePool": 23,
+      "afterPool": 23,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 2,
+      "beforePool": 347,
+      "afterPool": 331,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 3,
+      "beforePool": 802,
+      "afterPool": 770,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 4,
+      "beforePool": 1201,
+      "afterPool": 1162,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 5,
+      "beforePool": 1924,
+      "afterPool": 1871,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 6,
+      "beforePool": 2671,
+      "afterPool": 2591,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 7,
+      "beforePool": 3175,
+      "afterPool": 3085,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 8,
+      "beforePool": 6881,
+      "afterPool": 6751,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 9,
+      "beforePool": 7852,
+      "afterPool": 7722,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 10,
+      "beforePool": 9766,
+      "afterPool": 9612,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 11,
+      "beforePool": 10592,
+      "afterPool": 10438,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 12,
+      "beforePool": 10956,
+      "afterPool": 10802,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 13,
+      "beforePool": 15850,
+      "afterPool": 15696,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": false,
+      "day": 14,
+      "beforePool": 15850,
+      "afterPool": 15696,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 1,
+      "beforePool": 23,
+      "afterPool": 23,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 2,
+      "beforePool": 347,
+      "afterPool": 331,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 3,
+      "beforePool": 631,
+      "afterPool": 599,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 4,
+      "beforePool": 754,
+      "afterPool": 706,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 5,
+      "beforePool": 964,
+      "afterPool": 901,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 6,
+      "beforePool": 1258,
+      "afterPool": 1182,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 7,
+      "beforePool": 1414,
+      "afterPool": 1329,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 8,
+      "beforePool": 2542,
+      "afterPool": 2452,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 9,
+      "beforePool": 3015,
+      "afterPool": 2928,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 10,
+      "beforePool": 3595,
+      "afterPool": 3504,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 11,
+      "beforePool": 4048,
+      "afterPool": 3957,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 12,
+      "beforePool": 4398,
+      "afterPool": 4307,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 13,
+      "beforePool": 6737,
+      "afterPool": 6657,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 20,
+      "skip": true,
+      "day": 14,
+      "beforePool": 6737,
+      "afterPool": 6657,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 1,
+      "beforePool": 23,
+      "afterPool": 23,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 2,
+      "beforePool": 347,
+      "afterPool": 331,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 3,
+      "beforePool": 895,
+      "afterPool": 863,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 4,
+      "beforePool": 1322,
+      "afterPool": 1283,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 5,
+      "beforePool": 2261,
+      "afterPool": 2203,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 6,
+      "beforePool": 3141,
+      "afterPool": 3054,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 7,
+      "beforePool": 4054,
+      "afterPool": 3940,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 8,
+      "beforePool": 8865,
+      "afterPool": 8695,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 9,
+      "beforePool": 10464,
+      "afterPool": 10294,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 10,
+      "beforePool": 12482,
+      "afterPool": 12288,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 11,
+      "beforePool": 13805,
+      "afterPool": 13611,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 12,
+      "beforePool": 14279,
+      "afterPool": 14085,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 13,
+      "beforePool": 20145,
+      "afterPool": 19951,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": false,
+      "day": 14,
+      "beforePool": 20145,
+      "afterPool": 19951,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 1,
+      "beforePool": 23,
+      "afterPool": 23,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 2,
+      "beforePool": 347,
+      "afterPool": 331,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 3,
+      "beforePool": 705,
+      "afterPool": 673,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 4,
+      "beforePool": 832,
+      "afterPool": 784,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 5,
+      "beforePool": 1178,
+      "afterPool": 1111,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 6,
+      "beforePool": 1552,
+      "afterPool": 1471,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 7,
+      "beforePool": 1784,
+      "afterPool": 1687,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 8,
+      "beforePool": 3112,
+      "afterPool": 3010,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 9,
+      "beforePool": 3594,
+      "afterPool": 3499,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 10,
+      "beforePool": 4212,
+      "afterPool": 4113,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 11,
+      "beforePool": 4754,
+      "afterPool": 4655,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 12,
+      "beforePool": 5196,
+      "afterPool": 5097,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 13,
+      "beforePool": 7761,
+      "afterPool": 7671,
+      "questionsBefore": 15,
+      "questionsAfter": 15
+    },
+    {
+      "pace": 24,
+      "skip": true,
+      "day": 14,
+      "beforePool": 7761,
+      "afterPool": 7671,
+      "questionsBefore": 25,
+      "questionsAfter": 25
+    }
+  ],
+  "badResultStates": []
+}

@@ -1,0 +1,3 @@
+PASS closed history bounded by distinct delivery identity; 400 attempts preserve counts, SRS, XP, exclusions and replay protection
+PASS paused assessment questions/locks/events survive compaction; invalid retirement metadata rejected
+PASS unchanged saves avoid writes; changed responses stay synchronous; external changes still block

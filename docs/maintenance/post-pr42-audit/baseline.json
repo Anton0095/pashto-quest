@@ -1,0 +1,29 @@
+{
+  "sha": "85dcd24b9c61f481aadbfb513a9d097eea1df4e6",
+  "status": "",
+  "files": 520,
+  "extensions": {
+    "": 4,
+    ".md": 65,
+    ".webp": 13,
+    ".json": 61,
+    ".csv": 9,
+    ".png": 151,
+    ".txt": 38,
+    ".log": 6,
+    ".js": 27,
+    ".html": 2,
+    ".css": 1,
+    ".ts": 23,
+    ".mjs": 107,
+    ".py": 13
+  },
+  "releaseSha256": "29a06f7180edf106e63efeb4d04622139407a79dfde75d7f5cd77a241290d155",
+  "versions": {
+    "node -v": "v24.19.0",
+    "npm -v": "11.9.0",
+    "python3 --version": "Python 3.12.14",
+    "uname -a": "Linux 800bc259cec3 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux",
+    "npm ls --depth=0": "pashto-quest-rpg@0.1.0 /workspace/pashto-audit\n\u251c\u2500\u2500 esbuild@0.28.2\n\u251c\u2500\u2500 phaser@4.2.1\n\u2514\u2500\u2500 typescript@7.0.2\n"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "day": 1,
+    "questions": 15,
+    "assessmentMs": {
+      "median": 96.06227000000035,
+      "p95": 160.10912299999995,
+      "samples": 20
+    },
+    "saveBytes": 22613
+  },
+  {
+    "day": 7,
+    "questions": 25,
+    "assessmentMs": {
+      "median": 691.120471000002,
+      "p95": 942.8727650000001,
+      "samples": 20
+    },
+    "saveBytes": 246472
+  },
+  {
+    "day": 14,
+    "questions": 25,
+    "assessmentMs": {
+      "median": 909.957397000002,
+      "p95": 1190.3193769999998,
+      "samples": 20
+    },
+    "saveBytes": 533693
+  }
+]

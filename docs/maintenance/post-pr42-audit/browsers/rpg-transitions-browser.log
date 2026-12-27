@@ -1,0 +1,4 @@
+PASS transition lifecycle 1280 normal bounded DOM/animation tracks, five duplicate requests rejected, pre/post-commit interruption, no leaked veil or tracks
+PASS transition lifecycle 1280 reduced bounded DOM/animation tracks, five duplicate requests rejected, pre/post-commit interruption, no leaked veil or tracks
+PASS transition lifecycle 390 normal bounded DOM/animation tracks, five duplicate requests rejected, pre/post-commit interruption, no leaked veil or tracks
+PASS transition lifecycle 390 reduced bounded DOM/animation tracks, five duplicate requests rejected, pre/post-commit interruption, no leaked veil or tracks

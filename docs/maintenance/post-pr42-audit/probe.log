@@ -1,0 +1,26 @@
+{
+  counts: {
+    total: 473,
+    forms: 665,
+    composition: 0,
+    categories: {
+      'district:noun': 249,
+      'district:verb': 98,
+      'district:adjective': 53,
+      'universal:adjective': 3,
+      'universal:pronoun': 9,
+      'universal:adverb': 14,
+      'universal:numeral': 21,
+      'universal:demonstrative': 2,
+      'universal:interrogative': 10,
+      'universal:adposition': 6,
+      'universal:conjunction': 4,
+      'universal:noun': 4
+    },
+    duplicates: { displayLemmaPs: [Object], englishSenses: [Object] }
+  },
+  scenarios: 300,
+  gaps: 0,
+  duplicates: 0
+}
+samples done 140

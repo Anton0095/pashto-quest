@@ -1,0 +1,4 @@
+PASS Phaser 375 real tilemap, Arcade terrain/NPC collision, 4-way movement, camera, transitions, paused full-screen learning panel and offline bundle
+PASS Phaser touch emulation: 375px, DPR3, pointer capture and dialogue; not physical Safari
+PASS Phaser 1280 real tilemap, Arcade terrain/NPC collision, 4-way movement, camera, transitions, paused full-screen learning panel and offline bundle
+PASS Phaser optional collision layer blocks walkable terrain without changing tile art

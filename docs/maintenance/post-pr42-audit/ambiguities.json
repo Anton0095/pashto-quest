@@ -1,0 +1,216 @@
+[
+  {
+    "target": "lemma:n-door",
+    "other": "lemma:expansion:noun:gate",
+    "pashto": "دروازه",
+    "expected": "Door",
+    "context": null,
+    "otherEnglish": "Gate",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:v-open",
+    "other": "lemma:expansion:verb:unpack",
+    "pashto": "خلاصول",
+    "expected": "To open",
+    "context": null,
+    "otherEnglish": "Unpack",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:n-table",
+    "other": "lemma:expansion:noun:desk",
+    "pashto": "مېز",
+    "expected": "Table",
+    "context": null,
+    "otherEnglish": "Desk",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:v-swim",
+    "other": "lemma:expansion:verb:float",
+    "pashto": "لامبو وهل",
+    "expected": "To swim",
+    "context": null,
+    "otherEnglish": "Float",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:v-go",
+    "other": "lemma:expansion:verb:weigh",
+    "pashto": "تلل",
+    "expected": "To go",
+    "context": "Someone leaves home and heads to the market.",
+    "otherEnglish": "Weigh",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:vocab7-river-watch",
+    "other": "lemma:expansion:verb:check",
+    "pashto": "کتل",
+    "expected": "To watch",
+    "context": null,
+    "otherEnglish": "Check",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:w2-d8-vocab-2",
+    "other": "lemma:pronoun:third-person",
+    "pashto": "هغه",
+    "expected": "That / those",
+    "context": null,
+    "otherEnglish": "He / she",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:pronoun:third-person",
+    "other": "lemma:w2-d8-vocab-2",
+    "pashto": "هغه",
+    "expected": "He / she",
+    "context": null,
+    "otherEnglish": "That / those",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:noun:gate",
+    "other": "lemma:n-door",
+    "pashto": "دروازه",
+    "expected": "Gate",
+    "context": null,
+    "otherEnglish": "Door",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:noun:curtain",
+    "other": "lemma:expansion:noun:screen",
+    "pashto": "پرده",
+    "expected": "Curtain",
+    "context": null,
+    "otherEnglish": "Screen",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:verb:cook",
+    "other": "lemma:expansion:verb:bake",
+    "pashto": "پخول",
+    "expected": "Cook",
+    "context": null,
+    "otherEnglish": "Bake",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:verb:tidy",
+    "other": "lemma:expansion:verb:correct",
+    "pashto": "سمول",
+    "expected": "Tidy",
+    "context": null,
+    "otherEnglish": "Correct",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:verb:float",
+    "other": "lemma:v-swim",
+    "pashto": "لامبو وهل",
+    "expected": "Float",
+    "context": null,
+    "otherEnglish": "To swim",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:noun:box",
+    "other": "lemma:expansion:noun:backpack",
+    "pashto": "بکس",
+    "expected": "Box",
+    "context": null,
+    "otherEnglish": "Backpack",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:verb:weigh",
+    "other": "lemma:v-go",
+    "pashto": "تلل",
+    "expected": "Weigh",
+    "context": "A shopkeeper puts vegetables on a scale.",
+    "otherEnglish": "To go",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:verb:unpack",
+    "other": "lemma:v-open",
+    "pashto": "خلاصول",
+    "expected": "Unpack",
+    "context": null,
+    "otherEnglish": "To open",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:verb:bake",
+    "other": "lemma:expansion:verb:cook",
+    "pashto": "پخول",
+    "expected": "Bake",
+    "context": null,
+    "otherEnglish": "Cook",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:noun:desk",
+    "other": "lemma:n-table",
+    "pashto": "مېز",
+    "expected": "Desk",
+    "context": null,
+    "otherEnglish": "Table",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:noun:screen",
+    "other": "lemma:expansion:noun:curtain",
+    "pashto": "پرده",
+    "expected": "Screen",
+    "context": null,
+    "otherEnglish": "Curtain",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:noun:backpack",
+    "other": "lemma:expansion:noun:box",
+    "pashto": "بکس",
+    "expected": "Backpack",
+    "context": null,
+    "otherEnglish": "Box",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:verb:correct",
+    "other": "lemma:expansion:verb:tidy",
+    "pashto": "سمول",
+    "expected": "Correct",
+    "context": null,
+    "otherEnglish": "Tidy",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:expansion:verb:check",
+    "other": "lemma:vocab7-river-watch",
+    "pashto": "کتل",
+    "expected": "Check",
+    "context": null,
+    "otherEnglish": "To watch",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:v-sell",
+    "other": "lemma:v-sell2",
+    "english": "To sell",
+    "pashto": "پلورل",
+    "otherPashto": "خرڅول",
+    "acceptedOther": false
+  },
+  {
+    "target": "lemma:v-sell2",
+    "other": "lemma:v-sell",
+    "english": "To sell",
+    "pashto": "خرڅول",
+    "otherPashto": "پلورل",
+    "acceptedOther": false
+  }
+]
