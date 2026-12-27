@@ -123,6 +123,48 @@ function createContent(LIBRARY_DATA, NARRATIVE_DATA) {
         { lemmaId: entry.lemmaId, formId: form.formId },
       ];
     }
+  // Only the two citation cards of each identity share these editorial cues.
+  // Inflected forms and generated sentences retain their own grading scope.
+  const cues = {
+    "lemma:n-door": "You enter your bedroom through it.",
+    "lemma:n-table": "The family gathers around it for dinner.",
+    "lemma:v-open": "You turn a handle to enter a room.",
+    "lemma:v-swim": "You use your arms and legs to move through water.",
+    "lemma:vocab7-river-watch": "You follow a match from the sidelines.",
+    "lemma:w2-d8-vocab-2": "You point out something in the distance.",
+    "lemma:pronoun:third-person": "You refer to a person you have already mentioned.",
+    "noun:gate": "You enter a fenced courtyard through it.",
+    "noun:desk": "A pupil sits here to write in class.",
+    "noun:curtain": "You draw it across a window.",
+    "noun:screen": "A film is projected onto it.",
+    "noun:box": "A rigid container for a parcel.",
+    "noun:backpack": "You carry schoolbooks over your shoulders.",
+    "verb:unpack": "You take your things out of a suitcase.",
+    "verb:float": "You stay on the surface without paddling.",
+    "verb:check": "You look for mistakes in your homework.",
+    "verb:cook": "You prepare soup on the stove.",
+    "verb:bake": "You prepare bread in an oven.",
+    "verb:tidy": "An action you take to put your room in order.",
+    "adjective:tidy": "A description of a neatly arranged room.",
+    "verb:correct": "An action you take to fix a mistake.",
+    "adjective:correct": "A description of an answer with no mistakes.",
+    "noun:lock": "A device on a door.",
+    "verb:lock": "An action you take with a key to secure a door.",
+    "noun:order": "A customer’s request for goods.",
+    "verb:order": "An action you take when requesting goods."
+  };
+  const sellIds = ["lemma:v-sell", "lemma:v-sell2"];
+  for (const entry of LIBRARY_DATA.entries) {
+    const id = entry.lemmaId, form = entry.forms[0];
+    const cue = cues[id.replace(/^lemma:expansion:/, "")];
+    for (const card of [wordById["library-card:" + id], wordById["library-form:" + form.formId]]) {
+      if (cue) card.recallContext = cue;
+      if (sellIds.includes(id) && card.en.toLowerCase() === "to sell") {
+        card.acceptedPashtoAnswers = sellIds.map(key => wordById["library-card:" + key])
+          .filter(c => c?.en.toLowerCase() === "to sell").map(c => c.ps);
+      }
+    }
+  }
   LIBRARY_DATA.sentenceOrigins = {};
   // No sentence catalogue is built before study. The engine compiles current eligible state on request.
   const meaningOrigins = new Map();

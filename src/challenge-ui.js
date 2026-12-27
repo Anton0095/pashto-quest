@@ -260,7 +260,7 @@ function createChallengeUI({
         ? "Recall the Pashto expression"
         : w.roman + (q.unstudied ? " · Not previously studied" : "");
     ui.$("quizPrompt").textContent = reverse
-        ? "Which Pashto expression means this?"
+        ? [w.recallContext, "Which Pashto expression means this?"].filter(Boolean).join(" ")
         : w.recallContext || (q.kind === "word"
           ? w.type === "greeting"
             ? "What does this greeting mean?"
@@ -273,7 +273,7 @@ function createChallengeUI({
     if (QuestionEngine.isTyped(q)) {
       ui.$("quizType").textContent="TYPE THE CORRECT ANSWER";
       ui.$("quizPrompt").textContent = reverse
-        ? "Type this meaning in Pashto. Your first answer counts."
+        ? [w.recallContext, "Type this meaning in Pashto. Your first answer counts."].filter(Boolean).join(" ")
         : w.recallContext || "Type the English meaning. Your first answer counts.";
       ui.$("quizPanel").querySelector(".quizword h3").textContent = "Type the correct answer";
       ui.typedAnswer.mount({
@@ -354,7 +354,7 @@ function createChallengeUI({
     s.earned += base + topUp;
     const graduation = day === 7 && firstPass;
     if (!state.rpg && firstPass && day < content.curriculum.days.length) state.day = day + 1;
-    storage.save();
+    const resultSave = storage.save();
     ui.hud();
     ui.$("resultHeading").textContent = graduation
       ? "Week 1 complete · Level 10 · New Resident"
@@ -397,7 +397,16 @@ function createChallengeUI({
     ui.$("resultXP").textContent = `+${s.earned + (reward.locationBonus || 0)}`;
     ui.$("resultKnowledge").textContent = passed ? "PASSED" : "NOT YET";
     ui.$("resultNext").textContent =
-      `Total: ${state.progress.xp} XP · Answer rewards: +${s.earned - base - topUp} XP. ${base ? `First-pass bonus: +${base} XP. ` : ""}${topUp ? `Checkpoint catch-up: +${topUp} XP. ` : ""}${graduation ? "Newcomer → New Resident. Week 1 is complete." : passed ? `${storage.persistenceProblem ? "Progress is in this tab; saving failed." : "Progress saved."} Replays do not repeat milestone rewards.` : "No milestone or title awarded. Retry when ready."}`;
+      `Total: ${state.progress.xp} XP · Answer rewards: +${s.earned - base - topUp} XP. ${base ? `First-pass bonus: +${base} XP. ` : ""}${topUp ? `Checkpoint catch-up: +${topUp} XP. ` : ""}${graduation ? "Newcomer → New Resident. Week 1 is complete." : passed ? "Replays do not repeat milestone rewards." : "No milestone or title awarded. Retry when ready."}`;
+    // The RPG may replace resultNext before the write resolves. Only update this
+    // attempt's node, never a subsequent result or the chapter completion text.
+    const status = ui.node("span", " Saving progress…");
+    status.setAttribute("role", "status");
+    ui.$("resultNext").append(status);
+    Promise.resolve(resultSave).then(ok => {
+      status.textContent = ok && !storage.persistenceProblem
+        ? " Progress saved." : " Progress remains in this tab. Retry saving or export before closing.";
+    });
     ui.$("resultReplay").textContent =
       `Retry ${s.questions.length}-question assessment`;
     ui.$("resultWorld").textContent = "Return to town →";

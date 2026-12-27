@@ -1,12 +1,12 @@
 # Measured instructional sentence delivery
 
-**6226 / 6226 independently observed sentence surfaces were generated: 100%.** Zero authored curricular sentence surfaces were delivered. The two separately approved onboarding questions are outside this curricular denominator. The 18 designated fixed expressions are excluded from this denominator; profiles that delivered no sentences are marked N/A rather than assigned a fictitious percentage.
+**6135 / 6135 independently observed sentence surfaces were generated: 100%.** Zero authored curricular sentence surfaces were delivered. The two separately approved onboarding questions are outside this curricular denominator. The 18 designated fixed expressions are excluded from this denominator; profiles that delivered no sentences are marked N/A rather than assigned a fictitious percentage.
 
 Actual rendered browser surfaces across ten complete profiles; compiler provenance and actual form/grammar unlocks checked independently at each sentence surface.
 
 Test-only educational navigation harness: fourteen-day shared-engine regression matrix. The default release is a Days 1–7 RPG, verified separately by the public normal/skip routes in rpg-week1-browser.test.mjs and movement/interface checks at 375/1280px.
 
-Release SHA-256: `7b2ff17ccc83e83333150951fae09b2a56d5fa3da7e7aa12fccaf656ad4185cc`. The complete browser matrix covered 280 normal district visits and 70 School visits on shortcut routes and 140 assessments, all fourteen days, five paces and normal/skip paths. Observer assertions compare rendered text and compiler reconstruction and check actual introduced forms and grammar.
+Release SHA-256: `c058ed3a6d2e965430ef5ac5c2f9b68d6d72b81d7a982a4455b5ec2e4c099eff`. The complete browser matrix covered 280 normal district visits and 70 School visits on shortcut routes and 140 assessments, all fourteen days, five paces and normal/skip paths. Observer assertions compare rendered text and compiler reconstruction and check actual introduced forms and grammar.
 
 ## Day 1 Home: before and after
 
@@ -38,33 +38,33 @@ Default Home needs only the compulsory School lesson and introduces no action ve
 |---|---|---|---:|
 | 1 | equative_descriptor | None | 0 |
 | 2 | present_attributive, present_transitive | None | 0 |
-| 3 | present_transitive | None | 0 |
+| 3 | present_attributive, present_transitive | None | 0 |
 | 4 | coordinated_present, present_attributive, present_transitive | None | 0 |
 | 5 | present_attributive, present_transitive | None | 0 |
 | 6 | equative_descriptor, present_attributive, present_transitive | None | 0 |
-| 7 | coordinated_present, present_attributive, present_compound_transitive, present_transitive | None | 0 |
+| 7 | coordinated_present, present_attributive, present_transitive | None | 0 |
 | 8 | attributive_equative, demonstrative_descriptor, demonstrative_transitive, equative_noun | None | 0 |
-| 9 | counted_equative, counted_transitive, present_attributive | None | 0 |
-| 10 | demonstrative_transitive, location_adverb_equative, spatial_equative, where_question | None | 0 |
-| 11 | counted_transitive, location_adverb_equative, possessive_descriptor, possessive_equative, possessive_spatial | None | 0 |
-| 12 | count_location, demonstrative_descriptor, how_many_question, location_adverb_equative, possessive_equative, where_question, which_question, who_subject_question | None | 0 |
-| 13 | demonstrative_descriptor, location_adverb_equative, present_intransitive_adverb, present_transitive_adverb | None | 0 |
-| 14 | attributive_equative, coordinated_present, count_location, counted_transitive, demonstrative_descriptor, demonstrative_transitive, equative_descriptor, how_many_question, location_adverb_equative, possessive_equative, possessive_spatial, present_intransitive_adverb, present_joint_action, present_transitive, which_question, whose_question | None | 0 |
+| 9 | counted_equative, counted_transitive | None | 0 |
+| 10 | location_adverb_equative, spatial_equative, where_question | None | 0 |
+| 11 | location_adverb_equative, possessive_descriptor, possessive_equative, possessive_spatial | None | 0 |
+| 12 | demonstrative_descriptor, how_many_question, location_adverb_equative, what_object_question, where_question, which_question, who_subject_question, whose_question | None | 0 |
+| 13 | demonstrative_descriptor, location_adverb_equative, possessive_equative, present_intransitive_adverb, present_transitive_adverb | None | 0 |
+| 14 | coordinated_present, count_location, counted_transitive, demonstrative_descriptor, equative_descriptor, equative_noun, location_adverb_equative, possessive_descriptor, possessive_equative, present_attributive, present_intransitive, present_intransitive_adverb, what_object_question | None | 0 |
 
 ## All tested profiles
 
 | District pace | Route | Observed sentence surfaces | Generated |
 |---:|---|---:|---:|
-| 8 | Normal | 804 | 100% |
-| 8 | Skip | 483 | 100% |
-| 12 | Normal | 763 | 100% |
-| 12 | Skip | 448 | 100% |
-| 16 | Normal | 778 | 100% |
-| 16 | Skip | 483 | 100% |
-| 20 | Normal | 778 | 100% |
-| 20 | Skip | 468 | 100% |
-| 24 | Normal | 788 | 100% |
-| 24 | Skip | 433 | 100% |
+| 8 | Normal | 774 | 100% |
+| 8 | Skip | 432 | 100% |
+| 12 | Normal | 768 | 100% |
+| 12 | Skip | 478 | 100% |
+| 16 | Normal | 763 | 100% |
+| 16 | Skip | 443 | 100% |
+| 20 | Normal | 773 | 100% |
+| 20 | Skip | 458 | 100% |
+| 24 | Normal | 803 | 100% |
+| 24 | Skip | 443 | 100% |
 
 ## Fixed expression inventory
 

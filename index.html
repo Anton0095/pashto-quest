@@ -4028,6 +4028,48 @@ function createContent(LIBRARY_DATA, NARRATIVE_DATA) {
         { lemmaId: entry.lemmaId, formId: form.formId },
       ];
     }
+  // Only the two citation cards of each identity share these editorial cues.
+  // Inflected forms and generated sentences retain their own grading scope.
+  const cues = {
+    "lemma:n-door": "You enter your bedroom through it.",
+    "lemma:n-table": "The family gathers around it for dinner.",
+    "lemma:v-open": "You turn a handle to enter a room.",
+    "lemma:v-swim": "You use your arms and legs to move through water.",
+    "lemma:vocab7-river-watch": "You follow a match from the sidelines.",
+    "lemma:w2-d8-vocab-2": "You point out something in the distance.",
+    "lemma:pronoun:third-person": "You refer to a person you have already mentioned.",
+    "noun:gate": "You enter a fenced courtyard through it.",
+    "noun:desk": "A pupil sits here to write in class.",
+    "noun:curtain": "You draw it across a window.",
+    "noun:screen": "A film is projected onto it.",
+    "noun:box": "A rigid container for a parcel.",
+    "noun:backpack": "You carry schoolbooks over your shoulders.",
+    "verb:unpack": "You take your things out of a suitcase.",
+    "verb:float": "You stay on the surface without paddling.",
+    "verb:check": "You look for mistakes in your homework.",
+    "verb:cook": "You prepare soup on the stove.",
+    "verb:bake": "You prepare bread in an oven.",
+    "verb:tidy": "An action you take to put your room in order.",
+    "adjective:tidy": "A description of a neatly arranged room.",
+    "verb:correct": "An action you take to fix a mistake.",
+    "adjective:correct": "A description of an answer with no mistakes.",
+    "noun:lock": "A device on a door.",
+    "verb:lock": "An action you take with a key to secure a door.",
+    "noun:order": "A customer’s request for goods.",
+    "verb:order": "An action you take when requesting goods."
+  };
+  const sellIds = ["lemma:v-sell", "lemma:v-sell2"];
+  for (const entry of LIBRARY_DATA.entries) {
+    const id = entry.lemmaId, form = entry.forms[0];
+    const cue = cues[id.replace(/^lemma:expansion:/, "")];
+    for (const card of [wordById["library-card:" + id], wordById["library-form:" + form.formId]]) {
+      if (cue) card.recallContext = cue;
+      if (sellIds.includes(id) && card.en.toLowerCase() === "to sell") {
+        card.acceptedPashtoAnswers = sellIds.map(key => wordById["library-card:" + key])
+          .filter(c => c?.en.toLowerCase() === "to sell").map(c => c.ps);
+      }
+    }
+  }
   LIBRARY_DATA.sentenceOrigins = {};
   // No sentence catalogue is built before study. The engine compiles current eligible state on request.
   const meaningOrigins = new Map();
@@ -4294,7 +4336,10 @@ const QuestionEngine = (() => {
     if (q.kind === "word" && q.direction !== "en-ps") {
       return englishAnswers(card).some(answer => englishKey(answer) === englishKey(value));
     }
-    if (q.direction === "en-ps") return normalizeAnswer(value) === normalizeAnswer(card.ps);
+    if (q.direction === "en-ps") {
+      const answers = q.kind === "word" ? card.acceptedPashtoAnswers || [] : [];
+      return [card.ps, ...answers].some(answer => normalizeAnswer(value) === normalizeAnswer(answer));
+    }
     return englishAnswers(card).some(answer => englishKey(answer) === englishKey(value));
   }
   // Fresh per-attempt entropy; the resulting questions, not a replayed seed,
@@ -7339,7 +7384,7 @@ function createChallengeUI({
         ? "Recall the Pashto expression"
         : w.roman + (q.unstudied ? " · Not previously studied" : "");
     ui.$("quizPrompt").textContent = reverse
-        ? "Which Pashto expression means this?"
+        ? [w.recallContext, "Which Pashto expression means this?"].filter(Boolean).join(" ")
         : w.recallContext || (q.kind === "word"
           ? w.type === "greeting"
             ? "What does this greeting mean?"
@@ -7352,7 +7397,7 @@ function createChallengeUI({
     if (QuestionEngine.isTyped(q)) {
       ui.$("quizType").textContent="TYPE THE CORRECT ANSWER";
       ui.$("quizPrompt").textContent = reverse
-        ? "Type this meaning in Pashto. Your first answer counts."
+        ? [w.recallContext, "Type this meaning in Pashto. Your first answer counts."].filter(Boolean).join(" ")
         : w.recallContext || "Type the English meaning. Your first answer counts.";
       ui.$("quizPanel").querySelector(".quizword h3").textContent = "Type the correct answer";
       ui.typedAnswer.mount({
@@ -7433,7 +7478,7 @@ function createChallengeUI({
     s.earned += base + topUp;
     const graduation = day === 7 && firstPass;
     if (!state.rpg && firstPass && day < content.curriculum.days.length) state.day = day + 1;
-    storage.save();
+    const resultSave = storage.save();
     ui.hud();
     ui.$("resultHeading").textContent = graduation
       ? "Week 1 complete · Level 10 · New Resident"
@@ -7476,7 +7521,16 @@ function createChallengeUI({
     ui.$("resultXP").textContent = `+${s.earned + (reward.locationBonus || 0)}`;
     ui.$("resultKnowledge").textContent = passed ? "PASSED" : "NOT YET";
     ui.$("resultNext").textContent =
-      `Total: ${state.progress.xp} XP · Answer rewards: +${s.earned - base - topUp} XP. ${base ? `First-pass bonus: +${base} XP. ` : ""}${topUp ? `Checkpoint catch-up: +${topUp} XP. ` : ""}${graduation ? "Newcomer → New Resident. Week 1 is complete." : passed ? `${storage.persistenceProblem ? "Progress is in this tab; saving failed." : "Progress saved."} Replays do not repeat milestone rewards.` : "No milestone or title awarded. Retry when ready."}`;
+      `Total: ${state.progress.xp} XP · Answer rewards: +${s.earned - base - topUp} XP. ${base ? `First-pass bonus: +${base} XP. ` : ""}${topUp ? `Checkpoint catch-up: +${topUp} XP. ` : ""}${graduation ? "Newcomer → New Resident. Week 1 is complete." : passed ? "Replays do not repeat milestone rewards." : "No milestone or title awarded. Retry when ready."}`;
+    // The RPG may replace resultNext before the write resolves. Only update this
+    // attempt's node, never a subsequent result or the chapter completion text.
+    const status = ui.node("span", " Saving progress…");
+    status.setAttribute("role", "status");
+    ui.$("resultNext").append(status);
+    Promise.resolve(resultSave).then(ok => {
+      status.textContent = ok && !storage.persistenceProblem
+        ? " Progress saved." : " Progress remains in this tab. Retry saving or export before closing.";
+    });
     ui.$("resultReplay").textContent =
       `Retry ${s.questions.length}-question assessment`;
     ui.$("resultWorld").textContent = "Return to town →";

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "releaseSha256": "7b2ff17ccc83e83333150951fae09b2a56d5fa3da7e7aa12fccaf656ad4185cc",
+  "releaseSha256": "c058ed3a6d2e965430ef5ac5c2f9b68d6d72b81d7a982a4455b5ec2e4c099eff",
   "basis": "Actual rendered browser surfaces across ten complete profiles; compiler provenance and actual form/grammar unlocks checked independently at each sentence surface.",
-  "instructionalSentenceObservations": 6226,
-  "genuinelyGeneratedObservations": 6226,
+  "instructionalSentenceObservations": 6135,
+  "genuinelyGeneratedObservations": 6135,
   "generatedPercentage": 100,
   "fixedAuthoredSentenceObservations": 0,
   "designatedPhraseExceptions": 18,
@@ -15,11 +15,11 @@
       "skip": false,
       "visits": 56,
       "assessments": 14,
-      "observedSentences": 804,
-      "generatedObserved": 804,
+      "observedSentences": 774,
+      "generatedObserved": 774,
       "summary": {
-        "instructionalSentences": 1148,
-        "generatedSentences": 1148,
+        "instructionalSentences": 1110,
+        "generatedSentences": 1110,
         "generatedPercent": 100,
         "fixedPhrases": 202
       },
@@ -30,7 +30,7 @@
             "equative_descriptor"
           ],
           "dialogueFamilies": [],
-          "adapted": 3,
+          "adapted": 2,
           "introducedForms": 8
         },
         {
@@ -67,8 +67,7 @@
           "generatedFamilies": [
             "equative_descriptor",
             "present_attributive",
-            "present_intransitive",
-            "present_transitive"
+            "present_intransitive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -103,7 +102,8 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun"
+            "equative_noun",
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -114,7 +114,7 @@
           "generatedFamilies": [
             "counted_equative",
             "counted_transitive",
-            "equative_descriptor"
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -148,6 +148,7 @@
             "demonstrative_descriptor",
             "how_many_question",
             "location_adverb_equative",
+            "possessive_equative",
             "what_object_question",
             "where_question",
             "which_question",
@@ -161,6 +162,7 @@
         {
           "day": 13,
           "generatedFamilies": [
+            "demonstrative_descriptor",
             "location_adverb_equative",
             "present_intransitive_adverb",
             "present_transitive_adverb"
@@ -172,20 +174,16 @@
         {
           "day": 14,
           "generatedFamilies": [
+            "attributive_equative",
+            "coordinated_present",
             "count_location",
             "counted_equative",
             "demonstrative_descriptor",
-            "equative_descriptor",
-            "equative_noun",
-            "how_many_question",
             "location_adverb_equative",
-            "possessive_descriptor",
             "possessive_equative",
-            "present_attributive",
+            "present_joint_action",
             "present_transitive",
-            "where_question",
-            "which_question",
-            "whose_question"
+            "what_object_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -201,35 +199,35 @@
         "study": {
           "generated": 214,
           "phrases": 16,
-          "lexical": 252
+          "lexical": 251
         },
         "lesson-practice": {
           "generated": 214,
           "phrases": 16,
-          "lexical": 252
+          "lexical": 251
         },
         "lesson-feedback": {
           "generated": 214,
           "phrases": 16,
-          "lexical": 252
+          "lexical": 251
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 81
+          "lexical": 87
         },
         "assessment-target": {
-          "generated": 131,
+          "generated": 127,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 131,
+          "generated": 127,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 221,
+          "generated": 199,
           "phrases": 0,
           "lexical": 0
         }
@@ -240,11 +238,11 @@
       "skip": true,
       "visits": 14,
       "assessments": 14,
-      "observedSentences": 483,
-      "generatedObserved": 483,
+      "observedSentences": 432,
+      "generatedObserved": 432,
       "summary": {
-        "instructionalSentences": 667,
-        "generatedSentences": 667,
+        "instructionalSentences": 604,
+        "generatedSentences": 604,
         "generatedPercent": 100,
         "fixedPhrases": 61
       },
@@ -294,8 +292,7 @@
           "generatedFamilies": [
             "equative_descriptor",
             "present_attributive",
-            "present_intransitive",
-            "present_transitive"
+            "present_intransitive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -330,8 +327,7 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun",
-            "present_attributive"
+            "equative_noun"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -351,6 +347,7 @@
         {
           "day": 10,
           "generatedFamilies": [
+            "counted_transitive",
             "location_adverb_equative",
             "where_question"
           ],
@@ -361,7 +358,6 @@
         {
           "day": 11,
           "generatedFamilies": [
-            "counted_equative",
             "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative"
@@ -376,11 +372,10 @@
             "demonstrative_descriptor",
             "how_many_question",
             "location_adverb_equative",
-            "what_object_question",
+            "possessive_equative",
             "where_question",
             "which_question",
-            "who_subject_question",
-            "whose_question"
+            "who_subject_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -402,19 +397,19 @@
         {
           "day": 14,
           "generatedFamilies": [
+            "attributive_equative",
+            "coordinated_present",
             "count_location",
             "counted_equative",
-            "counted_transitive",
             "demonstrative_descriptor",
-            "equative_descriptor",
-            "how_many_question",
+            "demonstrative_transitive",
+            "equative_noun",
             "location_adverb_equative",
             "possessive_equative",
-            "present_attributive",
-            "present_intransitive",
-            "present_joint_action",
-            "who_subject_question",
-            "whose_question"
+            "present_intransitive_adverb",
+            "present_transitive",
+            "what_object_question",
+            "where_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -430,35 +425,35 @@
         "study": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 137
+          "lexical": 138
         },
         "lesson-practice": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 137
+          "lexical": 138
         },
         "lesson-feedback": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 137
+          "lexical": 138
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 80
+          "lexical": 91
         },
         "assessment-target": {
-          "generated": 131,
+          "generated": 120,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 131,
+          "generated": 120,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 222,
+          "generated": 180,
           "phrases": 0,
           "lexical": 0
         }
@@ -469,11 +464,11 @@
       "skip": false,
       "visits": 56,
       "assessments": 14,
-      "observedSentences": 763,
-      "generatedObserved": 763,
+      "observedSentences": 768,
+      "generatedObserved": 768,
       "summary": {
-        "instructionalSentences": 1101,
-        "generatedSentences": 1101,
+        "instructionalSentences": 1102,
+        "generatedSentences": 1102,
         "generatedPercent": 100,
         "fixedPhrases": 202
       },
@@ -510,7 +505,6 @@
         {
           "day": 4,
           "generatedFamilies": [
-            "coordinated_present",
             "present_attributive",
             "present_transitive"
           ],
@@ -534,8 +528,7 @@
           "day": 6,
           "generatedFamilies": [
             "equative_descriptor",
-            "present_attributive",
-            "present_transitive"
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -544,7 +537,7 @@
         {
           "day": 7,
           "generatedFamilies": [
-            "present_attributive",
+            "coordinated_present",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -557,7 +550,8 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun"
+            "equative_noun",
+            "present_transitive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -568,7 +562,7 @@
           "generatedFamilies": [
             "counted_equative",
             "counted_transitive",
-            "present_joint_action"
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -577,7 +571,7 @@
         {
           "day": 10,
           "generatedFamilies": [
-            "demonstrative_transitive",
+            "equative_noun",
             "location_adverb_equative",
             "spatial_equative",
             "where_question"
@@ -589,11 +583,11 @@
         {
           "day": 11,
           "generatedFamilies": [
+            "demonstrative_transitive",
             "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative",
-            "possessive_spatial",
-            "present_attributive"
+            "possessive_spatial"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -602,12 +596,14 @@
         {
           "day": 12,
           "generatedFamilies": [
+            "demonstrative_descriptor",
+            "how_many_question",
             "location_adverb_equative",
+            "possessive_equative",
             "what_object_question",
             "where_question",
             "which_question",
-            "who_subject_question",
-            "whose_question"
+            "who_subject_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -621,6 +617,7 @@
             "location_adverb_equative",
             "possessive_equative",
             "present_intransitive_adverb",
+            "present_transitive",
             "present_transitive_adverb"
           ],
           "dialogueFamilies": [],
@@ -630,15 +627,16 @@
         {
           "day": 14,
           "generatedFamilies": [
+            "coordinated_present",
             "count_location",
-            "counted_transitive",
             "demonstrative_descriptor",
-            "demonstrative_transitive",
-            "equative_noun",
-            "how_many_question",
             "location_adverb_equative",
             "possessive_equative",
+            "possessive_spatial",
+            "present_intransitive",
             "present_transitive",
+            "present_transitive_adverb",
+            "where_question",
             "whose_question"
           ],
           "dialogueFamilies": [],
@@ -655,35 +653,35 @@
         "study": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 308
+          "lexical": 312
         },
         "lesson-practice": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 308
+          "lexical": 312
         },
         "lesson-feedback": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 308
+          "lexical": 312
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 90
+          "lexical": 89
         },
         "assessment-target": {
-          "generated": 124,
+          "generated": 125,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 124,
+          "generated": 125,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 191,
+          "generated": 189,
           "phrases": 0,
           "lexical": 0
         }
@@ -694,11 +692,11 @@
       "skip": true,
       "visits": 14,
       "assessments": 14,
-      "observedSentences": 448,
-      "generatedObserved": 448,
+      "observedSentences": 478,
+      "generatedObserved": 478,
       "summary": {
-        "instructionalSentences": 624,
-        "generatedSentences": 624,
+        "instructionalSentences": 654,
+        "generatedSentences": 654,
         "generatedPercent": 100,
         "fixedPhrases": 61
       },
@@ -783,7 +781,8 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun"
+            "equative_noun",
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -803,6 +802,7 @@
         {
           "day": 10,
           "generatedFamilies": [
+            "counted_transitive",
             "location_adverb_equative",
             "spatial_equative",
             "where_question"
@@ -814,11 +814,9 @@
         {
           "day": 11,
           "generatedFamilies": [
-            "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative",
-            "possessive_spatial",
-            "present_attributive"
+            "possessive_spatial"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -833,6 +831,7 @@
             "what_object_question",
             "where_question",
             "which_question",
+            "who_subject_question",
             "whose_question"
           ],
           "dialogueFamilies": [],
@@ -842,7 +841,6 @@
         {
           "day": 13,
           "generatedFamilies": [
-            "demonstrative_descriptor",
             "location_adverb_equative",
             "present_intransitive_adverb",
             "present_transitive_adverb"
@@ -855,21 +853,18 @@
           "day": 14,
           "generatedFamilies": [
             "attributive_equative",
+            "coordinated_present",
             "count_location",
             "counted_transitive",
             "demonstrative_descriptor",
-            "demonstrative_transitive",
-            "equative_descriptor",
+            "equative_noun",
             "location_adverb_equative",
-            "possessive_descriptor",
             "possessive_equative",
-            "possessive_spatial",
             "present_attributive",
-            "present_intransitive",
             "present_joint_action",
             "present_transitive",
-            "spatial_equative",
-            "who_subject_question"
+            "where_question",
+            "whose_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -885,35 +880,35 @@
         "study": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 136
+          "lexical": 137
         },
         "lesson-practice": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 136
+          "lexical": 137
         },
         "lesson-feedback": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 136
+          "lexical": 137
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 87
+          "lexical": 81
         },
         "assessment-target": {
-          "generated": 123,
+          "generated": 132,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 123,
+          "generated": 132,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 197,
+          "generated": 212,
           "phrases": 0,
           "lexical": 0
         }
@@ -924,11 +919,11 @@
       "skip": false,
       "visits": 56,
       "assessments": 14,
-      "observedSentences": 778,
-      "generatedObserved": 778,
+      "observedSentences": 763,
+      "generatedObserved": 763,
       "summary": {
-        "instructionalSentences": 1122,
-        "generatedSentences": 1122,
+        "instructionalSentences": 1101,
+        "generatedSentences": 1101,
         "generatedPercent": 100,
         "fixedPhrases": 202
       },
@@ -955,6 +950,7 @@
         {
           "day": 3,
           "generatedFamilies": [
+            "present_attributive",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -964,7 +960,6 @@
         {
           "day": 4,
           "generatedFamilies": [
-            "coordinated_present",
             "present_attributive",
             "present_transitive"
           ],
@@ -986,8 +981,7 @@
           "day": 6,
           "generatedFamilies": [
             "equative_descriptor",
-            "present_attributive",
-            "present_joint_action"
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -996,8 +990,6 @@
         {
           "day": 7,
           "generatedFamilies": [
-            "coordinated_present",
-            "present_attributive",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -1010,8 +1002,7 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun",
-            "present_transitive"
+            "equative_noun"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1022,7 +1013,7 @@
           "generatedFamilies": [
             "counted_equative",
             "counted_transitive",
-            "demonstrative_transitive"
+            "present_transitive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1031,7 +1022,7 @@
         {
           "day": 10,
           "generatedFamilies": [
-            "counted_transitive",
+            "demonstrative_transitive",
             "location_adverb_equative",
             "spatial_equative",
             "where_question"
@@ -1043,11 +1034,11 @@
         {
           "day": 11,
           "generatedFamilies": [
-            "demonstrative_transitive",
             "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative",
-            "possessive_spatial"
+            "possessive_spatial",
+            "present_transitive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1057,11 +1048,10 @@
           "day": 12,
           "generatedFamilies": [
             "demonstrative_descriptor",
-            "how_many_question",
             "location_adverb_equative",
+            "possessive_equative",
             "what_object_question",
             "where_question",
-            "which_question",
             "who_subject_question",
             "whose_question"
           ],
@@ -1072,12 +1062,9 @@
         {
           "day": 13,
           "generatedFamilies": [
-            "count_location",
             "demonstrative_descriptor",
             "location_adverb_equative",
-            "possessive_equative",
             "present_intransitive_adverb",
-            "present_transitive",
             "present_transitive_adverb"
           ],
           "dialogueFamilies": [],
@@ -1087,21 +1074,21 @@
         {
           "day": 14,
           "generatedFamilies": [
-            "counted_equative",
-            "counted_transitive",
+            "count_location",
             "demonstrative_descriptor",
+            "demonstrative_transitive",
+            "equative_descriptor",
             "equative_noun",
-            "how_many_question",
             "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative",
-            "present_attributive",
-            "present_compound_predicate",
+            "present_intransitive",
+            "present_intransitive_adverb",
             "present_joint_action",
-            "present_transitive",
             "present_transitive_adverb",
             "spatial_equative",
-            "where_question"
+            "which_question",
+            "whose_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1117,35 +1104,35 @@
         "study": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 375
+          "lexical": 377
         },
         "lesson-practice": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 375
+          "lexical": 377
         },
         "lesson-feedback": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 375
+          "lexical": 377
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 87
+          "lexical": 90
         },
         "assessment-target": {
-          "generated": 126,
+          "generated": 123,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 126,
+          "generated": 123,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 207,
+          "generated": 193,
           "phrases": 0,
           "lexical": 0
         }
@@ -1156,11 +1143,11 @@
       "skip": true,
       "visits": 14,
       "assessments": 14,
-      "observedSentences": 483,
-      "generatedObserved": 483,
+      "observedSentences": 443,
+      "generatedObserved": 443,
       "summary": {
-        "instructionalSentences": 668,
-        "generatedSentences": 668,
+        "instructionalSentences": 622,
+        "generatedSentences": 622,
         "generatedPercent": 100,
         "fixedPhrases": 61
       },
@@ -1221,9 +1208,7 @@
           "day": 6,
           "generatedFamilies": [
             "equative_descriptor",
-            "present_attributive",
-            "present_joint_action",
-            "present_transitive"
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1233,7 +1218,6 @@
           "day": 7,
           "generatedFamilies": [
             "coordinated_present",
-            "present_attributive",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -1246,7 +1230,8 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun"
+            "equative_noun",
+            "present_transitive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1266,6 +1251,7 @@
         {
           "day": 10,
           "generatedFamilies": [
+            "demonstrative_transitive",
             "location_adverb_equative",
             "spatial_equative",
             "where_question"
@@ -1277,11 +1263,11 @@
         {
           "day": 11,
           "generatedFamilies": [
+            "demonstrative_transitive",
             "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative",
-            "possessive_spatial",
-            "present_transitive"
+            "possessive_spatial"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1290,10 +1276,8 @@
         {
           "day": 12,
           "generatedFamilies": [
-            "demonstrative_descriptor",
             "how_many_question",
             "location_adverb_equative",
-            "possessive_equative",
             "what_object_question",
             "where_question",
             "which_question",
@@ -1312,6 +1296,7 @@
             "location_adverb_equative",
             "possessive_equative",
             "present_intransitive_adverb",
+            "present_transitive",
             "present_transitive_adverb"
           ],
           "dialogueFamilies": [],
@@ -1322,20 +1307,15 @@
           "day": 14,
           "generatedFamilies": [
             "attributive_equative",
-            "coordinated_present",
-            "counted_equative",
+            "count_location",
             "demonstrative_descriptor",
-            "demonstrative_transitive",
-            "equative_noun",
             "location_adverb_equative",
-            "possessive_descriptor",
             "possessive_equative",
-            "present_intransitive",
+            "possessive_spatial",
             "present_intransitive_adverb",
+            "present_transitive",
             "present_transitive_adverb",
             "what_object_question",
-            "where_question",
-            "which_question",
             "who_subject_question",
             "whose_question"
           ],
@@ -1353,35 +1333,35 @@
         "study": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 138
+          "lexical": 136
         },
         "lesson-practice": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 138
+          "lexical": 136
         },
         "lesson-feedback": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 138
+          "lexical": 136
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 80
+          "lexical": 88
         },
         "assessment-target": {
-          "generated": 132,
+          "generated": 123,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 132,
+          "generated": 123,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 232,
+          "generated": 201,
           "phrases": 0,
           "lexical": 0
         }
@@ -1392,11 +1372,11 @@
       "skip": false,
       "visits": 56,
       "assessments": 14,
-      "observedSentences": 778,
-      "generatedObserved": 778,
+      "observedSentences": 773,
+      "generatedObserved": 773,
       "summary": {
-        "instructionalSentences": 1119,
-        "generatedSentences": 1119,
+        "instructionalSentences": 1117,
+        "generatedSentences": 1117,
         "generatedPercent": 100,
         "fixedPhrases": 202
       },
@@ -1423,6 +1403,7 @@
         {
           "day": 3,
           "generatedFamilies": [
+            "present_attributive",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -1454,8 +1435,7 @@
           "day": 6,
           "generatedFamilies": [
             "equative_descriptor",
-            "present_attributive",
-            "present_joint_action"
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1478,7 +1458,8 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun"
+            "equative_noun",
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1498,8 +1479,8 @@
         {
           "day": 10,
           "generatedFamilies": [
-            "demonstrative_transitive",
             "location_adverb_equative",
+            "present_attributive",
             "spatial_equative",
             "where_question"
           ],
@@ -1514,7 +1495,7 @@
             "possessive_descriptor",
             "possessive_equative",
             "possessive_spatial",
-            "present_transitive"
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1524,8 +1505,8 @@
           "day": 12,
           "generatedFamilies": [
             "demonstrative_descriptor",
+            "how_many_question",
             "location_adverb_equative",
-            "possessive_equative",
             "what_object_question",
             "where_question",
             "which_question",
@@ -1541,7 +1522,6 @@
           "generatedFamilies": [
             "demonstrative_descriptor",
             "location_adverb_equative",
-            "possessive_equative",
             "present_intransitive_adverb",
             "present_transitive_adverb"
           ],
@@ -1552,24 +1532,21 @@
         {
           "day": 14,
           "generatedFamilies": [
-            "attributive_equative",
+            "count_location",
+            "counted_equative",
             "demonstrative_descriptor",
-            "demonstrative_transitive",
             "equative_descriptor",
             "equative_noun",
             "how_many_question",
             "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative",
-            "possessive_spatial",
             "present_compound_transitive",
-            "present_intransitive_adverb",
-            "present_joint_action",
+            "present_intransitive",
             "present_transitive",
-            "spatial_equative",
-            "which_question",
-            "who_subject_question",
-            "whose_question"
+            "present_transitive_adverb",
+            "where_question",
+            "who_subject_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1585,30 +1562,30 @@
         "study": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 434
+          "lexical": 439
         },
         "lesson-practice": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 434
+          "lexical": 439
         },
         "lesson-feedback": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 434
+          "lexical": 439
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 87
+          "lexical": 88
         },
         "assessment-target": {
-          "generated": 127,
+          "generated": 125,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 127,
+          "generated": 125,
           "phrases": 0,
           "lexical": 0
         },
@@ -1624,11 +1601,11 @@
       "skip": true,
       "visits": 14,
       "assessments": 14,
-      "observedSentences": 468,
-      "generatedObserved": 468,
+      "observedSentences": 458,
+      "generatedObserved": 458,
       "summary": {
-        "instructionalSentences": 652,
-        "generatedSentences": 652,
+        "instructionalSentences": 633,
+        "generatedSentences": 633,
         "generatedPercent": 100,
         "fixedPhrases": 61
       },
@@ -1655,7 +1632,6 @@
         {
           "day": 3,
           "generatedFamilies": [
-            "present_attributive",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -1689,8 +1665,7 @@
           "day": 6,
           "generatedFamilies": [
             "equative_descriptor",
-            "present_attributive",
-            "present_joint_action"
+            "present_attributive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1714,8 +1689,7 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun",
-            "present_transitive"
+            "equative_noun"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1726,7 +1700,7 @@
           "generatedFamilies": [
             "counted_equative",
             "counted_transitive",
-            "present_attributive"
+            "equative_descriptor"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1735,8 +1709,8 @@
         {
           "day": 10,
           "generatedFamilies": [
+            "demonstrative_transitive",
             "location_adverb_equative",
-            "present_transitive",
             "spatial_equative",
             "where_question"
           ],
@@ -1750,8 +1724,7 @@
             "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative",
-            "possessive_spatial",
-            "present_transitive"
+            "possessive_spatial"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1760,9 +1733,7 @@
         {
           "day": 12,
           "generatedFamilies": [
-            "demonstrative_descriptor",
             "how_many_question",
-            "location_adverb_equative",
             "what_object_question",
             "where_question",
             "which_question",
@@ -1776,10 +1747,8 @@
         {
           "day": 13,
           "generatedFamilies": [
-            "count_location",
             "demonstrative_descriptor",
             "location_adverb_equative",
-            "possessive_equative",
             "present_intransitive_adverb",
             "present_transitive_adverb"
           ],
@@ -1791,20 +1760,17 @@
           "day": 14,
           "generatedFamilies": [
             "attributive_equative",
+            "coordinated_present",
             "count_location",
-            "counted_equative",
+            "counted_transitive",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_descriptor",
             "how_many_question",
             "location_adverb_equative",
             "possessive_equative",
-            "present_intransitive",
-            "present_joint_action",
+            "present_compound_transitive",
             "present_transitive",
-            "present_transitive_adverb",
-            "what_object_question",
-            "who_subject_question"
+            "where_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1835,20 +1801,20 @@
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 83
+          "lexical": 85
         },
         "assessment-target": {
-          "generated": 128,
+          "generated": 129,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 128,
+          "generated": 129,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 215,
+          "generated": 206,
           "phrases": 0,
           "lexical": 0
         }
@@ -1859,11 +1825,11 @@
       "skip": false,
       "visits": 56,
       "assessments": 14,
-      "observedSentences": 788,
-      "generatedObserved": 788,
+      "observedSentences": 803,
+      "generatedObserved": 803,
       "summary": {
-        "instructionalSentences": 1132,
-        "generatedSentences": 1132,
+        "instructionalSentences": 1148,
+        "generatedSentences": 1148,
         "generatedPercent": 100,
         "fixedPhrases": 202
       },
@@ -1890,6 +1856,7 @@
         {
           "day": 3,
           "generatedFamilies": [
+            "present_attributive",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -1933,7 +1900,6 @@
           "generatedFamilies": [
             "coordinated_present",
             "present_attributive",
-            "present_compound_transitive",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -1956,8 +1922,7 @@
           "day": 9,
           "generatedFamilies": [
             "counted_equative",
-            "counted_transitive",
-            "present_attributive"
+            "counted_transitive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -1966,7 +1931,6 @@
         {
           "day": 10,
           "generatedFamilies": [
-            "demonstrative_transitive",
             "location_adverb_equative",
             "spatial_equative",
             "where_question"
@@ -1978,7 +1942,6 @@
         {
           "day": 11,
           "generatedFamilies": [
-            "counted_transitive",
             "location_adverb_equative",
             "possessive_descriptor",
             "possessive_equative",
@@ -1991,14 +1954,14 @@
         {
           "day": 12,
           "generatedFamilies": [
-            "count_location",
             "demonstrative_descriptor",
             "how_many_question",
             "location_adverb_equative",
-            "possessive_equative",
+            "what_object_question",
             "where_question",
             "which_question",
-            "who_subject_question"
+            "who_subject_question",
+            "whose_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -2009,6 +1972,7 @@
           "generatedFamilies": [
             "demonstrative_descriptor",
             "location_adverb_equative",
+            "possessive_equative",
             "present_intransitive_adverb",
             "present_transitive_adverb"
           ],
@@ -2019,22 +1983,19 @@
         {
           "day": 14,
           "generatedFamilies": [
-            "attributive_equative",
             "coordinated_present",
             "count_location",
             "counted_transitive",
             "demonstrative_descriptor",
-            "demonstrative_transitive",
             "equative_descriptor",
-            "how_many_question",
+            "equative_noun",
             "location_adverb_equative",
+            "possessive_descriptor",
             "possessive_equative",
-            "possessive_spatial",
+            "present_attributive",
+            "present_intransitive",
             "present_intransitive_adverb",
-            "present_joint_action",
-            "present_transitive",
-            "which_question",
-            "whose_question"
+            "what_object_question"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -2050,35 +2011,35 @@
         "study": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 494
+          "lexical": 500
         },
         "lesson-practice": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 494
+          "lexical": 500
         },
         "lesson-feedback": {
           "generated": 218,
           "phrases": 16,
-          "lexical": 494
+          "lexical": 500
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 85
+          "lexical": 82
         },
         "assessment-target": {
-          "generated": 128,
+          "generated": 131,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 128,
+          "generated": 131,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 212,
+          "generated": 222,
           "phrases": 0,
           "lexical": 0
         }
@@ -2089,11 +2050,11 @@
       "skip": true,
       "visits": 14,
       "assessments": 14,
-      "observedSentences": 433,
-      "generatedObserved": 433,
+      "observedSentences": 443,
+      "generatedObserved": 443,
       "summary": {
-        "instructionalSentences": 609,
-        "generatedSentences": 609,
+        "instructionalSentences": 618,
+        "generatedSentences": 618,
         "generatedPercent": 100,
         "fixedPhrases": 61
       },
@@ -2140,7 +2101,6 @@
         {
           "day": 5,
           "generatedFamilies": [
-            "coordinated_present",
             "equative_descriptor",
             "present_attributive",
             "present_intransitive",
@@ -2155,7 +2115,6 @@
           "generatedFamilies": [
             "equative_descriptor",
             "present_attributive",
-            "present_joint_action",
             "present_transitive"
           ],
           "dialogueFamilies": [],
@@ -2166,7 +2125,6 @@
           "day": 7,
           "generatedFamilies": [
             "coordinated_present",
-            "equative_descriptor",
             "present_compound_transitive",
             "present_transitive"
           ],
@@ -2180,8 +2138,7 @@
             "attributive_equative",
             "demonstrative_descriptor",
             "demonstrative_transitive",
-            "equative_noun",
-            "present_attributive"
+            "equative_noun"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -2202,6 +2159,7 @@
           "day": 10,
           "generatedFamilies": [
             "location_adverb_equative",
+            "present_attributive",
             "spatial_equative",
             "where_question"
           ],
@@ -2216,7 +2174,7 @@
             "possessive_descriptor",
             "possessive_equative",
             "possessive_spatial",
-            "present_attributive"
+            "present_transitive"
           ],
           "dialogueFamilies": [],
           "adapted": 0,
@@ -2225,13 +2183,14 @@
         {
           "day": 12,
           "generatedFamilies": [
+            "count_location",
             "demonstrative_descriptor",
             "how_many_question",
             "location_adverb_equative",
+            "possessive_equative",
             "what_object_question",
             "where_question",
             "which_question",
-            "who_subject_question",
             "whose_question"
           ],
           "dialogueFamilies": [],
@@ -2243,6 +2202,7 @@
           "generatedFamilies": [
             "demonstrative_descriptor",
             "location_adverb_equative",
+            "possessive_equative",
             "present_intransitive_adverb",
             "present_transitive_adverb"
           ],
@@ -2253,17 +2213,17 @@
         {
           "day": 14,
           "generatedFamilies": [
-            "coordinated_present",
-            "counted_equative",
+            "attributive_equative",
             "counted_transitive",
             "demonstrative_descriptor",
-            "demonstrative_transitive",
+            "how_many_question",
             "location_adverb_equative",
-            "possessive_descriptor",
-            "present_compound_predicate",
+            "possessive_equative",
+            "possessive_spatial",
+            "present_intransitive",
+            "present_intransitive_adverb",
             "present_transitive_adverb",
             "what_object_question",
-            "where_question",
             "which_question",
             "who_subject_question",
             "whose_question"
@@ -2282,35 +2242,35 @@
         "study": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 137
+          "lexical": 136
         },
         "lesson-practice": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 137
+          "lexical": 136
         },
         "lesson-feedback": {
           "generated": 53,
           "phrases": 14,
-          "lexical": 137
+          "lexical": 136
         },
         "assessment-word": {
           "generated": 0,
           "phrases": 13,
-          "lexical": 90
+          "lexical": 88
         },
         "assessment-target": {
-          "generated": 124,
+          "generated": 122,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-feedback": {
-          "generated": 124,
+          "generated": 122,
           "phrases": 0,
           "lexical": 0
         },
         "assessment-choice": {
-          "generated": 194,
+          "generated": 198,
           "phrases": 0,
           "lexical": 0
         }
