@@ -483,7 +483,14 @@ export function world(canvas: HTMLCanvasElement) {
     draw(
       p: Point & { riding: boolean; errand?: { cycling: boolean } },
       i: ReturnType<typeof controls>["input"],
-      flight?: { x: number; y: number; z: number; pitch: number },
+      flight?: {
+        x: number;
+        y: number;
+        z: number;
+        pitch: number;
+        yaw?: number;
+        fov?: number;
+      },
     ) {
       const s = Math.sin(i.yaw),
         c = Math.cos(i.yaw),
@@ -505,7 +512,12 @@ export function world(canvas: HTMLCanvasElement) {
       if (flight) {
         player.g.visible = false;
         camera.position.set(flight.x, flight.y, flight.z);
-        camera.rotation.set(flight.pitch, 0, 0);
+        camera.rotation.set(flight.pitch, -(flight.yaw || 0), 0);
+      }
+      const fov = flight?.fov ?? 60;
+      if (camera.fov !== fov) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
       }
       // Keep all casters on the frames that refresh the outdoor shadow atlas.
       const inside =

@@ -306,3 +306,63 @@ button:is(:hover, :focus-visible, .primary) bdi {
 #pairs button:disabled::after {
   content: " ✓";
 }
+.fieldGuide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  text-align: center;
+  margin-top: 0.8em;
+}
+.fieldGuide div {
+  padding: 0.55em 0.2em;
+  background: #0e292c;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.fieldGuide strong {
+  color: #ffda98;
+}
+.fieldGuide :is(bdi, em),
+.lakeLabel :is(bdi, em) {
+  margin: 0;
+  line-height: 1.6;
+}
+.watching #scope {
+  position: fixed;
+  pointer-events: none;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 37vmin,
+    #071f2444 48vmin,
+    #061919df 61vmin
+  );
+}
+.watching #scope::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 53vmin;
+  height: 53vmin;
+  border-radius: 50%;
+  border: 2px dashed #fff9;
+  box-shadow: 0 0 0 4px #08282b1a;
+}
+.watching.focused #scope::before {
+  border: 3px solid #ffcf67;
+  box-shadow: 0 0 0 5px #07282b26;
+}
+.watching :is(header, nav, footer) {
+  z-index: 1;
+}
+.watching.quiet :is(header, footer) {
+  display: block;
+}
+.watching header :is(strong, small, #clock) {
+  display: none;
+}
+.watching header {
+  min-width: auto;
+}

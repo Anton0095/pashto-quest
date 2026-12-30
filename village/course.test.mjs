@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,8 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  labels,
+  observe,
   mail,
   project,
   lanternTask,
@@ -55,6 +57,7 @@ p.education.library.requestedDailyTarget = Number(process.env.PACE || 24);
 const s = school(p.education),
   r = quest(p.quest, s);
 assert.throws(() => db.validate({ ...p, kite: "paper" }));
+assert.throws(() => db.validate({ ...p, notes: ["duck"] }));
 assert(!track.available("school"));
 s.begin();
 for (const id of [book, fresh, welcome]) {
@@ -161,6 +164,32 @@ for (let day = 1; day <= 14; day++) {
     writeFileSync(
       "/tmp/market-" + (skip ? "skip" : "normal") + ".json",
       JSON.stringify(p),
+    );
+    const lake = structuredClone(p);
+    Object.assign(lake, { x: 18.1, z: 1 });
+    assert.deepEqual(
+      labels.map((c) => c.en),
+      ["Flower", "Duck", "Fish"],
+    );
+    for (const change of [
+      { x: 0 },
+      { z: 9 },
+      { riding: true },
+      { visit: {} },
+      { errand: { cycling: true } },
+    ])
+      assert(!observe({ ...lake, ...change }, 0, labels[0].id));
+    for (const notes of [[], null, "fish", ["duck", "duck"], ["goose"]])
+      assert.throws(() => db.validate({ ...lake, notes }));
+    for (const [i, c] of labels.entries()) {
+      assert(!observe(lake, i, labels[(i + 1) % 3].id));
+      assert(observe(lake, i, c.id));
+      assert(!observe(lake, i, c.id));
+      db.validate(lake);
+    }
+    assert.deepEqual(lake.education, p.education);
+    console.log(
+      "PASS lake gates, approved labels, wrong answers, duplicates and learning isolation",
     );
     const marketState = structuredClone(p);
     const mission = placards(marketState);

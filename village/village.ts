@@ -1,3 +1,4 @@
+import { wetland } from "./wetland";
 import { yieldSpace } from "./clearance";
 import type { Point } from "./physics";
 import { courtHeight } from "./rounds";
@@ -10,6 +11,7 @@ import { calendar, route } from "./calendar";
 
 export function village(sim: ReturnType<typeof world>, p: Save) {
   const { scene, sun, ambient } = sim;
+  const shore = wetland(scene, p);
   const sky = scene.background as T.Color;
   const night = new T.Color(0x243555),
     day = new T.Color(0x92d3eb),
@@ -110,6 +112,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   const walkers: Point[] = [];
   function tick(dt: number, moved: number) {
     p.minutes += dt * 2;
+    shore();
     const state = calendar(p.minutes);
     const { light, phase, weather, season, hour } = state;
     sky.copy(night).lerp(weather === "Clear" ? day : storm, light);

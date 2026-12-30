@@ -42,17 +42,28 @@ export const paint = new T.ShaderMaterial({
     #include <shadowmap_pars_fragment>
     uniform bool insideRoom;
     uniform bool receiveShadow;
-    #include <shadowmask_pars_fragment>
-    // A single cached sun depth comparison suffices behind solid walls.
+
+    // One depth comparison indoors. Outside, interpolate the four nearest comparisons.
     float sunlight(){
       #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
-      if(insideRoom && receiveShadow){
+      if(receiveShadow){
         vec4 projected=vDirectionalShadowCoord[0];
         vec3 coord=projected.xyz/projected.w;
-        return texture2DCompare(directionalShadowMap[0],coord.xy,coord.z+directionalLightShadows[0].shadowBias);
+        coord.z+=directionalLightShadows[0].shadowBias;
+        if(any(lessThan(coord.xy,vec2(0.)))||any(greaterThan(coord,vec3(1.))))return 1.;
+        if(insideRoom)return texture2DCompare(directionalShadowMap[0],coord.xy,coord.z);
+        vec2 size=directionalLightShadows[0].shadowMapSize;
+        vec2 px=coord.xy*size-.5;
+        vec2 blend=fract(px);
+        vec2 uv=(floor(px)+.5)/size,stepUV=1./size;
+        float a=texture2DCompare(directionalShadowMap[0],uv,coord.z);
+        float b=texture2DCompare(directionalShadowMap[0],uv+vec2(stepUV.x,0.),coord.z);
+        float c=texture2DCompare(directionalShadowMap[0],uv+vec2(0.,stepUV.y),coord.z);
+        float d=texture2DCompare(directionalShadowMap[0],uv+stepUV,coord.z);
+        return mix(mix(a,b,blend.x),mix(c,d,blend.x),blend.y);
       }
       #endif
-      return getShadowMask();
+      return 1.;
     }
     uniform vec3 fogColor;
     uniform float fogDensity;

@@ -1,3 +1,4 @@
+import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
 import { kite } from "./kite";
 import { timetable } from "./timetable";
@@ -41,6 +42,7 @@ function run() {
     redraw = signs(sim.scene, p);
   redraw();
   const life = village(sim, p);
+  const watch = fieldJournal(p, panel, line);
   const flying = kite(p, sim.scene, save);
   const placards = labelsUI(p, panel, save);
   const community = neighbors(placards, sim, p, lesson, panel, line);
@@ -83,6 +85,11 @@ function run() {
 
   window.onresize = () => sim.quality(o.low);
   function press(a: Action) {
+    if (watch.active()) {
+      if (a === "use") watch.inspect();
+      if (a === "journal") journal();
+      return;
+    }
     if (flying.active()) {
       if (a === "use" || a === "journal") flying.land();
       if (a !== "journal") return;
@@ -123,6 +130,13 @@ function run() {
       talk.onclick = community.open;
       modal.insertBefore(talk, $("#close"));
     }
+    if (watch.active()) $("#close").textContent = "Back to lake watch";
+    if ((title === "Medina" || title === "Lake") && onShore(p)) {
+      const notes = document.createElement("button");
+      notes.textContent = "Open Medina’s field notes";
+      notes.onclick = watch.notebook;
+      modal.insertBefore(notes, $("#close"));
+    }
     $("#close").onclick = () => modal.close();
     modal.scrollTop = 0;
   }
@@ -136,10 +150,11 @@ function run() {
     canvas.focus();
   };
   function journal() {
+    watch.stop();
     flying.land();
     panel(
       "Field journal",
-      `<button id="timetable">Timetable &amp; wait</button>${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}${route.progress()}${adventure.info()}${community.info()}
+      `<button id="timetable">Timetable &amp; wait</button>${watch.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}${route.progress()}${adventure.info()}${community.info()}
 <small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
@@ -159,6 +174,7 @@ ${[book, fresh]
 <button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
     $("#timetable").onclick = () => timetable(p, panel);
+    watch.bind();
     flying.bind();
     route.bind();
     placards.bind();
@@ -187,6 +203,7 @@ ${[book, fresh]
   }
   $("#journal").onclick = journal;
   function settings() {
+    watch.stop();
     flying.land();
     panel(
       "Settings",
@@ -412,6 +429,21 @@ ${Object.entries(i.devices)
     if (modal.open) pad.menu(modal);
     else {
       const { dx, dz, side, up } = pad.tick(dt);
+      if (watch.active()) {
+        $("#clock").textContent = life.tick(dt, 0);
+        community.tick(dt, life.walkers);
+        $("#objective").textContent = watch.update(dt, side);
+        $("footer").textContent =
+          "Move left or right · " +
+          i.map.use.replace("Key", "") +
+          " Inspect · " +
+          i.map.journal.replace("Key", "") +
+          " Leave";
+        canvas.dataset.view = "lake";
+        sim.draw(p, i, watch.view);
+        requestAnimationFrame(frame);
+        return;
+      }
       if (flying.active()) {
         $("#clock").textContent = life.tick(dt, 0);
         community.tick(dt, life.walkers);
@@ -449,6 +481,8 @@ ${Object.entries(i.devices)
           ]
             .join("　　 ")
             .replaceAll("Key", "");
+      if (onShore(p))
+        footer += "　·　" + i.map.journal.replace("Key", "") + " Field notes";
       if (inClub(p) && !p.mural)
         footer += "　·　" + i.map.journal.replace("Key", "") + " Art club";
       if (mounted || life.canRide() || trade.here() === "edris")
