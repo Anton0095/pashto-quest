@@ -1,0 +1,686 @@
+source,stable_id,audio_key,ps,reading,meaning,speaker,status
+form,lemma:n-house:form:0,n-house,کور,kor,house,TBD,missing
+form,lemma:n-house:licensed:1,,کورونه,koroona,houses,TBD,missing
+form,lemma:n-house:research:oblique:singular:13ac2b58,,کاله,kālə́,house,TBD,missing
+form,lemma:n-house:research:oblique:plural:2879f53b,,کورو,koró,House,TBD,missing
+form,lemma:n-door:form:0,n-door,دروازه,darwaaza,door,TBD,missing
+form,lemma:n-door:variant:1,,دروازې,darwaaze,doors,TBD,missing
+form,lemma:n-door:licensed:2,,د دروازې تر څنګ,da darwaaze tar tsang,beside the door,TBD,missing
+form,lemma:n-room:form:0,n-room,کوټه,koṭa,room,TBD,missing
+form,lemma:n-room:licensed:1,,کوټې,koṭe,rooms,TBD,missing
+form,lemma:n-room:licensed:2,,په دې کوټه کې,pa de koṭa ke,in this room,TBD,missing
+form,lemma:v-open:form:0,v-open,خلاصول,khlaasawul,To open,TBD,missing
+form,lemma:v-open:present:0,,خلاصوم,khlaasawum,I open,TBD,missing
+form,lemma:v-open:present:1,,خلاصوې,khlaasawe,You (informal) open,TBD,missing
+form,lemma:v-open:present:2,,خلاصوي,khlaasawi,He/she opens,TBD,missing
+form,lemma:v-open:present:3,,خلاصوو,khlaasawo,We open,TBD,missing
+form,lemma:v-open:present:4,,خلاصوئ,khlaasawey,You (polite/plural) open,TBD,missing
+form,lemma:v-open:licensed:6,,خلاصوي,khlaasawee,They open,TBD,missing
+form,lemma:a-big:form:0,a-big,لوی,loy,big,TBD,missing
+form,lemma:a-big:licensed:1,,لوی,loy,big,TBD,missing
+form,lemma:n-water:form:0,n-water,اوبه,oba,water,TBD,missing
+form,lemma:n-river:form:0,n-river,سیند,seend,river,TBD,missing
+form,lemma:n-river:licensed:1,,په سیند کې,pa seend ke,in the river,TBD,missing
+form,lemma:v-drink:form:0,v-drink,څښل,ts-khal,To drink,TBD,missing
+form,lemma:v-drink:present:0,,څښم,ts-khum,I drink,TBD,missing
+form,lemma:v-drink:present:1,,څښې,ts-khe,You (informal) drink,TBD,missing
+form,lemma:v-drink:present:2,,څښي,ts-khee,He/she drinks,TBD,missing
+form,lemma:v-drink:present:3,,څښو,ts-khoo,We drink,TBD,missing
+form,lemma:v-drink:present:4,,څښئ,ts-khey,You (polite/plural) drink,TBD,missing
+form,lemma:v-drink:licensed:6,,څښي,ts-khee,They drink,TBD,missing
+form,lemma:a-cold:form:0,a-cold,سوړ,soṛ,Cold,TBD,missing
+form,lemma:a-cold:variant:1,,سړې,saṛe,cold,TBD,missing
+form,lemma:n-market:form:0,n-market,بازار,baazaar,market,TBD,missing
+form,lemma:n-bread:form:0,n-bread,ډوډۍ,ḍoḍay,bread,TBD,missing
+form,lemma:n-shop:form:0,n-shop,دوکان,dukaan,shop,TBD,missing
+form,lemma:n-shop:research:direct:plural:6539af70,,دکانونه,dukānúna,shops,TBD,missing
+form,lemma:n-shop:research:direct:plural:61de75e9,,دکاکين,dakākín,Shop,TBD,missing
+form,lemma:v-eat:form:0,v-eat,خوړل,khoṛal,To eat,TBD,missing
+form,lemma:v-eat:present:0,,خورم,khorum,I eat,TBD,missing
+form,lemma:v-eat:present:2,,خوري,khoree,He/she eats,TBD,missing
+form,lemma:v-eat:licensed:3,,خوري,khoree,They eat,TBD,missing
+form,lemma:a-fresh:form:0,a-fresh,تازه,taaza,fresh,TBD,missing
+form,lemma:a-fresh:licensed:1,,تازه,taaza,fresh,TBD,missing
+form,lemma:n-book:form:0,n-book,کتاب,kitaab,book,TBD,missing
+form,lemma:n-book:form:1,n-books,کتابونه,kitaaboona,books,TBD,missing
+form,lemma:n-school:form:0,n-school,ښوونځی,khwunzay,school,TBD,missing
+form,lemma:n-school:variant:1,,ښوونځي,,School,TBD,missing
+form,lemma:v-read:form:0,v-read,لوستل,lwastal,To read,TBD,missing
+form,lemma:v-read:present:0,,لولم,lolum,I read,TBD,missing
+form,lemma:v-read:present:1,,لولې,lole,You (informal) read,TBD,missing
+form,lemma:v-read:present:2,,لولي,lolee,He/she reads,TBD,missing
+form,lemma:v-read:present:3,,لولو,loloo,We read,TBD,missing
+form,lemma:v-read:present:4,,لولئ,loley,You (polite/plural) read,TBD,missing
+form,lemma:v-read:licensed:6,,لولي,lolee,They read,TBD,missing
+form,lemma:a-new:form:0,a-new,نوی,naway,new,TBD,missing
+form,lemma:a-new:licensed:1,,نوي,nawee,new,TBD,missing
+form,lemma:n-window:form:0,n-window,کړکۍ,kiṛkay,Window,TBD,missing
+form,lemma:v-live:form:0,v-live,اوسېدل,osedal,To live / reside,TBD,missing
+form,lemma:v-live:present:0,,اوسېږم,,To live / reside — first person,TBD,missing
+form,lemma:v-live:present:2,,اوسېږي,,To live / reside — third person,TBD,missing
+form,lemma:v-live:present:3,,اوسېږو,,To live / reside — first person,TBD,missing
+form,lemma:v-live:present:4,,اوسېږئ,,To live / reside — second respectful person,TBD,missing
+form,lemma:a-small:form:0,a-small,کوچنی,kochnay,small,TBD,missing
+form,lemma:a-small:variant:1,,کوچنۍ,kochnay,small,TBD,missing
+form,lemma:a-small:licensed:2,,کوچنۍ,kochnay,small,TBD,missing
+form,lemma:n-fish:form:0,n-fish,کب,kab,fish,TBD,missing
+form,lemma:n-fish:licensed:1,,کبان,kabaan,fish,TBD,missing
+form,lemma:v-see:form:0,v-see,لیدل,leedal,To see,TBD,missing
+form,lemma:v-see:present:0,,وینم,weenum,I see,TBD,missing
+form,lemma:v-see:present:1,,وینې,weeney,You (informal) see,TBD,missing
+form,lemma:v-see:present:2,,ویني,weeni,He/she sees,TBD,missing
+form,lemma:v-see:present:3,,وینو,weeno,We see,TBD,missing
+form,lemma:v-see:present:4,,وینئ,weeney,You (polite/plural) see,TBD,missing
+form,lemma:v-see:licensed:6,,ویني,weenee,They see,TBD,missing
+form,lemma:a-clean:form:0,a-clean,پاک,paak,Clean,TBD,missing
+form,lemma:a-clean:feminine,,پاکه,paaka,clean,TBD,missing
+form,lemma:a-clean:licensed:2,,پاکې,paake,clean,TBD,missing
+form,lemma:n-apple:form:0,n-apple,مڼه,maṇa,apple,TBD,missing
+form,lemma:n-apple:variant:1,,مڼې,maṇe,apples,TBD,missing
+form,lemma:v-buy:form:0,v-buy,اخیستل,akheestal,To buy / take,TBD,missing
+form,lemma:v-buy:present:0,,اخلم,akhlum,I buy,TBD,missing
+form,lemma:v-buy:present:1,,اخلې,akhle,You (informal) buy,TBD,missing
+form,lemma:v-buy:present:2,,اخلي,akhlee,He/she buys,TBD,missing
+form,lemma:v-buy:present:3,,اخلو,akhloo,We buy,TBD,missing
+form,lemma:v-buy:present:4,,اخلئ,akhley,You (polite/plural) buy,TBD,missing
+form,lemma:v-buy:licensed:6,,اخلي,akhlee,They buy,TBD,missing
+form,lemma:a-expensive:form:0,a-expensive,ګران,graan,Expensive,TBD,missing
+form,lemma:a-expensive:licensed:1,,ګرانه,graana,expensive,TBD,missing
+form,lemma:n-pen:form:0,n-pen,قلم,qalam,pen,TBD,missing
+form,lemma:v-write:form:0,v-write,لیکل,leekal,To write,TBD,missing
+form,lemma:v-write:present:0,,لیکم,leekum,I write,TBD,missing
+form,lemma:v-write:present:1,,لیکې,leekey,You (informal) write,TBD,missing
+form,lemma:v-write:present:2,,لیکي,leeki,He/she writes,TBD,missing
+form,lemma:v-write:present:3,,لیکو,leeko,We write,TBD,missing
+form,lemma:v-write:present:4,,لیکئ,leekey,You (polite/plural) write,TBD,missing
+form,lemma:v-write:licensed:6,,لیکي,leekee,They write,TBD,missing
+form,lemma:a-easy:form:0,a-easy,اسانه,asaana,easy,TBD,missing
+form,lemma:n-table:form:0,n-table,مېز,mez,table,TBD,missing
+form,lemma:n-table:licensed:1,,پر مېز,par mez,on the table,TBD,missing
+form,lemma:v-clean:form:0,v-clean,پاکول,paakawul,To clean,TBD,missing
+form,lemma:v-clean:present:0,,پاکوم,,To clean — first person,TBD,missing
+form,lemma:v-clean:present:1,,پاکوې,paakawe,You (informal) clean,TBD,missing
+form,lemma:v-clean:present:2,,پاکوي,paakawi,He/she cleans,TBD,missing
+form,lemma:v-clean:present:3,,پاکوو,paakawo,We clean,TBD,missing
+form,lemma:v-clean:licensed:5,,پاکوي,paakawee,They clean,TBD,missing
+form,lemma:a-old:form:0,a-old,زوړ,zoṛ,old,TBD,missing
+form,lemma:n-pond:form:0,n-pond,ډنډ,ḍanḍ,pond,TBD,missing
+form,lemma:v-swim:form:0,v-swim,لامبو وهل,laambo wahal,To swim,TBD,missing
+form,lemma:v-swim:present:1,,لامبو وهې,,To swim — second informal person,TBD,missing
+form,lemma:a-deep:form:0,a-deep,ژور,zhor,deep,TBD,missing
+form,lemma:n-money:form:0,n-money,پیسې,pese,Money,TBD,missing
+form,lemma:v-give:form:0,v-give,ورکول,warkawul,To give,TBD,missing
+form,lemma:v-give:present:1,,ورکوې,,To give — second informal person,TBD,missing
+form,lemma:v-give:present:2,,ورکوي,,To give — third person,TBD,missing
+form,lemma:v-give:present:3,,ورکوو,,To give — first person,TBD,missing
+form,lemma:v-give:present:4,,ورکوئ,,To give — second respectful person,TBD,missing
+form,lemma:a-cheap:form:0,a-cheap,ارزان,arzaan,Cheap / inexpensive,TBD,missing
+form,lemma:a-cheap:licensed:1,,ارزانه,arzaana,cheap,TBD,missing
+form,lemma:n-lesson:form:0,n-lesson,درس,dars,lesson,TBD,missing
+form,lemma:v-learn:form:0,v-learn,زده کول,zda kawul,To learn,TBD,missing
+form,lemma:v-learn:present:1,,زده کوې,zda kawe,You learn,TBD,missing
+form,lemma:v-learn:present:2,,زده کوي,zda kawee,They learn,TBD,missing
+form,lemma:v-learn:present:3,,زده کوو,zda kawoo,We learn,TBD,missing
+form,lemma:v-learn:present:4,,زده کوئ,zda kawey,You learn,TBD,missing
+form,lemma:a-good:form:0,a-good,ښه,kha,good,TBD,missing
+form,lemma:n-family:form:0,n-family,کورنۍ,koranay,Family,TBD,missing
+form,lemma:v-talk:form:0,v-talk,خبرې کول,khabare kawul,To talk,TBD,missing
+form,lemma:v-talk:present:3,,خبرې کوو,khabare kawoo,We talk,TBD,missing
+form,lemma:a-happy:form:0,a-happy,خوشحاله,khoshhaala,Happy,TBD,missing
+form,lemma:n-tea:form:0,n-tea,چای,chaay,tea,TBD,missing
+form,lemma:v-go:form:0,v-go,تلل,tlal,To go,TBD,missing
+form,lemma:v-go:present:2,,ځي,dzee,He/she walks,TBD,missing
+form,lemma:v-go:present:3,,ځو,dzoo,We walk,TBD,missing
+form,lemma:v-go:present:4,,ځئ,dzey,You (polite/plural) walk,TBD,missing
+form,lemma:v-go:licensed:4,,ځي,dzee,They walk,TBD,missing
+form,lemma:a-hot:form:0,a-hot,تود,tod,hot,TBD,missing
+form,lemma:n-fruit:form:0,n-fruit,مېوه,mewa,fruit,TBD,missing
+form,lemma:v-sell:form:0,v-sell,پلورل,ploral,To sell,TBD,missing
+form,lemma:v-sell:present:2,,پلوري,,To sell — third person,TBD,missing
+form,lemma:v-sell:present:3,,پلورو,,To sell — first person,TBD,missing
+form,lemma:v-sell:present:4,,پلورئ,,To sell — second respectful person,TBD,missing
+form,lemma:a-sweet:form:0,a-sweet,خوږ,khog,Sweet,TBD,missing
+form,lemma:a-sweet:variant:1,,خوږه,khoga,sweet,TBD,missing
+form,lemma:n-language:form:0,n-language,پښتو,pakhto,Pashto (language),TBD,missing
+form,lemma:n-student:form:0,n-student,زده کوونکی,zda kawoonkay,Student,TBD,missing
+form,lemma:a-difficult:form:0,a-difficult,ستونزمن,stoonzman,difficult,TBD,missing
+form,lemma:n-guest:form:0,n-guest,مېلمه,melma,Guest,TBD,missing
+form,lemma:n-guest:form:1,vocab7-house-visitors,مېلمانه,melmaana,Visitors,TBD,missing
+form,lemma:a-dark:form:0,a-dark,تیاره,tiyaara,dark,TBD,missing
+form,lemma:n-rain:form:0,n-rain,باران,baaraan,Rain,TBD,missing
+form,lemma:a-calm:form:0,a-calm,ارام,araam,calm,TBD,missing
+form,lemma:n-vegetables:form:0,n-vegetables,سبزي,sabzee,Vegetables,TBD,missing
+form,lemma:a-ripe:form:0,a-ripe,پخه,pakha,cooked,TBD,missing
+form,lemma:n-notebook:form:0,n-notebook,کتابچه,kitaabcha,notebook,TBD,missing
+form,lemma:n-notebook:form:1,vocab7-school-notebooks,کتابچې,kitaabche,notebooks,TBD,missing
+form,lemma:a-useful:form:0,a-useful,ګټور,gaṭwar,useful,TBD,missing
+form,lemma:n-children:form:0,n-children,ماشومان,maashoomaan,Children,TBD,missing
+form,lemma:v-play:form:0,v-play,لوبې کول,lobe kawul,To play,TBD,missing
+form,lemma:v-play:present:2,,لوبې کوي,,To play — third person,TBD,missing
+form,lemma:a-loud:form:0,a-loud,لوړ,loṛ,Loud / high,TBD,missing
+form,lemma:n-bird3:form:0,n-birds,مرغان,marghaan,Birds,TBD,missing
+form,lemma:n-bird3:form:1,n-bird3,مرغۍ,marghəy,Bird,TBD,missing
+form,lemma:a-clear:form:0,a-clear,روڼ,roṇ,clear,TBD,missing
+form,lemma:n-people:form:0,n-people,خلک,khalak,People,TBD,missing
+form,lemma:n-people:research:oblique:singular:13001912,,خلقه,xálqa,people,TBD,missing
+form,lemma:v-like:form:0,v-like,خوښول,khoshawul,To like,TBD,missing
+form,lemma:a-many:form:0,a-many,ډېر,ḍer,Many / much,TBD,missing
+form,lemma:a-important:form:0,a-important,مهم,mohem,important,TBD,missing
+form,lemma:a-open-state:form:0,a-open-state,خلاص,khlaas,open,TBD,missing
+form,lemma:a-open-state:feminine,,خلاصه,khlaasa,open,TBD,missing
+form,lemma:a-open-state:licensed:2,,خلاصې,khlaase,open,TBD,missing
+form,lemma:a-blue:form:0,a-blue,شین,sheen,blue,TBD,missing
+form,lemma:v-walk3:form:0,v-walk3,ګرځېدل,garzedal,To walk / stroll,TBD,missing
+form,lemma:v-walk3:present:0,,ګرځم,garzam,I walk,TBD,missing
+form,lemma:v-walk3:present:2,,ګرځي,gardzee,They walk,TBD,missing
+form,lemma:v-walk3:present:3,,ګرځو,gardzo,We walk,TBD,missing
+form,lemma:v-walk3:present:4,,ګرځئ,gardzey,You (polite/plural) walk,TBD,missing
+form,lemma:v-sit3:form:0,v-sit3,کېناستل,kenastal,To sit,TBD,missing
+form,lemma:v-sit3:present:0,,کېنم,,To sit — first person,TBD,missing
+form,lemma:n-word3:form:0,n-word3,کلمه,kalima,Word,TBD,missing
+form,lemma:n-potato3:form:0,n-potato3,کچالو,kachaaloo,Potatoes,TBD,missing
+form,lemma:n-potato3:research:direct:plural:c4bb5a45,,کچالوګان,kačālugā́n,potatoes,TBD,missing
+form,lemma:n-potato3:research:direct:plural:049329b1,,کچالان,kačālā́n,potatoes,TBD,missing
+form,lemma:n-onion3:form:0,n-onion3,پیاز,pyaaz,Onions,TBD,missing
+form,lemma:n-bag3:form:0,n-bag3,کڅوړه,katsoṛa,bag,TBD,missing
+form,lemma:n-bag3:variant:1,,کڅوړې,katsoṛe,bags,TBD,missing
+form,lemma:v-want3:form:0,v-want3,غوښتل,ghwakhtal,To want,TBD,missing
+form,lemma:v-want3:present:0,,غواړم,,To want — first person,TBD,missing
+form,lemma:v-want3:present:1,,غواړې,,To want — second informal person,TBD,missing
+form,lemma:v-carry3:form:0,v-carry3,وړل,wṛal,To carry / take,TBD,missing
+form,lemma:v-carry3:present:0,,وړم,wṛum,I carry,TBD,missing
+form,lemma:v-carry3:present:1,,وړې,wrey,You (informal) carry,TBD,missing
+form,lemma:v-carry3:present:2,,وړي,wree,He/she carries,TBD,missing
+form,lemma:v-carry3:present:3,,وړو,wro,We carry,TBD,missing
+form,lemma:v-carry3:present:4,,وړئ,wrey,You (polite/plural) carry,TBD,missing
+form,lemma:v-carry3:licensed:6,,وړي,wree,They carry,TBD,missing
+form,lemma:v-close2:form:0,v-close2,بندول,bandawul,To close,TBD,missing
+form,lemma:v-close2:present:2,,بندوي,bandawi,He/she closes,TBD,missing
+form,lemma:v-sell2:form:0,v-sell2,خرڅول,khartsawul,To sell,TBD,missing
+form,lemma:v-sell2:present:2,,خرڅوي,,To sell — third person,TBD,missing
+form,lemma:v-sell2:present:4,,خرڅوئ,,To sell — second respectful person,TBD,missing
+form,lemma:n-milk2:form:0,n-milk2,شیدې,sheede,Milk,TBD,missing
+form,lemma:v-throw2:form:0,v-throw2,غورځول,ghurzawul,To throw,TBD,missing
+form,lemma:v-throw2:present:2,,غورځوي,,To throw — third person,TBD,missing
+form,lemma:v-catch2:form:0,v-catch2,نیول,newul,To catch / hold,TBD,missing
+form,lemma:v-catch2:present:2,,نیسي,,To catch / hold — third person,TBD,missing
+form,lemma:n-stone2:form:0,n-stone2,تیږه,teegha,stone,TBD,missing
+form,lemma:n-stone2:licensed:1,,تیږې,teeghe,stones,TBD,missing
+form,lemma:n-chair4:form:0,n-chair4,څوکۍ,tsawkay,chair,TBD,missing
+form,lemma:n-chair4:licensed:1,,څوکۍ,tsawkay,chairs,TBD,missing
+form,lemma:n-basket4:form:0,n-basket4,ټوکرۍ,ṭokray,basket,TBD,missing
+form,lemma:n-basket4:licensed:1,,ټوکرۍ,ṭokray,baskets,TBD,missing
+form,lemma:n-basket4:licensed:2,,په ټوکرۍ کې,pa ṭokray ke,in the basket,TBD,missing
+form,lemma:n-question4:form:0,n-question4,پوښتنه,pushtana,Question,TBD,missing
+form,lemma:n-question4:form:1,vocab6-school-questions,پوښتنې,pukhtane,Questions,TBD,missing
+form,lemma:n-sentence4:form:0,n-sentence4,جمله,jumla,sentence,TBD,missing
+form,lemma:n-sentence4:form:1,vocab7-school-sentences,جملې,jumle,sentences,TBD,missing
+form,lemma:w6-we:form:0,w6-we,موږ,moong,We,TBD,missing
+form,lemma:w6-together:form:0,w6-together,یو ځای,yaw dzay,together,TBD,missing
+form,lemma:w6-you-all:form:0,w6-you-all,تاسې,taase,You,TBD,missing
+form,lemma:w6-run:form:0,w6-run,منډې وهل,mande wahal,To run,TBD,missing
+form,lemma:w6-run:present:0,,منډې وهم,mande waham,I run,TBD,missing
+form,lemma:w6-run:present:2,,منډې وهي,mande wahee,He/she runs,TBD,missing
+form,lemma:w6-run:present:3,,منډې وهو,mande waho,We run,TBD,missing
+form,lemma:w6-run:licensed:4,,منډې وهي,mande wahee,They run,TBD,missing
+form,lemma:w6-hills:form:0,w6-hills,غونډۍ,ghuṇḍay,Hills,TBD,missing
+form,lemma:w2-d9-vocab-2:form:0,vocab6-river-two,دوه,dwa,Two,TBD,missing
+form,lemma:vocab6-house-help:form:0,vocab6-house-help,مرسته کول,mrasta kawal,To help,TBD,missing
+form,lemma:vocab6-house-help:present:1,,مرسته کوې,,To help — second informal person,TBD,missing
+form,lemma:vocab6-house-help:present:2,,مرسته کوي,,To help — third person,TBD,missing
+form,lemma:vocab6-house-help:present:4,,مرسته کوئ,,To help — second respectful person,TBD,missing
+form,lemma:vocab6-market-choose:form:0,vocab6-market-choose,غوره کول,ghwara kawal,To choose,TBD,missing
+form,lemma:vocab6-school-answers:form:0,vocab6-school-answers,ځوابونه,dzawaaboona,Answers,TBD,missing
+form,lemma:vocab7-market-customers:form:0,vocab7-market-customers,پېرودونکي,perodoonkee,Customers,TBD,missing
+form,lemma:vocab7-market-stall:form:0,vocab7-market-stall,غرفه,ghurfa,Stall,TBD,missing
+form,lemma:vocab7-river-bottles:form:0,vocab7-river-bottles,بوتلونه,botloona,Bottles,TBD,missing
+form,lemma:vocab7-river-watch:form:0,vocab7-river-watch,کتل,katal,To watch,TBD,missing
+form,lemma:vocab7-river-watch:present:2,,ګوري,,To watch — third person,TBD,missing
+form,lemma:w2-d8-vocab-1:form:0,w2-d8-vocab-1,دا,daa,This / these,TBD,missing
+form,lemma:w2-d8-vocab-2:form:0,w2-d8-vocab-2,هغه,hagha,That / those,TBD,missing
+form,lemma:w2-d8-vocab-3:form:0,w2-d8-vocab-3,نږدې,negde,Near,TBD,missing
+form,lemma:w2-d8-vocab-4:form:0,w2-d8-vocab-4,لرې,lare,Far,TBD,missing
+form,lemma:w2-d9-vocab-1:form:0,w2-d9-vocab-1,یو,yaw,One,TBD,missing
+form,lemma:w2-d9-vocab-1:licensed:1,,یوه,yawa,One,TBD,missing
+form,lemma:w2-d9-vocab-3:form:0,w2-d9-vocab-3,درې,dre,Three,TBD,missing
+form,lemma:w2-d9-vocab-4:form:0,w2-d9-vocab-4,څلور,tsalor,Four,TBD,missing
+form,lemma:w2-d9-vocab-5:form:0,w2-d9-vocab-5,پنځه,pindza,Five,TBD,missing
+form,lemma:w2-d10-vocab-1:form:0,w2-d10-vocab-1,دلته,dalta,here,TBD,missing
+form,lemma:w2-d10-vocab-2:form:0,w2-d10-vocab-2,هلته,halta,there,TBD,missing
+form,lemma:w2-d10-vocab-3:form:0,w2-d10-vocab-3,چېرته,cherta,where,TBD,missing
+form,lemma:w2-d11-vocab-1:form:0,w2-d11-vocab-1,زما,zmaa,my,TBD,missing
+form,lemma:w2-d11-vocab-2:form:0,w2-d11-vocab-2,ستاسې,staase,your,TBD,missing
+form,lemma:w2-d11-vocab-3:form:0,w2-d11-vocab-3,زموږ,zmoong,our,TBD,missing
+form,lemma:w2-d12-vocab-1:form:0,w2-d12-vocab-1,څوک,tsok,who,TBD,missing
+form,lemma:w2-d12-vocab-2:form:0,w2-d12-vocab-2,څه,tsa,what,TBD,missing
+form,lemma:w2-d12-vocab-3:form:0,w2-d12-vocab-3,کوم,koom,which,TBD,missing
+form,lemma:w2-d12-vocab-3:licensed:1,,کومه,kooma,which,TBD,missing
+form,lemma:w2-d12-vocab-5:form:0,w2-d12-vocab-5,څو,tso,how many,TBD,missing
+form,lemma:w2-d13-vocab-1:form:0,w2-d13-vocab-1,نن,nun,today,TBD,missing
+form,lemma:w2-d13-vocab-2:form:0,w2-d13-vocab-2,ژر,zhar,quickly,TBD,missing
+form,lemma:w2-d13-vocab-3:form:0,w2-d13-vocab-3,تل,tal,always,TBD,missing
+form,lemma:w2-d13-vocab-4:form:0,w2-d13-vocab-4,ورو ورو,wro wro,slowly,TBD,missing
+form,lemma:w2-d13-vocab-5:form:0,w2-d13-vocab-5,کله کله,kala kala,sometimes,TBD,missing
+form,lemma:pronoun:third-person:form:0,w2-d8-vocab-2,هغه,hagha,He/she,TBD,missing
+form,lemma:expansion:noun:mother:citation,,مور,mor,Mother,TBD,missing
+form,lemma:expansion:noun:father:citation,,پلار,plar,Father,TBD,missing
+form,lemma:expansion:noun:brother:citation,,ورور,wror,Brother,TBD,missing
+form,lemma:expansion:noun:brother:research:direct:plural:0c49c524,,وروڼه,wrúṇa,brothers,TBD,missing
+form,lemma:expansion:noun:sister:citation,,خور,khor,Sister,TBD,missing
+form,lemma:expansion:noun:baby:citation,,ماشوم,mashom,Baby,TBD,missing
+form,lemma:expansion:noun:grandmother:citation,,انا,ana,Grandmother,TBD,missing
+form,lemma:expansion:noun:grandfather:citation,,نيکه,nika,Grandfather,TBD,missing
+form,lemma:expansion:noun:grandfather:research:direct:plural:842f1f33,,نيکونه,nikúna,grandfathers,TBD,missing
+form,lemma:expansion:noun:grandfather:research:direct:plural:26405139,,نيکه ګان,nikəgā́n,grandfathers,TBD,missing
+form,lemma:expansion:noun:uncle:citation,,تره,tra,Uncle,TBD,missing
+form,lemma:expansion:noun:aunt:citation,,ترور,tror,Aunt,TBD,missing
+form,lemma:expansion:noun:cousin:citation,,د تره زوی,d tra zoay,Cousin,TBD,missing
+form,lemma:expansion:noun:neighbour:citation,,ګاونډی,gaonday,Neighbour,TBD,missing
+form,lemma:expansion:noun:husband:citation,,مېړه,mera,Husband,TBD,missing
+form,lemma:expansion:noun:husband:research:direct:plural:05fa0827,,مړونه,maṛúna,husbands,TBD,missing
+form,lemma:expansion:noun:husband:research:direct:plural:c2f89ac7,,مېړونه,meṛúna,husbands,TBD,missing
+form,lemma:expansion:noun:wife:citation,,مېرمن,merman,Wife,TBD,missing
+form,lemma:expansion:noun:wife:research:direct:plural:9552f246,,مېرمني,mermə́ni,wives,TBD,missing
+form,lemma:expansion:noun:kitchen:citation,,پخلنځی,pkhlndzay,Kitchen,TBD,missing
+form,lemma:expansion:noun:bedroom:citation,,د خوب کوټه,d khob kota,Bedroom,TBD,missing
+form,lemma:expansion:noun:bathroom:citation,,تشناب,tshnab,Bathroom,TBD,missing
+form,lemma:expansion:noun:courtyard:citation,,انګړ,angr,Courtyard,TBD,missing
+form,lemma:expansion:noun:roof:citation,,چت,cht,Roof,TBD,missing
+form,lemma:expansion:noun:wall:citation,,دېوال,deoal,Wall,TBD,missing
+form,lemma:expansion:noun:ceiling:citation,,سقف,sqf,Ceiling,TBD,missing
+form,lemma:expansion:noun:floor:citation,,فرش,frsh,Floor,TBD,missing
+form,lemma:expansion:noun:stair:citation,,زینه,zayna,Stair,TBD,missing
+form,lemma:expansion:noun:gate:citation,,دروازه,droaza,Gate,TBD,missing
+form,lemma:expansion:noun:fence:citation,,کټاره,ktara,Fence,TBD,missing
+form,lemma:expansion:noun:garden:citation,,باغچه,baghcha,Garden,TBD,missing
+form,lemma:expansion:noun:pillow:citation,,بالښت,balkht,Pillow,TBD,missing
+form,lemma:expansion:noun:pillow:research:direct:plural:cfca8419,,بالښتان,baalishhtaan,pillows,TBD,missing
+form,lemma:expansion:noun:pillow:research:direct:plural:4da27f2e,,بالښتونه,baalishhtuna,pillows,TBD,missing
+form,lemma:expansion:noun:blanket:citation,,کمبل,kmbl,Blanket,TBD,missing
+form,lemma:expansion:noun:bed:citation,,کټ,kt,Bed,TBD,missing
+form,lemma:expansion:noun:mattress:citation,,توشک,toshk,Mattress,TBD,missing
+form,lemma:expansion:noun:carpet:citation,,غالۍ,ghalai,Carpet,TBD,missing
+form,lemma:expansion:noun:curtain:citation,,پرده,prda,Curtain,TBD,missing
+form,lemma:expansion:noun:curtain:research:oblique:plural:dd03576f,,پردو,pardó,curtains,TBD,missing
+form,lemma:expansion:noun:key:citation,,کيلۍ,kilai,Key,TBD,missing
+form,lemma:expansion:noun:lock:citation,,قلف,qlf,Lock,TBD,missing
+form,lemma:expansion:noun:lamp:citation,,څراغ,tsragh,Lamp,TBD,missing
+form,lemma:expansion:noun:mirror:citation,,هنداره,andara,Mirror,TBD,missing
+form,lemma:expansion:noun:soap:citation,,صابون,sabon,Soap,TBD,missing
+form,lemma:expansion:noun:towel:citation,,توليه,tolia,Towel,TBD,missing
+form,lemma:expansion:noun:toothbrush:citation,,د غاښونو برس,d ghakhono brs,Toothbrush,TBD,missing
+form,lemma:expansion:noun:toothpaste:citation,,د غاښونو کريم,d ghakhono krim,Toothpaste,TBD,missing
+form,lemma:expansion:noun:plate:citation,,پلېټ,plet,Plate,TBD,missing
+form,lemma:expansion:noun:bowl:citation,,کاسه,kasa,Bowl,TBD,missing
+form,lemma:expansion:noun:spoon:citation,,کاچوغه,kachogha,Spoon,TBD,missing
+form,lemma:expansion:noun:pot:citation,,ديګ,dig,Pot,TBD,missing
+form,lemma:expansion:noun:pan:citation,,کړايي,kraii,Pan,TBD,missing
+form,lemma:expansion:noun:kettle:citation,,چاینک,chaaynk,Kettle,TBD,missing
+form,lemma:expansion:noun:stove:citation,,نغری,nghray,Stove,TBD,missing
+form,lemma:expansion:noun:sink:citation,,د لوښو ځای,d lokho dzaay,Sink,TBD,missing
+form,lemma:expansion:noun:broom:citation,,جارو,jaro,Broom,TBD,missing
+form,lemma:expansion:noun:bucket:citation,,سطل,stl,Bucket,TBD,missing
+form,lemma:expansion:noun:shirt:citation,,کميس,kmis,Shirt,TBD,missing
+form,lemma:expansion:noun:shirt:research:direct:plural:82b33792,,کميسونه,kamisúna,shirts,TBD,missing
+form,lemma:expansion:noun:shirt:research:direct:plural:f4f4c8d2,,کميسان,kamisā́n,shirts,TBD,missing
+form,lemma:expansion:noun:trousers:citation,,پرتوګ,prtog,Trousers,TBD,missing
+form,lemma:expansion:noun:shoe:citation,,بوټ,bot,Shoe,TBD,missing
+form,lemma:expansion:noun:shoe:research:direct:plural:4bc2f64f,,بوټونه,buṭúna,shoes,TBD,missing
+form,lemma:expansion:noun:shoe:research:direct:plural:c070b7a1,,بوټان,buṭā́n,shoes,TBD,missing
+form,lemma:expansion:noun:sock:citation,,جراب,jrab,Sock,TBD,missing
+form,lemma:expansion:verb:wake:citation,,ويښېدل,oikhedl,Wake,TBD,missing
+form,lemma:expansion:verb:sleep:citation,,ويده کېدل,oida kedl,Sleep,TBD,missing
+form,lemma:expansion:verb:rest:citation,,آرام کول,aaram kol,Rest,TBD,missing
+form,lemma:expansion:verb:cook:citation,,پخول,pkhol,Cook,TBD,missing
+form,lemma:expansion:verb:boil:citation,,ايشول,aishol,Boil,TBD,missing
+form,lemma:expansion:verb:fry:citation,,سره کول,sra kol,Fry,TBD,missing
+form,lemma:expansion:verb:stir:citation,,ښورول,khorol,Stir,TBD,missing
+form,lemma:expansion:verb:serve:citation,,وړاندې کول,orande kol,Serve,TBD,missing
+form,lemma:expansion:verb:wash:citation,,مينځل,mindzl,Wash,TBD,missing
+form,lemma:expansion:verb:rinse:citation,,کنګالول,kngalol,Rinse,TBD,missing
+form,lemma:expansion:verb:sweep:citation,,جارو کول,jaro kol,Sweep,TBD,missing
+form,lemma:expansion:verb:mop:citation,,پوچ کول,poch kol,Mop,TBD,missing
+form,lemma:expansion:verb:fold:citation,,قات کول,qat kol,Fold,TBD,missing
+form,lemma:expansion:verb:tidy:citation,,سمول,smol,Tidy,TBD,missing
+form,lemma:expansion:verb:invite:citation,,بلنه ورکول,blna orkol,Invite,TBD,missing
+form,lemma:expansion:verb:visit:citation,,ليدل,lidl,Visit,TBD,missing
+form,lemma:expansion:verb:knock:citation,,ټکول,tkol,Knock,TBD,missing
+form,lemma:expansion:verb:lock:citation,,قلف کول,qlf kol,Lock,TBD,missing
+form,lemma:expansion:adjective:comfortable:citation,,آرام,aaram,Comfortable,TBD,missing
+form,lemma:expansion:adjective:soft:citation,,نرم,nrm,Soft,TBD,missing
+form,lemma:expansion:adjective:quiet:citation,,غلی,ghlay,Quiet,TBD,missing
+form,lemma:expansion:adjective:noisy:citation,,شورماشور,shormashor,Noisy,TBD,missing
+form,lemma:expansion:adjective:tidy:citation,,منظم,mnzm,Tidy,TBD,missing
+form,lemma:expansion:adjective:messy:citation,,ګډوډ,gdod,Messy,TBD,missing
+form,lemma:expansion:noun:forest:citation,,ځنګل,dzngl,Forest,TBD,missing
+form,lemma:expansion:noun:tree:citation,,ونه,wona,Tree,TBD,missing
+form,lemma:expansion:noun:tree:research:direct:plural:107ed257,,وني,wyni,trees,TBD,missing
+form,lemma:expansion:noun:tree:research:oblique:plural:f248e10d,,ونو,wuno,trees,TBD,missing
+form,lemma:expansion:noun:branch:citation,,څانګه,tsanga,Branch,TBD,missing
+form,lemma:expansion:noun:leaf:citation,,پاڼه,pana,Leaf,TBD,missing
+form,lemma:expansion:noun:root:citation,,ريښه,rikha,Root,TBD,missing
+form,lemma:expansion:noun:flower:citation,,ګل,gul,Flower,TBD,missing
+form,lemma:expansion:noun:flower:research:direct:plural:dbbafb14,,ګلان,gulā́n,flowers,TBD,missing
+form,lemma:expansion:noun:flower:research:direct:plural:f358e433,,ګلونه,gulúna,flowers,TBD,missing
+form,lemma:expansion:noun:flower:research:oblique:singular:0af31e10,,ګله,gúla,flower,TBD,missing
+form,lemma:expansion:noun:flower:research:oblique:plural:8367cb91,,ګلو,guló,flowers,TBD,missing
+form,lemma:expansion:noun:seed:citation,,تخم,tkhm,Seed,TBD,missing
+form,lemma:expansion:noun:grass:citation,,واښه,oakha,Grass,TBD,missing
+form,lemma:expansion:noun:soil:citation,,خاوره,khaora,Soil,TBD,missing
+form,lemma:expansion:noun:mud:citation,,خټه,khta,Mud,TBD,missing
+form,lemma:expansion:noun:mud:research:direct:plural:ebbe650e,,خټي,xáṭi,mud,TBD,missing
+form,lemma:expansion:noun:pebble:citation,,کاڼی,kanay,Pebble,TBD,missing
+form,lemma:expansion:noun:mountain:citation,,غر,ghr,Mountain,TBD,missing
+form,lemma:expansion:noun:mountain:research:direct:plural:cda0990c,,غرونه,γrúna,mountains,TBD,missing
+form,lemma:expansion:noun:mountain:research:direct:plural:f62d900a,,غره,γrə,mountains,TBD,missing
+form,lemma:expansion:noun:mountain:research:oblique:singular:f62d900a,,غره,γrə,mountain,TBD,missing
+form,lemma:expansion:noun:valley:citation,,دره,dra,Valley,TBD,missing
+form,lemma:expansion:noun:meadow:citation,,څړځای,tsrdzaay,Meadow,TBD,missing
+form,lemma:expansion:noun:field:citation,,پټی,ptay,Field,TBD,missing
+form,lemma:expansion:noun:field:research:direct:plural:527a613f,,پټي,paṭí,fields,TBD,missing
+form,lemma:expansion:noun:field:research:oblique:plural:74020553,,پټو,paṭó,fields,TBD,missing
+form,lemma:expansion:noun:orchard:citation,,بڼ,bn,Orchard,TBD,missing
+form,lemma:expansion:noun:stream:citation,,وياله,oiala,Stream,TBD,missing
+form,lemma:expansion:noun:waterfall:citation,,آبشار,aabshar,Waterfall,TBD,missing
+form,lemma:expansion:noun:spring:citation,,چينه,china,Spring,TBD,missing
+form,lemma:expansion:noun:shore:citation,,غاړه,ghara,Shore,TBD,missing
+form,lemma:expansion:noun:riverbank:citation,,د سيند غاړه,d sind ghara,Riverbank,TBD,missing
+form,lemma:expansion:noun:cloud:citation,,وريځ,oridz,Cloud,TBD,missing
+form,lemma:expansion:noun:cloud:research:direct:plural:9176e443,,ورېځې,wréje,clouds,TBD,missing
+form,lemma:expansion:noun:fog:citation,,لوخړه,lokhra,Fog,TBD,missing
+form,lemma:expansion:noun:wind:citation,,باد,bad,Wind,TBD,missing
+form,lemma:expansion:noun:snow:citation,,واوره,oaora,Snow,TBD,missing
+form,lemma:expansion:noun:snow:research:direct:plural:9535d605,,واوري,wā́wri,snow,TBD,missing
+form,lemma:expansion:noun:ice:citation,,يخ,ikh,Ice,TBD,missing
+form,lemma:expansion:noun:sunlight:citation,,د لمر رڼا,d lmr rna,Sunlight,TBD,missing
+form,lemma:expansion:noun:shade:citation,,سيوری,sioray,Shade,TBD,missing
+form,lemma:expansion:noun:star:citation,,ستوری,storay,Star,TBD,missing
+form,lemma:expansion:noun:moon:citation,,سپوږمۍ,spogmai,Moon,TBD,missing
+form,lemma:expansion:noun:sun:citation,,لمر,lmr,Sun,TBD,missing
+form,lemma:expansion:noun:sky:citation,,آسمان,aasman,Sky,TBD,missing
+form,lemma:expansion:noun:weather:citation,,هوا,aoa,Weather,TBD,missing
+form,lemma:expansion:noun:goat:citation,,وزه,oza,Goat,TBD,missing
+form,lemma:expansion:noun:goat:research:direct:plural:e07cc545,,وزې,wze,goats,TBD,missing
+form,lemma:expansion:noun:sheep:citation,,پسه,psa,Sheep,TBD,missing
+form,lemma:expansion:noun:sheep:research:direct:plural:ce7d4b24,,پسونه,psúna,sheep,TBD,missing
+form,lemma:expansion:noun:sheep:research:direct:plural:fba29968,,پسان,psān,sheep,TBD,missing
+form,lemma:expansion:noun:cow:citation,,غوا,ghoa,Cow,TBD,missing
+form,lemma:expansion:noun:horse:citation,,آس,aas,Horse,TBD,missing
+form,lemma:expansion:noun:donkey:citation,,خر,khr,Donkey,TBD,missing
+form,lemma:expansion:noun:donkey:research:direct:plural:d7f59ac3,,خره,xrə,donkeys,TBD,missing
+form,lemma:expansion:noun:donkey:research:oblique:singular:d7f59ac3,,خره,xrə,donkey,TBD,missing
+form,lemma:expansion:noun:chicken:citation,,چرګه,chrga,Chicken,TBD,missing
+form,lemma:expansion:noun:chicken:research:direct:plural:673f4488,,چرګي,čə́rgi,chickens,TBD,missing
+form,lemma:expansion:noun:chicken:research:direct:plural:8737119c,,چرګاني,čərgā́ni,chickens,TBD,missing
+form,lemma:expansion:noun:rooster:citation,,چرګ,chrg,Rooster,TBD,missing
+form,lemma:expansion:noun:duck:citation,,هيلۍ,ailai,Duck,TBD,missing
+form,lemma:expansion:noun:eagle:citation,,باز,baz,Eagle,TBD,missing
+form,lemma:expansion:noun:butterfly:citation,,پتنګ,ptng,Butterfly,TBD,missing
+form,lemma:expansion:noun:bee:citation,,مچۍ,mchai,Bee,TBD,missing
+form,lemma:expansion:noun:ant:citation,,مېږی,megay,Ant,TBD,missing
+form,lemma:expansion:noun:rabbit:citation,,سوی,soay,Rabbit,TBD,missing
+form,lemma:expansion:noun:rabbit:research:direct:plural:930c81ba,,سويان,soyā́n,rabbits,TBD,missing
+form,lemma:expansion:noun:frog:citation,,چونګښه,chongkha,Frog,TBD,missing
+form,lemma:expansion:noun:snake:citation,,مار,mar,Snake,TBD,missing
+form,lemma:expansion:noun:spider:citation,,غڼې,ghne,Spider,TBD,missing
+form,lemma:expansion:noun:insect:citation,,حشره,hshra,Insect,TBD,missing
+form,lemma:expansion:verb:grow:citation,,وده کول,oda kol,Grow,TBD,missing
+form,lemma:expansion:verb:bloom:citation,,غوړېدل,ghoredl,Bloom,TBD,missing
+form,lemma:expansion:verb:climb:citation,,ختل,khtl,Climb,TBD,missing
+form,lemma:expansion:verb:hike:citation,,غر ته تلل,ghr ta tll,Hike,TBD,missing
+form,lemma:expansion:verb:float:citation,,لامبو وهل,lambo oal,Float,TBD,missing
+form,lemma:expansion:verb:fly:citation,,الوتل,alotl,Fly,TBD,missing
+form,lemma:expansion:verb:jump:citation,,ټوپ وهل,top oal,Jump,TBD,missing
+form,lemma:expansion:verb:plant:citation,,کرل,krl,Plant,TBD,missing
+form,lemma:expansion:verb:harvest:citation,,رېبل,rebl,Harvest,TBD,missing
+form,lemma:expansion:verb:feed:citation,,خواړه ورکول,khoara orkol,Feed,TBD,missing
+form,lemma:expansion:verb:dig:citation,,کيندل,kindl,Dig,TBD,missing
+form,lemma:expansion:verb:follow:citation,,تعقيبول,t'qibol,Follow,TBD,missing
+form,lemma:expansion:verb:cross:citation,,اوښتل,aokhtl,Cross,TBD,missing
+form,lemma:expansion:verb:flow:citation,,بهېدل,baedl,Flow,TBD,missing
+form,lemma:expansion:adjective:shallow:citation,,کم ژور,km zhor,Shallow,TBD,missing
+form,lemma:expansion:adjective:steep:citation,,ځوړ,dzor,Steep,TBD,missing
+form,lemma:expansion:adjective:slippery:citation,,ښوېېدونکی,khoeedonkay,Slippery,TBD,missing
+form,lemma:expansion:adjective:wild:citation,,وحشي,ohshi,Wild,TBD,missing
+form,lemma:expansion:adjective:cloudy:citation,,وريځمن,oridzmn,Cloudy,TBD,missing
+form,lemma:expansion:adjective:muddy:citation,,خټين,khtin,Muddy,TBD,missing
+form,lemma:expansion:adjective:windy:citation,,بادجن,badjn,Windy,TBD,missing
+form,lemma:expansion:adjective:rocky:citation,,ډبرين,dbrin,Rocky,TBD,missing
+form,lemma:expansion:adjective:grassy:citation,,واښين,oakhin,Grassy,TBD,missing
+form,lemma:expansion:noun:bakery:citation,,نانوايي,nanoaii,Bakery,TBD,missing
+form,lemma:expansion:noun:butcher:citation,,قصاب,qsab,Butcher,TBD,missing
+form,lemma:expansion:noun:pharmacy:citation,,درملتون,drmlton,Pharmacy,TBD,missing
+form,lemma:expansion:noun:tailor:citation,,خياط,khiat,Tailor,TBD,missing
+form,lemma:expansion:noun:carpenter:citation,,ترکاڼ,trkan,Carpenter,TBD,missing
+form,lemma:expansion:noun:mechanic:citation,,ميخانيک,mikhanik,Mechanic,TBD,missing
+form,lemma:expansion:noun:post-office:citation,,پوسته خانه,posta khana,Post Office,TBD,missing
+form,lemma:expansion:noun:cafe:citation,,کافه,kafa,Cafe,TBD,missing
+form,lemma:expansion:noun:restaurant:citation,,رستورانت,rstorant,Restaurant,TBD,missing
+form,lemma:expansion:noun:counter:citation,,کاونټر,kaontr,Counter,TBD,missing
+form,lemma:expansion:noun:shelf:citation,,المارۍ,almarai,Shelf,TBD,missing
+form,lemma:expansion:noun:receipt:citation,,رسيد,rsid,Receipt,TBD,missing
+form,lemma:expansion:noun:receipt:research:direct:plural:f9e20a3e,,رسيدونه,rasidúna,receipts,TBD,missing
+form,lemma:expansion:noun:receipt:research:direct:plural:39daaed8,,رسيدات,rasidā́t,receipts,TBD,missing
+form,lemma:expansion:noun:bill:citation,,بل,bl,Bill,TBD,missing
+form,lemma:expansion:noun:change:citation,,پاتې پيسې,pate pise,Change,TBD,missing
+form,lemma:expansion:noun:coin:citation,,سکه,ska,Coin,TBD,missing
+form,lemma:expansion:noun:coin:research:direct:plural:0e4afc48,,سکې,sikké,coins,TBD,missing
+form,lemma:expansion:noun:bank:citation,,بانک,bank,Bank,TBD,missing
+form,lemma:expansion:noun:wallet:citation,,بټوه,btoa,Wallet,TBD,missing
+form,lemma:expansion:noun:purse:citation,,همياني,humyani,Purse,TBD,missing
+form,lemma:expansion:noun:price:citation,,بيه,bia,Price,TBD,missing
+form,lemma:expansion:noun:discount:citation,,تخفيف,tkhfif,Discount,TBD,missing
+form,lemma:expansion:noun:order:citation,,فرمايش,frmaish,Order,TBD,missing
+form,lemma:expansion:noun:delivery:citation,,رسونه,rsona,Delivery,TBD,missing
+form,lemma:expansion:noun:parcel:citation,,پارسل,parsl,Parcel,TBD,missing
+form,lemma:expansion:noun:box:citation,,بکس,bks,Box,TBD,missing
+form,lemma:expansion:noun:crate:citation,,صندوق,sndoq,Crate,TBD,missing
+form,lemma:expansion:noun:sack:citation,,بوجۍ,bojai,Sack,TBD,missing
+form,lemma:expansion:noun:seller:citation,,پلورونکی,ploronkay,Seller,TBD,missing
+form,lemma:expansion:noun:buyer:citation,,پېرودونکی,perodonkay,Buyer,TBD,missing
+form,lemma:expansion:noun:queue:citation,,کتار,ktar,Queue,TBD,missing
+form,lemma:expansion:noun:scale:citation,,تله,tla,Scale,TBD,missing
+form,lemma:expansion:noun:kilogram:citation,,کيلوګرام,kilogram,Kilogram,TBD,missing
+form,lemma:expansion:noun:litre:citation,,ليټر,litr,Litre,TBD,missing
+form,lemma:expansion:noun:dozen:citation,,درجن,drjn,Dozen,TBD,missing
+form,lemma:expansion:noun:spice:citation,,مساله,msala,Spice,TBD,missing
+form,lemma:expansion:noun:rice:citation,,وريجې,orije,Rice,TBD,missing
+form,lemma:expansion:noun:flour:citation,,اوړه,aora,Flour,TBD,missing
+form,lemma:expansion:noun:sugar:citation,,بوره,bora,Sugar,TBD,missing
+form,lemma:expansion:noun:salt:citation,,مالګه,malga,Salt,TBD,missing
+form,lemma:expansion:noun:coffee:citation,,قهوه,qaoa,Coffee,TBD,missing
+form,lemma:expansion:noun:egg:citation,,هګۍ,agai,Egg,TBD,missing
+form,lemma:expansion:noun:tomato:citation,,رومي بانجان,romi banjan,Tomato,TBD,missing
+form,lemma:expansion:noun:cucumber:citation,,بادرنګ,badrng,Cucumber,TBD,missing
+form,lemma:expansion:noun:grape:citation,,انګور,angor,Grape,TBD,missing
+form,lemma:expansion:noun:banana:citation,,کېله,kela,Banana,TBD,missing
+form,lemma:expansion:noun:lemon:citation,,ليمو,limo,Lemon,TBD,missing
+form,lemma:expansion:noun:melon:citation,,خټکی,khtkay,Melon,TBD,missing
+form,lemma:expansion:noun:bean:citation,,لوبيا,lobia,Bean,TBD,missing
+form,lemma:expansion:noun:lentil:citation,,دال,dal,Lentil,TBD,missing
+form,lemma:expansion:noun:nut:citation,,مغز,mghz,Nut,TBD,missing
+form,lemma:expansion:noun:almond:citation,,بادام,badam,Almond,TBD,missing
+form,lemma:expansion:verb:pay:citation,,پيسې ورکول,pise orkol,Pay,TBD,missing
+form,lemma:expansion:verb:exchange:citation,,بدلول,bdlol,Exchange,TBD,missing
+form,lemma:expansion:verb:bargain:citation,,چنې وهل,chne oal,Bargain,TBD,missing
+form,lemma:expansion:verb:weigh:citation,,تلل,tll,Weigh,TBD,missing
+form,lemma:expansion:verb:pack:citation,,بسته کول,bsta kol,Pack,TBD,missing
+form,lemma:expansion:verb:unpack:citation,,خلاصول,khlasol,Unpack,TBD,missing
+form,lemma:expansion:verb:order:citation,,فرمايش ورکول,frmaish orkol,Order,TBD,missing
+form,lemma:expansion:verb:deliver:citation,,رسول,rsol,Deliver,TBD,missing
+form,lemma:expansion:verb:spend:citation,,لګول,lgol,Spend,TBD,missing
+form,lemma:expansion:verb:earn:citation,,ګټل,gtl,Earn,TBD,missing
+form,lemma:expansion:verb:charge:citation,,بيه اخيستل,bia akhistl,Charge,TBD,missing
+form,lemma:expansion:verb:repair:citation,,جوړول,jorol,Repair,TBD,missing
+form,lemma:expansion:verb:bake:citation,,پخول,pkhol,Bake,TBD,missing
+form,lemma:expansion:verb:grind:citation,,ميده کول,mida kol,Grind,TBD,missing
+form,lemma:expansion:verb:cut:citation,,پرېکول,prekol,Cut,TBD,missing
+form,lemma:expansion:verb:sew:citation,,ګنډل,gndl,Sew,TBD,missing
+form,lemma:expansion:adjective:stale:citation,,زړېدلی,zredlay,Stale,TBD,missing
+form,lemma:expansion:adjective:raw:citation,,خام,kham,Raw,TBD,missing
+form,lemma:expansion:adjective:available:citation,,شته,shta,Available,TBD,missing
+form,lemma:expansion:adjective:heavy:citation,,دروند,drond,Heavy,TBD,missing
+form,lemma:expansion:adjective:lightweight:citation,,سپک,spk,Lightweight,TBD,missing
+form,lemma:expansion:noun:classroom:citation,,ټولګی,tolgay,Classroom,TBD,missing
+form,lemma:expansion:noun:timetable:citation,,مهالوېش,maaloesh,Timetable,TBD,missing
+form,lemma:expansion:noun:teacher:citation,,ښوونکی,khoonkay,Teacher,TBD,missing
+form,lemma:expansion:noun:principal:citation,,مدير,mdir,Principal,TBD,missing
+form,lemma:expansion:noun:desk:citation,,مېز,mez,Desk,TBD,missing
+form,lemma:expansion:noun:blackboard:citation,,توره تخته,tora tkhta,Blackboard,TBD,missing
+form,lemma:expansion:noun:whiteboard:citation,,سپينه تخته,spina tkhta,Whiteboard,TBD,missing
+form,lemma:expansion:noun:chalk:citation,,تباشير,tbashir,Chalk,TBD,missing
+form,lemma:expansion:noun:marker:citation,,مارکر,markr,Marker,TBD,missing
+form,lemma:expansion:noun:eraser:citation,,پاکوونکی,pakoonkay,Eraser,TBD,missing
+form,lemma:expansion:noun:pencil:citation,,پنسل,pnsl,Pencil,TBD,missing
+form,lemma:expansion:noun:sharpener:citation,,پنسل تراش,pnsl trash,Sharpener,TBD,missing
+form,lemma:expansion:noun:ruler:citation,,خط کش,kht ksh,Ruler,TBD,missing
+form,lemma:expansion:noun:textbook:citation,,درسي کتاب,drsi ktab,Textbook,TBD,missing
+form,lemma:expansion:noun:workbook:citation,,کاري کتاب,kari ktab,Workbook,TBD,missing
+form,lemma:expansion:noun:folder:citation,,دوسيه,dosia,Folder,TBD,missing
+form,lemma:expansion:noun:page:citation,,مخ,mkh,Page,TBD,missing
+form,lemma:expansion:noun:chapter:citation,,څپرکی,tsprkay,Chapter,TBD,missing
+form,lemma:expansion:noun:paragraph:citation,,فقره,fqra,Paragraph,TBD,missing
+form,lemma:expansion:noun:paragraph:research:direct:plural:50de984a,,فقرې,fiqre,paragraphs,TBD,missing
+form,lemma:expansion:noun:paragraph:research:direct:plural:90b42671,,فقرات,fiqraat,paragraphs,TBD,missing
+form,lemma:expansion:noun:letter:citation,,توری,toray,Letter,TBD,missing
+form,lemma:expansion:noun:alphabet:citation,,الفبا,alfba,Alphabet,TBD,missing
+form,lemma:expansion:noun:vowel:citation,,واول,oaol,Vowel,TBD,missing
+form,lemma:expansion:noun:consonant:citation,,بې غږه توری,be ghga toray,Consonant,TBD,missing
+form,lemma:expansion:noun:sum:citation,,جمع,jm',Sum,TBD,missing
+form,lemma:expansion:noun:sum:research:direct:plural:7c90f06e,,جمعي,ǰámʿi,sums,TBD,missing
+form,lemma:expansion:noun:equation:citation,,معادله,m'adla,Equation,TBD,missing
+form,lemma:expansion:noun:exam:citation,,ازموينه,azmoina,Exam,TBD,missing
+form,lemma:expansion:noun:quiz:citation,,لنډه ازموينه,lnda azmoina,Quiz,TBD,missing
+form,lemma:expansion:noun:homework:citation,,کورنی کار,kornay kar,Homework,TBD,missing
+form,lemma:expansion:noun:grade:citation,,درجه,drja,Grade,TBD,missing
+form,lemma:expansion:noun:mark:citation,,نمره,nmra,Mark,TBD,missing
+form,lemma:expansion:noun:subject:citation,,مضمون,mzmon,Subject,TBD,missing
+form,lemma:expansion:noun:subject:research:direct:plural:bab07f79,,مضمونه,mazmunúna,subjects,TBD,missing
+form,lemma:expansion:noun:subject:research:direct:plural:070d8c89,,مضامين,mazāmín,subjects,TBD,missing
+form,lemma:expansion:noun:recess:citation,,تفريح,tfrih,Recess,TBD,missing
+form,lemma:expansion:noun:library:citation,,کتابتون,ktabton,Library,TBD,missing
+form,lemma:expansion:noun:dictionary:citation,,قاموس,qamos,Dictionary,TBD,missing
+form,lemma:expansion:noun:computer:citation,,کمپيوټر,kmpiotr,Computer,TBD,missing
+form,lemma:expansion:noun:keyboard:citation,,کيبورډ,kibord,Keyboard,TBD,missing
+form,lemma:expansion:noun:screen:citation,,پرده,prda,Screen,TBD,missing
+form,lemma:expansion:noun:screen:research:oblique:plural:dd03576f,,پردو,pardó,screens,TBD,missing
+form,lemma:expansion:noun:projector:citation,,پروجکټور,projktor,Projector,TBD,missing
+form,lemma:expansion:noun:globe:citation,,کره,kra,Globe,TBD,missing
+form,lemma:expansion:noun:map:citation,,نقشه,nqsha,Map,TBD,missing
+form,lemma:expansion:noun:map:research:direct:plural:14adba1e,,نقشې,naqšé,maps,TBD,missing
+form,lemma:expansion:noun:science:citation,,ساينس,sains,Science,TBD,missing
+form,lemma:expansion:noun:experiment:citation,,تجربه,tjrba,Experiment,TBD,missing
+form,lemma:expansion:noun:graph:citation,,ګراف,graf,Graph,TBD,missing
+form,lemma:expansion:noun:chart:citation,,چارټ,chart,Chart,TBD,missing
+form,lemma:expansion:noun:uniform:citation,,يونيفورم,ioniform,Uniform,TBD,missing
+form,lemma:expansion:noun:backpack:citation,,بکس,bks,Backpack,TBD,missing
+form,lemma:expansion:noun:art:citation,,هنر,anr,Art,TBD,missing
+form,lemma:expansion:noun:paintbrush:citation,,رنګمال برس,rngmal brs,Paintbrush,TBD,missing
+form,lemma:expansion:noun:colour:citation,,رنګ,rng,Colour,TBD,missing
+form,lemma:expansion:noun:paint:citation,,رنګمالۍ,rngmalai,Paint,TBD,missing
+form,lemma:expansion:noun:scissors:citation,,قينچي,qinchi,Scissors,TBD,missing
+form,lemma:expansion:verb:study:citation,,زده کړه کول,zda kra kol,Study,TBD,missing
+form,lemma:expansion:verb:practise:citation,,تمرین کول,tmrayn kol,Practise,TBD,missing
+form,lemma:expansion:verb:revise:citation,,بياکتنه کول,biaktna kol,Revise,TBD,missing
+form,lemma:expansion:verb:explain:citation,,تشريح کول,tshrih kol,Explain,TBD,missing
+form,lemma:expansion:verb:repeat:citation,,تکرارول,tkrarol,Repeat,TBD,missing
+form,lemma:expansion:verb:ask:citation,,پوښتل,pokhtl,Ask,TBD,missing
+form,lemma:expansion:verb:answer:citation,,ځواب ورکول,dzoab orkol,Answer,TBD,missing
+form,lemma:expansion:verb:compare:citation,,پرتله کول,prtla kol,Compare,TBD,missing
+form,lemma:expansion:verb:classify:citation,,ډلبندي کول,dlbndi kol,Classify,TBD,missing
+form,lemma:expansion:verb:sort:citation,,ترتيبول,trtibol,Sort,TBD,missing
+form,lemma:expansion:verb:estimate:citation,,اټکل کول,atkl kol,Estimate,TBD,missing
+form,lemma:expansion:verb:calculate:citation,,حسابول,hsabol,Calculate,TBD,missing
+form,lemma:expansion:verb:solve:citation,,حل کول,hl kol,Solve,TBD,missing
+form,lemma:expansion:verb:draw:citation,,رسمول,rsmol,Draw,TBD,missing
+form,lemma:expansion:verb:copy:citation,,نقلول,nqlol,Copy,TBD,missing
+form,lemma:expansion:verb:correct:citation,,سمول,smol,Correct,TBD,missing
+form,lemma:expansion:verb:check:citation,,کتل,ktl,Check,TBD,missing
+form,lemma:expansion:verb:memorise:citation,,يادول,iadol,Memorise,TBD,missing
+form,lemma:expansion:verb:discuss:citation,,بحث کول,bhs kol,Discuss,TBD,missing
+form,lemma:expansion:verb:listen:citation,,اورېدل,aoredl,Listen,TBD,missing
+form,lemma:expansion:adjective:correct:citation,,سم,sm,Correct,TBD,missing
+form,lemma:expansion:adjective:incorrect:citation,,ناسم,nasm,Incorrect,TBD,missing
+form,lemma:expansion:adjective:creative:citation,,نوښتګر,nokhtgr,Creative,TBD,missing
+form,lemma:expansion:adjective:absent:citation,,غير حاضر,ghir hazr,Absent,TBD,missing
+form,lemma:expansion:adjective:present:citation,,حاضر,hazr,Present,TBD,missing
+form,lemma:expansion:adjective:finished:citation,,بشپړ,bshpr,Finished,TBD,missing
+form,lemma:expansion:adjective:unfinished:citation,,نابشپړ,nabshpr,Unfinished,TBD,missing
+form,lemma:expansion:adjective:neat:citation,,پاک او منظم,pak ao mnzm,Neat,TBD,missing
+form,lemma:universal:pronouns-0:citation,,زه,za,I,TBD,missing
+form,lemma:universal:pronouns-1:citation,,ته,ta,You,TBD,missing
+form,lemma:universal:pronouns-2:citation,,هغوی,haghoy,They,TBD,missing
+form,lemma:universal:questionWords-0:citation,,ولې,ole,Why,TBD,missing
+form,lemma:universal:questionWords-1:citation,,کله,kla,When,TBD,missing
+form,lemma:universal:questionWords-2:citation,,څنګه,tsnga,How,TBD,missing
+form,lemma:universal:questionWords-3:citation,,د چا,da chaa,whose,TBD,missing
+form,lemma:universal:questionWords-4:citation,,څومره,tsomra,How much,TBD,missing
+form,lemma:universal:numbers-0:citation,,صفر,sfr,Zero,TBD,missing
+form,lemma:universal:numbers-1:citation,,شپږ,shpg,Six,TBD,missing
+form,lemma:universal:numbers-2:citation,,اووه,aooa,Seven,TBD,missing
+form,lemma:universal:numbers-3:citation,,اته,ata,Eight,TBD,missing
+form,lemma:universal:numbers-4:citation,,نهه,naa,Nine,TBD,missing
+form,lemma:universal:numbers-5:citation,,لس,ls,Ten,TBD,missing
+form,lemma:universal:numbers-6:citation,,يوولس,iools,Eleven,TBD,missing
+form,lemma:universal:numbers-7:citation,,دولس,dols,Twelve,TBD,missing
+form,lemma:universal:numbers-8:citation,,ديارلس,diarls,Thirteen,TBD,missing
+form,lemma:universal:numbers-9:citation,,څوارلس,tsoarls,Fourteen,TBD,missing
+form,lemma:universal:numbers-10:citation,,پنځلس,pndzls,Fifteen,TBD,missing
+form,lemma:universal:numbers-11:citation,,شپاړس,shpars,Sixteen,TBD,missing
+form,lemma:universal:numbers-12:citation,,اوولس,aools,Seventeen,TBD,missing
+form,lemma:universal:numbers-13:citation,,اتلس,atls,Eighteen,TBD,missing
+form,lemma:universal:numbers-14:citation,,نولس,nols,Nineteen,TBD,missing
+form,lemma:universal:numbers-15:citation,,شل,shl,Twenty,TBD,missing
+form,lemma:universal:positionDirection-0:citation,,دننه,dnna,In,TBD,missing
+form,lemma:universal:positionDirection-1:citation,,بهر,bar,Out,TBD,missing
+form,lemma:universal:positionDirection-2:citation,,پورته,porta,Up,TBD,missing
+form,lemma:universal:positionDirection-3:citation,,ښکته,khkta,Down,TBD,missing
+form,lemma:universal:positionDirection-4:citation,,کيڼ,kin,Left,TBD,missing
+form,lemma:universal:positionDirection-5:citation,,ښی,khay,Right,TBD,missing
+form,lemma:universal:positionDirection-6:citation,,پر,pr,On,TBD,missing
+form,lemma:universal:positionDirection-7:citation,,لاندې,lande,Under,TBD,missing
+form,lemma:universal:positionDirection-8:citation,,شاته,shata,Behind,TBD,missing
+form,lemma:universal:positionDirection-9:citation,,مخې ته,mkhe ta,In front,TBD,missing
+form,lemma:universal:connectors-0:citation,,او,aw,And,TBD,missing
+form,lemma:universal:connectors-1:citation,,يا,ia,Or,TBD,missing
+form,lemma:universal:connectors-2:citation,,خو,kho,But,TBD,missing
+form,lemma:universal:connectors-3:citation,,ځکه چې,dzka che,Because,TBD,missing
+form,lemma:universal:connectors-4:citation,,سره,sra,With,TBD,missing
+form,lemma:universal:connectors-5:citation,,بې له,be la,Without,TBD,missing
+form,lemma:person:mina:licensed:0,,مدینه,madeena,Medina,TBD,missing
+form,lemma:person:mina:licensed:1,,د مدینه,da madeena,Medina’s,TBD,missing
+form,lemma:person:mina:coordinated-with-player,,مدینه او زه,madeena aw za,Medina and I,TBD,missing
+form,lemma:person:saleha:licensed:0,,دینه,deena,Deena,TBD,missing
+form,lemma:person:saleha:licensed:1,,د دینې,da deene,Deena’s,TBD,missing
+form,lemma:person:saleha:coordinated-with-player,,دینه او زه,deena aw za,Deena and I,TBD,missing
+form,lemma:person:muhammad-jan:licensed:0,,محمد جان,muhammad jaan,Muhammad Jan,TBD,missing
+form,lemma:person:muhammad-jan:licensed:1,,د محمد جان,da muhammad jaan,Muhammad Jan’s,TBD,missing
+form,lemma:person:edris:licensed:0,,ادریس,edrees,Edris,TBD,missing
+form,lemma:person:edris:licensed:1,,د ادریس,da edrees,Edris’s,TBD,missing
+form,lemma:v-have:infinitive,,لرل,laral,To have,TBD,missing
+form,lemma:v-have:1sg,,لرم,laram,I have,TBD,missing
+form,lemma:v-have:2sg,,لرې,lare,You have,TBD,missing
+form,lemma:v-have:3sg,,لري,lari,He/she has,TBD,missing
+form,lemma:v-have:1pl,,لرو,laro,We have,TBD,missing
+form,lemma:v-have:2pl,,لرئ,laray,You all have,TBD,missing
+form,lemma:v-have:3pl,,لري,lari,They have,TBD,missing
+FIXED_PHRASES,g-hello,g-hello,سلام,salaam,Hello,Muhammad Jan,missing
+FIXED_PHRASES,g-how,g-how,څنګه یې؟,tsanga ye?,How are you?,Muhammad Jan,missing
+FIXED_PHRASES,g-thanks,g-thanks,مننه,manana,Thank you,Muhammad Jan,missing
+FIXED_PHRASES,g-bye,g-bye,خدای پامان,khudaay paamaan,Goodbye,Muhammad Jan,missing
+FIXED_PHRASES,phrase-d1-home-welcome,phrase-d1-home-welcome,ښه راغلاست,kha raaghlaast,Welcome!,Muhammad Jan,missing
+FIXED_PHRASES,phrase-day-2-opening,phrase-day-2-opening,سهار مو پخیر!,sahaar mo pakheer,Good morning!,Ms Hameed,missing
+FIXED_PHRASES,phrase-day-3-opening,phrase-day-3-opening,خوشحاله یم چې تاسې وینم.,Khwashaala yam che taase weenam.,It’s nice to see you,Deena,missing
+FIXED_PHRASES,phrase-day-4-opening,phrase-day-4-opening,ستړي مه شئ.,Starray ma shəy.,May you not be tired,Muhammad Jan,missing
+FIXED_PHRASES,phrase-day-5-opening,phrase-day-5-opening,السلام علیکم.,As-salaamu alaykum.,Peace be upon you,Ms Hameed,missing
+FIXED_PHRASES,phrase-day-6-opening,phrase-day-6-opening,ستاسې په لیدو خوشحاله شوم.,Staase pa leedo khwashaala shwum.,Nice to meet you,Medina,missing
+FIXED_PHRASES,phrase-day-7-opening,phrase-day-7-opening,وعلیکم السلام.,Wa alaykum as-salaam.,And peace be upon you,Edris,missing
+FIXED_PHRASES,phrase-day-8-opening,phrase-day-8-opening,چېرته وئ؟,Cherta way?,Where have you been?,Deena,missing
+FIXED_PHRASES,phrase-day-9-opening,phrase-day-9-opening,مهرباني وکړئ، دننه راشئ.,"Mehrabaani wakṛəy, danana raashəy.","Please, come in",Edris,missing
+FIXED_PHRASES,phrase-day-10-opening,phrase-day-10-opening,وبخښئ.,Wubakhshəy.,Excuse me,Medina,missing
+FIXED_PHRASES,phrase-day-11-opening,phrase-day-11-opening,دا خپل کور وګڼئ.,Daa khpal kor wagaṇəy.,Make yourself at home,Muhammad Jan,missing
+FIXED_PHRASES,phrase-day-12-opening,phrase-day-12-opening,اجازه شته چې یوه پوښتنه وکړم؟,Ijaaza shta che yawa pukhtana wakṛam?,May I ask a question?,Ms Hameed,missing
+FIXED_PHRASES,phrase-day-13-opening,phrase-day-13-opening,ورځ مو څنګه تېرېږي؟,Wradz mo tsanga teregi?,How is your day going?,Deena,missing
+FIXED_PHRASES,phrase-day-14-opening,phrase-day-14-opening,بریالي اوسئ!,Baryaali osəy!,Good luck!,Muhammad Jan,missing
+TUTORIAL_PROMPTS,tutorial-language,tutorial-language,ته کومه ژبه زده کوې؟,Ta kuma zhaba zda kawe?,What language are you learning?,Muhammad Jan,missing
+TUTORIAL_PROMPTS,tutorial-guide-name,tutorial-guide-name,زما نوم څه دی؟,Zmaa num tsa day?,What is my name?,Muhammad Jan,missing
