@@ -1,5 +1,5 @@
 import * as T from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { rig, landscape } from "./batches";
 import { buildings, Ground, type Point } from "./physics";
 import type { controls } from "./controls";
 const cube = new T.BoxGeometry(),
@@ -91,10 +91,27 @@ export function person(
       }
     }
   }
+  // Keep the parcel attached to the torso rather than to the world.
+  const parcel = new T.Group();
+  part(parcel, 0, 1, 0.304, 0.45, 0.32, 0.115, 0x155451);
+  part(parcel, 0, 1, 0.36, 0.39, 0.25, 0.02, 0xf7ce7f);
+  part(parcel, 0, 1, 0.38, 0.32, 0.18, 0.024, 0x155451);
+  g.add(parcel);
+  parcel.visible = false;
+  rig(g);
   let stride = 0;
   return {
     g,
-    animate(dt: number, distance: number, riding = false) {
+    animate(dt: number, distance: number, riding = false, carry = false) {
+      parcel.visible = carry;
+      for (const j of [1, 3]) {
+        limbs[j].rotation.z = T.MathUtils.damp(
+          limbs[j].rotation.z,
+          carry ? (j === 1 ? 0.54 : -0.54) : 0,
+          14,
+          dt,
+        );
+      }
       for (const j of [0, 2])
         limbs[j].position.x = (j === 0 ? -1 : 1) * (riding ? 0.32 : 0.124);
       if (riding) {
@@ -107,7 +124,11 @@ export function person(
         (a, i) =>
           (a.rotation.x = T.MathUtils.damp(
             a.rotation.x,
-            distance > 0.001 ? Math.sin(stride) * [1, -1, -1, 1][i] * 0.65 : 0,
+            carry && i % 2
+              ? -0.94
+              : distance > 0.001
+                ? Math.sin(stride) * [1, -1, -1, 1][i] * 0.65
+                : 0,
             16,
             dt,
           )),
@@ -285,21 +306,7 @@ export function world(canvas: HTMLCanvasElement) {
         ball,
       );
   }
-  const batches = new Map<T.Material, T.BufferGeometry[]>();
-  for (const obj of land.children as T.Mesh[]) {
-    const m = obj.material as T.Material;
-    obj.updateMatrix();
-    const geo = obj.geometry.index
-      ? obj.geometry.toNonIndexed()
-      : obj.geometry.clone();
-    if (!batches.has(m)) batches.set(m, []);
-    batches.get(m)!.push(geo.applyMatrix4(obj.matrix));
-  }
-  for (const [m, list] of batches) {
-    const mesh = new T.Mesh(mergeGeometries(list), m);
-    mesh.castShadow = mesh.receiveShadow = true;
-    scene.add(mesh);
-  }
+  const visibility = landscape(land, scene);
   const lamp = new T.Group();
   scene.add(lamp);
   lamp.visible = false;
@@ -307,11 +314,14 @@ export function world(canvas: HTMLCanvasElement) {
   part(lamp, 0, 0.52, 0, 0.08, 1, 0.08, wood);
   part(lamp, 0, 1.13, 0, 0.56, 0.44, 0.56, 0xffb647, cone);
   part(lamp, 0, 1.38, 0, 0.12, 0.12, 0.12, wood, ball);
+  let outfit = "";
   let player = person(mint);
   player.g.rotation.y = Math.PI;
   player.g.traverse((o) => (o.castShadow = false));
   scene.add(player.g);
+  let reduced = false;
   function quality(low: boolean) {
+    reduced = low;
     renderer.shadowMap.enabled = !low;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
@@ -333,6 +343,9 @@ export function world(canvas: HTMLCanvasElement) {
       return player;
     },
     dress(coat: number, skin: number, hair: number, hat: boolean) {
+      const next = [coat, skin, hair, hat].join();
+      if (next === outfit) return;
+      outfit = next;
       const old = player.g;
       player = person(
         [mint, 0xb65432, 0x614591][coat],
@@ -343,6 +356,9 @@ export function world(canvas: HTMLCanvasElement) {
       player.g.rotation.copy(old.rotation);
       player.g.traverse((o) => (o.castShadow = false));
       scene.remove(old);
+      old.traverse((o) => {
+        if (o instanceof T.Mesh) o.geometry.dispose();
+      });
       scene.add(player.g);
     },
     lamp,
@@ -365,7 +381,15 @@ export function world(canvas: HTMLCanvasElement) {
       );
       camera.rotation.order = "YXZ";
       camera.rotation.set(-i.pitch - (i.first ? 0 : 0.08), -i.yaw, 0);
+      visibility(camera, reduced);
       renderer.render(scene, camera);
+      const info = renderer.info;
+      canvas.dataset.stats = [
+        info.render.calls,
+        info.render.triangles,
+        info.memory.geometries,
+        info.memory.textures,
+      ].join(",");
     },
   };
 }

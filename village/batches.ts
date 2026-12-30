@@ -1,0 +1,117 @@
+import * as T from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+
+// All opaque village solids share one shader. Lighting and the display transfer
+// run per vertex. The fragment shader only mixes the cached sun shadow and fog.
+export const paint = new T.ShaderMaterial({
+  lights: true,
+  fog: true,
+  vertexColors: true,
+  uniforms: T.UniformsUtils.merge([T.UniformsLib.lights, T.UniformsLib.fog]),
+  vertexShader: `
+    #include <common>
+    #include <shadowmap_pars_vertex>
+    struct DirectionalLight { vec3 direction; vec3 color; };
+    uniform DirectionalLight directionalLights[1];
+    struct HemisphereLight { vec3 direction; vec3 skyColor; vec3 groundColor; };
+    uniform HemisphereLight hemisphereLights[1];
+    varying vec3 shade;
+    varying vec3 lit;
+    varying float distanceZ;
+    void main(){
+      vec4 worldPosition=modelMatrix*vec4(position,1.);
+      vec3 transformedNormal=normalize(normalMatrix*normal);
+      #include <shadowmap_vertex>
+      vec4 view=viewMatrix*worldPosition;
+      distanceZ=-view.z;
+      gl_Position=projectionMatrix*view;
+      HemisphereLight sky=hemisphereLights[0];
+      DirectionalLight sun=directionalLights[0];
+      vec3 ambient=mix(sky.groundColor,sky.skyColor,0.5+0.5*dot(transformedNormal,sky.direction));
+      vec3 beam=sun.color*max(0.,dot(transformedNormal,sun.direction));
+      shade=pow(color*ambient*RECIPROCAL_PI,vec3(0.454545));
+      lit=pow(color*(ambient+beam)*RECIPROCAL_PI,vec3(0.454545));
+    }`,
+  fragmentShader: `
+    #include <common>
+    #include <packing>
+    #include <shadowmap_pars_fragment>
+    uniform bool receiveShadow;
+    #include <shadowmask_pars_fragment>
+    uniform vec3 fogColor;
+    uniform float fogDensity;
+    varying vec3 shade;
+    varying vec3 lit;
+    varying float distanceZ;
+    void main(){
+      float z=max(0.,distanceZ)*fogDensity;
+      gl_FragColor=vec4(mix(mix(shade,lit,getShadowMask()),fogColor,1.-exp(-z*z)),1.);
+    }`,
+});
+
+type Solid = T.Mesh<T.BufferGeometry, T.MeshLambertMaterial>;
+function combine(list: Solid[]) {
+  const parts = list.map((m) => {
+    m.updateMatrix();
+    const geo = m.geometry.index
+      ? m.geometry.toNonIndexed()
+      : m.geometry.clone();
+    geo.deleteAttribute("uv");
+    geo.applyMatrix4(m.matrix);
+    geo.computeVertexNormals();
+    const colors = new Float32Array(geo.getAttribute("position").count * 3);
+    for (let j = 0; j < colors.length; j += 3)
+      m.material.color.toArray(colors, j);
+    geo.setAttribute("color", new T.BufferAttribute(colors, 3));
+    return geo;
+  });
+  const mesh = new T.Mesh(mergeGeometries(parts), paint);
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+// Leave moving joints intact. Only mesh siblings with the same pivot are joined.
+export function rig(root: T.Group) {
+  const groups: T.Group[] = [];
+  root.traverse((o) => {
+    if (o instanceof T.Group) groups.push(o);
+  });
+  for (const g of groups) {
+    const list = g.children.filter((c) => c instanceof T.Mesh) as Solid[];
+    if (!list.length) continue;
+    g.remove(...list);
+    g.add(combine(list));
+  }
+}
+export function landscape(land: T.Group, scene: T.Scene) {
+  const tiles = new Map<string, Solid[]>();
+  for (const obj of land.children as Solid[]) {
+    const { x, z } = obj.position;
+    const key =
+      obj.scale.x > 30
+        ? "base"
+        : Math.floor(x / 12) +
+          "," +
+          Math.floor(z / 12) +
+          (obj.scale.length() < 0.52 ? ":detail" : "");
+    const list = tiles.get(key) || [];
+    list.push(obj);
+    tiles.set(key, list);
+  }
+  const detail: T.Mesh[] = [];
+  for (const [key, list] of tiles) {
+    const mesh = combine(list);
+    if (key.endsWith(":detail")) {
+      mesh.geometry.computeBoundingSphere();
+      mesh.castShadow = false;
+      detail.push(mesh);
+    }
+    scene.add(mesh);
+  }
+  return (camera: T.Camera, low: boolean) => {
+    for (const m of detail) {
+      const b = m.geometry.boundingSphere!;
+      m.visible =
+        camera.position.distanceTo(b.center) < (low ? 9 : 19) + b.radius;
+    }
+  };
+}

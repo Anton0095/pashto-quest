@@ -23,6 +23,6 @@ with sync_playwright() as w:
     const times=[]
     for(let i=0;i<35;i++)times.push(await new Promise(requestAnimationFrame))
     const frames=times.slice(5).map((n,j)=>n-times[j+4]).sort((a,b)=>a-b)
-    return {width:canvas.width,height:canvas.height,fps:30000/(times[34]-times[4]),p95:frames[28],gpu:gl.getParameter(gl.getExtension("WEBGL_debug_renderer_info").UNMASKED_RENDERER_WEBGL)}
+    return {stats:canvas.dataset.stats,width:canvas.width,height:canvas.height,fps:30000/(times[34]-times[4]),p50:frames[14],p95:frames[28],gpu:gl.getParameter(gl.getExtension("WEBGL_debug_renderer_info").UNMASKED_RENDERER_WEBGL)}
     }"""),
         )

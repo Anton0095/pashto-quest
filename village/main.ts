@@ -358,11 +358,11 @@ ${Object.entries(i.devices)
       sim.ground.move(p, dx * factor, dz * factor, p.riding);
       if (dx || dz) sim.player.g.rotation.y = Math.atan2(dx, dz);
       const moved = Math.hypot(p.x - x, p.z - z);
-      sim.player.animate(dt, moved, p.riding);
+      sim.player.animate(dt, moved, p.riding, p.quest.parcel);
       const time = life.tick(dt, moved);
       fx(moved);
       $("#clock").textContent = time;
-      $("footer").textContent = adventure.prompt()
+      let footer = adventure.prompt()
         ? i.map.use.replace("Key", "") + "　 " + adventure.prompt()
         : [
             i.map.forward + " · Walk",
@@ -372,11 +372,12 @@ ${Object.entries(i.devices)
             .join("　　 ")
             .replaceAll("Key", "");
       if (p.riding || life.canRide())
-        $("footer").textContent +=
+        footer +=
           "　" +
           i.map.ride.replace("Key", "") +
           " · " +
           (p.riding ? "Dismount" : "Ride donkey");
+      if ($("footer").textContent !== footer) $("footer").textContent = footer;
       canvas.dataset.position = [p.x, p.z].join(",");
       canvas.dataset.view = i.first ? "first" : "third";
       $("#objective").textContent = adventure.status();

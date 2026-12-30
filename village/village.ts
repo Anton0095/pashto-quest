@@ -1,3 +1,4 @@
+import { rig } from "./batches";
 import * as T from "three";
 import { part, person, type world } from "./world";
 import type { Save } from "./save";
@@ -72,6 +73,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
       part(leg, 0, -0.63, 0, 0.15, 0.14, 0.19, dark);
     }
   }
+  rig(ride);
   ride.traverse((o) => (o.castShadow = false));
   scene.add(ride);
   let shadowHour = -1,
@@ -99,7 +101,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     const indoor = buildings.some(
       ([x, z]) => Math.abs(p.x - x) < 3.3 && Math.abs(p.z - z) < 2.65,
     );
-    rain.visible = weather !== "Clear" && !indoor;
+    rain.visible = !p.options.low && weather !== "Clear" && !indoor;
     if (rain.visible) {
       rain.position.set(p.x, 3, p.z);
       rain.material.size = weather === "Snow" ? 0.09 : 0.048;
