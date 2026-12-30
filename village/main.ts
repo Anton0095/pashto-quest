@@ -1,3 +1,4 @@
+import { itinerary } from "./itinerary";
 import { reference } from "./reference";
 import { status } from "./school";
 import { ambience } from "./sound";
@@ -32,11 +33,14 @@ function run() {
   redraw();
   const life = village(sim, p);
   const adventure = game(p, sim, lesson, panel, line, save);
+  const route = itinerary(p, panel, line, save);
   function save() {
     try {
       db.save(p);
+      return true;
     } catch (e) {
       recovery(db, String(e));
+      return false;
     }
   }
 
@@ -57,7 +61,7 @@ function run() {
   window.onresize = () => sim.quality(o.low);
   function press(a: Action) {
     if (a === "ride" && (life.canRide() || p.riding)) p.riding = !p.riding;
-    if (a === "use") adventure.interact(meet);
+    if (a === "use") route.interact(() => adventure.interact(meet));
 
     if (a === "view") i.first = !i.first;
     if (a === "hide") document.body.classList.toggle("quiet");
@@ -89,7 +93,7 @@ function run() {
   function journal() {
     panel(
       "Field journal",
-      `<p>${adventure.info()}</p>
+      `${route.progress()}${adventure.info()}
 <small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
@@ -108,6 +112,7 @@ ${[book, fresh]
   .join("")}
 <button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
+    route.bind();
     $("#outfit").onclick = adventure.avatar;
     $("#wait").onclick = () => {
       p.minutes += 360;
@@ -380,7 +385,7 @@ ${Object.entries(i.devices)
       if ($("footer").textContent !== footer) $("footer").textContent = footer;
       canvas.dataset.position = [p.x, p.z].join(",");
       canvas.dataset.view = i.first ? "first" : "third";
-      $("#objective").textContent = adventure.status();
+      $("#objective").textContent = route.guidance() || adventure.status();
       sim.draw(p, i);
       if (!p.avatar.created) adventure.avatar();
     }

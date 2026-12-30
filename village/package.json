@@ -1,1 +1,1 @@
-{"name":"saykanda","private":true,"type":"module","scripts":{"build":"tsc && node build.mjs"},"dependencies":{"three":"0.180.0"},"devDependencies":{"@types/three":"0.180.0","esbuild":"0.28.2","prettier":"3.6.2","typescript":"5.9.3"}}
+{"name":"saykanda","private":true,"type":"module","scripts":{"build":"tsc && node build.mjs"},"dependencies":{"fflate":"0.8.4","three":"0.180.0"},"devDependencies":{"@types/three":"0.180.0","esbuild":"0.28.2","prettier":"3.6.2","typescript":"5.9.3"}}

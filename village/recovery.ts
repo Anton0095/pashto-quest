@@ -1,3 +1,4 @@
+import { unpackPrevious } from "./checkpoint";
 import { key, store, type Save } from "./save";
 export function download(raw: string | null) {
   if (!raw) return;
@@ -27,7 +28,7 @@ export function recovery(db: ReturnType<typeof store>, message: string) {
     download(localStorage.getItem(key));
   const load = (s: string) => {
     try {
-      restore(db, s);
+      restore(db, unpackPrevious(s));
     } catch {
       m.querySelector("output")!.textContent =
         "No valid copy. Your stored data is unchanged.";

@@ -1,3 +1,5 @@
+import { packPrevious } from "./checkpoint";
+import { validCourse, type Visit } from "./course";
 import { initialQuest, quest } from "./quest";
 import { school } from "./school";
 import { freshEducation, validEducation } from "./school";
@@ -33,7 +35,7 @@ export const initial = () => ({
     ui: 0.5,
   },
 });
-export type Save = ReturnType<typeof initial>;
+export type Save = ReturnType<typeof initial> & { visit?: Visit };
 function sameShape(a: any, b: any): boolean {
   if (typeof b === "number") return Number.isFinite(a);
   if (typeof b !== "object") return typeof a === typeof b;
@@ -50,8 +52,12 @@ export function store(ground: Ground) {
       s.version !== 1 ||
       s.minutes < 0 ||
       s.minutes > 52560000 ||
-      !sameShape({ ...s, education: "" }, { ...template, education: "" }) ||
+      !sameShape(
+        { ...s, education: "", visit: "" },
+        { ...template, education: "", visit: "" },
+      ) ||
       !validEducation(s.education) ||
+      !validCourse(s) ||
       !ground.free(s.x, s.z) ||
       (s.riding && !ground.outdoors(s.x, s.z))
     )
@@ -90,17 +96,23 @@ export function store(ground: Ground) {
     return s;
   }
   let previous = localStorage.getItem(key);
+  let verified = false;
   function load() {
-    return previous === null ? initial() : validate(JSON.parse(previous));
+    const value =
+      previous === null ? initial() : validate(JSON.parse(previous));
+    verified = true;
+    return value;
   }
   function save(s: Save) {
     const raw = JSON.stringify(validate(s));
     if (localStorage.getItem(key) !== previous)
       throw Error("Another copy changed this save");
     if (previous === raw) return;
-    if (previous !== null) localStorage.setItem(key + ":previous", previous);
+    if (previous !== null && verified)
+      localStorage.setItem(key + ":previous", packPrevious(previous));
     localStorage.setItem(key, raw);
     previous = raw;
+    verified = true;
   }
   return { load, save, validate };
 }

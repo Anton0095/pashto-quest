@@ -3,6 +3,7 @@ declare module "legacy" {
     NARRATIVE_DATA: any,
     LibraryEngine: any,
     QuestionEngine: any;
+  export function createQuestions(args: any): any;
   export function createContent(a: any, b: any): any;
   export function createProgression(a: any, b: any): any;
   export function createLearning(args: any): any;

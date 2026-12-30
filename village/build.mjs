@@ -19,7 +19,14 @@ const js = (
 write(
   "Saykanda.html",
   file("shell.html")
-    .replace("<body>", () => "<body><!-- " + file("THREE-LICENSE.txt") + " -->")
+    .replace(
+      "<body>",
+      () =>
+        "<body><!-- " +
+        file("THREE-LICENSE.txt") +
+        file("FFLATE-LICENSE.txt") +
+        " -->",
+    )
     .replace("/*css*/", () => file("theme.css"))
     .replace("/*app*/", () => js.replace(/<\/script/gi, "<\\/script")),
 );

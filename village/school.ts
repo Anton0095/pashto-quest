@@ -8,7 +8,7 @@ import {
   createSaveValidator,
   QuestionEngine,
 } from "legacy";
-const content = createContent(data, NARRATIVE_DATA),
+export const content = createContent(data, NARRATIVE_DATA),
   progression = createProgression(content, E);
 export const validEducation = createSaveValidator({ content, progression });
 export const freshEducation = () => progression.fresh();

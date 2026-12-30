@@ -21,11 +21,13 @@ export function bridge() {
       "progression",
       "question-engine",
       "learning",
+      "assessment-content",
+      "questions",
       "save-schema",
     ]
       .map((n) => file("../src/" + n + ".js"))
       .join("\n") +
-    "\nexport {LIBRARY_DATA,NARRATIVE_DATA,LibraryEngine,createContent,createProgression,createLearning,createSaveValidator,QuestionEngine}"
+    "\nexport {LIBRARY_DATA,NARRATIVE_DATA,LibraryEngine,createContent,createProgression,createLearning,createSaveValidator,QuestionEngine,createQuestions}"
   );
 }
 export const plugin = {
