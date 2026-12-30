@@ -129,3 +129,27 @@ body.quiet :is(header, nav, footer) {
   color: #d8e9dd;
   font-size: 0.9em;
 }
+.map {
+  position: relative;
+  height: 280px;
+  margin: 20px 0;
+  background:
+    linear-gradient(90deg, transparent 48%, #fff3 48% 52%, transparent 52%),
+    linear-gradient(0deg, #447966 45%, #978c62 45% 55%, #447966 55%);
+  border-radius: 12px;
+}
+.map span,
+.map b {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.78em;
+  text-align: center;
+  background: #18383a;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+.map b {
+  color: #ffcb68;
+  background: none;
+  font-size: 1.5em;
+}

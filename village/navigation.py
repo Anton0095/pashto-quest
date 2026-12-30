@@ -5,6 +5,7 @@ with sync_playwright() as w:
  page.on('pageerror',lambda e:print('ERROR',e))
  page.goto('http://localhost:8173/Saykanda.html')
  page.wait_for_selector('canvas[data-view]',timeout=5000)
+ page.locator("#arrive").click()
  page.screenshot(path='/tmp/start.jpg')
  page.keyboard.press('v')
  page.keyboard.down('w')

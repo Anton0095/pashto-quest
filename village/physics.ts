@@ -1,3 +1,10 @@
+export const buildings = [
+  [0, -6],
+  [-7, 9],
+  [8, 9],
+  [-14, -5],
+  [14, -5],
+];
 export type Point = { x: number; z: number };
 export class Ground {
   walls: number[][] = [];
@@ -28,6 +35,11 @@ export class Ground {
     let d = 0;
     while (
       d < 4.4 &&
+      !buildings.some(
+        ([x, z]) =>
+          Math.abs(p.x - s * (d + 0.08) - x) < 1.1 &&
+          Math.abs(p.z + c * (d + 0.08) - z - 2.6) < 0.34,
+      ) &&
       this.free(p.x - s * (d + 0.08), p.z + c * (d + 0.08), 0.19)
     )
       d += 0.08;

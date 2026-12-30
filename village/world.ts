@@ -1,6 +1,6 @@
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { Ground, type Point } from "./physics";
+import { buildings, Ground, type Point } from "./physics";
 import type { controls } from "./controls";
 const cube = new T.BoxGeometry(),
   ball = new T.DodecahedronGeometry(0.5, 0),
@@ -41,11 +41,21 @@ export function person(coat: number, skin = 0xb86e46, hat = true, hair = ink) {
   part(g, 0, 1.16, 0, 0.45, 0.27, 0.32, coat, ball);
   part(g, 0, 1.31, 0, 0.19, 0.27, 0.19, skin);
   part(g, 0, 1.55, 0, 0.53, 0.56, 0.49, skin, ball);
-  part(g, 0, 1.68, -0.05, 0.56, 0.39, 0.5, hair, ball);
+  part(
+    g,
+    0,
+    hat ? 1.61 : 1.68,
+    -0.05,
+    0.53,
+    hat ? 0.27 : 0.39,
+    0.5,
+    hair,
+    ball,
+  );
   part(g, 0, 1.52, -0.16, 0.43, 0.36, 0.22, hair, ball);
   if (hat) {
     part(g, 0, 1.82, 0, 0.59, 0.19, 0.56, cream, cone);
-    part(g, 0, 1.77, 0, 0.58, 0.08, 0.55, wood, cone);
+    part(g, 0, 1.75, 0, 0.62, 0.12, 0.62, wood, cone);
   }
   part(g, 0, 1.49, 0.23, 0.074, 0.09, 0.07, skin, ball);
   part(g, 0, 1.414, 0.192, 0.094, 0.018, 0.03, wood);
@@ -136,16 +146,20 @@ export function world(canvas: HTMLCanvasElement) {
       0,
       Math.sin(a) * 57,
       25,
-      19 + rnd() * 28,
+      14 + rnd() * 21,
       24,
       [0x867f91, 0x777d90, 0xb79184][i % 3],
       false,
-      new T.ConeGeometry(0.6, 1, 6),
+      new T.ConeGeometry(0.91, 1, 7),
     );
   }
   for (let i = 0; i < 550; i++) {
     const x = rnd() * 56 - 28,
       z = rnd() * 48 - 24;
+    if (
+      buildings.some(([a, b]) => Math.abs(a - x) < 3.8 && Math.abs(b - z) < 3)
+    )
+      continue;
     if (Math.abs(x) < 3 || Math.abs(z - 2) < 3)
       box(x, 0.029, z, 0.05 + rnd() * 0.23, 0.015, 0.1, 0xd9aa75, false, ball);
     else box(x, 0.08, z, 0.23, 0.13 + rnd() * 0.28, 0.2, 0x819343, false, cone);
@@ -156,7 +170,7 @@ export function world(canvas: HTMLCanvasElement) {
       box(
         x + rnd() * 1.9 - 0.95,
         2.4 + rnd() * 1.7,
-        z + rnd() * 1.8 - 0.9,
+        z + rnd() * 1.2 - 0.6,
         2.2,
         2.6,
         2.1,
@@ -168,7 +182,7 @@ export function world(canvas: HTMLCanvasElement) {
   for (let i = 0; i < 44; i++)
     tree(rnd() * 65 - 32, (i % 2 ? -1 : 1) * (23 + rnd() * 9));
   for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
-    for (const z of [-10, 5, 17]) tree(x, z);
+    for (const z of [-11, 4.55, 17]) tree(x, z);
   function house(x: number, z: number, tone: number, trim: number) {
     for (const i of [-1, 1]) {
       box(x + i * 3.4, 1.6, z, 0.4, 3.2, 5.5, tone, true);
@@ -247,7 +261,14 @@ export function world(canvas: HTMLCanvasElement) {
     mesh.castShadow = mesh.receiveShadow = true;
     scene.add(mesh);
   }
-  const player = person(mint);
+  const lamp = new T.Group();
+  scene.add(lamp);
+  lamp.visible = false;
+  part(lamp, 0, 0.03, 0, 0.46, 0.06, 0.46, wood);
+  part(lamp, 0, 0.52, 0, 0.08, 1, 0.08, wood);
+  part(lamp, 0, 1.13, 0, 0.56, 0.44, 0.56, 0xffb647, cone);
+  part(lamp, 0, 1.38, 0, 0.12, 0.12, 0.12, wood, ball);
+  let player = person(mint);
   player.g.rotation.y = Math.PI;
   player.g.traverse((o) => (o.castShadow = false));
   scene.add(player.g);
@@ -264,7 +285,23 @@ export function world(canvas: HTMLCanvasElement) {
   return {
     ground,
     scene,
-    player,
+    get player() {
+      return player;
+    },
+    dress(coat: number, skin: number, hair: number, hat: boolean) {
+      const old = player.g;
+      player = person(
+        [mint, 0xb65432, 0x614591][coat],
+        [0x945038, 0xbe7750, 0xe4a271][skin],
+        hat,
+        [ink, 0x593125, 0x89645a][hair],
+      );
+      player.g.rotation.copy(old.rotation);
+      player.g.traverse((o) => (o.castShadow = false));
+      scene.remove(old);
+      scene.add(player.g);
+    },
+    lamp,
     quality,
     draw(p: Point, i: ReturnType<typeof controls>["input"]) {
       const s = Math.sin(i.yaw),
