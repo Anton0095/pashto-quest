@@ -364,7 +364,7 @@ export function world(canvas: HTMLCanvasElement) {
     lamp,
     quality,
     draw(
-      p: Point & { riding: boolean },
+      p: Point & { riding: boolean; errand?: { cycling: boolean } },
       i: ReturnType<typeof controls>["input"],
     ) {
       const s = Math.sin(i.yaw),
@@ -375,7 +375,7 @@ export function world(canvas: HTMLCanvasElement) {
       player.g.visible = d > 1;
       camera.position.set(
         p.x - s * d,
-        (p.riding ? 2.08 : 1.55) +
+        (p.riding || p.errand?.cycling ? 2.08 : 1.55) +
           d * Math.max(-0.2, Math.min(0.32, Math.tan(i.pitch) + 0.14)),
         p.z + c * d,
       );

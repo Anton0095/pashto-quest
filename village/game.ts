@@ -1,5 +1,6 @@
+import { chart } from "./chart";
 import type { Save } from "./save";
-import { locations, places, target, quest } from "./quest";
+import { locations, target, quest } from "./quest";
 import { person, type world } from "./world";
 import { practice } from "./speech";
 import { school, welcome, type Card } from "./school";
@@ -12,7 +13,7 @@ export function game(
   save: () => void,
 ) {
   const q = p.quest,
-    r = quest(q, lesson),
+    r = quest(q, lesson, () => p.errand?.completed || 0),
     a = p.avatar;
   const $ = (id: string) =>
     document.querySelector<HTMLButtonElement>("#" + id)!;
@@ -84,35 +85,13 @@ ${(["coat", "skin", "hair"] as const)
     };
   }
   const info = () => `<p>${r.objective()[1]} · ${r.coins()} coins</p>
-<small>PACK</small>　${q.parcel ? "New book" : q.lamp && !q.placed ? "Brass lamp" : "Empty"}
+${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${q.parcel ? "New book" : q.lamp && !q.placed ? "Brass lamp" : "Empty"}
 <p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited)}</p>
 ${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
 <button id="outfit">Wardrobe</button><button id="map">Map</button><button id="wait">Wait 6 hours</button><hr>`;
   function map() {
-    panel(
-      "Village map",
-      'North ↑　•　◆ You<div class="map">' +
-        places
-          .map((k) => {
-            const t = locations[k];
-            return (
-              '<span style="left:' +
-              (50 + t.x * 2.35) +
-              "%;top:" +
-              (42 + t.z * 4) +
-              '%">' +
-              t.name +
-              "</span>"
-            );
-          })
-          .join("") +
-        '<b style="left:' +
-        Math.min(98, Math.max(2, 50 + p.x * 2.35)) +
-        "%;top:" +
-        Math.min(98, Math.max(2, 42 + p.z * 4)) +
-        '%">◆</b></div><p>Your front door faces south. Follow the path around the house.</p>',
-    );
+    panel("Village map", chart(p));
   }
   function status() {
     const [key, task] = r.objective(),

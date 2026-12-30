@@ -1,3 +1,5 @@
+import { market } from "./market";
+import { cargo } from "./cargo";
 import { itinerary } from "./itinerary";
 import { reference } from "./reference";
 import { status } from "./school";
@@ -33,6 +35,8 @@ function run() {
   redraw();
   const life = village(sim, p);
   const adventure = game(p, sim, lesson, panel, line, save);
+  const trade = market(p, sim.ground, panel, line, save),
+    cycle = cargo(sim, p);
   const route = itinerary(p, panel, line, save);
   function save() {
     try {
@@ -60,8 +64,10 @@ function run() {
 
   window.onresize = () => sim.quality(o.low);
   function press(a: Action) {
-    if (a === "ride" && (life.canRide() || p.riding)) p.riding = !p.riding;
-    if (a === "use") route.interact(() => adventure.interact(meet));
+    if (a === "ride" && !trade.ride() && (life.canRide() || p.riding))
+      p.riding = !p.riding;
+    if (a === "use" && !trade.interact())
+      route.interact(() => adventure.interact(meet));
 
     if (a === "view") i.first = !i.first;
     if (a === "hide") document.body.classList.toggle("quiet");
@@ -93,7 +99,7 @@ function run() {
   function journal() {
     panel(
       "Field journal",
-      `${route.progress()}${adventure.info()}
+      `${trade.info()}${route.progress()}${adventure.info()}
 <small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
@@ -359,16 +365,19 @@ ${Object.entries(i.devices)
     else {
       const { dx, dz } = pad.tick(dt);
       const { x, z } = p;
-      const factor = p.riding ? 1.95 : 1;
-      sim.ground.move(p, dx * factor, dz * factor, p.riding);
+      const mounted = !!(p.riding || p.errand?.cycling);
+      const factor = cycle.scale(dt, !!(dx || dz));
+      sim.ground.move(p, dx * factor, dz * factor, mounted);
       if (dx || dz) sim.player.g.rotation.y = Math.atan2(dx, dz);
       const moved = Math.hypot(p.x - x, p.z - z);
-      sim.player.animate(dt, moved, p.riding, p.quest.parcel);
+      sim.player.animate(dt, moved, mounted, p.quest.parcel);
+      cycle.draw(moved);
       const time = life.tick(dt, moved);
       fx(moved);
       $("#clock").textContent = time;
-      let footer = adventure.prompt()
-        ? i.map.use.replace("Key", "") + "　 " + adventure.prompt()
+      const prompt = trade.prompt() || adventure.prompt();
+      let footer = prompt
+        ? i.map.use.replace("Key", "") + "　 " + prompt
         : [
             i.map.forward + " · Walk",
             "Drag · Look",
@@ -376,16 +385,21 @@ ${Object.entries(i.devices)
           ]
             .join("　　 ")
             .replaceAll("Key", "");
-      if (p.riding || life.canRide())
+      if (mounted || life.canRide() || trade.here() === "edris")
         footer +=
           "　" +
           i.map.ride.replace("Key", "") +
           " · " +
-          (p.riding ? "Dismount" : "Ride donkey");
+          (mounted
+            ? "Dismount"
+            : trade.here() === "edris"
+              ? "Ride cycle"
+              : "Ride donkey");
       if ($("footer").textContent !== footer) $("footer").textContent = footer;
       canvas.dataset.position = [p.x, p.z].join(",");
       canvas.dataset.view = i.first ? "first" : "third";
-      $("#objective").textContent = route.guidance() || adventure.status();
+      $("#objective").textContent =
+        trade.guidance() || route.guidance() || adventure.status();
       sim.draw(p, i);
       if (!p.avatar.created) adventure.avatar();
     }

@@ -1,6 +1,6 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-This is an early playable reading-circle quest. The legacy game and its saves
+Update 2 includes a reading-circle quest, 14 learning stages and market runs. The legacy game and its saves
 are separate. No music. English guidance, Pashto text and provisional device
 speech only where available. No reviewed voices are included.
 
@@ -23,7 +23,7 @@ computers, clearing browser data or updating this prototype.
 
 CONTROLS
 WASD walk    Shift run    Drag mouse or left/right arrows turn
-V camera     E interact   R ride or dismount near the donkey
+V camera     E interact   R ride or dismount (donkey or cargo cycle)
 J journal    H hide HUD   Esc close menus
 Middle click switches camera. Right click interacts. Rebind in Settings.
 Standard controller test mapping uses sticks, A interact, B run, X ride,
@@ -39,6 +39,22 @@ Visit Deena's green stall between 07:00 and 19:00. Journal lets you wait.
 Go around the southwest house to enter from the south. Place the lamp.
 Meet Muhammad Jan west of the red awning and invite Medina east of the
 market. Journal shows coins, relationships, the map and reference tools.
+
+LEARNING STAGES
+After inviting Medina, return to Ms Hameed for School. Study each card and
+answer the questions. Visit Home, Deena's stall and Medina for the other
+workshops, then Muhammad Jan for the library challenge. Journal lets you
+track a stop. Return to the same person or room to resume after a break.
+After School you may attempt the challenge early. Skipped material will
+remain unstudied even if you pass. A pass unlocks the next stage.
+
+MARKET RUNS
+After your first pass, find Edris between Bilal and Muhammad Jan. Take an
+order between lessons. Finish the delivery before starting a new lesson.
+Press R near Edris for the cargo cycle or go on foot. Follow the dashed
+route on the map. Check the Pashto list and use E at each stand in order.
+Return both items to Edris for five coins. Each stage pass unlocks one run.
+The cycle returns to Edris on dismount.
 
 SAVE AND RECOVERY
 Progress saves locally. Use Journal to save, export or import a 3D JSON

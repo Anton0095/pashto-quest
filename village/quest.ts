@@ -37,11 +37,18 @@ export const initialQuest = () => ({
   left: true,
 });
 type Quest = ReturnType<typeof initialQuest>;
-export function quest(q: Quest, lesson: ReturnType<typeof school>) {
+export function quest(
+  q: Quest,
+  lesson: ReturnType<typeof school>,
+  deliveries: () => number = () => 0,
+) {
   const qualified = () =>
     [book, fresh].every((id) => lesson.stat(id).correctAttempts > 0);
   const coins = () =>
-    Number(q.invited) * 6 + Number(q.delivered) * 12 - Number(q.lamp) * 8;
+    deliveries() * 5 +
+    Number(q.invited) * 6 +
+    Number(q.delivered) * 12 -
+    Number(q.lamp) * 8;
   const objective = (): [Place, string] =>
     !qualified()
       ? ["hameed", "Check the school labels"]

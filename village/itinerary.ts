@@ -117,7 +117,9 @@ export function itinerary(
         (l: { location: string }) => l.location === place,
       );
     const intro =
-      place === "challenge" ? goal.challenge : workshop.introduction;
+      place === "challenge"
+        ? "Use what you learned to complete the library questions."
+        : workshop.introduction;
     const spec = track.spec();
     panel(
       names[place],
@@ -201,7 +203,9 @@ export function itinerary(
       q.answerFormat === "build"
         ? "Build the sentence in Pashto"
         : q.direction === "ps-en"
-          ? "What does this mean?"
+          ? c.recallContext
+            ? escape(c.recallContext)
+            : "What does this mean?"
           : "Which Pashto expression matches?";
     panel(
       names[place],

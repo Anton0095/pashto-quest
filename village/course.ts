@@ -130,7 +130,14 @@ export function course(p: Save) {
   const done = (place: Stop) => !!progress.complete[stage(p) + "-" + place];
   function available(place: Stop) {
     const day = stage(p);
-    if (!p.quest.invited || day > 14 || current() || done(place)) return false;
+    if (
+      p.errand?.order.length ||
+      !p.quest.invited ||
+      day > 14 ||
+      current() ||
+      done(place)
+    )
+      return false;
     return place === "challenge"
       ? progression.challengeAccessible(progress, day)
       : progression.placeAccessible(progress, day, place);

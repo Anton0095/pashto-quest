@@ -1,3 +1,4 @@
+import { validErrand, type Errand } from "./orders";
 import { packPrevious } from "./checkpoint";
 import { validCourse, type Visit } from "./course";
 import { initialQuest, quest } from "./quest";
@@ -35,7 +36,10 @@ export const initial = () => ({
     ui: 0.5,
   },
 });
-export type Save = ReturnType<typeof initial> & { visit?: Visit };
+export type Save = ReturnType<typeof initial> & {
+  errand?: Errand;
+  visit?: Visit;
+};
 function sameShape(a: any, b: any): boolean {
   if (typeof b === "number") return Number.isFinite(a);
   if (typeof b !== "object") return typeof a === typeof b;
@@ -53,13 +57,14 @@ export function store(ground: Ground) {
       s.minutes < 0 ||
       s.minutes > 52560000 ||
       !sameShape(
-        { ...s, education: "", visit: "" },
-        { ...template, education: "", visit: "" },
+        { ...s, education: "", errand: "", visit: "" },
+        { ...template, education: "", errand: "", visit: "" },
       ) ||
       !validEducation(s.education) ||
       !validCourse(s) ||
+      !validErrand(s) ||
       !ground.free(s.x, s.z) ||
-      (s.riding && !ground.outdoors(s.x, s.z))
+      ((s.riding || s.errand?.cycling) && !ground.outdoors(s.x, s.z))
     )
       throw Error("Invalid village or education record");
     const a = s.avatar;

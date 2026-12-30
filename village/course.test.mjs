@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,7 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  orders,
   Ground,
   store,
   initial,
@@ -134,6 +135,25 @@ for (let day = 1; day <= 14; day++) {
     }
     checkpoint();
     if (!attempt) assert.equal(stage(p), day);
+  }
+  if (day === 1) {
+    writeFileSync(
+      "/tmp/market-" + (skip ? "skip" : "normal") + ".json",
+      JSON.stringify(p),
+    );
+    const task = orders(p);
+    assert(task.begin());
+    assert(!task.deliver());
+    assert(!task.take(p.errand.order[1]));
+    assert(task.take(p.errand.order[0]));
+    assert(task.take(p.errand.order[1]));
+    assert(task.deliver());
+    assert(!task.deliver() && !task.begin());
+    checkpoint();
+    if (process.argv.includes("market")) {
+      console.log("PASS market");
+      process.exit(0);
+    }
   }
   console.log(day, submitted, JSON.stringify(p).length, p.education.xp);
 }

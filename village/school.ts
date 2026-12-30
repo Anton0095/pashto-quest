@@ -12,7 +12,13 @@ export const content = createContent(data, NARRATIVE_DATA),
   progression = createProgression(content, E);
 export const validEducation = createSaveValidator({ content, progression });
 export const freshEducation = () => progression.fresh();
-export type Card = { id: string; ps: string; en: string; roman: string };
+export type Card = {
+  recallContext?: string;
+  id: string;
+  ps: string;
+  en: string;
+  roman: string;
+};
 export const welcome = "phrase-d1-home-welcome";
 export const book = "library-form:lemma:n-book:form:0",
   fresh = "library-form:lemma:a-new:form:0";
