@@ -68,6 +68,7 @@ const composites = pool.filter(
 );
 assert(composites.length > 1);
 for (const c of composites) {
+  assert.equal(c.generated.slots.left_noun.formId, c.generated.slots.right_noun.formId);
   assert(c.generated.subjects.some((s) => s.person === 1 || s.person === 2));
   assert(c.ps.includes(" او "));
   assert(c.en.includes(", and "));
@@ -78,6 +79,26 @@ for (const c of composites) {
   );
   assert.equal(restored.ps, c.ps);
 }
+const data = t.content.LIBRARY_DATA, frames = data.sentenceFrames;
+const buyPen = "generated:sov:lemma:universal:pronouns-0:citation|lemma:v-buy:present:0|lemma:n-pen:form:0";
+const seeBook = "generated:sov:lemma:universal:pronouns-1:citation|lemma:v-see:present:1|lemma:n-book:form:0";
+const oldPair = t.S.restoreId(data, frames, "generated:coordinate-present:" + buyPen + "&" + seeBook);
+assert.equal(oldPair.ps, "زه قلم اخلم او ته کتاب وینې.");
+assert(!pool.some(card => card.id === oldPair.id), "Separate valid actions on different objects do not make a new joined question");
+assert.deepEqual(t.S.restoreCard(data, frames, oldPair), oldPair, "Previously frozen joins retain the exact proof");
+
+const openDoors = t.S.restoreId(data, frames,
+  "generated:attributive-sov:lemma:universal:pronouns-1:citation|lemma:v-open:present:1|lemma:n-door:variant:1|lemma:a-open-state:licensed:2");
+assert.equal(openDoors.en, "You open open doors.");
+assert(!pool.some(card => card.id === openDoors.id));
+const closeDoor = pool.find(card => card.en === "He/she closes the open door.");
+assert(closeDoor, "Closing an open door still admits its adjective");
+const candidates = [openDoors, oldPair, closeDoor];
+const selected = t.S.select(t.state.progress, {...data, generatedCatalog:candidates}, frames, 13, 3, 1);
+assert.deepEqual(Array.from(selected, card => card.id), [closeDoor.id]);
+t.content.registerGenerated(openDoors);
+for (let draw = 0; draw < 50; draw++)
+  assert(!t.questions.distractors(closeDoor).includes(openDoors.en), "A restored option never rejoins the fresh distractor pool");
 console.log(
   "PASS generated dialogue: six Pashto question/reply families with matching referents, predicates, objects, owners/count/location; no first-person role flip; early guided scenes; licensed whole-clause coordination and AST replay",
 );

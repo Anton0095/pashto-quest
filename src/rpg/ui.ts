@@ -167,7 +167,7 @@ export function createRPG({state,content,progression,learning,ui,audio,storage,l
   function refreshAccess(){accessButtons.replaceChildren();
     if(!state.progress.tutorialDone)accessButtons.append(ui.button('Begin Library tutorial',()=>beginLesson(chapter().tutorialLessonId??'tutorial')));
     else for(const id of chapter().lessons){const destination=quickDestination(id);const b=ui.button((state.progress.complete[id]?'Review · ':'')+destination.label,()=>void quickTravel(id));b.dataset.destination=id.split('-')[1];b.disabled=!lessonEligible(id);if(b.disabled)b.title='Complete today’s School lesson first.';accessButtons.append(b);}
-    if(progression.passedChallenge(state.progress,current())){const sleepButton=ui.button('Sleep — Begin next day',()=>void sleep());sleepButton.id='quickSleep';accessButtons.append(sleepButton);}
+    if(progression.passedChallenge(state.progress,current()) && hasNextChapter()){const sleepButton=ui.button('Sleep — Begin next day',()=>void sleep());sleepButton.id='quickSleep';accessButtons.append(sleepButton);}
     if(chapters.challengeAvailable())accessButtons.append(ui.button(chapter().lessons.every(id=>state.progress.complete[id])?'Day '+current()+' challenge':'Skip to daily challenge',()=>act({label:'Challenge',type:'challenge',day:current()})));
     accessButtons.append(ui.button('Open Library',openLibrary));
   }
@@ -192,7 +192,7 @@ export function createRPG({state,content,progression,learning,ui,audio,storage,l
     if(name==='lessonScreen'&&state.session?.mode==='challenge'&&state.session.loop===chapter().challenge?.day){const caption=ui.$('challengeScene')?.querySelector('.eyebrow');if(caption)caption.textContent='DAY '+current()+' · CHAPTER CHALLENGE';}
     if(name==='resultScreen') {
       if(state.session?.mode==='challenge' && state.session.correctCount>=progression.getChallengeSpec(state.session.loop).passCount){if(chapters.complete())showCompletion();else if(chapter().routes?.skip.event)openEvent(chapter().routes!.skip.event!);}
-      else if(state.session?.mode==='tutorial')ui.$('resultNext').textContent='Muhammad Jan: Your first hello is complete. Start with Ms Hameed’s School lesson today and every day; then study Home, Nature and Market in any order. Library Player Profile holds your name, gender and typing preference.';
+      else if(state.session?.mode==='tutorial')ui.$('resultNext').textContent='Muhammad Jan: Your first hello is complete. Start with Ms Hameed’s School lesson today; then study Home, Nature and Market in any order. Library Player Profile holds your name, gender and typing preference.';
     }
     ui.$('navWorld').classList.toggle('hidden',name==='worldScreen'||name==='introScreen');
     dirty=true;scheduleSave();
@@ -324,8 +324,12 @@ export function createRPG({state,content,progression,learning,ui,audio,storage,l
     const guide=registry.npcs(current(),map).find(a=>a.characterId==='muhammad-jan');
     return guide?`Visit ${guidanceLocation(guide)} first. Complete the introductory conversation and Library activities before lessons.`:'Complete the introductory Library activities with Muhammad Jan first.';
   }
+  function hasNextChapter(){return Object.values(data.days).some(c=>c.id===chapter().nextChapter);}
   function curriculumEvent(event:import('./types').StoryEvent):import('./types').StoryEvent {
     const allDone=chapter().lessons.every(id=>state.progress.complete[id]);
+    if(!hasNextChapter()&&event.actions.some(a=>a.type==='sleep')){
+      return {...event,lines:['You have reached the last available chapter. Dream about a day you have completed.'],actions:event.actions.filter(a=>a.type!=='sleep')};
+    }
     return {...event,actions:event.actions.filter(a=>a.type!=='challenge'||chapters.challengeAvailable()&&(a.route!=='normal'||allDone)).map(a=>a.type==='challenge'&&!a.route&&!allDone?{...a,label:'Skip to daily challenge'}:a)};
   }
 
@@ -483,7 +487,7 @@ export function createRPG({state,content,progression,learning,ui,audio,storage,l
     const status=progression.characterStatus(state.progress);ui.$('resultXP').textContent=status.xp+' XP';
     ui.$('resultKnowledge').textContent='Level '+status.level+' · '+status.title;
     ui.$('resultWorld').textContent='Return to village';
-    ui.$('resultNext').textContent='Day complete! Return home and sleep to begin the next day.';ui.$('resultReplay').classList.add('hidden');
+    ui.$('resultNext').textContent=hasNextChapter()?'Day complete! Return home and sleep to begin the next day.':'You have reached the end of the available story. Explore the village, dream at home or practise in the Library.';ui.$('resultReplay').classList.add('hidden');
     let extra=ui.$('rpgCompletionExtra');if(!extra){extra=ui.node('div',undefined,'buttons');extra.id='rpgCompletionExtra';ui.$('resultScreen').append(extra);}extra.replaceChildren();
     extra.append(ui.button('Review Library',()=>openLibrary()),ui.button('Replay / reset journey',()=>ui.$('resetProgress').click()));
     if(data.maps.house)extra.append(ui.button('Go home',()=>void goHome()));

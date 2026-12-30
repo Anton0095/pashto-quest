@@ -102,7 +102,10 @@ const QuestionEngine = (() => {
     if (q.kind === "word" && q.direction !== "en-ps") {
       return englishAnswers(card).some(answer => englishKey(answer) === englishKey(value));
     }
-    if (q.direction === "en-ps") return normalizeAnswer(value) === normalizeAnswer(card.ps);
+    if (q.direction === "en-ps") {
+      const answers = q.kind === "word" ? card.acceptedPashtoAnswers || [] : [];
+      return [card.ps, ...answers].some(answer => normalizeAnswer(value) === normalizeAnswer(answer));
+    }
     return englishAnswers(card).some(answer => englishKey(answer) === englishKey(value));
   }
   // Fresh per-attempt entropy; the resulting questions, not a replayed seed,

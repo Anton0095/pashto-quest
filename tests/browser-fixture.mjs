@@ -11,7 +11,7 @@ try {
     chromium,
   } = require("/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright"));
 }
-export const hook = `window.__test={names:{text:value=>String(value??'')},state,audio,content,progression,learning,questions,lessons,challenge,grammar,storage,world,library,E:LibraryEngine,S:SentenceEngine,Q:QuestionEngine,nextQuestion,studySchool(day){
+export const hook = String.raw`window.__test={names:{text:value=>String(value??'')},state,audio,content,progression,learning,questions,lessons,challenge,grammar,storage,world,library,E:LibraryEngine,S:SentenceEngine,Q:QuestionEngine,nextQuestion,studySchool(day){
  if(state.progress.complete[day+'-school'])return;
  lessons.begin(day+'-school');
  for(let n=0;n<500&&state.session?.id===day+'-school'&&!state.session.finished;n++){

@@ -51,22 +51,38 @@ for(const [name,width,rate]of [['desktop',1280,1],['mobile4x',375,4]]){
    for(let sample=0;sample<20;sample++){const start=performance.now();for(let i=0;i<100;i++)__perf.ui.setConversation({instructorId:'Muhammad Jan',speakerId:i%2?'Muhammad Jan':'Saleha',partnerId:'Saleha'});times.push(performance.now()-start);for(const r of observer.takeRecords()){mutations++;for(const n of r.addedNodes)if(n.nodeType===1)imagesAdded+=(n.matches('img')?1:0)+n.querySelectorAll('img').length;}}
    observer.disconnect();return {times,mutations,imagesAdded};
   });row.repeatedDialogue.latencyPer100=stats(row.repeatedDialogue.times);
-  row.generation=await p.evaluate(samples=>{
+  // Run the fourteen-day educational workload separately from the seven-day world.
+  const education=await setup({width,rpg:false,htmlPath:release,transform:h=>h.replace('// @TEST_HOOK','window.makeBenchmarkQuestions=seed=>createQuestions({state,content,progression,seedSource:()=>seed}); // @TEST_HOOK')});
+  try {
+   const session=await education.page.context().newCDPSession(education.page);
+   await session.send('Emulation.setCPUThrottlingRate',{rate});
+   row.generation=await education.page.evaluate(samples=>{
    const t=__test,d=t.content.LIBRARY_DATA,frames=d.sentenceFrames;t.state.progress=t.progression.fresh();t.state.progress.tutorialDone=true;t.state.session=null;const rows=[];
    for(let day=1;day<=14;day++){
+    t.state.day=day;t.studySchool(day);t.state.session=null;
     t.progression.activateChallenge(t.state.progress,day);
     if([1,7,14].includes(day)){
      const measure=fn=>{const times=[];for(let i=0;i<samples;i++){const start=performance.now();fn();times.push(performance.now()-start);}return times;};
      const cold=measure(()=>{delete d.eligibleCache;t.S.available(t.state.progress,d,frames,day);});
      const pool=t.S.available(t.state.progress,d,frames,day),warm=measure(()=>t.S.available(t.state.progress,d,frames,day));
      const selection=measure(()=>t.S.select(t.state.progress,d,frames,day,3,123456));
-     const q=__perf.makeQuestions(123456+day),challenge=measure(()=>q.selectChallenge(day,{newAttempt:true}));
-     const payload=q.selectChallenge(day,{newAttempt:true});rows.push({day,poolSize:pool.length,cold,warm,selection,challenge,questions:payload});
+     if(!pool.length)throw Error('Empty sentence pool on Day '+day);
+     const q=window.makeBenchmarkQuestions(123456+day);
+     const expected=day===1?15:25;
+     const draw=()=>{
+       const items=q.selectChallenge(day,{newAttempt:true});
+       if(items.length!==expected||items.some(item=>!item.id))throw Error('Invalid assessment on Day '+day);
+       return items;
+     };
+     const challenge=measure(draw);
+     rows.push({day,poolSize:pool.length,cold,warm,selection,challenge,questionCount:expected,questions:draw()});
     }
     t.progression.completeChallengeOnce(t.state.progress,day,t.progression.getChallengeSpec(day).questionCount);
    }
-   return rows;
+      return rows;
   },samples);
+   if(education.errors.length)throw Error(education.errors.join(' / '));
+  } finally {await education.close();}
   for(const r of row.generation){for(const key of ['cold','warm','selection','challenge'])r[key+'Stats']=stats(r[key]);r.questionSha256=createHash('sha256').update(JSON.stringify(r.questions)).digest('hex');delete r.questions;}
   row.saveFence=await p.evaluate(async samples=>{
    const fence=__perf.newFence(),key='post-merge-perf-fence';let raw=null;
