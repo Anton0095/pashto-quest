@@ -1,0 +1,83 @@
+== rounds.test ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+Minimum centre separation 1.243607596898812
+Minimum centre separation 1.243607596898812
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+== flight.test ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== physics.test ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+== storage.test ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+== verify ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'house', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS story, validation and shelf 3
+PASS market
+== courtyard ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS story, validation and shelf 27
+PASS market
+0 Keep looking
+1 Keep looking
+2 Keep looking
+3 A match
+4 Keep looking
+5 Keep looking
+6 A match
+7 Three matches
+PASS three matches, visited ['Afiya', 'Nayab', 'Omar', 'Sanaa', 'Sara']
+Fly through the gold rings　1 / 3
+Fly through the gold rings　2 / 3
+★ Star kite · Free flight
+PASS launch, three rings, landing, persistent star and education isolation
+Stand -18,-17.5 PASHTO QUEST
+Saykanda
+Spring　07:00　Clear
+Stage 2 · School　↘ 27 m
+Journal Settings
+E　 Inspect supplies
+PASHTO QUEST　 /　 SAYKANDA
+Growers’ market
+Speak with Edris west of Bilal for today’s list.
+Meet ZamirBack to village
+PASS closing time, wall clearance, market dialogue
+== timetable ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS story, validation and shelf 27
+PASS market
+PASS morning departure, game opening, blue return markers, reloaded walk and next-day trading
+== initial ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS story, validation and shelf 27
+PASS market
+Traceback (most recent call last):
+  File "/tmp/6-labels.py", line 75, in <module>
+    assert "07:00" in page.inner_text("#clock"), page.inner_text("#clock")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Spring　07:01　Clear
+== labels ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS story, validation and shelf 27
+PASS market
+PASS six starts at 07:00 including forced early first frame
+d -11.977094999999995,-17.8
+d -5.9923800000000185,-17.8
+d 0.03052499999997825,-17.8
+PASS wrong label, four restored signs, mid-quest reload, one reward, tea service and learning isolation
+== simulation ==
+Rebind, mount, ride, weather, reload and offline time advance passed []
+== offline ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade ==
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== performance ==
+154.0.8037.57 startup 1.3292285110001103
+medium {'stats': '60,31478,103,5', 'width': 820, 'height': 600, 'fps': 4.7495408777151535, 'p50': 200, 'p95': 283.3000000000002, 'gpu': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)'}
+low {'stats': '57,23186,112,5', 'width': 451, 'height': 330, 'fps': 12.000480019200761, 'p50': 83.29999999999927, 'p95': 116.70000000000073, 'gpu': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)'}
