@@ -1,0 +1,103 @@
+== rounds.test ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1752
+PASS player at route centre walking 1752
+PASS continuous sidestep and shared space
+== flight.test ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== physics.test ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+== storage.test ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+== verify ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'door', 'house' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS story, validation and shelf 3
+PASS market
+== first ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+Traceback (most recent call last):
+  File "/workspace/pashto-quest/village/studio.py", line 50, in <module>
+    assert page.locator("#launch").count() or page.inner_text("h2") == "School shelf"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+== studio ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS morning reading, map, art club wait and school access
+PASS wrong match, five pairs, saved moonlight and learning isolation
+PASS wrong match, five pairs, saved sunrise and learning isolation
+== timetable ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS morning departure, game opening, blue return markers, reloaded walk and next-day trading
+== devices ==
+No local Pashto voice. Use the text for now.
+passed mouse and simulated gamepad, mock microphone playback and sentence replay control []
+== courtyard ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+0 Keep looking
+1 Keep looking
+2 Keep looking
+3 A match
+4 Keep looking
+5 Keep looking
+6 A match
+7 Three matches
+PASS three matches, visited ['Afiya', 'Nayab', 'Omar', 'Sanaa', 'Sara']
+Fly through the gold rings　1 / 3
+Fly through the gold rings　2 / 3
+★ Star kite · Free flight
+PASS launch, three rings, landing, persistent star and education isolation
+Making a lantern with Nayab
+Making a lantern with Sara
+Making a lantern with Omar
+Making a lantern with Afiya
+Making a lantern with Sanaa
+PASS retry, five friendships, partial reload, evening lights and unchanged study record
+Stand -18,-17.5 PASHTO QUEST
+Saykanda
+Spring　07:00　Clear
+Stage 2 · School　↘ 27 m
+Journal Settings
+E　 Inspect supplies
+PASHTO QUEST　 /　 SAYKANDA
+Growers’ market
+Speak with Edris west of Bilal for today’s list.
+Meet ZamirBack to village
+PASS closing time, wall clearance, market dialogue
+== offline ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade ==
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== friends ==
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== profile ==
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 3.86, 'calls': 61, 'triangles': 32022, 'p50': 250, 'p95': 350}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 36.01, 'calls': 52, 'triangles': 30306, 'p50': 16.700000000000045, 'p95': 50.09999999999991}
