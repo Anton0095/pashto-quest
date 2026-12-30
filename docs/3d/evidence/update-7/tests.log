@@ -1,0 +1,79 @@
+== rounds.test ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+Minimum centre separation 1.243607596898812
+Minimum centre separation 1.243607596898812
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1752
+PASS player at route centre walking 1752
+PASS continuous sidestep and shared space
+== flight.test ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== physics.test ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+== storage.test ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+== verify ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'door', 'book', 'house' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS story, validation and shelf 3
+PASS market
+== courtyard ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+0 A match
+1 Keep looking
+2 Keep looking
+3 A match
+4 Three matches
+PASS three matches, visited ['Afiya', 'Nayab', 'Omar', 'Sanaa', 'Sara']
+Fly through the gold rings　1 / 3
+Fly through the gold rings　2 / 3
+★ Star kite · Free flight
+PASS launch, three rings, landing, persistent star and education isolation
+Making a lantern with Nayab
+Making a lantern with Sara
+Making a lantern with Omar
+Making a lantern with Afiya
+Making a lantern with Sanaa
+PASS retry, five friendships, partial reload, evening lights and unchanged study record
+Stand -18,-17.5 PASHTO QUEST
+Saykanda
+Spring　07:00　Clear
+Stage 2 · School　↘ 27 m
+Journal Settings
+E　 Inspect supplies
+PASHTO QUEST　 /　 SAYKANDA
+Growers’ market
+Speak with Edris west of Bilal for today’s list.
+Meet ZamirBack to village
+PASS closing time, wall clearance, market dialogue
+== labels ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS six starts at 07:00 including forced early first frame
+d -11.976809999999993,-17.8
+d -5.954190000000014,-17.8
+d 0.06871499999998663,-17.8
+PASS wrong label, four restored signs, mid-quest reload, one reward, tea service and learning isolation
+== timetable ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS morning departure, game opening, blue return markers, reloaded walk and next-day trading
+== simulation ==
+Rebind, mount, ride, weather, reload and offline time advance passed []
+== offline ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade ==
+PASS new client loaded order written by previous ZIP and paused without changing learning records
