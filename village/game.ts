@@ -1,3 +1,4 @@
+import { room } from "./room";
 import { chart } from "./chart";
 import type { Save } from "./save";
 import { locations, target, quest } from "./quest";
@@ -17,6 +18,7 @@ export function game(
     a = p.avatar;
   const $ = (id: string) =>
     document.querySelector<HTMLButtonElement>("#" + id)!;
+  const guests = new Map<string, ReturnType<typeof person>["g"]>();
   for (const [k, color] of [
     ["hameed", 0x913f50],
     ["bilal", 0x3775a2],
@@ -28,16 +30,19 @@ export function game(
       color,
       0xbd815d,
       k === "bilal" || k === "muhammad-jan",
-      undefined,
-      k === "saleha" || k === "hameed" || k === "mina",
+      k === "saleha" ? 0x955c34 : undefined,
+      k === "hameed",
     );
+    if (k === "mina") body.g.scale.setScalar(0.78);
+    guests.set(k, body.g);
     const t = locations[k];
     body.g.position.set(t.x, 0, k === "saleha" ? -3.18 : t.z);
     sim.scene.add(body.g);
   }
+  const drawRoom = room(p, sim, guests);
   function update() {
     sim.lamp.visible = q.placed;
-    sim.lamp.position.set(q.left ? -8.2 : -5.8, 0.05, 7.3);
+    sim.lamp.position.set(q.left ? -9.7 : -4.5, 0.05, 8.1);
     sim.dress(a.coat, a.skin, a.hair, a.hat);
   }
   update();
@@ -86,7 +91,7 @@ ${(["coat", "skin", "hair"] as const)
   }
   const info = () => `<p>${r.objective()[1]} · ${r.coins()} coins</p>
 ${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${q.parcel ? "New book" : q.lamp && !q.placed ? "Brass lamp" : "Empty"}
-<p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited)}</p>
+<p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited) + Number(p.circle === "hosted")}</p>
 ${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
 <button id="outfit">Wardrobe</button><button id="map">Map</button><button id="wait">Wait 6 hours</button><hr>`;
@@ -293,6 +298,7 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
     }
   }
   return {
+    drawRoom,
     avatar,
     info,
     map,

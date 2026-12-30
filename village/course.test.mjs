@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,8 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  circle,
+  shelf,
   orders,
   Ground,
   store,
@@ -120,6 +122,16 @@ for (let day = 1; day <= 14; day++) {
     checkpoint();
     assert.equal(JSON.stringify(p.education.activeChallenge.questions), snap);
     assert.throws(() => track.start("challenge"));
+    if (process.argv.includes("weekly") && day % 7 === 0) {
+      const answers = p.education.activeChallenge.questions.map((q) => {
+        const card = track.card(q.id);
+        return q.direction === "ps-en" ? card.en : card.ps;
+      });
+      writeFileSync(
+        "/tmp/week-" + day + ".json",
+        JSON.stringify({ state: p, answers }),
+      );
+    }
     let j = 0;
     while (track.current()) {
       const q = track.question(),
@@ -141,11 +153,51 @@ for (let day = 1; day <= 14; day++) {
       "/tmp/market-" + (skip ? "skip" : "normal") + ".json",
       JSON.stringify(p),
     );
+    const sample = structuredClone(p);
+    const lesson = school(sample.education);
+    const story = circle(sample, lesson);
+    sample.x = -5.8;
+    sample.z = 1;
+    assert(
+      !story.plan("Goodbye") &&
+        story.plan("Welcome!") &&
+        !story.plan("Welcome!"),
+    );
+    sample.x = -7;
+    sample.z = 10;
+    assert(!story.host());
+    sample.quest.lamp = sample.quest.placed = true;
+    sample.minutes = 1185;
+    assert(story.host());
+    assert.equal(sample.minutes, 2460);
+    db.validate(sample);
+    assert(
+      !story.finish("Door") && story.finish("Book") && !story.finish("Book"),
+    );
+    db.validate(sample);
+    assert.throws(() =>
+      db.validate({ ...sample, decor: { picture: "lost", rug: "pine" } }),
+    );
+    assert.throws(() => db.validate({ ...sample, circle: "planned" }));
+    const collection = shelf(sample, lesson);
+    assert(collection.some((i) => i.card.id === book));
+    assert.deepEqual(sample.education, p.education);
+    console.log("PASS story, validation and shelf", collection.length);
     const task = orders(p);
     assert(task.begin());
     assert(!task.deliver());
     assert(!task.take(p.errand.order[1]));
     assert(task.take(p.errand.order[0]));
+    const cargo = JSON.stringify(p.errand);
+    assert(task.pause() && !task.pause() && track.available("school"));
+    db.validate(p);
+    assert.throws(() => task.take(p.errand.order[1]));
+    const copy = structuredClone(p);
+    course(copy).start("school");
+    db.validate(copy);
+    assert(!orders(copy).resume());
+    assert(!task.deliver() && task.resume() && !task.resume());
+    assert.equal(JSON.stringify(p.errand), cargo);
     assert(task.take(p.errand.order[1]));
     assert(task.deliver());
     assert(!task.deliver() && !task.begin());

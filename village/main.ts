@@ -1,3 +1,5 @@
+import { gatheringUI } from "./gathering";
+import { gathering } from "./circle";
 import { market } from "./market";
 import { cargo } from "./cargo";
 import { itinerary } from "./itinerary";
@@ -37,6 +39,7 @@ function run() {
   const adventure = game(p, sim, lesson, panel, line, save);
   const trade = market(p, sim.ground, panel, line, save),
     cycle = cargo(sim, p);
+  const circle = gatheringUI(p, lesson, panel, line, save);
   const route = itinerary(p, panel, line, save);
   function save() {
     try {
@@ -67,7 +70,7 @@ function run() {
     if (a === "ride" && !trade.ride() && (life.canRide() || p.riding))
       p.riding = !p.riding;
     if (a === "use" && !trade.interact())
-      route.interact(() => adventure.interact(meet));
+      circle.interact(() => route.interact(() => adventure.interact(meet)));
 
     if (a === "view") i.first = !i.first;
     if (a === "hide") document.body.classList.toggle("quiet");
@@ -99,7 +102,7 @@ function run() {
   function journal() {
     panel(
       "Field journal",
-      `${trade.info()}${route.progress()}${adventure.info()}
+      `${circle.info()}${trade.info()}${trade.toggle()}${route.progress()}${adventure.info()}
 <small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
@@ -119,6 +122,7 @@ ${[book, fresh]
 <button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
     route.bind();
+    trade.bind(journal);
     $("#outfit").onclick = adventure.avatar;
     $("#wait").onclick = () => {
       p.minutes += 360;
@@ -372,10 +376,14 @@ ${Object.entries(i.devices)
       const moved = Math.hypot(p.x - x, p.z - z);
       sim.player.animate(dt, moved, mounted, p.quest.parcel);
       cycle.draw(moved);
+      if (p.circle === "visiting" && !gathering(p)) p.circle = "planned";
+      adventure.drawRoom();
       const time = life.tick(dt, moved);
       fx(moved);
       $("#clock").textContent = time;
-      const prompt = trade.prompt() || adventure.prompt();
+      const prompt = gathering(p)
+        ? "Read with Medina"
+        : trade.prompt() || adventure.prompt();
       let footer = prompt
         ? i.map.use.replace("Key", "") + "　 " + prompt
         : [
@@ -398,8 +406,9 @@ ${Object.entries(i.devices)
       if ($("footer").textContent !== footer) $("footer").textContent = footer;
       canvas.dataset.position = [p.x, p.z].join(",");
       canvas.dataset.view = i.first ? "first" : "third";
-      $("#objective").textContent =
-        trade.guidance() || route.guidance() || adventure.status();
+      $("#objective").textContent = gathering(p)
+        ? "Reading circle • Speak with Medina"
+        : trade.guidance() || route.guidance() || adventure.status();
       sim.draw(p, i);
       if (!p.avatar.created) adventure.avatar();
     }

@@ -13,6 +13,7 @@ export type Errand = {
   order: Good[];
   packed: number;
   cycling: boolean;
+  paused?: boolean;
 };
 const form = (item: Good) => "library-form:lemma:n-" + item + ":form:0";
 export const label = (item: Good): Card => content.wordById[form(item)];
@@ -33,6 +34,11 @@ export function validErrand(p: Save) {
     !a ||
     !p.quest.invited ||
     stage(p) < 2 ||
+    (a.paused !== undefined && typeof a.paused !== "boolean") ||
+    (a.paused && !a.order?.length) ||
+    (a.order?.length &&
+      !a.paused &&
+      (p.visit || p.education.activeChallenge)) ||
     typeof a.cycling !== "boolean" ||
     (a.cycling && p.riding)
   )
@@ -97,12 +103,25 @@ export function orders(p: Save) {
     a.packed = 0;
     return true;
   }
+  function pause() {
+    const a = p.errand;
+    if (!a?.order.length || a.paused) return false;
+    a.paused = true;
+    return true;
+  }
+  function resume() {
+    const a = p.errand;
+    if (!a?.paused || p.visit || p.education.activeChallenge) return false;
+    delete a.paused;
+    return true;
+  }
   function take(g: Good) {
     const a = p.errand,
       wanted = a?.order[a.packed];
     if (
       !a ||
       !wanted ||
+      a.paused ||
       !goods.includes(g) ||
       p.visit ||
       p.education.activeChallenge
@@ -137,6 +156,7 @@ export function orders(p: Save) {
     const a = p.errand;
     if (
       !a ||
+      a.paused ||
       a.order.length !== 2 ||
       a.packed !== 2 ||
       a.completed + 1 >= stage(p)
@@ -147,5 +167,5 @@ export function orders(p: Save) {
     a.packed = 0;
     return true;
   }
-  return { eligible, canStart, begin, take, deliver };
+  return { eligible, canStart, begin, pause, resume, take, deliver };
 }

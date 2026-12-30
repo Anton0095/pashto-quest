@@ -131,7 +131,7 @@ export function course(p: Save) {
   function available(place: Stop) {
     const day = stage(p);
     if (
-      p.errand?.order.length ||
+      (p.errand?.order.length && !p.errand.paused) ||
       !p.quest.invited ||
       day > 14 ||
       current() ||

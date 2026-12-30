@@ -1,0 +1,193 @@
+import * as T from "three";
+import { part, type world } from "./world";
+import { rig } from "./batches";
+import { gathering } from "./circle";
+import type { Save } from "./save";
+import { locations } from "./quest";
+export function room(
+  p: Save,
+  sim: ReturnType<typeof world>,
+  guests: Map<string, T.Group>,
+) {
+  const evening = new T.Group(),
+    shelf = new T.Group();
+  const wood = 0x713e2a,
+    ivory = 0xffdd9c,
+    rust = 0xb44d32,
+    teal = 0x1a7776;
+  const colors = [rust, teal, ivory, 0xe9a02e, 0x37476b];
+  // A shallow wall shelf above the writing desk.
+  shelf.position.set(-7, 0, 6.74);
+  for (const y of [1, 1.54, 2.08]) part(shelf, 0, y, 0, 1.8, 0.08, 0.31, wood);
+  for (const s of [-1, 1])
+    part(shelf, s * 0.84, 1.54, 0, 0.08, 1.08, 0.31, wood);
+  for (let i = 0; i < 20; i++) {
+    const x = -0.7 + (i % 10) * 0.155,
+      y = i < 10 ? 1.04 : 1.58,
+      h = 0.32 + ((i * 7) % 5) * 0.032;
+    part(
+      shelf,
+      x,
+      y + h / 2,
+      0,
+      0.14,
+      h,
+      0.23,
+      colors[(i * 3 + Math.floor(i / 10)) % 5],
+    );
+    part(shelf, x, y + 0.08, 0.118, 0.13, 0.023, 0.012, ivory);
+  }
+  evening.position.set(-7, 0, 9);
+  for (const s of [-1, 1]) {
+    part(evening, s * 1.2, 0.15, -0.2, 0.95, 0.19, 1.14, teal);
+    for (const z of [-0.68, 0.28])
+      part(evening, s * 1.2, 0.25, z, 0.94, 0.025, 0.06, ivory);
+    for (let i = -3; i <= 3; i++)
+      part(
+        evening,
+        i * 0.37,
+        0.121,
+        s * 1.24,
+        0.19,
+        0.014,
+        0.19,
+        ivory,
+      ).rotation.y = Math.PI / 4;
+  }
+  part(evening, 0, 0.17, -0.44, 1.1, 0.1, 0.56, wood);
+  for (const s of [-1, 1]) {
+    part(evening, s * 0.205, 0.24, -0.44, 0.41, 0.05, 0.45, rust);
+    part(evening, s * 0.18, 0.286, -0.44, 0.35, 0.05, 0.41, ivory).rotation.z =
+      s * 0.1;
+    for (let j = -2; j <= 2; j++)
+      part(
+        evening,
+        s * 0.18,
+        0.32,
+        -0.44 + j * 0.06,
+        0.22,
+        0.008,
+        0.012,
+        wood,
+      ).rotation.z = s * 0.1;
+  }
+  // Medina’s lake illustration hangs above the book during her story.
+  const art = new T.Group();
+  art.position.set(0, 1.74, -2.31);
+  part(art, 0, 0, 0, 1.78, 1.27, 0.06, wood);
+  part(art, 0, 0, 0.04, 1.68, 1.17, 0.03, ivory);
+  part(art, 0, 0, 0.063, 1.58, 1.07, 0.03, 0x253b60);
+  for (let i = 0; i < 9; i++)
+    part(
+      art,
+      -0.72 + i * 0.15,
+      0.33 + ((i * 13) % 9) * 0.019,
+      0.084,
+      0.02,
+      0.02,
+      0.01,
+      ivory,
+    ).rotation.z = 0.78;
+  part(
+    art,
+    0.48,
+    0.33,
+    0.084,
+    0.18,
+    0.01,
+    0.18,
+    ivory,
+    new T.CylinderGeometry(0.5, 0.5, 1, 18),
+  ).rotation.x = Math.PI / 2;
+  for (let j = 0; j < 3; j++)
+    part(
+      art,
+      -0.46 + j * 0.43,
+      -0.055,
+      0.1,
+      0.44,
+      0.44,
+      0.012,
+      0x687896,
+    ).rotation.z = 0.785;
+  part(art, 0, -0.24, 0.12, 1.58, 0.59, 0.02, teal);
+  for (let j = -2; j <= 2; j++) {
+    const x = j * 0.27,
+      y = 0.01 + (j % 2) * 0.05;
+    part(art, x, y, 0.15, 0.23, 0.22, 0.014, rust);
+    part(art, x, y + 0.115, 0.16, 0.25, 0.036, 0.014, ivory);
+    part(art, x, y, 0.17, 0.06, 0.09, 0.012, ivory);
+    for (let k = 0; k < 4; k++)
+      part(
+        art,
+        x + Math.sin(j + k) * 0.03,
+        -0.18 - k * 0.08,
+        0.16,
+        0.11 - k * 0.015,
+        0.02,
+        0.012,
+        k % 2 ? 0x77aba2 : ivory,
+      );
+  }
+  const rugs = ["indigo", "pine"].map((name, i) => {
+    const rug = new T.Group();
+    rug.position.set(-7, 0.13, 9);
+    part(rug, 0, 0, 0, 3.03, 0.03, 3.03, i ? 0x235954 : 0x394473);
+    for (let j = 0; j < 4; j++) {
+      const border = new T.Group();
+      rug.add(border);
+      border.rotation.y = (j * Math.PI) / 2;
+      part(border, 0, 0.02, 1.37, 2.8, 0.01, 0.045, ivory);
+      for (let n = -3; n <= 3; n++)
+        part(
+          border,
+          n * 0.32,
+          0.025,
+          1.16,
+          0.126,
+          0.01,
+          0.126,
+          n % 2 ? ivory : 0xef9f49,
+        ).rotation.y = 0.785;
+    }
+    for (const [d, c, y] of [
+      [1.19, ivory, 0.023],
+      [1.06, rust, 0.032],
+      [0.65, ivory, 0.04],
+      [0.54, teal, 0.05],
+    ])
+      part(rug, 0, y, 0, d, 0.009, d, c).rotation.y = 0.785;
+    rig(rug);
+    sim.scene.add(rug);
+    return { name, rug };
+  });
+  rig(art);
+  sim.scene.add(art);
+  rig(evening);
+  rig(shelf);
+  sim.scene.add(evening, shelf);
+  return () => {
+    const here = gathering(p);
+    document.body.classList.toggle("gathering", here);
+    evening.visible = here;
+    art.visible = here || (!!p.decor && p.decor.picture !== "stored");
+    art.position.set(
+      here ? -7 : p.decor?.picture === "left" ? -9 : -5,
+      1.94,
+      6.69,
+    );
+    for (const { name, rug } of rugs) rug.visible = p.decor?.rug === name;
+    shelf.visible = p.circle === "hosted";
+    for (const id of ["bilal", "mina"] as const) {
+      const body = guests.get(id)!,
+        t = locations[id],
+        s = id === "bilal" ? -1 : 1;
+      body.position.set(
+        here ? -7 + s * 1.2 : t.x,
+        here ? 0.23 : 0,
+        here ? 8.72 : t.z,
+      );
+      body.rotation.y = here ? -s * 0.74 : 0;
+    }
+  };
+}

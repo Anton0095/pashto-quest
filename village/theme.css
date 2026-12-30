@@ -194,3 +194,6 @@ button[lang="ps"],
 #bank {
   margin: 1em 0;
 }
+body.gathering header {
+  display: none;
+}

@@ -1,0 +1,55 @@
+"""Exercise both packaged clients against one local save without a migration."""
+
+from pathlib import Path
+from zipfile import ZipFile
+from playwright.sync_api import sync_playwright
+from sys import argv
+import json
+
+key = "pashto-quest:3d:prototype-1"
+state = json.loads(Path("/tmp/market-normal.json").read_text())
+state["avatar"]["created"] = True
+state["options"]["low"] = True
+state.update(x=-10.4, z=1.45)
+url = "http://localhost:8173/Saykanda.html"
+with sync_playwright() as w:
+    b = w.chromium.launch(
+        executable_path="/usr/bin/chromium",
+        args=["--no-sandbox", "--enable-unsafe-swiftshader"],
+    )
+    page = b.new_page()
+    page.goto("http://localhost:8173/")
+    page.evaluate(
+        "([key,s])=>localStorage.setItem(key,JSON.stringify(s))", [key, state]
+    )
+
+    def current():
+        return page.evaluate("key=>JSON.parse(localStorage.getItem(key))", key)
+
+    def boot(path):
+        with ZipFile(path) as package:
+            html = package.read("Saykanda.html")
+        page.unroute(url)
+        page.route(
+            url,
+            lambda route: route.fulfill(
+                body=html, content_type="text/html; charset=utf-8"
+            ),
+        )
+        page.goto(url)
+        page.wait_for_selector("canvas[data-view]")
+
+    boot(argv[1])
+    page.keyboard.press("e")
+    page.click("#collect")
+    record = current()
+    assert len(record["errand"]["order"]) == 2
+    boot(argv[2])
+    page.keyboard.press("j")
+    page.click("#toggleOrder")
+    assert current()["errand"]["paused"]
+    assert current()["errand"]["order"] == record["errand"]["order"]
+    assert current()["education"] == record["education"]
+    print(
+        "PASS new client loaded order written by previous ZIP and paused without changing learning records"
+    )

@@ -39,6 +39,16 @@ export function market(
   function info() {
     if (!tasks.eligible()) return "";
     const a = p.errand;
+    if (a?.paused)
+      return (
+        "<hr><small>MARKET ORDER ON HOLD</small><p>" +
+        a.packed +
+        " of 2 packed. " +
+        (p.visit || p.education.activeChallenge
+          ? "Finish your current lesson or challenge before resuming."
+          : "Resume from the journal when ready.") +
+        "</p>"
+      );
     const list = a?.order
       .map((g, i) => (i < a.packed ? "✓ " : "") + line(label(g), true))
       .join("");
@@ -55,10 +65,32 @@ export function market(
       (list || "")
     );
   }
+  function toggle() {
+    const a = p.errand;
+    if (!a?.order.length) return "";
+    if (a.paused && (p.visit || p.education.activeChallenge)) return "";
+    return (
+      '<button id="toggleOrder">' +
+      (a.paused ? "Resume order" : "Pause order and keep cargo") +
+      "</button>"
+    );
+  }
+  function bind(refresh: () => void) {
+    const b = $("toggleOrder");
+    if (b)
+      b.onclick = () => {
+        if ((p.errand?.paused ? tasks.resume() : tasks.pause()) && save())
+          refresh();
+      };
+  }
   function interact() {
     const near = here();
     if (!near) return false;
     const a = p.errand;
+    if (a?.paused) {
+      panel("Order on hold", info());
+      return true;
+    }
     if (near === "edris") {
       const ready = a?.packed === 2;
       panel(
@@ -122,7 +154,7 @@ export function market(
   }
   function guidance() {
     const a = p.errand;
-    if (!a?.order.length) return "";
+    if (!a?.order.length || a.paused) return "";
     const item = a.order[a.packed];
     const dest = item ? { x: -9, z: depotZ } : merchant;
     const angle = Math.atan2(dest.x - p.x, p.z - dest.z) - p.view.yaw;
@@ -144,5 +176,5 @@ export function market(
       " m"
     );
   }
-  return { here, info, interact, ride, prompt, guidance };
+  return { toggle, bind, here, info, interact, ride, prompt, guidance };
 }
