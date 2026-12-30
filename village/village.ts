@@ -1,3 +1,5 @@
+import { yieldSpace } from "./clearance";
+import type { Point } from "./physics";
 import { courtHeight } from "./rounds";
 import { rig, restSwitch } from "./batches";
 import * as T from "three";
@@ -23,6 +25,31 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   };
   const moon = disc(0xecf4ff),
     solar = disc(0xfff0b5);
+  // Evenly distribute distant stars on a hemisphere, independent of world seed.
+  const skyPoints = new Float32Array(900 * 3);
+  for (let i = 0; i < 900; i++) {
+    const h = (i + 0.5) / 900;
+    const radius = 85 * Math.sqrt(1 - h * h);
+    skyPoints.set(
+      [radius * Math.sin(i * 2.39996), 85 * h, radius * Math.cos(i * 2.39996)],
+      3 * i,
+    );
+  }
+  const stars = new T.Points(
+    new T.BufferGeometry().setAttribute(
+      "position",
+      new T.BufferAttribute(skyPoints, 3),
+    ),
+    new T.PointsMaterial({
+      color: 0xfff2ce,
+      size: 1.4,
+      sizeAttenuation: false,
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+    }),
+  );
+  scene.add(stars);
   const lake = new T.Mesh(
     new T.CircleGeometry(1, 32),
     new T.MeshPhongMaterial({ color: 0x318eac, shininess: 40 }),
@@ -80,6 +107,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   scene.add(ride);
   let shadowHour = -1,
     stride = 0;
+  const walkers: Point[] = [];
   function tick(dt: number, moved: number) {
     p.minutes += dt * 2;
     const state = calendar(p.minutes);
@@ -89,6 +117,11 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     ambient.color.setHex(seasonColors[season]);
     ambient.intensity = 1.04 + light * 0.82;
     sun.intensity = 0.12 + light * (weather === "Clear" ? 2 : 0.6);
+    stars.visible = weather === "Clear" && light < 0.5;
+    if (stars.visible) {
+      stars.position.set(p.x, 0, p.z);
+      stars.material.opacity = 0.76 * (1 - light * 2);
+    }
     solar.position.set(Math.cos(phase) * 49, Math.sin(phase) * 49, -20);
     moon.position.copy(solar.position).negate();
     if (hour !== shadowHour) {
@@ -113,16 +146,27 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
       }
       geometry.attributes.position.needsUpdate = true;
     }
+    walkers.length = 0;
     residents.forEach((actor, index) => {
       const r = route(p.minutes, index * 32);
       r.x += index ? -1.75 : 0.62;
+      actor.g.visible = Math.hypot(r.x - p.x, r.z - p.z) < 22;
+      if (!actor.g.visible) return;
+      yieldSpace(
+        r,
+        p,
+        sim.ground,
+        !!(p.riding || p.errand?.cycling),
+        walkers,
+        actor.g.position,
+      );
+      walkers.push(r);
       const d = Math.hypot(r.x - actor.g.position.x, r.z - actor.g.position.z);
       actor.g.position.set(r.x, 0, r.z);
       actor.g.rotation.y = r.yaw;
       resting[index](d < 0.0001);
       if (d < 0.0001) actor.g.position.y = 0;
       else actor.animate(dt, Math.min(0.1, d));
-      actor.g.visible = Math.hypot(r.x - p.x, r.z - p.z) < 22;
     });
     ride.visible = !p.riding || !p.view.first;
     if (p.riding) {
@@ -144,6 +188,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   }
   return {
     tick,
+    walkers,
     canRide: () =>
       !p.riding &&
       sim.ground.free(p.x, p.z, 0.6) &&

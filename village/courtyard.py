@@ -148,6 +148,53 @@ with sync_playwright() as w:
         == state["education"]
     )
     print("PASS launch, three rings, landing, persistent star and education isolation")
+    tags = {a["ps"]: a["en"] for a in json.loads(Path("/tmp/light-tags.json").read_text())}
+    click("#gather")
+    page.wait_for_timeout(2400)
+    for i in range(5):
+        angle = i * 2 * math.pi / 5
+        go(7 + 1.55 * math.sin(angle), -15 + 1.55 * math.cos(angle))
+        press("e")
+        print("Making a lantern with", page.inner_text("h2"))
+        click("#makeLight")
+        answer = tags[page.inner_text("dialog bdi")]
+        options = page.locator(".meaning")
+        texts = options.all_inner_texts()
+        if i == 0:
+            options.nth(next(j for j, text in enumerate(texts) if text != answer)).click()
+            assert "Try again" in page.inner_text("#tip")
+            page.screenshot(path="/tmp/tag7.jpg")
+        options.nth(texts.index(answer)).click()
+        assert "Friends with" in page.inner_text("h2")
+        click("#close")
+        if i == 1:
+            page.reload()
+            page.wait_for_selector("canvas[data-view]")
+            press("j")
+            assert page.locator(".makers").inner_text().count("Friend") == 2
+            click("#gather")
+            page.wait_for_timeout(2300)
+    go(7, -10.95)
+    press("j")
+    page.locator(".makers").scroll_into_view_if_needed()
+    page.screenshot(path="/tmp/friends7.jpg")
+    assert page.locator(".makers").inner_text().count("Friend") == 5
+    click("#timetable")
+    click("#event5")
+    page.wait_for_function("document.querySelector('#clock').innerText.includes('19:')")
+    page.reload()
+    page.wait_for_selector("canvas[data-view]")
+    page.wait_for_timeout(500)
+    press("h")
+    page.mouse.move(450, 400)
+    page.mouse.down()
+    page.mouse.move(450, 320, steps=5)
+    page.mouse.up()
+    page.wait_for_timeout(500)
+    page.screenshot(path="/tmp/lanterns7.jpg")
+    saved = page.evaluate("k=>JSON.parse(localStorage.getItem(k))", key)
+    assert len(saved["friends"]) == 5 and saved["education"] == state["education"]
+    print("PASS retry, five friendships, partial reload, evening lights and unchanged study record")
     state.update(x=7, z=-12.8, minutes=1000)
     enter()
     assert "Meet" not in page.inner_text("footer")

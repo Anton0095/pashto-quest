@@ -1,3 +1,5 @@
+import type { Point } from "./physics";
+import { patterns, lanternTask } from "./friendship";
 import { atZamir, type labelsUI } from "./placards";
 import { cast } from "./court";
 import { pupils, yard, type Resident } from "./rounds";
@@ -23,7 +25,8 @@ export function neighbors(
   let near: Resident | undefined,
     deck: Card[] = [],
     round = 0,
-    tracking = false;
+    tracking = false,
+    gathering = false;
   const available = () =>
     p.quest.invited && !p.visit && !p.education.activeChallenge;
   function cards() {
@@ -35,8 +38,8 @@ export function neighbors(
     }
     return chosen;
   }
-  function tick(dt: number) {
-    near = actors.tick(dt, deck.length > 0);
+  function tick(dt: number, walkers: Point[]) {
+    near = actors.tick(dt, deck.length > 0 || gathering, walkers);
     if (
       !available() ||
       p.minutes % 1440 >= 960 ||
@@ -56,16 +59,74 @@ export function neighbors(
       '<img class="portrait" alt="" src="' + character.portrait + '">';
     if (id === "zamir") return signs.speak(art);
     if (!deck.length) {
-      const canPlay = available() && cards().length >= 5;
+      const pool = available() ? cards() : [];
+      const canPlay = pool.length >= 5;
+      const task = lanternTask(p, id, pool);
+      const friend = p.friends?.includes(id);
+      const [color, request, thanks] = patterns[id];
       panel(
         character.name,
         art +
           '<p id="spoken"></p>' +
+          (task
+            ? '<button class="primary" id="makeLight">Make a lantern together</button>'
+            : "") +
           (canPlay
             ? '<button class="primary" id="playCards">Play Find the Word</button>'
             : ""),
       );
-      $("spoken").textContent = character.line;
+      $("spoken").textContent = friend
+        ? "★ Friend · " + thanks
+        : character.line;
+      if (task)
+        $("makeLight").onclick = () => {
+          panel(
+            character.name,
+            art +
+              "<small>" +
+              color +
+              " lantern</small><p>" +
+              request +
+              "</p>" +
+              line(task.target, true) +
+              "<hr>" +
+              task.choices
+                .map(() => '<button class="meaning"></button>')
+                .join("") +
+              '<p role="status" id="tip"></p>',
+          );
+          document
+            .querySelectorAll<HTMLButtonElement>(".meaning")
+            .forEach((button, i) => {
+              const card = task.choices[i];
+              button.textContent = card.en;
+              button.onclick = () => {
+                if (!task.choose(card)) {
+                  button.disabled = true;
+                  $("tip").textContent =
+                    "That meaning belongs to another tag. Try again together.";
+                  return;
+                }
+                const complete = p.friends!.length === pupils.length;
+                if (complete) gathering = false;
+                panel(
+                  "Friends with " + character.name,
+                  art +
+                    "<small>" +
+                    color +
+                    " · " +
+                    p.friends!.length +
+                    " / 5</small><p>" +
+                    thanks +
+                    "</p>" +
+                    line(task.target) +
+                    (complete
+                      ? "<p>All five are up! Look north from the courtyard at 19:00. Choose Market closes in Timetable &amp; wait.</p>"
+                      : "<p>Open the Journal to gather the other lantern makers.</p>"),
+                );
+              };
+            });
+        };
       if (canPlay)
         $("playCards").onclick = () => {
           const shuffle = (items: Card[]) => {
@@ -75,6 +136,7 @@ export function neighbors(
             }
             return items;
           };
+          gathering = false;
           deck = shuffle(cards()).slice(0, 5);
           targets = shuffle(deck.slice()).slice(0, 3);
           round = 0;
@@ -120,7 +182,7 @@ export function neighbors(
           "Three matches",
           line(card) +
             (first
-              ? "<p>Nayab hands you a paper kite. “We made it together. Let’s see how high it goes!”</p><p>Open Journal in the courtyard to fly it.</p>"
+              ? "<p>Nayab hands you a paper kite. “We made it together. Let’s see how high it goes!”</p><p>Open Journal to fly it or gather the five pupils to make lanterns.</p>"
               : "<p>You found all three! Talk to a player to shuffle the cards again.</p>"),
         );
         return;
@@ -129,8 +191,39 @@ export function neighbors(
       $("nextWord").textContent = "Next, find “" + targets[round].en + "”";
     };
   }
+  function lights() {
+    if (!p.kite) return "";
+    const count = p.friends?.length || 0;
+    return (
+      "<hr><small>COURTYARD LANTERNS　" +
+      count +
+      ' / 5</small><div class="makers">' +
+      pupils
+        .map(
+          (id) =>
+            '<div><img alt="" src="' +
+            CAST[id].portrait +
+            '"><span>' +
+            CAST[id].name +
+            "</span><small>" +
+            (p.friends?.includes(id) ? "★ Friend" : patterns[id][0]) +
+            "</small></div>",
+        )
+        .join("") +
+      "</div>" +
+      (count === 5
+        ? "<p>Look north across the courtyard after 19:00 to see all five glow.</p>"
+        : "<p>Help each pupil read a tag between lessons, 08:00 – 16:00. The lanterns glow after sunset. This is practice without XP.</p>" +
+          (!deck.length && available()
+            ? '<button id="gather">' +
+              (gathering ? "Release the group" : "Gather lantern makers") +
+              "</button>"
+            : ""))
+    );
+  }
   function info() {
     return (
+      lights() +
       '<hr><small>SCHOOL COURTYARD　08:00 – 16:00</small><p>North of the school. Meet the five players. After the invitation, bring five studied cards to play between lessons.</p><button id="yard">' +
       (deck.length
         ? "End word game"
@@ -141,9 +234,19 @@ export function neighbors(
     );
   }
   function bind() {
+    const gather = $("gather");
+    if (gather)
+      gather.onclick = () => {
+        gathering = !gathering;
+        tracking = gathering;
+        document.querySelector("dialog")!.close();
+      };
     $("yard").onclick = () => {
       if (deck.length) deck = [];
-      else tracking = !tracking;
+      else {
+        tracking = !tracking;
+        if (!tracking) gathering = false;
+      }
       document.querySelector("dialog")!.close();
     };
   }
@@ -171,6 +274,7 @@ export function neighbors(
   }
   return {
     playing: () => !!deck.length,
+    assembled: () => !!deck.length || gathering,
     tick,
     prompt,
     open,

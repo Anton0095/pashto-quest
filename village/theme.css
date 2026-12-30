@@ -256,3 +256,21 @@ button:is(:hover, :focus-visible, .primary) bdi {
 .flying.quiet footer {
   display: block;
 }
+.makers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.5em, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.9em;
+}
+.makers img {
+  width: 100%;
+  border-radius: 50%;
+  background: #e0b47e;
+}
+.makers small,
+.makers span {
+  display: block;
+  letter-spacing: 0;
+}

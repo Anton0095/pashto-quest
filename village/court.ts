@@ -1,3 +1,6 @@
+import { lanterns } from "./lanterns";
+import { yieldSpace } from "./clearance";
+import type { Point } from "./physics";
 import * as T from "three";
 import { part, person, type world } from "./world";
 import { rig, restSwitch } from "./batches";
@@ -80,6 +83,7 @@ function court() {
 }
 export function cast(sim: ReturnType<typeof world>, p: Save) {
   const g = court();
+  const lights = lanterns(sim.scene, p);
   sim.scene.add(g);
   // Move earlier prototype saves clear of the new north boundary.
   if (Math.abs(p.z - (yard.z - 4.2)) < 0.85 && Math.abs(p.x - yard.x) < 5.8)
@@ -140,7 +144,9 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
   });
   const movementEnabled = new Set<Resident>();
   let lastTime = -1;
-  function tick(dt: number, playing: boolean) {
+  function tick(dt: number, playing: boolean, occupied: Point[]) {
+    lights();
+
     const north = !!p.education.challenges[1]?.passed && p.quest.invited;
     let best = 1.95,
       near: Resident | undefined;
@@ -168,6 +174,15 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
           r.yaw = Math.atan2(dx, dz);
         }
       }
+      yieldSpace(
+        r,
+        p,
+        sim.ground,
+        !!(p.riding || p.errand?.cycling),
+        occupied,
+        movementEnabled.has(id) ? actor.g.position : undefined,
+      );
+      occupied.push(r);
       movementEnabled.add(id);
       const movement = Math.hypot(
         r.x - actor.g.position.x,

@@ -1,4 +1,4 @@
-"""Compare two sites on one local build or a supplied distribution ZIP."""
+"""Measure the market, courtyard, a walk, lanterns and flight on a build or ZIP."""
 
 import json, sys
 from pathlib import Path
@@ -18,9 +18,24 @@ with sync_playwright() as w:
         args=["--no-sandbox", "--enable-unsafe-swiftshader"],
     )
     print(b.version)
-    for name, x, z in [("market", 0, 5), ("court", 7, -10.9)]:
+    for name, x, z in [
+        ("market", 0, 5),
+        ("court", 7, -10.9),
+        ("walk", 7, -10.9),
+        ("lights", 7, -10.9),
+        ("flight", 7, -10.9),
+    ]:
         state.update(x=x, z=z)
-        state["view"]["first"] = name == "court"
+        state["view"]["first"] = name != "market"
+        if name == "lights":
+            state.update(
+                minutes=1140,
+                kite="paper",
+                friends=["nayab", "sara", "omar", "afiya", "sanaa"],
+            )
+            state["view"]["pitch"] = -0.17
+        if name == "flight":
+            state.update(minutes=540, kite="star")
         for low in [False, True]:
             state["options"]["low"] = low
             page = b.new_page(viewport={"width": 820, "height": 600})
@@ -35,6 +50,13 @@ with sync_playwright() as w:
             )
             page.goto("http://localhost:8173/Saykanda.html")
             page.wait_for_selector("canvas[data-view]")
+            if name == "flight":
+                page.keyboard.press("j")
+                page.click("#launchKite")
+                page.wait_for_selector('canvas[data-view="kite"]')
+                page.keyboard.down("a")
+            if name == "walk":
+                page.keyboard.down("w")
             print(
                 name,
                 "low" if low else "medium",
@@ -47,7 +69,7 @@ with sync_playwright() as w:
    }
    const median=a=>a.sort((x,y)=>x-y)[14]
    const frames=times.slice(6).map((n,i)=>n-times[i+5])
-   return {width:canvas.width,height:canvas.height,fps:+(30000/(times[35]-times[5])).toFixed(2),calls:median(calls),triangles:median(tris),p50:median(frames),p95:frames[28]}
+   return {end:canvas.dataset.position,width:canvas.width,height:canvas.height,fps:+(30000/(times[35]-times[5])).toFixed(2),calls:median(calls),triangles:median(tris),p50:median(frames),p95:frames[28]}
    }"""),
                 flush=True,
             )

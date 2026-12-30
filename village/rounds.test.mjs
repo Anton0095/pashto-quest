@@ -88,3 +88,48 @@ for (const north of [true, false]) {
 console.log(
   "PASS inbound and outbound routes, walls, doorways, separation and trading hours",
 );
+
+import { yieldSpace } from "./clearance.ts";
+for (const riding of [true, false]) {
+  const radius = riding ? 1.15 : 0.78;
+  let tested = 0;
+  for (let t = 375; t <= 1200; t += 2) {
+    for (const id of people) {
+      const r = residentAt(id, t, true);
+      if (
+        !r ||
+        !world.outdoors(r.x, r.z) ||
+        !world.free(r.x, r.z, riding ? 0.58 : 0.31)
+      )
+        continue;
+      const player = { x: r.x, z: r.z };
+      yieldSpace(r, player, world, riding, []);
+      assert(world.free(r.x, r.z, 0.29));
+      assert(Math.hypot(player.x - r.x, player.z - r.z) >= radius - 1e-6);
+      tested++;
+    }
+  }
+  console.log(
+    "PASS player at route centre",
+    riding ? "mounted" : "walking",
+    tested,
+  );
+  const player = { x: 7, z: -15 };
+  let prev;
+  for (let i = -100; i <= 100; i++) {
+    const r = { x: 7 + i * 0.02, z: -15 };
+    yieldSpace(r, player, world, riding, [], prev);
+    assert(Math.hypot(player.x - r.x, player.z - r.z) >= radius - 1e-6);
+    if (prev) assert(Math.hypot(prev.x - r.x, prev.z - r.z) < 0.36);
+    prev = r;
+  }
+  const pair = [
+    { x: 7, z: -15 },
+    { x: 7, z: -15 },
+  ];
+  pair.forEach((r, i) =>
+    yieldSpace(r, player, world, riding, pair.slice(0, i)),
+  );
+  assert(Math.hypot(pair[0].x - pair[1].x, pair[0].z - pair[1].z) >= 0.61);
+}
+console.log("PASS continuous sidestep and shared space");

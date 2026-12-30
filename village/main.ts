@@ -168,7 +168,7 @@ ${[book, fresh]
       p.minutes += 360;
       modal.close();
     };
-    $("#map").onclick = () => adventure.map(community.playing());
+    $("#map").onclick = () => adventure.map(community.assembled());
     $("#grammar").onclick = () => reference(false, panel, line);
     $("#dictionary").onclick = () => reference(true, panel, line);
     $("#save").onclick = () => {
@@ -413,7 +413,7 @@ ${Object.entries(i.devices)
       const { dx, dz, side, up } = pad.tick(dt);
       if (flying.active()) {
         $("#clock").textContent = life.tick(dt, 0);
-        community.tick(dt);
+        community.tick(dt, life.walkers);
         $("#objective").textContent = flying.update(dt, side, up);
         $("footer").textContent =
           "Move to steer　·　" + i.map.use.replace("Key", "") + " to land";
@@ -433,7 +433,7 @@ ${Object.entries(i.devices)
       if (p.circle === "visiting" && !gathering(p)) p.circle = "planned";
       adventure.drawRoom();
       const time = life.tick(dt, moved);
-      community.tick(dt);
+      community.tick(dt, life.walkers);
       fx(moved);
       $("#clock").textContent = time;
       const prompt = gathering(p)

@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,7 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  lanternTask,
   placards,
   atZamir,
   studied,
@@ -222,6 +223,34 @@ for (let day = 1; day <= 14; day++) {
     );
     assert.throws(() => db.validate({ ...sample, circle: "planned" }));
     const collection = shelf(sample, lesson);
+    if (!skip) {
+      const cards = collection.map((i) => i.card);
+      writeFileSync("/tmp/light-tags.json", JSON.stringify(cards));
+      const yard = structuredClone(p);
+      yard.minutes = 480;
+      assert(!lanternTask(yard, "sara", cards));
+      assert.throws(() => db.validate({ ...yard, friends: ["sara"] }));
+      yard.kite = "paper";
+      for (const friends of [[], ["omar", "omar"], ["zamir"], null, "omar"]) {
+        assert.throws(() => db.validate({ ...yard, friends }));
+      }
+      assert(!lanternTask(yard, "omar", cards.slice(0, 4)));
+      yard.minutes = 960;
+      assert(!lanternTask(yard, "omar", cards));
+      yard.minutes = 480;
+      for (const id of ["nayab", "sara", "omar", "afiya", "sanaa"]) {
+        const job = lanternTask(yard, id, cards);
+        assert(!job.choose(job.choices.find((c) => c !== job.target)));
+        assert(job.choose(job.target));
+        assert(!job.choose(job.target));
+        assert(!lanternTask(yard, id, cards));
+        db.validate(yard);
+      }
+      assert.deepEqual(yard.education, p.education);
+      console.log(
+        "PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation",
+      );
+    }
     assert(collection.some((i) => i.card.id === book));
     assert.deepEqual(sample.education, p.education);
     console.log("PASS story, validation and shelf", collection.length);
