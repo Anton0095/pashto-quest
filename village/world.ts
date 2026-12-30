@@ -1,3 +1,4 @@
+import { yard, courtHeight } from "./rounds";
 import * as T from "three";
 import { rig, landscape } from "./batches";
 import { buildings, Ground, type Point } from "./physics";
@@ -42,6 +43,7 @@ export function person(
   scarf = false,
 ) {
   const g = new T.Group(),
+    knees: T.Group[] = [],
     limbs: T.Group[] = [];
   part(g, 0, 0.88, 0, 0.59, 0.68, 0.44, coat, cone);
   part(g, 0, 1.16, 0, 0.45, 0.27, 0.32, coat, ball);
@@ -86,8 +88,13 @@ export function person(
         part(a, 0, -0.19, 0, 0.158, 0.45, 0.18, coat);
         part(a, 0, -0.46, 0, 0.15, 0.18, 0.17, skin, ball);
       } else {
-        part(a, 0, -0.265, 0, 0.204, 0.52, 0.24, cream, cone);
-        part(a, 0, -0.576, 0.046, 0.19, 0.148, 0.32, wood, ball);
+        part(a, 0, -0.131, 0, 0.21, 0.31, 0.245, cream, cone);
+        const knee = new T.Group();
+        knee.position.y = -0.262;
+        knees.push(knee);
+        a.add(knee);
+        part(knee, 0, -0.126, 0, 0.197, 0.283, 0.216, cream, cone);
+        part(knee, 0, -0.314, 0.046, 0.19, 0.148, 0.32, wood, ball);
       }
     }
   }
@@ -114,12 +121,29 @@ export function person(
       }
       for (const j of [0, 2])
         limbs[j].position.x = (j === 0 ? -1 : 1) * (riding ? 0.32 : 0.124);
+      // Flex the recovering leg behind the hip, keeping the stance leg extended.
+      stride += distance * (riding ? 3.4 : 4.5);
+      knees.forEach((k, j) => {
+        const phase = stride + j * Math.PI;
+        const bend = riding
+          ? 0.91 + 0.27 * Math.sin(phase)
+          : distance > 0.001
+            ? 0.7 * Math.max(0, Math.cos(phase))
+            : 0;
+        k.rotation.x = T.MathUtils.damp(k.rotation.x, bend, 20, dt);
+      });
       if (riding) {
-        limbs.forEach((l, n) => (l.rotation.x = n % 2 ? -0.78 : -0.36));
+        limbs.forEach(
+          (l, n) =>
+            (l.rotation.x =
+              n % 2
+                ? -0.96
+                : -1.04 + 0.18 * Math.sin(stride + (n === 0 ? 0 : Math.PI))),
+        );
         g.position.y = 0.53;
         return;
       }
-      stride += distance * 4.5;
+
       limbs.forEach(
         (a, i) =>
           (a.rotation.x = T.MathUtils.damp(
@@ -127,7 +151,8 @@ export function person(
             carry && i % 2
               ? -0.94
               : distance > 0.001
-                ? Math.sin(stride) * [1, -1, -1, 1][i] * 0.65
+                ? Math.sin(stride) * [-1, 1, 1, -1][i] * 0.54 -
+                  (i % 2 ? 0 : knees[i / 2].rotation.x * 0.48)
                 : 0,
             16,
             dt,
@@ -202,6 +227,10 @@ export function world(canvas: HTMLCanvasElement) {
       buildings.some(([a, b]) => Math.abs(a - x) < 3.8 && Math.abs(b - z) < 3)
     )
       continue;
+    if (Math.hypot(x - yard.x, z - yard.z) < 4.05) {
+      rnd();
+      continue;
+    }
     if (Math.abs(x) < 3 || Math.abs(z - 2) < 3)
       box(x, 0.029, z, 0.05 + rnd() * 0.23, 0.015, 0.1, 0xd9aa75, false, ball);
     else box(x, 0.08, z, 0.23, 0.13 + rnd() * 0.28, 0.2, 0x819343, false, cone);
@@ -370,12 +399,15 @@ export function world(canvas: HTMLCanvasElement) {
       const s = Math.sin(i.yaw),
         c = Math.cos(i.yaw),
         d = i.first ? 0 : ground.boom(p, s, c);
+      const lift = courtHeight(p.x, p.z);
+      player.g.position.y += lift;
       player.g.position.x = p.x;
       player.g.position.z = p.z;
       player.g.visible = d > 1;
       camera.position.set(
         p.x - s * d,
-        (p.riding || p.errand?.cycling ? 2.08 : 1.55) +
+        lift +
+          (p.riding || p.errand?.cycling ? 2.08 : 1.55) +
           d * Math.max(-0.2, Math.min(0.32, Math.tan(i.pitch) + 0.14)),
         p.z + c * d,
       );
@@ -383,6 +415,7 @@ export function world(canvas: HTMLCanvasElement) {
       camera.rotation.set(-i.pitch - (i.first ? 0 : 0.08), -i.yaw, 0);
       visibility(camera, reduced);
       renderer.render(scene, camera);
+      player.g.position.y -= lift;
       const info = renderer.info;
       canvas.dataset.stats = [
         info.render.calls,

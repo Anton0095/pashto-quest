@@ -1,3 +1,4 @@
+import { courtHeight } from "./rounds";
 import { rig } from "./batches";
 import * as T from "three";
 import { part, person, type world } from "./world";
@@ -122,7 +123,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     });
     ride.visible = !p.riding || !p.view.first;
     if (p.riding) {
-      ride.position.set(p.x, 0, p.z);
+      ride.position.set(p.x, courtHeight(p.x, p.z), p.z);
       ride.rotation.y = sim.player.g.rotation.y;
       stride += moved * 3;
       legs.forEach(

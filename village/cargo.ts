@@ -1,3 +1,4 @@
+import { courtHeight } from "./rounds";
 import * as T from "three";
 import { person, part, type world } from "./world";
 import { rig } from "./batches";
@@ -140,7 +141,7 @@ export function cargo(sim: ReturnType<typeof world>, p: Save) {
       const a = p.errand;
       g.visible = !a?.cycling || !p.view.first;
       if (a?.cycling) {
-        g.position.set(p.x, 0, p.z);
+        g.position.set(p.x, courtHeight(p.x, p.z), p.z);
         g.rotation.y = sim.player.g.rotation.y;
         for (const wheel of wheels) wheel.rotation.x += moved / 0.35;
       } else {

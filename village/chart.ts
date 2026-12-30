@@ -1,9 +1,10 @@
+import { people, position, yard } from "./rounds";
 import { buildings } from "./physics";
 import { locations, places } from "./quest";
 import { goods, merchant, counterX, depotZ } from "./orders";
 import type { Save } from "./save";
 
-export function chart(p: Save) {
+export function chart(p: Save, playing = false) {
   const open = p.quest.invited && p.education.challenges[1]?.passed;
   const points: { x: number; z: number; name: string }[] = places.map(
     (k) => locations[k],
@@ -13,6 +14,15 @@ export function chart(p: Save) {
       { ...merchant, name: "Edris · Cycle" },
       { x: -9, z: depotZ, name: "North market" },
     );
+  points.push({ ...yard, name: "Courtyard" });
+  const neighbors = people
+    .map((id) => position(id, p.minutes, !!open, playing))
+    .map((r) =>
+      r
+        ? `<circle cx="${r.x}" cy="${r.z}" r=".5" fill="#af3922" stroke="#ffe8aa" stroke-width=".15"/>`
+        : "",
+    )
+    .join("");
   const houses = buildings
     .map(
       ([x, z]) =>
@@ -32,8 +42,8 @@ export function chart(p: Save) {
  <svg class="map" viewBox="-27 -23 54 46" role="img" aria-label="Village plan, north up. You are at ${Math.round(p.x)} east and ${Math.round(-p.z)} north.">
  <path d="M-27 1H27M0 -6V23" stroke="#edd59b" stroke-width="3"/>
  <ellipse cx="29" cy="1" rx="8" ry="6" fill="#439998"/>
- ${houses}${route}${markers}
+ ${houses}${route}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}
  <g transform="translate(${p.x} ${p.z}) rotate(${(p.view.yaw * 180) / Math.PI})"><path d="M0 -1.95L1.15 1.2L0 .65L-1.15 1.2Z" fill="#ffcb42" stroke="#462509" stroke-width=".25"/></g>
  </svg><ol class="legend">${points.map((t) => "<li>" + t.name + "</li>").join("")}</ol>
- <p>Enter buildings from the south.${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
+ <p>Red dots show roaming residents. Enter buildings from the south.${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
 }

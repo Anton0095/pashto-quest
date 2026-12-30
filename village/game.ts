@@ -95,8 +95,8 @@ ${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${q.
 ${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
 <button id="outfit">Wardrobe</button><button id="map">Map</button><button id="wait">Wait 6 hours</button><hr>`;
-  function map() {
-    panel("Village map", chart(p));
+  function map(playing = false) {
+    panel("Village map", chart(p, playing));
   }
   function status() {
     const [key, task] = r.objective(),

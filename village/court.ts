@@ -1,0 +1,181 @@
+import * as T from "three";
+import { part, person, type world } from "./world";
+import { rig } from "./batches";
+import { courtHeight, yard, people, position, type Resident } from "./rounds";
+import type { Save } from "./save";
+const brick = 0xb56846,
+  ivory = 0xffdf9e,
+  teal = 0x237975,
+  wood = 0x78412f;
+const outfits: Record<Resident, [number, number, number]> = {
+  nayab: [0xb2492c, 0x286544, 0x492c20],
+  sara: [0x792f59, 0xe99f74, 0x2b1b18],
+  omar: [0x599fc8, 0xf8d795, 0x321d19],
+  afiya: [0x267e77, 0xecd67e, 0x191620],
+  sanaa: [0xd89527, 0x952728, 0x452719],
+  zamir: [0x344066, 0x89562d, 0x281b1a],
+};
+function court() {
+  const g = new T.Group();
+  g.position.set(yard.x, 0, yard.z);
+  const disc = new T.CylinderGeometry(0.5, 0.5, 1, 32);
+  for (const [j, color] of [
+    brick,
+    ivory,
+    0xe7ad74,
+    teal,
+    ivory,
+    brick,
+  ].entries()) {
+    const d = [7.6, 7.3, 7.1, 3.7, 3.48, 3.32][j];
+    part(g, 0, 0.024 + j * 0.006, 0, d, 0.042, d, color, disc);
+  }
+  for (let j = 0; j < 16; j++) {
+    const a = (j * Math.PI) / 8;
+    part(
+      g,
+      Math.cos(a) * 2.94,
+      0.065,
+      Math.sin(a) * 2.94,
+      0.3,
+      0.012,
+      0.3,
+      j % 2 ? brick : ivory,
+    ).rotation.y = 0.78 - a;
+  }
+  for (let j = 0; j < 2; j++)
+    part(g, 0, 0.083, 0, 1.34, 0.012, 1.34, ivory).rotation.y = j * 0.785;
+  part(g, 0, 0.096, 0, 1.02, 0.012, 1.02, teal, disc);
+  part(g, 0, 0.108, 0, 0.56, 0.012, 0.56, ivory).rotation.y = 0.785;
+  // Painted brick garden wall, open on the south and west.
+  for (let j = -5; j <= 5; j++) {
+    const x = j * 0.93;
+    part(g, x, 0.61, -4.2, 0.93, 1.22, 0.36, brick);
+    part(g, x, 1.26, -4.2, 0.94, 0.11, 0.48, ivory);
+    part(g, x, 0.7, -4, 0.52, 0.52, 0.06, teal).rotation.z = 0.785;
+    part(g, x, 0.7, -3.96, 0.28, 0.28, 0.05, ivory).rotation.z = 0.785;
+  }
+  for (const x of [-4.7, 4.7]) {
+    part(g, x, 1.6, -4.2, 0.26, 3.2, 0.26, wood);
+    part(g, x, 3.24, -4.2, 0.34, 0.25, 0.34, ivory);
+  }
+  for (let j = -8; j <= 8; j++) {
+    const x = 0.54 * j,
+      y = 2.69 + 0.019 * x * x;
+    part(g, x, y, -4.2, 0.58, 0.044, 0.05, wood).rotation.z = 0.038 * x;
+    part(
+      g,
+      x,
+      y - 0.21,
+      -4.2,
+      0.4,
+      0.43,
+      0.05,
+      [brick, ivory, teal][(j + 9) % 3],
+      new T.CylinderGeometry(0.5, 0, 1, 4),
+    );
+  }
+  rig(g);
+  return g;
+}
+export function cast(sim: ReturnType<typeof world>, p: Save) {
+  const g = court();
+  sim.scene.add(g);
+  // Move earlier prototype saves clear of the new north boundary.
+  if (Math.abs(p.z - (yard.z - 4.2)) < 0.85 && Math.abs(p.x - yard.x) < 5.8)
+    p.z = -18.25;
+  sim.ground.wall(yard.x, yard.z - 4.2, 10.3, 0.43);
+  const actors = people.map((id, i) => {
+    const [coat, trim, hair] = outfits[id];
+    const adult = id === "zamir";
+    const actor = person(
+      coat,
+      [0xc4875c, 0xae6c49, 0xc28a62, 0xac6a43, 0xca9268, 0xb57246][i],
+      false,
+      hair,
+    );
+    const detail = new T.Group(),
+      ball = new T.DodecahedronGeometry(0.5);
+    for (const side of [-1, 1]) {
+      part(detail, side * 0.146, 1.04, 0.158, 0.098, 0.38, 0.053, trim);
+      if (id === "nayab" || id === "sanaa" || (id === "sara" && side === 1)) {
+        for (let j = 0; j < 5; j++)
+          part(
+            detail,
+            side * (0.222 - j * 0.01),
+            1.53 - j * 0.094,
+            0.14 + j * 0.02,
+            0.12,
+            0.15,
+            0.125,
+            hair,
+            ball,
+          );
+        part(detail, side * 0.18, 1.08, 0.235, 0.14, 0.08, 0.09, trim);
+      }
+    }
+    if (adult) part(detail, 0, 1.39, 0.116, 0.41, 0.26, 0.28, hair, ball);
+    if (id === "omar")
+      for (let j = 0; j < 7; j++)
+        part(
+          detail,
+          0.2 * Math.sin(j),
+          1.79,
+          0.17 * Math.cos(j),
+          0.196,
+          0.2,
+          0.176,
+          hair,
+          ball,
+        );
+    if (id === "afiya")
+      part(detail, 0, 1.52, -0.145, 0.58, 0.55, 0.36, hair, ball);
+    part(detail, 0, 0.83, 0, 0.54, 0.06, 0.414, trim);
+    rig(detail);
+    actor.g.add(detail);
+    actor.g.scale.setScalar(adult ? 1 : 0.72 + i * 0.019);
+    actor.g.traverse((o) => (o.castShadow = false));
+    sim.scene.add(actor.g);
+    return { actor, id };
+  });
+  function tick(dt: number, playing: boolean) {
+    const north = !!p.education.challenges[1]?.passed && p.quest.invited;
+    let best = 1.95,
+      near: Resident | undefined;
+    for (const { actor, id } of actors) {
+      const r = position(id, p.minutes, north, playing);
+      const d = r ? Math.hypot(r.x - p.x, r.z - p.z) : Infinity;
+      actor.g.visible = d < (p.options.low ? 12 : 18);
+      if (!r || !actor.g.visible) continue;
+      if (playing && id !== "zamir") {
+        const dx = r.x - actor.g.position.x,
+          dz = r.z - actor.g.position.z,
+          dist = Math.hypot(dx, dz);
+        if (dist > dt * 2.4 && dist < 6) {
+          r.x = actor.g.position.x + (dx * dt * 2.4) / dist;
+          r.z = actor.g.position.z + (dz * dt * 2.4) / dist;
+          r.walking = true;
+          r.yaw = Math.atan2(dx, dz);
+        }
+      }
+      const movement = Math.hypot(
+        r.x - actor.g.position.x,
+        r.z - actor.g.position.z,
+      );
+      actor.g.position.set(r.x, 0, r.z);
+      const yaw =
+        d < 2.3 && !r.walking ? Math.atan2(p.x - r.x, p.z - r.z) : r.yaw;
+      const delta = yaw - actor.g.rotation.y;
+      actor.g.rotation.y +=
+        Math.atan2(Math.sin(delta), Math.cos(delta)) * Math.min(1, dt * 10);
+      actor.animate(dt, r.walking ? Math.min(movement, 0.2) : 0);
+      actor.g.position.y += courtHeight(r.x, r.z);
+      if (d < best) {
+        best = d;
+        near = id;
+      }
+    }
+    return near;
+  }
+  return { tick };
+}

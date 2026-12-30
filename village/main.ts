@@ -1,5 +1,6 @@
 import { gatheringUI } from "./gathering";
 import { gathering } from "./circle";
+import { neighbors } from "./neighbors";
 import { market } from "./market";
 import { cargo } from "./cargo";
 import { itinerary } from "./itinerary";
@@ -36,6 +37,7 @@ function run() {
     redraw = signs(sim.scene, p);
   redraw();
   const life = village(sim, p);
+  const community = neighbors(sim, p, lesson, panel, line);
   const adventure = game(p, sim, lesson, panel, line, save);
   const trade = market(p, sim.ground, panel, line, save),
     cycle = cargo(sim, p);
@@ -69,6 +71,13 @@ function run() {
   function press(a: Action) {
     if (a === "ride" && !trade.ride() && (life.canRide() || p.riding))
       p.riding = !p.riding;
+    if (
+      a === "use" &&
+      community.prompt() &&
+      !trade.prompt() &&
+      !adventure.prompt()
+    )
+      return community.open();
     if (a === "use" && !trade.interact())
       circle.interact(() => route.interact(() => adventure.interact(meet)));
 
@@ -87,6 +96,18 @@ function run() {
       body +
       '<hr><button id="close">Back to village</button>';
     if (!modal.open) modal.showModal();
+    if (
+      (title === "Growers’ market" ||
+        title === "Bilal" ||
+        title === "Deena’s stall" ||
+        title === "Order on hold") &&
+      community.prompt()
+    ) {
+      const talk = document.createElement("button");
+      talk.textContent = community.prompt();
+      talk.onclick = community.open;
+      modal.insertBefore(talk, $("#close"));
+    }
     $("#close").onclick = () => modal.close();
     modal.scrollTop = 0;
   }
@@ -102,7 +123,7 @@ function run() {
   function journal() {
     panel(
       "Field journal",
-      `${circle.info()}${trade.info()}${trade.toggle()}${route.progress()}${adventure.info()}
+      `${circle.info()}${trade.info()}${trade.toggle()}${route.progress()}${adventure.info()}${community.info()}
 <small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
@@ -122,13 +143,14 @@ ${[book, fresh]
 <button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
     route.bind();
+    community.bind();
     trade.bind(journal);
     $("#outfit").onclick = adventure.avatar;
     $("#wait").onclick = () => {
       p.minutes += 360;
       modal.close();
     };
-    $("#map").onclick = adventure.map;
+    $("#map").onclick = () => adventure.map(community.playing());
     $("#grammar").onclick = () => reference(false, panel, line);
     $("#dictionary").onclick = () => reference(true, panel, line);
     $("#save").onclick = () => {
@@ -379,11 +401,12 @@ ${Object.entries(i.devices)
       if (p.circle === "visiting" && !gathering(p)) p.circle = "planned";
       adventure.drawRoom();
       const time = life.tick(dt, moved);
+      community.tick(dt);
       fx(moved);
       $("#clock").textContent = time;
       const prompt = gathering(p)
         ? "Read with Medina"
-        : trade.prompt() || adventure.prompt();
+        : trade.prompt() || adventure.prompt() || community.prompt();
       let footer = prompt
         ? i.map.use.replace("Key", "") + "　 " + prompt
         : [
@@ -408,7 +431,10 @@ ${Object.entries(i.devices)
       canvas.dataset.view = i.first ? "first" : "third";
       $("#objective").textContent = gathering(p)
         ? "Reading circle • Speak with Medina"
-        : trade.guidance() || route.guidance() || adventure.status();
+        : community.guidance() ||
+          trade.guidance() ||
+          route.guidance() ||
+          adventure.status();
       sim.draw(p, i);
       if (!p.avatar.created) adventure.avatar();
     }

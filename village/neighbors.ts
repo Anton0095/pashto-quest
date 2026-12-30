@@ -1,0 +1,177 @@
+import { cast } from "./court";
+import { pupils, yard, type Resident } from "./rounds";
+import { shelf } from "./circle";
+import { school, type Card } from "./school";
+import type { Save } from "./save";
+import type { world } from "./world";
+declare const CAST: Record<
+  Resident,
+  { name: string; line: string; portrait: string }
+>;
+const $ = (id: string) => document.getElementById(id)!;
+export function neighbors(
+  sim: ReturnType<typeof world>,
+  p: Save,
+  lesson: ReturnType<typeof school>,
+  panel: (title: string, body: string) => void,
+  line: (c: Card, hide?: boolean) => string,
+) {
+  const actors = cast(sim, p);
+  let targets: Card[] = [];
+  let near: Resident | undefined,
+    deck: Card[] = [],
+    round = 0,
+    tracking = false;
+  const available = () =>
+    p.quest.invited && !p.visit && !p.education.activeChallenge;
+  function cards() {
+    const chosen: Card[] = [];
+    for (const { card } of shelf(p, lesson)) {
+      if (!chosen.some((c) => c.ps === card.ps || c.en === card.en))
+        chosen.push(card);
+      if (chosen.length === 12) break;
+    }
+    return chosen;
+  }
+  function tick(dt: number) {
+    near = actors.tick(dt, deck.length > 0);
+    if (
+      !available() ||
+      p.minutes % 1440 >= 960 ||
+      p.minutes % 1440 < 480 ||
+      Math.hypot(p.x - yard.x, p.z - yard.z) > 8
+    )
+      deck = [];
+  }
+  function prompt() {
+    return near ? "Meet " + CAST[near].name : "";
+  }
+  function open() {
+    if (!near) return;
+    const id = near,
+      character = CAST[id];
+    const art =
+      '<img class="portrait" alt="" src="' + character.portrait + '">';
+    if (id === "zamir" || !deck.length) {
+      const canPlay = id !== "zamir" && available() && cards().length >= 5;
+      panel(
+        character.name,
+        art +
+          '<p id="spoken"></p>' +
+          (canPlay
+            ? '<button class="primary" id="playCards">Play Find the Word</button>'
+            : ""),
+      );
+      $("spoken").textContent =
+        id === "zamir"
+          ? "I own several of these stalls. I am checking the baskets here, then I will inspect the next stand."
+          : character.line;
+      if (canPlay)
+        $("playCards").onclick = () => {
+          const shuffle = (items: Card[]) => {
+            for (let i = items.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [items[i], items[j]] = [items[j], items[i]];
+            }
+            return items;
+          };
+          deck = shuffle(cards()).slice(0, 5);
+          targets = shuffle(deck.slice()).slice(0, 3);
+          round = 0;
+          tracking = false;
+          panel(
+            "Find the Word",
+            '<p>Each of us holds one of your studied words. Walk up and press E to read a card. Find three meanings before we leave at 16:00.</p><p>First, find <strong id="seek"></strong></p><p>Just for practice. Leaving the courtyard or starting a lesson ends this round.</p>',
+          );
+          $("seek").textContent = targets[0].en;
+        };
+      return;
+    }
+    const index = pupils.indexOf(id),
+      card = deck[index],
+      wanted = targets[round];
+    panel(
+      character.name,
+      art +
+        "<small>FIND THE WORD · " +
+        (round + 1) +
+        ' / 3</small><p id="seek"></p>' +
+        line(card, true) +
+        '<button class="primary" id="chooseCard">Choose this card</button><button id="endRound">End game</button>',
+    );
+    $("seek").textContent = "Look for “" + wanted.en + "”";
+    $("endRound").onclick = () => {
+      deck = [];
+      document.querySelector("dialog")!.close();
+    };
+    $("chooseCard").onclick = () => {
+      if (card !== wanted) {
+        panel(
+          "Keep looking",
+          line(card) + "<p>Try one of the other players.</p>",
+        );
+        return;
+      }
+      if (++round === 3) {
+        deck = [];
+        panel(
+          "Three matches",
+          line(card) +
+            "<p>You found all three! Talk to a player to shuffle the cards again.</p>",
+        );
+        return;
+      }
+      panel("A match", line(card) + '<p id="nextWord"></p>');
+      $("nextWord").textContent = "Next, find “" + targets[round].en + "”";
+    };
+  }
+  function info() {
+    return (
+      '<hr><small>SCHOOL COURTYARD　08:00 – 16:00</small><p>North of the school. Meet the five players. After the invitation, bring five studied cards to play between lessons.</p><button id="yard">' +
+      (deck.length
+        ? "End word game"
+        : tracking
+          ? "Stop tracking"
+          : "Track courtyard") +
+      "</button>"
+    );
+  }
+  function bind() {
+    $("yard").onclick = () => {
+      if (deck.length) deck = [];
+      else tracking = !tracking;
+      document.querySelector("dialog")!.close();
+    };
+  }
+  function guidance() {
+    if (deck.length)
+      return "Find " + targets[round].en + "　·　" + round + "/3";
+    if (!tracking) return "";
+    const dx = yard.x - p.x,
+      dz = yard.z - p.z,
+      d = Math.hypot(dx, dz);
+    if (d < 4)
+      return p.minutes % 1440 < 480 || p.minutes % 1440 >= 960
+        ? "Courtyard • Return 08:00 – 16:00"
+        : "Courtyard • Meet the players";
+    const angle = Math.atan2(dx, -dz) - p.view.yaw;
+    return (
+      "Courtyard　" +
+      ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"][
+        (Math.round((angle * 4) / Math.PI) + 8) % 8
+      ] +
+      " " +
+      Math.round(d) +
+      " m"
+    );
+  }
+  return {
+    playing: () => !!deck.length,
+    tick,
+    prompt,
+    open,
+    info,
+    bind,
+    guidance,
+  };
+}
