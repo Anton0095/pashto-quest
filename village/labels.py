@@ -70,9 +70,20 @@ with sync_playwright() as w:
       }
     }"""
     )
+    # Read the first rendered clock even if browser automation resumes later.
+    page.add_init_script(
+        """const clockObserver = new MutationObserver(() => {
+          if (document.querySelector("canvas[data-view]")) {
+            window.firstClock = document.querySelector("#clock").textContent;
+            clockObserver.disconnect();
+          }
+        });
+        clockObserver.observe(document, {childList:true, subtree:true, attributes:true, attributeFilter:["data-view"]});"""
+    )
     for attempt in range(6):
         enter(state)
-        assert "07:00" in page.inner_text("#clock"), page.inner_text("#clock")
+        first_clock = page.evaluate("window.firstClock")
+        assert "07:00" in first_clock, first_clock
         meet()
         assert page.locator("#signsQuest").count()
         click("#close")
