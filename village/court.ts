@@ -1,6 +1,6 @@
 import * as T from "three";
 import { part, person, type world } from "./world";
-import { rig } from "./batches";
+import { rig, restSwitch } from "./batches";
 import { courtHeight, yard, people, position, type Resident } from "./rounds";
 import type { Save } from "./save";
 const brick = 0xb56846,
@@ -136,13 +136,13 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
     actor.g.scale.setScalar(adult ? 1 : 0.72 + i * 0.019);
     actor.g.traverse((o) => (o.castShadow = false));
     sim.scene.add(actor.g);
-    return { actor, id };
+    return { actor, id, rest: restSwitch(actor.g) };
   });
   function tick(dt: number, playing: boolean) {
     const north = !!p.education.challenges[1]?.passed && p.quest.invited;
     let best = 1.95,
       near: Resident | undefined;
-    for (const { actor, id } of actors) {
+    for (const { actor, id, rest } of actors) {
       const r = position(id, p.minutes, north, playing);
       const d = r ? Math.hypot(r.x - p.x, r.z - p.z) : Infinity;
       actor.g.visible = d < (p.options.low ? 12 : 18);
@@ -168,7 +168,10 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       const delta = yaw - actor.g.rotation.y;
       actor.g.rotation.y +=
         Math.atan2(Math.sin(delta), Math.cos(delta)) * Math.min(1, dt * 10);
-      actor.animate(dt, r.walking ? Math.min(movement, 0.2) : 0);
+      const still = !r.walking || d > (p.options.low ? 8 : 14);
+      rest(still);
+      if (still) actor.g.position.y = 0;
+      else actor.animate(dt, Math.min(movement, 0.2));
       actor.g.position.y += courtHeight(r.x, r.z);
       if (d < best) {
         best = d;

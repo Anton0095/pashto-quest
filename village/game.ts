@@ -1,3 +1,4 @@
+import { stationary } from "./batches";
 import { room } from "./room";
 import { chart } from "./chart";
 import type { Save } from "./save";
@@ -34,6 +35,7 @@ export function game(
       k === "hameed",
     );
     if (k === "mina") body.g.scale.setScalar(0.78);
+    stationary(body.g);
     guests.set(k, body.g);
     const t = locations[k];
     body.g.position.set(t.x, 0, k === "saleha" ? -3.18 : t.z);
@@ -91,7 +93,7 @@ ${(["coat", "skin", "hair"] as const)
   }
   const info = () => `<p>${r.objective()[1]} · ${r.coins()} coins</p>
 ${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${q.parcel ? "New book" : q.lamp && !q.placed ? "Brass lamp" : "Empty"}
-<p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited) + Number(p.circle === "hosted")}</p>
+<p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited) + Number(p.circle === "hosted") + Number(!!p.placards?.rewarded)}</p>
 ${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
 <button id="outfit">Wardrobe</button><button id="map">Map</button><button id="wait">Wait 6 hours</button><hr>`;

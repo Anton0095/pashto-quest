@@ -1,5 +1,6 @@
 import { gatheringUI } from "./gathering";
 import { gathering } from "./circle";
+import { labelsUI } from "./placards";
 import { neighbors } from "./neighbors";
 import { market } from "./market";
 import { cargo } from "./cargo";
@@ -37,9 +38,18 @@ function run() {
     redraw = signs(sim.scene, p);
   redraw();
   const life = village(sim, p);
-  const community = neighbors(sim, p, lesson, panel, line);
+  const placards = labelsUI(p, panel, save);
+  const community = neighbors(placards, sim, p, lesson, panel, line);
   const adventure = game(p, sim, lesson, panel, line, save);
-  const trade = market(p, sim.ground, panel, line, save),
+  const trade = market(
+      placards,
+      community.open,
+      p,
+      sim.ground,
+      panel,
+      line,
+      save,
+    ),
     cycle = cargo(sim, p);
   const circle = gatheringUI(p, lesson, panel, line, save);
   const route = itinerary(p, panel, line, save);
@@ -97,10 +107,7 @@ function run() {
       '<hr><button id="close">Back to village</button>';
     if (!modal.open) modal.showModal();
     if (
-      (title === "Growers’ market" ||
-        title === "Bilal" ||
-        title === "Deena’s stall" ||
-        title === "Order on hold") &&
+      (title === "Bilal" || title === "Deena’s stall") &&
       community.prompt()
     ) {
       const talk = document.createElement("button");
@@ -123,7 +130,7 @@ function run() {
   function journal() {
     panel(
       "Field journal",
-      `${circle.info()}${trade.info()}${trade.toggle()}${route.progress()}${adventure.info()}${community.info()}
+      `${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}${route.progress()}${adventure.info()}${community.info()}
 <small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
@@ -143,6 +150,7 @@ ${[book, fresh]
 <button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
     route.bind();
+    placards.bind();
     community.bind();
     trade.bind(journal);
     $("#outfit").onclick = adventure.avatar;
@@ -383,10 +391,12 @@ ${Object.entries(i.devices)
         .forEach((b) => (b.onclick = () => answer(b.textContent!)));
   }
 
-  let prev = performance.now();
+  // A frame timestamp can predate module initialization. Start at zero elapsed
+  // time and stay in the animation clock domain, including on restored saves.
+  let prev: number | undefined;
   function frame(now: number) {
-    const dt = Math.min(0.08, (now - prev) / 1000);
-    prev = now;
+    const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);
+    prev = Math.max(now, prev ?? now);
     if (modal.open) pad.menu(modal);
     else {
       const { dx, dz } = pad.tick(dt);
@@ -432,6 +442,7 @@ ${Object.entries(i.devices)
       $("#objective").textContent = gathering(p)
         ? "Reading circle • Speak with Medina"
         : community.guidance() ||
+          placards.guide() ||
           trade.guidance() ||
           route.guidance() ||
           adventure.status();

@@ -1,3 +1,4 @@
+import { atZamir, type labelsUI } from "./placards";
 import { cast } from "./court";
 import { pupils, yard, type Resident } from "./rounds";
 import { shelf } from "./circle";
@@ -10,6 +11,7 @@ declare const CAST: Record<
 >;
 const $ = (id: string) => document.getElementById(id)!;
 export function neighbors(
+  signs: ReturnType<typeof labelsUI>,
   sim: ReturnType<typeof world>,
   p: Save,
   lesson: ReturnType<typeof school>,
@@ -47,13 +49,14 @@ export function neighbors(
     return near ? "Meet " + CAST[near].name : "";
   }
   function open() {
-    if (!near) return;
-    const id = near,
-      character = CAST[id];
+    const id = atZamir(p) ? "zamir" : near;
+    if (!id) return;
+    const character = CAST[id];
     const art =
       '<img class="portrait" alt="" src="' + character.portrait + '">';
-    if (id === "zamir" || !deck.length) {
-      const canPlay = id !== "zamir" && available() && cards().length >= 5;
+    if (id === "zamir") return signs.speak(art);
+    if (!deck.length) {
+      const canPlay = available() && cards().length >= 5;
       panel(
         character.name,
         art +
@@ -62,10 +65,7 @@ export function neighbors(
             ? '<button class="primary" id="playCards">Play Find the Word</button>'
             : ""),
       );
-      $("spoken").textContent =
-        id === "zamir"
-          ? "I own several of these stalls. I am checking the baskets here, then I will inspect the next stand."
-          : character.line;
+      $("spoken").textContent = character.line;
       if (canPlay)
         $("playCards").onclick = () => {
           const shuffle = (items: Card[]) => {

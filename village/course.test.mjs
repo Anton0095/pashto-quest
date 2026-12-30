@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,11 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  placards,
+  atZamir,
+  studied,
+  goods,
+  counterX,
   circle,
   shelf,
   orders,
@@ -152,6 +157,40 @@ for (let day = 1; day <= 14; day++) {
     writeFileSync(
       "/tmp/market-" + (skip ? "skip" : "normal") + ".json",
       JSON.stringify(p),
+    );
+    const marketState = structuredClone(p);
+    const mission = placards(marketState);
+    Object.assign(marketState, { x: -18, z: -17.4, minutes: 419 });
+    assert(!atZamir(marketState) && !mission.begin());
+    marketState.minutes = 420;
+    assert(atZamir(marketState) && mission.begin() && !mission.begin());
+    assert(!mission.finish() && !mission.place("apple"));
+    for (const g of goods) {
+      marketState.x = counterX(g);
+      assert.equal(studied(marketState, g), !skip);
+      assert(mission.place(g) && !mission.place(g));
+      db.validate(marketState);
+    }
+    assert(!mission.finish());
+    marketState.x = -18;
+    assert(mission.finish() && !mission.finish());
+    db.validate(marketState);
+    assert.throws(() =>
+      db.validate({
+        ...marketState,
+        placards: { placed: ["apple", "apple"], rewarded: false },
+      }),
+    );
+    assert.throws(() =>
+      db.validate({
+        ...marketState,
+        placards: { placed: ["apple"], rewarded: true },
+      }),
+    );
+    assert.deepEqual(marketState.education, p.education);
+    console.log(
+      "PASS signed stalls, opening hours, duplicate rewards and learning isolation",
+      skip ? "guided" : "recall",
     );
     const sample = structuredClone(p);
     const lesson = school(sample.education);

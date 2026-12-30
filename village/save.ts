@@ -1,3 +1,4 @@
+import { validPlacards, type Placards } from "./placards";
 import { validCircle, type Circle } from "./circle";
 import { validErrand, type Errand } from "./orders";
 import { packPrevious } from "./checkpoint";
@@ -38,6 +39,7 @@ export const initial = () => ({
   },
 });
 export type Save = ReturnType<typeof initial> & {
+  placards?: Placards;
   decor?: {
     picture: "left" | "right" | "stored";
     rug: "clay" | "indigo" | "pine";
@@ -63,9 +65,18 @@ export function store(ground: Ground) {
       s.minutes < 0 ||
       s.minutes > 52560000 ||
       !sameShape(
-        { ...s, decor: "", circle: "", education: "", errand: "", visit: "" },
+        {
+          ...s,
+          placards: "",
+          decor: "",
+          circle: "",
+          education: "",
+          errand: "",
+          visit: "",
+        },
         {
           ...template,
+          placards: "",
           decor: "",
           circle: "",
           education: "",
@@ -77,6 +88,7 @@ export function store(ground: Ground) {
       !validCourse(s) ||
       !validErrand(s) ||
       !validCircle(s) ||
+      !validPlacards(s) ||
       !ground.free(s.x, s.z) ||
       ((s.riding || s.errand?.cycling) && !ground.outdoors(s.x, s.z))
     )

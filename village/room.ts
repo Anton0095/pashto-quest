@@ -16,6 +16,35 @@ export function room(
     rust = 0xb44d32,
     teal = 0x1a7776;
   const colors = [rust, teal, ivory, 0xe9a02e, 0x37476b];
+  const service = new T.Group();
+  service.position.set(-8.48, 0.83, 7.37);
+  const cylinder = new T.CylinderGeometry(0.5, 0.45, 1, 14);
+  const sphere = new T.DodecahedronGeometry(0.5, 1);
+  const gold = 0xd79230;
+  part(service, 0, 0.034, 0, 0.73, 0.055, 0.55, gold, cylinder);
+  part(service, 0, 0.23, -0.09, 0.34, 0.33, 0.32, teal, sphere);
+  part(service, 0, 0.25, -0.09, 0.334, 0.04, 0.325, ivory, cylinder);
+  part(service, 0, 0.39, -0.09, 0.23, 0.04, 0.225, gold, cylinder);
+  part(service, 0, 0.44, -0.09, 0.09, 0.08, 0.09, teal, sphere);
+  part(service, 0.19, 0.27, -0.09, 0.26, 0.09, 0.1, teal).rotation.z = 0.63;
+  part(
+    service,
+    -0.16,
+    0.24,
+    -0.09,
+    1,
+    1,
+    1,
+    gold,
+    new T.TorusGeometry(0.105, 0.019, 6, 16),
+  );
+  for (const s of [-1, 1]) {
+    part(service, s * 0.134, 0.13, 0.12, 0.14, 0.135, 0.14, ivory, cylinder);
+    part(service, s * 0.134, 0.19, 0.12, 0.145, 0.025, 0.145, teal, cylinder);
+    part(service, s * 0.134, 0.205, 0.12, 0.107, 0.01, 0.107, wood, cylinder);
+  }
+  rig(service);
+  sim.scene.add(service);
   // A shallow wall shelf above the writing desk.
   shelf.position.set(-7, 0, 6.74);
   for (const y of [1, 1.54, 2.08]) part(shelf, 0, y, 0, 1.8, 0.08, 0.31, wood);
@@ -168,6 +197,7 @@ export function room(
   sim.scene.add(evening, shelf);
   return () => {
     const here = gathering(p);
+    service.visible = !!p.placards?.rewarded;
     document.body.classList.toggle("gathering", here);
     evening.visible = here;
     art.visible = here || (!!p.decor && p.decor.picture !== "stored");

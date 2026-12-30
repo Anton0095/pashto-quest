@@ -298,7 +298,7 @@ export function world(canvas: HTMLCanvasElement) {
     box(x - 2, 0.41, z - 1.65, 1.8, 0.8, 0.82, wood, true);
     for (let i = 0; i < 5; i++)
       box(
-        x - 2.55 + i * 0.22,
+        x - 2.71 + i * 0.184,
         0.99,
         z - 1.67,
         0.19,

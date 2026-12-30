@@ -1,3 +1,4 @@
+import { goods, label, counterX, depotZ } from "./orders";
 import * as T from "three";
 import { entries } from "./school";
 import type { Save } from "./save";
@@ -10,8 +11,22 @@ export function signs(scene: T.Scene, p: Save) {
     ["lemma:n-apple", -7, 2.68, -1.5],
     ["lemma:n-book", -2, 1.65, -8.38],
   ] as const;
-  const redraw = labels.map(([id, x, y, z]) => {
-    const e = entries.find((c) => c.id === id)!;
+  const fixed = labels.map(([id, x, y, z]) => ({
+    e: entries.find((c) => c.id === id)!,
+    x,
+    y,
+    z,
+    item: undefined,
+  }));
+  const restored = goods.map((item) => ({
+    e: label(item),
+    x: counterX(item),
+    y: 1.96,
+    z: depotZ + 1.09,
+    item,
+  }));
+  const redraw = [...fixed, ...restored].map(({ e, x, y, z, item }) => {
+    let last = "";
     const canvas = document.createElement("canvas");
     canvas.width = 768;
     canvas.height = 216;
@@ -25,7 +40,12 @@ export function signs(scene: T.Scene, p: Save) {
     sign.position.set(x, y, z);
     scene.add(sign);
     return () => {
+      sign.visible = !item || !!p.placards?.placed.includes(item);
+      if (!sign.visible) return;
       const o = p.options;
+      const key = [o.script, o.roman, o.english].join();
+      if (last === key) return;
+      last = key;
       g.fillStyle = "#124946";
       g.fillRect(0, 0, 768, 216);
       g.lineWidth = 8;

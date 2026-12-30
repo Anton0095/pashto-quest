@@ -1,5 +1,5 @@
 import { courtHeight } from "./rounds";
-import { rig } from "./batches";
+import { rig, restSwitch } from "./batches";
 import * as T from "three";
 import { part, person, type world } from "./world";
 import type { Save } from "./save";
@@ -46,6 +46,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   );
   scene.add(rain);
   const residents = [person(0xbe6550, 0xbc7949, false), person(0x5d7397)];
+  const resting = residents.map((actor) => restSwitch(actor.g));
   for (const actor of residents) {
     actor.g.traverse((o) => (o.castShadow = false));
     scene.add(actor.g);
@@ -118,7 +119,9 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
       const d = Math.hypot(r.x - actor.g.position.x, r.z - actor.g.position.z);
       actor.g.position.set(r.x, 0, r.z);
       actor.g.rotation.y = r.yaw;
-      actor.animate(dt, Math.min(0.1, d));
+      resting[index](d < 0.0001);
+      if (d < 0.0001) actor.g.position.y = 0;
+      else actor.animate(dt, Math.min(0.1, d));
       actor.g.visible = Math.hypot(r.x - p.x, r.z - p.z) < 22;
     });
     ride.visible = !p.riding || !p.view.first;

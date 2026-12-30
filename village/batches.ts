@@ -115,3 +115,42 @@ export function landscape(land: T.Group, scene: T.Scene) {
     }
   };
 }
+
+// Flatten a character's visible rest pose once. Preserve the root transform so
+// the same model can turn, be scaled or move between story locations.
+export function restMesh(root: T.Group) {
+  const parts: T.BufferGeometry[] = [];
+  root.updateWorldMatrix(true, true);
+  const inverse = root.matrixWorld.clone().invert();
+  root.traverseVisible((o) => {
+    if (o instanceof T.Mesh)
+      parts.push(
+        o.geometry
+          .clone()
+          .applyMatrix4(inverse.clone().multiply(o.matrixWorld)),
+      );
+  });
+  const mesh = new T.Mesh(mergeGeometries(parts), paint);
+  mesh.receiveShadow = true;
+  return mesh;
+}
+export function stationary(root: T.Group) {
+  const mesh = restMesh(root);
+  mesh.castShadow = true;
+  root.clear();
+  root.add(mesh);
+}
+// Walking residents keep their joint hierarchy. At rest or far away the pose
+// is replaced by one mesh with identical vertex colours and local coordinates.
+export function restSwitch(root: T.Group) {
+  const mesh = restMesh(root);
+  const children = root.children.filter((c) => c.visible);
+  root.add(mesh);
+  let previous: boolean | undefined;
+  return (rest: boolean) => {
+    if (rest === previous) return;
+    previous = rest;
+    mesh.visible = rest;
+    for (const c of children) c.visible = !rest;
+  };
+}

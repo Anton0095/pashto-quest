@@ -209,3 +209,21 @@ button[lang="ps"],
 body.gathering header {
   display: none;
 }
+button:is(:hover, :focus-visible, .primary) bdi {
+  color: inherit;
+}
+.counter-icon {
+  width: 105px;
+  float: left;
+  margin: 0 16px 12px 0;
+}
+#labels {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 6px;
+}
+#labels button {
+  padding: 6px;
+  margin: 0;
+}

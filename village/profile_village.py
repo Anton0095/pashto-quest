@@ -1,0 +1,54 @@
+"""Compare two sites on one local build or a supplied distribution ZIP."""
+
+import json, sys
+from pathlib import Path
+from zipfile import ZipFile
+from playwright.sync_api import sync_playwright
+
+html = (
+    ZipFile(sys.argv[1]).read("Saykanda.html")
+    if len(sys.argv) > 1
+    else Path("Saykanda.html").read_bytes()
+)
+state = json.loads(Path("/tmp/market-normal.json").read_text())
+state["avatar"]["created"] = True
+with sync_playwright() as w:
+    b = w.chromium.launch(
+        executable_path="/usr/bin/chromium",
+        args=["--no-sandbox", "--enable-unsafe-swiftshader"],
+    )
+    print(b.version)
+    for name, x, z in [("market", 0, 5), ("court", 7, -10.9)]:
+        state.update(x=x, z=z)
+        state["view"]["first"] = name == "court"
+        for low in [False, True]:
+            state["options"]["low"] = low
+            page = b.new_page(viewport={"width": 820, "height": 600})
+            page.add_init_script(
+                "localStorage.setItem('pashto-quest:3d:prototype-1',"
+                + json.dumps(json.dumps(state))
+                + ")"
+            )
+            page.route(
+                "**/Saykanda.html",
+                lambda r: r.fulfill(body=html, content_type="text/html; charset=utf-8"),
+            )
+            page.goto("http://localhost:8173/Saykanda.html")
+            page.wait_for_selector("canvas[data-view]")
+            print(
+                name,
+                "low" if low else "medium",
+                page.evaluate("""async()=>{
+   const times=[],calls=[],tris=[],canvas=document.querySelector("canvas")
+   for(let i=0;i<36;i++){
+    times.push(await new Promise(requestAnimationFrame))
+    const [c,t]=canvas.dataset.stats.split(",").map(Number)
+    if(i>5){calls.push(c);tris.push(t)}
+   }
+   const median=a=>a.sort((x,y)=>x-y)[14]
+   const frames=times.slice(6).map((n,i)=>n-times[i+5])
+   return {width:canvas.width,height:canvas.height,fps:+(30000/(times[35]-times[5])).toFixed(2),calls:median(calls),triangles:median(tris),p50:median(frames),p95:frames[28]}
+   }"""),
+                flush=True,
+            )
+            page.close()

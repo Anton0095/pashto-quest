@@ -17,7 +17,7 @@ export type Errand = {
 };
 const form = (item: Good) => "library-form:lemma:n-" + item + ":form:0";
 export const label = (item: Good): Card => content.wordById[form(item)];
-function usable(p: Save, item: Good) {
+export function usable(p: Save, item: Good) {
   const id = form(item),
     ref = content.LIBRARY_DATA.sourceMappings[id]?.[0];
   return (

@@ -1,7 +1,7 @@
 import { courtHeight } from "./rounds";
 import * as T from "three";
 import { person, part, type world } from "./world";
-import { rig } from "./batches";
+import { rig, stationary } from "./batches";
 import { counterX, depotZ, goods, merchant, type Good } from "./orders";
 import type { Save } from "./save";
 const brown = 0x864425,
@@ -108,6 +108,7 @@ function trike() {
 }
 export function cargo(sim: ReturnType<typeof world>, p: Save) {
   const edris = person(0x47628e, 0xa7643c, true);
+  stationary(edris.g);
   edris.g.position.set(merchant.x, 0, merchant.z);
   const { g, wheels } = trike();
   const bazaar = new T.Group();

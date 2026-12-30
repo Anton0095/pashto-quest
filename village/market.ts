@@ -1,8 +1,11 @@
+import { atZamir, stand, type labelsUI } from "./placards";
 import { orders, goods, merchant, label, counterX, depotZ } from "./orders";
 import type { Save } from "./save";
 import type { Card } from "./school";
 import type { Ground } from "./physics";
 export function market(
+  signs: ReturnType<typeof labelsUI>,
+  meet: () => void,
   p: Save,
   ground: Ground,
   panel: (title: string, body: string) => void,
@@ -15,7 +18,7 @@ export function market(
   function here() {
     if (!tasks.eligible()) return;
     if (distance(merchant.x, merchant.z) < 2.15) return "edris";
-    return goods.find((g) => distance(counterX(g), depotZ) < 2.8);
+    return stand(p);
   }
   function prompt() {
     const near = here();
@@ -83,12 +86,21 @@ export function market(
           refresh();
       };
   }
+  function counterActions() {
+    signs.offer();
+    if (!atZamir(p)) return;
+    const button = document.createElement("button");
+    button.textContent = "Meet Zamir";
+    button.onclick = meet;
+    $("close").before(button);
+  }
   function interact() {
     const near = here();
     if (!near) return false;
     const a = p.errand;
     if (a?.paused) {
       panel("Order on hold", info());
+      counterActions();
       return true;
     }
     if (near === "edris") {
@@ -127,6 +139,7 @@ export function market(
         "Growers’ market",
         "Speak with Edris west of Bilal for today’s list.",
       );
+      counterActions();
       return true;
     }
     panel(
@@ -137,6 +150,7 @@ export function market(
         line(label(wanted), true) +
         '<button id="packGoods" class="primary">Pack from this stand</button>',
     );
+    counterActions();
     $("packGoods").onclick = () => {
       const correct = tasks.take(near);
       if (save())
