@@ -1,3 +1,4 @@
+import { visit, atHouse } from "./post";
 import { inClub, club } from "./mural";
 import type { Point } from "./physics";
 import { patterns, lanternTask } from "./friendship";
@@ -59,6 +60,8 @@ export function neighbors(
     const art =
       '<img class="portrait" alt="" src="' + character.portrait + '">';
     if (id === "zamir") return signs.speak(art);
+    if (atHouse(p, 0) || atHouse(p, 1))
+      return visit(p, lesson, cards(), character.name, art, panel, line);
     if (!deck.length) {
       const pool = available() ? cards() : [];
       const canPlay = pool.length >= 5;
@@ -217,7 +220,14 @@ export function neighbors(
           (p.mural
             ? "<small>OUR VALLEY · " +
               p.mural +
-              "</small><p>Your mural hangs in the school.</p>"
+              "</small><p>Your mural hangs in the school.</p>" +
+              (p.post?.delivered
+                ? "<small>★ POSTCARD · Framed at home</small>"
+                : "<small>EVENING POST　19:00 – 20:00</small><p>" +
+                  (p.post
+                    ? "Read your postcard with Afiya or Sanaa inside Lakeside house."
+                    : "Visit Nayab, Sara or Omar inside Garden house to print a postcard.") +
+                  " Both houses are marked on the map. Visit between lessons.</p>")
             : "<small>SCHOOL ART CLUB　17:00 – 18:00</small><p>Join the five friends inside school between lessons. Open the Journal there to print a mural together. Finish in one sitting. No XP.</p>" +
               (inClub(p)
                 ? '<button id="printClub" class="primary">Join art club</button>'

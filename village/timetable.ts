@@ -3,6 +3,7 @@ import { residentAt, pupils } from "./rounds";
 import type { Save } from "./save";
 
 const events = [
+  [330, "Pupils prepare for school"],
   [375, "Zamir leaves for work"],
   [390, "Morning reading"],
   [420, "Market opens"],
@@ -10,7 +11,8 @@ const events = [
   [480, "Courtyard game opens"],
   [960, "Pupils return to school"],
   [1020, "School art club"],
-  [1140, "Market closes"],
+  [1080, "Pupils head home"],
+  [1140, "Market closes · Evening post"],
 ] as const;
 export function timetable(
   p: Save,
@@ -38,14 +40,22 @@ export function timetable(
     : inTransit
       ? inTransit +
         " walking " +
-        (now < 480 ? "to the courtyard" : "back to school")
+        (now >= 1080
+          ? "home"
+          : now < 390
+            ? "to school"
+            : now < 480
+              ? "to the courtyard"
+              : "back to school")
       : group.some((r) => r?.phase === "school")
         ? now < 480
           ? "Morning reading at school"
           : now < 1020
             ? "Setting up the art club"
             : "Art club at school"
-        : "No game in progress";
+        : group.some((r) => r?.phase === "home")
+          ? "At Garden and Lakeside houses"
+          : "No game in progress";
   panel(
     "Village timetable",
     "<small>" +

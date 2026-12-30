@@ -46,8 +46,13 @@ for (const id of pupils) {
     assert(Math.abs(r.x) < 3.1 && Math.abs(r.z + 6) < 2.35);
     assert.deepEqual(r, residentAt(id, t + 1440, true));
   }
-  assert.equal(residentAt(id, 389.99, true), undefined);
-  assert.equal(residentAt(id, 1080, true), undefined);
+  assert.equal(residentAt(id, 329.99, true), undefined);
+  assert.equal(residentAt(id, 1200, true), undefined);
+  for (const t of [330, 1140, 1199.99]) {
+    const r = residentAt(id, t, false);
+    assert.equal(r.phase, "home");
+    assert.deepEqual(r, residentAt(id, t + 1440, true));
+  }
 }
 console.log("PASS school hours, indoor positions and daily repeatability");
 import { Ground, buildings } from "./physics.ts";
@@ -88,11 +93,14 @@ for (const north of [true, false]) {
           JSON.stringify([t, i, r, last[i]]),
         );
       for (const b of actors.slice(0, i))
-        if (b) min = Math.min(min, Math.hypot(r.x - b.x, r.z - b.z));
+        if (b) {
+          min = Math.min(min, Math.hypot(r.x - b.x, r.z - b.z));
+          assert(min > 0.6, JSON.stringify({ t, i, r, b }));
+        }
     });
     last = actors;
   }
-  assert(phases.every((s, i) => s.size === (people[i] === "zamir" ? 3 : 4)));
+  assert(phases.every((s, i) => s.size === (people[i] === "zamir" ? 3 : 7)));
   console.log("Minimum centre separation", min);
   assert(min > 0.6);
 }

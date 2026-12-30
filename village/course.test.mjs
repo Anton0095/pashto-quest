@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,7 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  mail,
   project,
   lanternTask,
   placards,
@@ -277,6 +278,37 @@ for (let day = 1; day <= 14; day++) {
       assert(!project(yard, cards));
       console.log(
         "PASS mural hours, location, lesson and friendship gates, matching, completion and save validation",
+      );
+      writeFileSync("/tmp/post.json", JSON.stringify(yard));
+      const note = mail(yard, school(yard.education));
+      const ids = cards.slice(0, 3).map((c) => c.id);
+      assert(!note.write(ids));
+      Object.assign(yard, { x: 7, z: 9, minutes: 1139 });
+      assert(!note.write(ids));
+      yard.minutes = 1140;
+      assert(!note.write([ids[1], ids[1], ids[2]]));
+      assert(note.write(ids) && !note.write(ids));
+      const answers = note.words().map((c) => c.en);
+      assert(!note.deliver(answers));
+      db.validate(yard);
+      for (const post of [
+        null,
+        {},
+        { ids, delivered: 1 },
+        { ids: [...ids, "bad"], delivered: false },
+        { ids: ["unknown", ...ids.slice(1)], delivered: true },
+      ]) {
+        assert.throws(() => db.validate({ ...yard, post }));
+      }
+      assert.throws(() => db.validate({ ...yard, mural: undefined }));
+      Object.assign(yard, { x: 13, z: -5, minutes: 1200 });
+      assert(!note.deliver(answers));
+      yard.minutes += 1380;
+      assert(!note.deliver(answers.slice().reverse()));
+      assert(note.deliver(answers) && !note.deliver(answers));
+      db.validate(yard);
+      console.log(
+        "PASS post gates, malformed ids, next evening, one delivery and education isolation",
       );
       assert.deepEqual(yard.education, p.education);
       console.log(

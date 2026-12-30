@@ -1,6 +1,7 @@
 """Play the courtyard round using keyboard movement and the displayed prompts."""
 
 from pathlib import Path
+from walking import walk
 import json, subprocess, math
 from playwright.sync_api import sync_playwright
 
@@ -30,23 +31,7 @@ with sync_playwright() as w:
         page.wait_for_selector("canvas[data-view]")
 
     def go(x, z):
-        page.evaluate(
-            """([x,z])=>{
-      const send=(type,k)=>window.dispatchEvent(new KeyboardEvent(type,{code:"Key"+k}))
-      let current=new Set();window.moving=true
-      function step(){
-       const [a,b]=document.querySelector("canvas").dataset.position.split(",").map(Number)
-       let keys=new Set()
-       if(Math.abs(a-x)>.16)keys.add(x<a?"A":"D")
-       if(Math.abs(b-z)>.16)keys.add(z<b?"W":"S")
-       for(const k of current)if(!keys.has(k))send("keyup",k)
-       for(const k of keys)if(!current.has(k))send("keydown",k)
-       current=keys
-       if(keys.size)requestAnimationFrame(step);else window.moving=false
-      }step()}""",
-            [x, z],
-        )
-        page.wait_for_function("!window.moving")
+        walk(page, x, z)
 
     press = page.keyboard.press
     click = page.click

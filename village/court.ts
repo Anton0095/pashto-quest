@@ -1,3 +1,5 @@
+import { atHouse } from "./post";
+import { buildings } from "./physics";
 import { exhibition, supplies } from "./studio";
 import { lanterns } from "./lanterns";
 import { yieldSpace } from "./clearance";
@@ -208,12 +210,17 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       carry?.(r.phase === "school", p.minutes % 1440);
       if (still) actor.g.position.y = 0;
       else actor.animate(dt, Math.min(movement, 0.2));
-      actor.g.position.y +=
-        Math.abs(r.x) < 3.2 && Math.abs(r.z + 6) < 2.4
-          ? 0.09
-          : courtHeight(r.x, r.z);
+      actor.g.position.y += buildings.some(
+        ([x, z]) => Math.abs(r.x - x) < 3.2 && Math.abs(r.z - z) < 2.4,
+      )
+        ? 0.09
+        : courtHeight(r.x, r.z);
       const actual = Math.hypot(r.x - p.x, r.z - p.z);
-      if (r.phase === "active" && actual < best) {
+      if (
+        (r.phase === "active" ||
+          (r.phase === "home" && (atHouse(p, 0) || atHouse(p, 1)))) &&
+        actual < best
+      ) {
         best = actual;
         near = id;
       }

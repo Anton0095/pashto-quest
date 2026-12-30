@@ -1,3 +1,4 @@
+import { content } from "./school";
 import * as T from "three";
 import { part } from "./world";
 import { rig } from "./batches";
@@ -136,7 +137,56 @@ function print(sky: Sky) {
   return map;
 }
 export function exhibition(scene: T.Scene, p: Save) {
-  let painting: T.Mesh | undefined;
+  let painting: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial> | undefined;
+  let frame: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial> | undefined;
+  let last = "";
+  function postcard() {
+    if (!p.post?.delivered || !painting) return;
+    const key = [p.options.script, p.options.roman].join();
+    if (last === key) return;
+    last = key;
+    if (!frame) {
+      frame = new T.Mesh(
+        new T.PlaneGeometry(2.68, 1.57),
+        new T.MeshBasicMaterial(),
+      );
+      frame.rotation.y = -Math.PI / 2;
+      frame.position.set(-3.84, 1.67, 9);
+      scene.add(frame);
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 600;
+    const c = canvas.getContext("2d")!;
+    c.fillStyle = "#18334b";
+    c.fillRect(0, 0, 1024, 600);
+    c.fillStyle = "#ffeaba";
+    c.fillRect(12, 12, 1000, 576);
+    c.drawImage(painting.material.map!.image, 24, 24, 976, 366);
+    c.textAlign = "center";
+    p.post.ids.forEach((id, i) => {
+      const card = content.wordById[id];
+      const x = 190 + i * 322;
+      c.fillStyle = "#b84c34";
+      if (i) c.fillRect(x - 161, 420, 4, 130);
+      if (p.options.script) {
+        c.direction = "rtl";
+        c.font = 'bold 63px "Noto Naskh Arabic", serif';
+        c.fillText(card.ps, x, p.options.roman ? 482 : 508, 289);
+      }
+      if (p.options.roman) {
+        c.fillStyle = "#17595e";
+        c.direction = "ltr";
+        c.font = "italic 40px Georgia";
+        c.fillText(card.roman, x, p.options.script ? 550 : 502, 289);
+      }
+    });
+    frame.material.map?.dispose();
+    const map = new T.CanvasTexture(canvas);
+    map.colorSpace = T.SRGBColorSpace;
+    frame.material.map = map;
+    frame.material.needsUpdate = true;
+  }
   return () => {
     if (!p.mural) return;
     if (!painting) {
@@ -147,6 +197,7 @@ export function exhibition(scene: T.Scene, p: Save) {
       painting.position.set(1.23, 2.28, -8.39);
       scene.add(painting);
     }
+    postcard();
     painting.visible = Math.abs(p.x) < 6 && Math.abs(p.z + 6) < 10;
   };
 }

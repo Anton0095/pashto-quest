@@ -71,6 +71,17 @@ with sync_playwright() as w:
     click("#timetable")
     assert "Checking the north stands" in page.inner_text("dialog")
     assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).minutes", key) >= 1860
+    click("#event1080")
+    page.wait_for_function("document.querySelector('#clock').innerText.includes('18:')")
+    press("j")
+    click("#timetable")
+    assert "walking home" in page.inner_text("dialog")
+    click("#event330")
+    page.wait_for_function("document.querySelector('#clock').innerText.includes('05:30')")
+    press("j")
+    click("#timetable")
+    assert "Garden and Lakeside" in page.inner_text("dialog")
+    print("PASS end of school, walk home and next morning")
     assert not errors
     print(
         "PASS morning departure, game opening, blue return markers, reloaded walk and next-day trading"

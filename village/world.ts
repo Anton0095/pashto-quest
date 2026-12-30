@@ -190,6 +190,7 @@ export function world(canvas: HTMLCanvasElement) {
   const ambient = new T.HemisphereLight(0xfff6ec, 0xe7b69e, 1.8);
   scene.add(sun, ambient);
   const land = new T.Group();
+  let solids = land;
   let seed = 83;
   function rnd() {
     seed = (seed * 16807) % 2147483647;
@@ -207,7 +208,7 @@ export function world(canvas: HTMLCanvasElement) {
     geo: T.BufferGeometry = cube,
   ) {
     if (solid) ground.wall(x, z, w, d);
-    return part(land, x, y, z, w, h, d, color, geo);
+    return part(solids, x, y, z, w, h, d, color, geo);
   }
   box(0, -0.21, 0, 170, 0.4, 170, 0xafbb69);
   for (const x of [-13, 0, 13]) box(x, -0.01, 0, 6, 0.04, 46, 0xeac18a);
@@ -261,6 +262,7 @@ export function world(canvas: HTMLCanvasElement) {
   for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
     for (const z of [-11, 4.55, 17]) tree(x, z);
   function house(x: number, z: number, tone: number, trim: number) {
+    solids = new T.Group();
     for (const i of [-1, 1]) {
       box(x + i * 3.4, 1.6, z, 0.4, 3.2, 5.5, tone, true);
       box(x + i * 2.22, 1.6, z + 2.6, 2.78, 3.2, 0.4, tone, true);
@@ -312,6 +314,61 @@ export function world(canvas: HTMLCanvasElement) {
         0.46,
         [mint, clay, cream][i % 3],
       );
+    // Mark the two family homes with the same motif at the door and on the back wall.
+    if (x === 8 || x === 14) {
+      const ground = x === 8 ? 0x21645e : 0x29456e;
+      const accent = x === 8 ? 0xe15436 : 0x45b0ba;
+      for (const outside of [false, true]) {
+        const scale = outside ? 0.36 : 1;
+        const y = outside ? 2.86 : 1.94,
+          bz = z + (outside ? 3.02 : -2.34);
+        const tile = (
+          u: number,
+          v: number,
+          w: number,
+          h: number,
+          layer: number,
+          c: number,
+          diamond = false,
+        ) => {
+          const block = box(
+            x + u * scale,
+            y + v * scale,
+            bz + layer * 0.025,
+            w * scale,
+            h * scale,
+            0.025,
+            c,
+          );
+          if (diamond) block.rotation.z = Math.PI / 4;
+        };
+        tile(0, 0, 2.62, 1.82, 0, wood);
+        tile(0, 0, 2.49, 1.7, 1, cream);
+        tile(0, 0, 2.39, 1.6, 2, ground);
+        for (const sign of [-1, 1]) {
+          for (let j = -4; j <= 4; j++)
+            tile(
+              0.24 * j,
+              sign * 0.66,
+              0.11,
+              0.11,
+              3,
+              j % 2 ? cream : accent,
+              true,
+            );
+          tile(sign * 0.84, 0, 0.4, 0.4, 3, accent, true);
+          tile(sign * 0.84, 0, 0.22, 0.22, 4, cream, true);
+          tile(0, sign * 0.93, 2.83, 0.09, 0, wood);
+        }
+        tile(0, 0, 0.76, 0.76, 3, cream, true);
+        tile(0, 0, 0.6, 0.6, 4, accent, true);
+        tile(0, 0, 0.44, 0.44, 5, ground);
+        tile(0, 0, 0.21, 0.21, 6, cream, true);
+      }
+    }
+    rig(solids);
+    scene.add(solids);
+    solids = land;
   }
   house(0, -6, 0xeeb776, mint);
   house(-7, 9, 0xffc587, clay);
@@ -342,6 +399,31 @@ export function world(canvas: HTMLCanvasElement) {
       );
   }
   const visibility = landscape(land, scene);
+  const doors = buildings.map(
+    ([x, z]) =>
+      new T.Box3(
+        new T.Vector3(x - 1, -0.15, z + 2.34),
+        new T.Vector3(x + 1, 2.65, z + 3.1),
+      ),
+  );
+  const frustum = new T.Frustum(),
+    projection = new T.Matrix4();
+  function enclosed() {
+    const { x, y, z } = camera.position;
+    if (y < 0.2 || y > 2.95) return false;
+    const room = buildings.findIndex(
+      ([a, b]) => Math.abs(x - a) < 3.1 && Math.abs(z - b) < 2.28,
+    );
+    if (room < 0) return false;
+    camera.updateMatrixWorld();
+    frustum.setFromProjectionMatrix(
+      projection.multiplyMatrices(
+        camera.projectionMatrix,
+        camera.matrixWorldInverse,
+      ),
+    );
+    return !frustum.intersectsBox(doors[room]);
+  }
   const lamp = new T.Group();
   scene.add(lamp);
   lamp.visible = false;
@@ -425,7 +507,16 @@ export function world(canvas: HTMLCanvasElement) {
         camera.position.set(flight.x, flight.y, flight.z);
         camera.rotation.set(flight.pitch, 0, 0);
       }
-      visibility(camera, reduced);
+      // Keep all casters on the frames that refresh the outdoor shadow atlas.
+      const inside =
+        !flight && enclosed() && (reduced || !renderer.shadowMap.needsUpdate);
+      const far = inside ? 10 : 140;
+      if (camera.far !== far) {
+        camera.far = far;
+        camera.updateProjectionMatrix();
+      }
+      visibility(camera, reduced, inside);
+      canvas.dataset.enclosed = String(inside);
       renderer.render(scene, camera);
       player.g.position.y -= lift;
       const info = renderer.info;

@@ -7,7 +7,11 @@ export const paint = new T.ShaderMaterial({
   lights: true,
   fog: true,
   vertexColors: true,
-  uniforms: T.UniformsUtils.merge([T.UniformsLib.lights, T.UniformsLib.fog]),
+  uniforms: T.UniformsUtils.merge([
+    T.UniformsLib.lights,
+    T.UniformsLib.fog,
+    { insideRoom: { value: false } },
+  ]),
   vertexShader: `
     #include <common>
     #include <shadowmap_pars_vertex>
@@ -36,8 +40,20 @@ export const paint = new T.ShaderMaterial({
     #include <common>
     #include <packing>
     #include <shadowmap_pars_fragment>
+    uniform bool insideRoom;
     uniform bool receiveShadow;
     #include <shadowmask_pars_fragment>
+    // A single cached sun depth comparison suffices behind solid walls.
+    float sunlight(){
+      #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+      if(insideRoom && receiveShadow){
+        vec4 projected=vDirectionalShadowCoord[0];
+        vec3 coord=projected.xyz/projected.w;
+        return texture2DCompare(directionalShadowMap[0],coord.xy,coord.z+directionalLightShadows[0].shadowBias);
+      }
+      #endif
+      return getShadowMask();
+    }
     uniform vec3 fogColor;
     uniform float fogDensity;
     varying vec3 shade;
@@ -45,7 +61,7 @@ export const paint = new T.ShaderMaterial({
     varying float distanceZ;
     void main(){
       float z=max(0.,distanceZ)*fogDensity;
-      gl_FragColor=vec4(mix(mix(shade,lit,getShadowMask()),fogColor,1.-exp(-z*z)),1.);
+      gl_FragColor=vec4(mix(mix(shade,lit,sunlight()),fogColor,1.-exp(-z*z)),1.);
     }`,
 });
 
@@ -97,6 +113,8 @@ export function landscape(land: T.Group, scene: T.Scene) {
     list.push(obj);
     tiles.set(key, list);
   }
+  const exterior = new T.Group();
+  scene.add(exterior);
   const detail: T.Mesh[] = [];
   for (const [key, list] of tiles) {
     const mesh = combine(list);
@@ -105,9 +123,12 @@ export function landscape(land: T.Group, scene: T.Scene) {
       mesh.castShadow = false;
       detail.push(mesh);
     }
-    scene.add(mesh);
+    exterior.add(mesh);
   }
-  return (camera: T.Camera, low: boolean) => {
+  return (camera: T.Camera, low: boolean, inside: boolean) => {
+    paint.uniforms.insideRoom.value = inside;
+    exterior.visible = !inside;
+    if (inside) return;
     for (const m of detail) {
       const b = m.geometry.boundingSphere!;
       m.visible =

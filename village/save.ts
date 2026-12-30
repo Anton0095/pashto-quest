@@ -1,3 +1,4 @@
+import { validPost, type Post } from "./post";
 import { validMural, type Sky } from "./mural";
 import { validFriends, type Pupil } from "./friendship";
 import { validPlacards, type Placards } from "./placards";
@@ -41,6 +42,7 @@ export const initial = () => ({
   },
 });
 export type Save = ReturnType<typeof initial> & {
+  post?: Post;
   mural?: Sky;
   friends?: Pupil[];
   kite?: "paper" | "star";
@@ -72,6 +74,7 @@ export function store(ground: Ground) {
       !sameShape(
         {
           ...s,
+          post: "",
           mural: "",
           friends: "",
           kite: "",
@@ -84,6 +87,7 @@ export function store(ground: Ground) {
         },
         {
           ...template,
+          post: "",
           mural: "",
           friends: "",
           kite: "",
@@ -100,6 +104,7 @@ export function store(ground: Ground) {
         (!s.quest.invited || !["paper", "star"].includes(s.kite))) ||
       !validFriends(s) ||
       !validMural(s) ||
+      !validPost(s) ||
       !validCourse(s) ||
       !validErrand(s) ||
       !validCircle(s) ||

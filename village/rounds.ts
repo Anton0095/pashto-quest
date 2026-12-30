@@ -121,6 +121,44 @@ function makeWalk(points: Waypoint[], start: number, speed: number) {
 }
 export const hours = (id: Resident) =>
   id === "zamir" ? ([420, 1140] as const) : ([480, 960] as const);
+export const homes = [
+  { x: 8, z: 9, name: "Garden house" },
+  { x: 14, z: -5, name: "Lakeside house" },
+];
+export function household(id: (typeof pupils)[number]) {
+  return pupils.indexOf(id) < 3 ? homes[0] : homes[1];
+}
+function schoolRun(i: number, seat: Waypoint) {
+  const { x, z } = household(pupils[i]);
+  const spots: Waypoint[] = [
+    [-1.84, -0.34],
+    [1.63, -1.25],
+    [1.98, 0.63],
+    [-1.87, -0.36],
+    [1.78, -0.52],
+  ];
+  const [dx, dz] = spots[i];
+  const home: Waypoint = [x + dx, z + dz];
+  const path: Waypoint[] = [
+    home,
+    [x, z],
+    ...(i < 3
+      ? ([
+          [8, 13.34],
+          [2.75, 13.34],
+          [2.75, 1.45],
+        ] as Waypoint[])
+      : ([[14, 1.45]] as Waypoint[])),
+    [0, 1.45],
+    [0, -6],
+    seat,
+  ];
+  const speed = 0.88;
+  const duration = makeWalk(path, 0, speed).end;
+  const morning = makeWalk(path, 371 + i * 4 - duration, speed);
+  const evening = makeWalk([...path].reverse(), 1080 + i * 3, speed);
+  return { home, yaw: Math.atan2(-dx, -dz), morning, evening };
+}
 function commute(id: Resident, north: boolean) {
   const [open, close] = hours(id);
   const i = pupils.indexOf(id as (typeof pupils)[number]);
@@ -172,6 +210,7 @@ function commute(id: Resident, north: boolean) {
   const desk = seat
     ? {
         seat,
+        run: schoolRun(i, seat),
         leave: makeWalk(
           [seat, path[0]],
           incoming.start - Math.hypot(seat[0], seat[1] + 6) / 0.88,
@@ -197,7 +236,21 @@ export function residentAt(
   if (duty) return { ...duty, phase: "active" as const };
   const { incoming, outgoing, a, b, desk } = commutes[Number(north)].get(id)!;
   if (t < incoming.start || t >= outgoing.end) {
-    if (!desk || t < 390 || t >= 1080) return;
+    if (!desk || t < 330 || t >= 1200) return;
+    const { home, yaw, morning, evening } = desk.run;
+    if (t < morning.start || t >= evening.end)
+      return {
+        x: home[0],
+        z: home[1],
+        yaw,
+        walking: false,
+        stop: -1,
+        phase: "home" as const,
+      };
+    if (t < morning.end)
+      return { ...morning.at(t), phase: "toSchool" as const };
+    if (t >= evening.start)
+      return { ...evening.at(t), phase: "toHome" as const };
     if (t < incoming.start && t >= desk.leave.start)
       return { ...desk.leave.at(t), phase: "arriving" as const };
     if (t >= outgoing.end && t < desk.returnTo.end)
