@@ -1,0 +1,95 @@
+== rounds.test ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+== flight.test ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== physics.test ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+== storage.test ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+== verify ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'book', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided ==
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS story, validation and shelf 3
+PASS market
+== journey ==
+ready
+book
+PASHTO QUEST　 /　 SAYKANDA
+Ms Hameed
+
+Both labels are ready. Please collect the new book from the shelf inside the school for Bilal.
+
+GENERATED EXAMPLE • REVIEW PENDING
+کتاب نوی دی.
+kitaab naway day.
+
+The book is new.
+
+Replay voiceRecord 4 seconds
+
+No verified audio. Device voice is provisional. Microphone playback stays here.
+
+Come back when your next review is due.
+
+Back to village
+pass
+w 0,-5.601714999999996
+s 0,1.580569999999996
+a -5.510190000000002,1.580569999999996
+a -13.717620000000005,1.580569999999996
+d 7.077404999999988,1.580569999999996
+w 7.077404999999988,0.36476
+s 7.077404999999988,3.584975000000004
+a -0.047025000000007394,3.584975000000004
+s -0.047025000000007394,13.588189999999996
+a -7.000740000000015,13.588189999999996
+w -7.000740000000015,8.91447499999998
+home pass
+invalid rejected
+tab fenced
+restore pass
+recovered
+s -7.000740000000015,13.236499999999966
+d 0.019379999999985534,13.236499999999966
+w 0.019379999999985534,1.7515699999999716
+d 17.015069999999966,1.7515699999999716
+passed invite and once-only reward after reload
+== lake ==
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+Duck Sketch labelled
+Flower Sketch labelled
+Fish A family on the lake
+PASS Medina, guide, pan, retry, partial reload, all sightings, repeat, exit and unchanged position and education
+== offline ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade ==
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== sequential9 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-9.zip
+medium {'end': '7.099999999999983,2.5', 'width': 820, 'height': 600, 'fps': 3.462454014282623, 'p95': 412.40000000037253, 'calls': 60}
+low {'end': '7.099999999999983,2.5', 'width': 451, 'height': 330, 'fps': 18.855917222522564, 'p95': 163.3999999994412, 'calls': 55}
+== sequential10 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-10.zip
+medium {'end': '7.099999999999983,2.5', 'width': 820, 'height': 600, 'fps': 6.566149855954987, 'p95': 219.6000000005588, 'calls': 60}
+low {'end': '7.099999999999983,2.5', 'width': 451, 'height': 330, 'fps': 26.509377692360307, 'p95': 67.90000000037253, 'calls': 55}
