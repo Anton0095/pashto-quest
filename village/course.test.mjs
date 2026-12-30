@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,7 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  project,
   lanternTask,
   placards,
   atZamir,
@@ -246,6 +247,37 @@ for (let day = 1; day <= 14; day++) {
         assert(!lanternTask(yard, id, cards));
         db.validate(yard);
       }
+      Object.assign(yard, { x: 0, z: -4.62, minutes: 1020 });
+      db.validate(yard);
+      writeFileSync("/tmp/club.json", JSON.stringify(yard));
+      assert.throws(() =>
+        db.validate({ ...yard, mural: "sunrise", friends: ["sara"] }),
+      );
+      assert.throws(() => db.validate({ ...yard, mural: "rain" }));
+      for (const change of [
+        { minutes: 1019 },
+        { minutes: 1080 },
+        { z: -3 },
+        { x: 3.6 },
+        { friends: ["sara"] },
+        { visit: {} },
+      ]) {
+        assert(!project({ ...yard, ...change }, cards));
+      }
+      const game = project(yard, cards);
+      assert(!game.finish("moonlight"));
+      assert(!game.match(cards[0], cards[1]));
+      for (const card of game.cards) {
+        assert(game.match(card, card));
+        assert(!game.match(card, card));
+      }
+      assert(game.finish("moonlight"));
+      assert(!game.finish("sunrise"));
+      db.validate(yard);
+      assert(!project(yard, cards));
+      console.log(
+        "PASS mural hours, location, lesson and friendship gates, matching, completion and save validation",
+      );
       assert.deepEqual(yard.education, p.education);
       console.log(
         "PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation",

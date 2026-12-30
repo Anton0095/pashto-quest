@@ -42,14 +42,14 @@ with sync_playwright() as w:
     click("#timetable")
     assert "walking to the courtyard" in page.inner_text("dialog")
     page.screenshot(path="/tmp/hours6.jpg")
-    click("#event3")
+    click("#event480")
     page.wait_for_function(
         "document.querySelector('#clock').innerText.includes('08:00')"
     )
     press("j")
     click("#timetable")
     assert "Playing" in page.inner_text("dialog")
-    click("#event4")
+    click("#event960")
     page.wait_for_function(
         "document.querySelector('#clock').innerText.includes('16:00')"
     )
@@ -62,8 +62,8 @@ with sync_playwright() as w:
     press("j")
     click("#timetable")
     assert "walking back" in page.inner_text("dialog")
-    assert "Tomorrow" in page.inner_text("#event1")
-    click("#event1")
+    assert "Tomorrow" in page.inner_text("#event420")
+    click("#event420")
     page.wait_for_function(
         "document.querySelector('#clock').innerText.includes('07:00')"
     )

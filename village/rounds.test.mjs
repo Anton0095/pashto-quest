@@ -39,6 +39,17 @@ console.log(
 );
 
 import { residentAt } from "./rounds.ts";
+for (const id of pupils) {
+  for (const t of [390, 430, 1020, 1079.99]) {
+    const r = residentAt(id, t, true);
+    assert.equal(r.phase, "school");
+    assert(Math.abs(r.x) < 3.1 && Math.abs(r.z + 6) < 2.35);
+    assert.deepEqual(r, residentAt(id, t + 1440, true));
+  }
+  assert.equal(residentAt(id, 389.99, true), undefined);
+  assert.equal(residentAt(id, 1080, true), undefined);
+}
+console.log("PASS school hours, indoor positions and daily repeatability");
 import { Ground, buildings } from "./physics.ts";
 const world = new Ground();
 for (const [x, z] of buildings) {
@@ -81,7 +92,7 @@ for (const north of [true, false]) {
     });
     last = actors;
   }
-  assert(phases.every((s) => s.size === 3));
+  assert(phases.every((s, i) => s.size === (people[i] === "zamir" ? 3 : 4)));
   console.log("Minimum centre separation", min);
   assert(min > 0.6);
 }

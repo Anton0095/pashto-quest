@@ -142,15 +142,22 @@ export function stationary(root: T.Group) {
 }
 // Walking residents keep their joint hierarchy. At rest or far away the pose
 // is replaced by one mesh with identical vertex colours and local coordinates.
-export function restSwitch(root: T.Group) {
+export function restSwitch(root: T.Group, pose?: (held: boolean) => void) {
   const mesh = restMesh(root);
   const children = root.children.filter((c) => c.visible);
+  pose?.(true);
+  const held = pose ? restMesh(root) : undefined;
+  pose?.(false);
+  if (held) root.add(held);
   root.add(mesh);
-  let previous: boolean | undefined;
-  return (rest: boolean) => {
-    if (rest === previous) return;
+  let previous: boolean | undefined,
+    wasHolding = false;
+  return (rest: boolean, holding = false) => {
+    if (rest === previous && holding === wasHolding) return;
+    wasHolding = holding;
+    if (held) held.visible = holding;
     previous = rest;
-    mesh.visible = rest;
+    mesh.visible = rest && !holding;
     for (const c of children) c.visible = !rest;
   };
 }

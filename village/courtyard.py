@@ -180,7 +180,7 @@ with sync_playwright() as w:
     page.screenshot(path="/tmp/friends7.jpg")
     assert page.locator(".makers").inner_text().count("Friend") == 5
     click("#timetable")
-    click("#event5")
+    click("#event1140")
     page.wait_for_function("document.querySelector('#clock').innerText.includes('19:')")
     page.reload()
     page.wait_for_selector("canvas[data-view]")

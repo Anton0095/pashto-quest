@@ -109,6 +109,12 @@ export function person(
   let stride = 0;
   return {
     g,
+    holdSupplies(held: boolean) {
+      for (const j of [1, 3]) {
+        limbs[j].rotation.x = held ? -0.91 : 0;
+        limbs[j].rotation.z = held ? (j === 1 ? 0.12 : -0.12) : 0;
+      }
+    },
     animate(dt: number, distance: number, riding = false, carry = false) {
       parcel.visible = carry;
       for (const j of [1, 3]) {

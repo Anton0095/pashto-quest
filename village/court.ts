@@ -1,3 +1,4 @@
+import { exhibition, supplies } from "./studio";
 import { lanterns } from "./lanterns";
 import { yieldSpace } from "./clearance";
 import type { Point } from "./physics";
@@ -83,6 +84,7 @@ function court() {
 }
 export function cast(sim: ReturnType<typeof world>, p: Save) {
   const g = court();
+  const display = exhibition(sim.scene, p);
   const lights = lanterns(sim.scene, p);
   sim.scene.add(g);
   // Move earlier prototype saves clear of the new north boundary.
@@ -140,17 +142,23 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
     actor.g.scale.setScalar(adult ? 1 : 0.72 + i * 0.019);
     actor.g.traverse((o) => (o.castShadow = false));
     sim.scene.add(actor.g);
-    return { actor, id, rest: restSwitch(actor.g) };
+    return {
+      actor,
+      id,
+      rest: restSwitch(actor.g, adult ? undefined : actor.holdSupplies),
+      carry: adult ? undefined : supplies(actor.g, trim),
+    };
   });
   const movementEnabled = new Set<Resident>();
   let lastTime = -1;
   function tick(dt: number, playing: boolean, occupied: Point[]) {
+    display();
     lights();
 
     const north = !!p.education.challenges[1]?.passed && p.quest.invited;
     let best = 1.95,
       near: Resident | undefined;
-    for (const { actor, id, rest } of actors) {
+    for (const { actor, id, rest, carry } of actors) {
       const r = residentAt(id, p.minutes, north, playing);
       const d = r ? Math.hypot(r.x - p.x, r.z - p.z) : Infinity;
       actor.g.visible = d < (p.options.low ? 12 : 18);
@@ -196,10 +204,14 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
         Math.atan2(Math.sin(delta), Math.cos(delta)) * Math.min(1, dt * 10);
       const still =
         !r.walking || (r.phase === "active" && d > (p.options.low ? 8 : 14));
-      rest(still);
+      rest(still, r.phase === "school");
+      carry?.(r.phase === "school", p.minutes % 1440);
       if (still) actor.g.position.y = 0;
       else actor.animate(dt, Math.min(movement, 0.2));
-      actor.g.position.y += courtHeight(r.x, r.z);
+      actor.g.position.y +=
+        Math.abs(r.x) < 3.2 && Math.abs(r.z + 6) < 2.4
+          ? 0.09
+          : courtHeight(r.x, r.z);
       const actual = Math.hypot(r.x - p.x, r.z - p.z);
       if (r.phase === "active" && actual < best) {
         best = actual;

@@ -90,7 +90,7 @@ export function controls(
         ...modal.querySelectorAll<HTMLElement>(
           "button:not([hidden]),input,select,summary",
         ),
-      ].filter((el) => el.offsetWidth);
+      ].filter((el) => el.offsetWidth && !el.matches(":disabled"));
       const current = controls.indexOf(document.activeElement as HTMLElement);
       if (hit(12) || hit(13))
         controls[

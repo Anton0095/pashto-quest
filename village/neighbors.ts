@@ -1,3 +1,4 @@
+import { inClub, club } from "./mural";
 import type { Point } from "./physics";
 import { patterns, lanternTask } from "./friendship";
 import { atZamir, type labelsUI } from "./placards";
@@ -212,7 +213,15 @@ export function neighbors(
         .join("") +
       "</div>" +
       (count === 5
-        ? "<p>Look north across the courtyard after 19:00 to see all five glow.</p>"
+        ? "<p>Look north across the courtyard after 19:00 to see all five glow.</p>" +
+          (p.mural
+            ? "<small>OUR VALLEY · " +
+              p.mural +
+              "</small><p>Your mural hangs in the school.</p>"
+            : "<small>SCHOOL ART CLUB　17:00 – 18:00</small><p>Join the five friends inside school between lessons. Open the Journal there to print a mural together. Finish in one sitting. No XP.</p>" +
+              (inClub(p)
+                ? '<button id="printClub" class="primary">Join art club</button>'
+                : ""))
         : "<p>Help each pupil read a tag between lessons, 08:00 – 16:00. The lanterns glow after sunset. This is practice without XP.</p>" +
           (!deck.length && available()
             ? '<button id="gather">' +
@@ -234,6 +243,8 @@ export function neighbors(
     );
   }
   function bind() {
+    const join = $("printClub");
+    if (join) join.onclick = () => club(p, cards(), panel, line);
     const gather = $("gather");
     if (gather)
       gather.onclick = () => {

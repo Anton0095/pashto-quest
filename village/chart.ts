@@ -19,7 +19,7 @@ export function chart(p: Save, playing = false) {
     .map((id) => residentAt(id, p.minutes, !!open, playing))
     .map((r) =>
       r
-        ? `<circle cx="${r.x}" cy="${r.z}" r=".5" fill="${r.phase === "active" ? "#af3922" : "#23529d"}" stroke="#ffe8aa" stroke-width=".15"/>`
+        ? `<circle cx="${r.x}" cy="${r.z}" r=".5" fill="${r.phase === "school" ? "#25654c" : r.phase === "active" ? "#af3922" : "#23529d"}" stroke="#ffe8aa" stroke-width=".15"/>`
         : "",
     )
     .join("");

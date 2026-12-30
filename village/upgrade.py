@@ -7,7 +7,9 @@ from sys import argv
 import json
 
 key = "pashto-quest:3d:prototype-1"
-state = json.loads(Path("/tmp/market-normal.json").read_text())
+friends = "--friends" in argv
+fixture = "/tmp/club.json" if friends else "/tmp/market-normal.json"
+state = json.loads(Path(fixture).read_text())
 state["avatar"]["created"] = True
 state["options"]["low"] = True
 state.update(x=-10.4, z=1.45)
@@ -50,6 +52,11 @@ with sync_playwright() as w:
     assert current()["errand"]["paused"]
     assert current()["errand"]["order"] == record["errand"]["order"]
     assert current()["education"] == record["education"]
+    if friends:
+        assert current()["friends"] == record["friends"] == state["friends"]
+        assert current()["kite"] == record["kite"] == state["kite"]
+        assert "mural" not in current()
+        print("PASS five friendships and paper kite preserved across the upgrade")
     print(
         "PASS new client loaded order written by previous ZIP and paused without changing learning records"
     )

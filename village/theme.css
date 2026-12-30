@@ -274,3 +274,35 @@ button:is(:hover, :focus-visible, .primary) bdi {
   display: block;
   letter-spacing: 0;
 }
+#pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3em;
+}
+#pairs button {
+  padding: 0.32em;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+#pairs bdi,
+#pairs em {
+  font-size: 1.06em;
+  margin: 0;
+  line-height: 1.5;
+}
+#pairs bdi {
+  font-size: 1.34em;
+}
+#pairs button[aria-pressed="true"] {
+  color: #173332;
+  background: #ffd088;
+}
+#pairs button[aria-pressed="true"] :is(bdi, em) {
+  color: inherit;
+}
+#pairs button:disabled {
+  background: #163e3c;
+}
+#pairs button:disabled::after {
+  content: " ✓";
+}

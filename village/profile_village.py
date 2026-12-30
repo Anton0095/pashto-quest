@@ -18,15 +18,19 @@ with sync_playwright() as w:
         args=["--no-sandbox", "--enable-unsafe-swiftshader"],
     )
     print(b.version)
-    for name, x, z in [
+    for name, x, z in ([("school", 0, -4.62)] if "--school" in sys.argv else [
         ("market", 0, 5),
         ("court", 7, -10.9),
         ("walk", 7, -10.9),
         ("lights", 7, -10.9),
         ("flight", 7, -10.9),
-    ]:
+    ]):
         state.update(x=x, z=z)
         state["view"]["first"] = name != "market"
+        if name == "school":
+            state.update(minutes=1020, kite="paper", mural="sunrise",
+                         friends=["nayab", "sara", "omar", "afiya", "sanaa"])
+            state["view"].update(pitch=-0.02, yaw=0.14)
         if name == "lights":
             state.update(
                 minutes=1140,

@@ -1,3 +1,4 @@
+import { inClub } from "./mural";
 import { kite } from "./kite";
 import { timetable } from "./timetable";
 import { gatheringUI } from "./gathering";
@@ -448,6 +449,8 @@ ${Object.entries(i.devices)
           ]
             .join("　　 ")
             .replaceAll("Key", "");
+      if (inClub(p) && !p.mural)
+        footer += "　·　" + i.map.journal.replace("Key", "") + " Art club";
       if (mounted || life.canRide() || trade.here() === "edris")
         footer +=
           "　" +

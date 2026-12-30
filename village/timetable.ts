@@ -4,10 +4,12 @@ import type { Save } from "./save";
 
 const events = [
   [375, "Zamir leaves for work"],
+  [390, "Morning reading"],
   [420, "Market opens"],
-  [441, "First pupils leave school"],
+  [441, "First pupil reaches the centre aisle"],
   [480, "Courtyard game opens"],
   [960, "Pupils return to school"],
+  [1020, "School art club"],
   [1140, "Market closes"],
 ] as const;
 export function timetable(
@@ -37,7 +39,13 @@ export function timetable(
       ? inTransit +
         " walking " +
         (now < 480 ? "to the courtyard" : "back to school")
-      : "No game in progress";
+      : group.some((r) => r?.phase === "school")
+        ? now < 480
+          ? "Morning reading at school"
+          : now < 1020
+            ? "Setting up the art club"
+            : "Art club at school"
+        : "No game in progress";
   panel(
     "Village timetable",
     "<small>" +
@@ -46,12 +54,12 @@ export function timetable(
       status +
       "<br>Pupils · " +
       school +
-      "</p><p>Choose an event to wait here until its next start. Blue dots on the map show residents walking to or from their activities.</p>" +
+      "</p><p>Choose an event to wait here until its next start. Blue dots on the map show residents walking to or from their activities. Green dots show pupils at school.</p>" +
       events
         .map(
-          ([when, name], i) =>
+          ([when, name]) =>
             '<button class="event" id="event' +
-            i +
+            when +
             '"><b>' +
             calendar(when).time +
             "</b><span>" +
@@ -62,8 +70,8 @@ export function timetable(
         )
         .join(""),
   );
-  events.forEach(([when], i) => {
-    document.getElementById("event" + i)!.onclick = () => {
+  events.forEach(([when]) => {
+    document.getElementById("event" + when)!.onclick = () => {
       p.minutes =
         Math.floor(p.minutes / 1440) * 1440 + when + (when <= now ? 1440 : 0);
       document.querySelector("dialog")!.close();

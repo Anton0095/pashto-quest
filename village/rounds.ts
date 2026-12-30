@@ -161,7 +161,26 @@ function commute(id: Resident, north: boolean) {
     0.88,
   );
   if (incoming.end > open) throw Error("Late arrival " + id);
-  return { incoming, outgoing, a, b };
+  const seats: Waypoint[] = [
+    [-2.05, -6.3],
+    [-0.55, -7.55],
+    [0.91, -7.58],
+    [2.23, -6.32],
+    [1.91, -4.65],
+  ];
+  const seat = seats[i];
+  const desk = seat
+    ? {
+        seat,
+        leave: makeWalk(
+          [seat, path[0]],
+          incoming.start - Math.hypot(seat[0], seat[1] + 6) / 0.88,
+          0.88,
+        ),
+        returnTo: makeWalk([path[0], seat], outgoing.end, 0.88),
+      }
+    : undefined;
+  return { incoming, outgoing, a, b, desk };
 }
 const commutes = [false, true].map(
   (n) => new Map(people.map((id) => [id, commute(id, n)])),
@@ -176,8 +195,23 @@ export function residentAt(
     [open, close] = hours(id);
   const duty = position(id, t, north, playing);
   if (duty) return { ...duty, phase: "active" as const };
-  const { incoming, outgoing, a, b } = commutes[Number(north)].get(id)!;
-  if (t < incoming.start || t >= outgoing.end) return;
+  const { incoming, outgoing, a, b, desk } = commutes[Number(north)].get(id)!;
+  if (t < incoming.start || t >= outgoing.end) {
+    if (!desk || t < 390 || t >= 1080) return;
+    if (t < incoming.start && t >= desk.leave.start)
+      return { ...desk.leave.at(t), phase: "arriving" as const };
+    if (t >= outgoing.end && t < desk.returnTo.end)
+      return { ...desk.returnTo.at(t), phase: "leaving" as const };
+    const [x, z] = desk.seat;
+    return {
+      x,
+      z,
+      walking: false,
+      stop: -1,
+      yaw: Math.atan2(-x, -6 - z),
+      phase: "school" as const,
+    };
+  }
   if (t < open)
     return {
       ...(t >= incoming.end ? { ...a, walking: false } : incoming.at(t)),
