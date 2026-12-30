@@ -7,6 +7,15 @@ export const buildings = [
 ];
 export type Point = { x: number; z: number };
 export class Ground {
+  constructor() {
+    for (let j = -5; j <= 5; j++)
+      this.wall(29, 1 + j, 16 * Math.sqrt(1 - (j / 6) ** 2), 1.05);
+  }
+  outdoors(x: number, z: number) {
+    return !buildings.some(
+      ([a, b]) => Math.abs(x - a) < 3.7 && Math.abs(z - b) < 3.28,
+    );
+  }
   walls: number[][] = [];
   wall(x: number, z: number, w: number, d: number) {
     this.walls.push([x - w / 2, z - d / 2, x + w / 2, z + d / 2]);
@@ -24,11 +33,19 @@ export class Ground {
       )
     );
   }
-  move(p: Point, dx: number, dz: number) {
+  move(p: Point, dx: number, dz: number, riding = false) {
     const count = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.1));
     for (let i = 0; i < count; i++) {
-      if (this.free(p.x + dx / count, p.z)) p.x += dx / count;
-      if (this.free(p.x, p.z + dz / count)) p.z += dz / count;
+      if (
+        this.free(p.x + dx / count, p.z, riding ? 0.58 : 0.31) &&
+        (!riding || this.outdoors(p.x + dx / count, p.z))
+      )
+        p.x += dx / count;
+      if (
+        this.free(p.x, p.z + dz / count, riding ? 0.58 : 0.31) &&
+        (!riding || this.outdoors(p.x, p.z + dz / count))
+      )
+        p.z += dz / count;
     }
   }
   boom(p: Point, s: number, c: number) {

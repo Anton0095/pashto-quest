@@ -78,7 +78,7 @@ ${(["coat", "skin", "hair"] as const)
 <small>PACK</small>　${q.parcel ? "New book" : q.lamp && !q.placed ? "Brass lamp" : "Empty"}
 <p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered)}</p>
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
-<button id="outfit">Wardrobe</button><button id="map">Map</button><hr>`;
+<button id="outfit">Wardrobe</button><button id="map">Map</button><button id="wait">Wait 6 hours</button><hr>`;
   function map() {
     panel(
       "Village map",
@@ -176,6 +176,13 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
           };
         break;
       case "saleha":
+        if (p.minutes % 1440 < 420 || p.minutes % 1440 >= 1140) {
+          panel(
+            "Market closed",
+            "Come by between 07:00 and 19:00. You can wait in the journal.",
+          );
+          break;
+        }
         panel(
           "Deena’s stall",
           "<p>A brass lamp for reading at home.</p>" +

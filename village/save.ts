@@ -6,6 +6,8 @@ import type { Ground } from "./physics";
 export const key = "pashto-quest:3d:prototype-1";
 export const initial = () => ({
   version: 1,
+  minutes: 540,
+  riding: false,
   quest: initialQuest(),
   avatar: { created: false, coat: 0, skin: 1, hair: 0, hat: true },
   education: freshEducation(),
@@ -43,9 +45,12 @@ export function store(ground: Ground) {
     const template = initial();
     if (
       s.version !== 1 ||
+      s.minutes < 0 ||
+      s.minutes > 52560000 ||
       !sameShape({ ...s, education: "" }, { ...template, education: "" }) ||
       !validEducation(s.education) ||
-      !ground.free(s.x, s.z)
+      !ground.free(s.x, s.z) ||
+      (s.riding && !ground.outdoors(s.x, s.z))
     )
       throw Error("Invalid village or education record");
     const a = s.avatar;

@@ -1,0 +1,146 @@
+import * as T from "three";
+import { part, person, type world } from "./world";
+import type { Save } from "./save";
+import { buildings } from "./physics";
+import { calendar, route } from "./calendar";
+
+export function village(sim: ReturnType<typeof world>, p: Save) {
+  const { scene, sun, ambient } = sim;
+  const sky = scene.background as T.Color;
+  const night = new T.Color(0x243555),
+    day = new T.Color(0x92d3eb),
+    storm = new T.Color(0x90abb8);
+  const seasonColors = [0xfff6ec, 0xffeac2, 0xffc99c, 0xcbdeff];
+  const disc = (color: number) => {
+    const body = new T.Mesh(
+      new T.SphereGeometry(2, 16, 12),
+      new T.MeshBasicMaterial({ color, fog: false }),
+    );
+    scene.add(body);
+    return body;
+  };
+  const moon = disc(0xecf4ff),
+    solar = disc(0xfff0b5);
+  const lake = new T.Mesh(
+    new T.CircleGeometry(1, 32),
+    new T.MeshPhongMaterial({ color: 0x318eac, shininess: 40 }),
+  );
+  lake.rotation.x = -Math.PI / 2;
+  lake.scale.set(8, 6, 1);
+  lake.position.set(29, 0.054, 1);
+  scene.add(lake);
+  const drops = new Float32Array(360 * 3);
+  for (let i = 0; i < drops.length; i++) drops[i] = ((i * 413.33) % 19) - 9.5;
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute("position", new T.BufferAttribute(drops, 3));
+  const rain = new T.Points(
+    geometry,
+    new T.PointsMaterial({
+      color: 0xddf0ff,
+      size: 0.06,
+      transparent: true,
+      opacity: 0.7,
+    }),
+  );
+  scene.add(rain);
+  const residents = [person(0xbe6550, 0xbc7949, false), person(0x5d7397)];
+  for (const actor of residents) {
+    actor.g.traverse((o) => (o.castShadow = false));
+    scene.add(actor.g);
+  }
+  const ride = new T.Group();
+  const hide = 0x90705a,
+    dark = 0x392a28;
+  const oval = new T.DodecahedronGeometry(0.5);
+  part(ride, 0, 0.78, 0, 0.72, 0.68, 1.44, hide, oval);
+  part(ride, 0, 1, 0.02, 0.76, 0.18, 0.74, 0x9b3d39);
+  part(ride, 0, 1.08, 0.53, 0.39, 0.74, 0.43, hide, oval).rotation.x = 0.38;
+  part(ride, 0, 1.42, 0.76, 0.42, 0.44, 0.67, hide, oval);
+  part(ride, 0, 1.35, 1, 0.36, 0.29, 0.36, 0xc7a987, oval);
+  part(ride, 0, 0.6, -0.67, 0.1, 0.62, 0.1, dark).rotation.x = 0.32;
+  const legs: T.Group[] = [];
+  for (const s of [-1, 1]) {
+    part(ride, s * 0.115, 1.73, 0.63, 0.105, 0.4, 0.12, hide, oval).rotation.z =
+      -s * 0.23;
+    part(ride, s * 0.172, 1.46, 0.85, 0.066, 0.065, 0.075, dark, oval);
+    for (const t of [-1, 1]) {
+      const leg = new T.Group();
+      ride.add(leg);
+      legs.push(leg);
+      leg.position.set(s * 0.18, 0.7, t * 0.4);
+      part(leg, 0, -0.32, 0, 0.12, 0.59, 0.15, hide);
+      part(leg, 0, -0.63, 0, 0.15, 0.14, 0.19, dark);
+    }
+  }
+  ride.traverse((o) => (o.castShadow = false));
+  scene.add(ride);
+  let shadowHour = -1,
+    stride = 0;
+  function tick(dt: number, moved: number) {
+    p.minutes += dt * 2;
+    const state = calendar(p.minutes);
+    const { light, phase, weather, season, hour } = state;
+    sky.copy(night).lerp(weather === "Clear" ? day : storm, light);
+    scene.fog!.color.copy(sky).lerp(new T.Color(0xffedca), light * 0.54);
+    ambient.color.setHex(seasonColors[season]);
+    ambient.intensity = 1.04 + light * 0.82;
+    sun.intensity = 0.12 + light * (weather === "Clear" ? 2 : 0.6);
+    solar.position.set(Math.cos(phase) * 49, Math.sin(phase) * 49, -20);
+    moon.position.copy(solar.position).negate();
+    if (hour !== shadowHour) {
+      shadowHour = hour;
+      sun.position.set(
+        Math.cos(phase) * 23,
+        Math.max(9, Math.abs(Math.sin(phase)) * 32),
+        14,
+      );
+      sim.shadows();
+    }
+    const indoor = buildings.some(
+      ([x, z]) => Math.abs(p.x - x) < 3.3 && Math.abs(p.z - z) < 2.65,
+    );
+    rain.visible = weather !== "Clear" && !indoor;
+    if (rain.visible) {
+      rain.position.set(p.x, 3, p.z);
+      rain.material.size = weather === "Snow" ? 0.09 : 0.048;
+      for (let i = 1; i < drops.length; i += 3) {
+        drops[i] -= dt * (weather === "Snow" ? 1 : 7);
+        if (drops[i] < -3) drops[i] += 12;
+      }
+      geometry.attributes.position.needsUpdate = true;
+    }
+    residents.forEach((actor, index) => {
+      const r = route(p.minutes, index * 32);
+      r.x += index ? -0.62 : 0.62;
+      const d = Math.hypot(r.x - actor.g.position.x, r.z - actor.g.position.z);
+      actor.g.position.set(r.x, 0, r.z);
+      actor.g.rotation.y = r.yaw;
+      actor.animate(dt, Math.min(0.1, d));
+      actor.g.visible = Math.hypot(r.x - p.x, r.z - p.z) < 22;
+    });
+    ride.visible = !p.riding || !p.view.first;
+    if (p.riding) {
+      ride.position.set(p.x, 0, p.z);
+      ride.rotation.y = sim.player.g.rotation.y;
+      stride += moved * 3;
+      legs.forEach(
+        (l, index) =>
+          (l.rotation.x = moved
+            ? Math.sin(stride) * [1, -1, -1, 1][index] * 0.56
+            : 0),
+      );
+    } else {
+      ride.position.set(-2.6, 0, 4.5);
+      ride.rotation.y = 1.9;
+      legs.forEach((l) => (l.rotation.x = 0));
+    }
+    return state.label;
+  }
+  return {
+    tick,
+    canRide: () =>
+      !p.riding &&
+      sim.ground.free(p.x, p.z, 0.6) &&
+      Math.hypot(p.x + 2.6, p.z - 4.5) < 1.9,
+  };
+}

@@ -1,3 +1,4 @@
+import { village } from "./village";
 import { game } from "./game";
 import { controls, defaults, type Action } from "./controls";
 import { store, type Save } from "./save";
@@ -22,6 +23,7 @@ function run() {
   const p = state,
     o = p.options,
     lesson = school(p.education);
+  const life = village(sim, p);
   const adventure = game(p, sim, lesson, panel, line, save);
   function save() {
     try {
@@ -47,6 +49,7 @@ function run() {
 
   window.onresize = () => sim.quality(o.low);
   function press(a: Action) {
+    if (a === "ride" && (life.canRide() || p.riding)) p.riding = !p.riding;
     if (a === "use") adventure.interact(meet);
 
     if (a === "view") i.first = !i.first;
@@ -98,6 +101,10 @@ ${[book, fresh]
 <button id="grammar">Grammar notes</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
     $("#outfit").onclick = adventure.avatar;
+    $("#wait").onclick = () => {
+      p.minutes += 360;
+      modal.close();
+    };
     $("#map").onclick = adventure.map;
     $("#grammar").onclick = () => panel("Descriptions", lesson.concept);
     $("#save").onclick = () => {
@@ -300,9 +307,13 @@ ${Object.entries(i.map)
     if (!modal.open) {
       const { dx, dz } = pad.tick(dt);
       const { x, z } = p;
-      sim.ground.move(p, dx, dz);
+      const factor = p.riding ? 1.95 : 1;
+      sim.ground.move(p, dx * factor, dz * factor, p.riding);
       if (dx || dz) sim.player.g.rotation.y = Math.atan2(dx, dz);
-      sim.player.animate(dt, Math.hypot(p.x - x, p.z - z));
+      const moved = Math.hypot(p.x - x, p.z - z);
+      sim.player.animate(dt, moved, p.riding);
+      const time = life.tick(dt, moved);
+      $("#clock").textContent = time;
       $("footer").textContent = adventure.prompt()
         ? i.map.use.replace("Key", "") + "　 " + adventure.prompt()
         : [
@@ -312,6 +323,12 @@ ${Object.entries(i.map)
           ]
             .join("　　 ")
             .replaceAll("Key", "");
+      if (p.riding || life.canRide())
+        $("footer").textContent +=
+          "　" +
+          i.map.ride.replace("Key", "") +
+          " · " +
+          (p.riding ? "Dismount" : "Ride donkey");
       canvas.dataset.position = [p.x, p.z].join(",");
       canvas.dataset.view = i.first ? "first" : "third";
       $("#objective").textContent = adventure.status();

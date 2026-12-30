@@ -153,3 +153,8 @@ body.quiet :is(header, nav, footer) {
   background: none;
   font-size: 1.5em;
 }
+#clock {
+  font-size: 0.78em;
+  color: #fac77e;
+  margin: 0.2em 0;
+}

@@ -1,4 +1,5 @@
 export const defaults = {
+  ride: "KeyR",
   forward: "KeyW",
   back: "KeyS",
   left: "KeyA",

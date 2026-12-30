@@ -10,8 +10,8 @@ const mint = 0x297876,
   cream = 0xffdfa5,
   ink = 0x33283a,
   clay = 0xbf6842;
-const materials = new Map<number, T.MeshStandardMaterial>();
-function part(
+const materials = new Map<number, T.MeshLambertMaterial>();
+export function part(
   g: T.Object3D,
   x: number,
   y: number,
@@ -25,7 +25,7 @@ function part(
   if (!materials.has(color))
     materials.set(
       color,
-      new T.MeshStandardMaterial({ color, flatShading: true }),
+      new T.MeshLambertMaterial({ color, flatShading: true }),
     );
   const m = new T.Mesh(geometry, materials.get(color));
   m.position.set(x, y, z);
@@ -81,7 +81,14 @@ export function person(coat: number, skin = 0xb86e46, hat = true, hair = ink) {
   let stride = 0;
   return {
     g,
-    animate(dt: number, distance: number) {
+    animate(dt: number, distance: number, riding = false) {
+      for (const j of [0, 2])
+        limbs[j].position.x = (j === 0 ? -1 : 1) * (riding ? 0.32 : 0.124);
+      if (riding) {
+        limbs.forEach((l, n) => (l.rotation.x = n % 2 ? -0.78 : -0.36));
+        g.position.y = 0.53;
+        return;
+      }
       stride += distance * 4.5;
       limbs.forEach(
         (a, i) =>
@@ -115,7 +122,8 @@ export function world(canvas: HTMLCanvasElement) {
     far: 100,
   });
   sun.shadow.normalBias = 0.028;
-  scene.add(sun, new T.HemisphereLight(0xfff6ec, 0xe7b69e, 1.8));
+  const ambient = new T.HemisphereLight(0xfff6ec, 0xe7b69e, 1.8);
+  scene.add(sun, ambient);
   const land = new T.Group();
   let seed = 83;
   function rnd() {
@@ -273,7 +281,7 @@ export function world(canvas: HTMLCanvasElement) {
   player.g.traverse((o) => (o.castShadow = false));
   scene.add(player.g);
   function quality(low: boolean) {
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !low;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
     renderer.setPixelRatio(low ? 0.55 : Math.min(devicePixelRatio, 1.5));
@@ -284,6 +292,11 @@ export function world(canvas: HTMLCanvasElement) {
   quality(false);
   return {
     ground,
+    sun,
+    ambient,
+    shadows: () => {
+      renderer.shadowMap.needsUpdate = true;
+    },
     scene,
     get player() {
       return player;
@@ -303,7 +316,10 @@ export function world(canvas: HTMLCanvasElement) {
     },
     lamp,
     quality,
-    draw(p: Point, i: ReturnType<typeof controls>["input"]) {
+    draw(
+      p: Point & { riding: boolean },
+      i: ReturnType<typeof controls>["input"],
+    ) {
       const s = Math.sin(i.yaw),
         c = Math.cos(i.yaw),
         d = i.first ? 0 : ground.boom(p, s, c);
@@ -312,7 +328,8 @@ export function world(canvas: HTMLCanvasElement) {
       player.g.visible = d > 1;
       camera.position.set(
         p.x - s * d,
-        1.55 + d * Math.max(-0.2, Math.min(0.32, Math.tan(i.pitch) + 0.14)),
+        (p.riding ? 2.08 : 1.55) +
+          d * Math.max(-0.2, Math.min(0.32, Math.tan(i.pitch) + 0.14)),
         p.z + c * d,
       );
       camera.rotation.order = "YXZ";
