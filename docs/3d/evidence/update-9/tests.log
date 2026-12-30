@@ -1,0 +1,135 @@
+== rounds.test ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+== flight.test ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== physics.test ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+== storage.test ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+== verify ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'house', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS story, validation and shelf 3
+PASS market
+== first ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS map, stamps and restored postcard
+Walked 8 9.6
+Walked 8 13.35
+Walked 12.6 13.35
+Walked 12.6 1.25
+Walked 14 1.25
+Walked 14 -4.75
+Walked 13.1 -4.75
+PASS walk, wrong meaning, delivery, reload and unchanged study record
+Traceback (most recent call last):
+  File "/workspace/pashto-quest/village/post.py", line 84, in <module>
+    assert not errors, errors
+           ^^^^^^^^^^
+AssertionError: ['Failed to load resource: the server responded with a status of 404 (File not found)', 'Failed to load resource: the server responded with a status of 404 (File not found)', 'Failed to load resource: the server responded with a status of 404 (File not found)', 'Failed to load resource: the server responded with a status of 404 (File not found)']
+== post ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS culling off toward doorway and on facing back wall
+PASS map, stamps and restored postcard
+Walked 8 9.6
+Walked 8 13.35
+Walked 12.6 13.35
+Walked 12.6 1.25
+Walked 14 1.25
+Walked 14 -4.75
+Walked 13.1 -4.75
+PASS walk, wrong meaning, delivery, reload and unchanged study record
+== timetable ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS end of school, walk home and next morning
+PASS morning departure, game opening, blue return markers, reloaded walk and next-day trading
+== studio ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS morning reading, map, art club wait and school access
+PASS wrong match, five pairs, saved moonlight and learning isolation
+PASS wrong match, five pairs, saved sunrise and learning isolation
+== courtyard ==
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+0 Keep looking
+1 Keep looking
+2 A match
+3 Keep looking
+4 Keep looking
+5 A match
+6 Keep looking
+7 Keep looking
+8 Keep looking
+9 Three matches
+PASS three matches, visited ['Afiya', 'Nayab', 'Omar', 'Sanaa', 'Sara']
+Fly through the gold rings　1 / 3
+Fly through the gold rings　2 / 3
+★ Star kite · Free flight
+PASS launch, three rings, landing, persistent star and education isolation
+Making a lantern with Nayab
+Making a lantern with Sara
+Making a lantern with Omar
+Making a lantern with Afiya
+Making a lantern with Sanaa
+PASS retry, five friendships, partial reload, evening lights and unchanged study record
+Stand -18,-17.5 PASHTO QUEST
+Saykanda
+Spring　07:00　Clear
+Stage 2 · School　↘ 27 m
+Journal Settings
+E　 Inspect supplies
+PASHTO QUEST　 /　 SAYKANDA
+Growers’ market
+Speak with Edris west of Bilal for today’s list.
+Meet ZamirBack to village
+PASS closing time, wall clearance, market dialogue
+== offline ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade ==
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== before ==
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 3.4, 'calls': 61, 'triangles': 32022, 'p50': 266.7000000000007, 'p95': 416.60000000000036}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 31.58, 'calls': 52, 'triangles': 30306, 'p50': 33.29999999999973, 'p95': 66.59999999999991}
+== after ==
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 19.35, 'calls': 10, 'triangles': 6826, 'p50': 50, 'p95': 83.29999999999973}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 56.25, 'calls': 10, 'triangles': 6826, 'p50': 16.699999999999818, 'p95': 33.29999999999973}
