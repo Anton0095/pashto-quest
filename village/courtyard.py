@@ -106,6 +106,11 @@ with sync_playwright() as w:
     state.update(x=-18, z=-17.5, minutes=420)
     enter()
     press("e")
+    print(
+        "Stand",
+        page.locator("canvas").get_attribute("data-position"),
+        page.inner_text("body")[:300],
+    )
     page.get_by_role("button", name="Meet Zamir").click()
     assert page.inner_text("h2") == "Zamir"
     assert not errors

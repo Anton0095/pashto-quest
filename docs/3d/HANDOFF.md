@@ -1,6 +1,6 @@
 # Saykanda 3D development handoff
 
-**Start with [Update 3](UPDATE-3.md) for the current build, verification and remaining work.** [Update 2](UPDATE-2.md) covers the curriculum and market. The notes below describe the first prototype.
+**Start with [Update 4](UPDATE-4.md) for the current build.** [Update 3](UPDATE-3.md) covers the reading circle and [Update 2](UPDATE-2.md) covers the curriculum and market. The notes below describe the first prototype.
 
 **Playable prototype, release gate open.** Use [the master brief](BRIEF.md) and [M0 audit, recovery and plan](AUDIT.md). Work is on dev/saykanda-3d, game source commit 1f3de6874ebb1008665fd13efebad5b787319a0b. Later documentation commits carry evidence only. The starting point is GitHub main 93cec1cd97ac18b4bfd0b7e7f37655b61733c570. No merge, no rewrite, no PR. Changes are additive under village and docs/3d. No pending legacy modifications. Continue on the development branch. Do not regenerate or overwrite the independent archive or move its refs.
 

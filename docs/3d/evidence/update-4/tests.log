@@ -1,0 +1,62 @@
+== rounds.test ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+== physics.test ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+== storage.test ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+== verify ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'book', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== courtyard ==
+PASS story, validation and shelf 27
+PASS market
+0 A match
+1 A match
+2 Three matches
+PASS three matches, visited ['Nayab', 'Omar', 'Sara']
+Stand -18,-17.5 PASHTO QUEST
+Saykanda
+Spring　07:00　Clear
+Stage 2 · School　↘ 27 m
+Journal Settings
+E　 Inspect supplies
+PASHTO QUEST　 /　 SAYKANDA
+Growers’ market
+Speak with Edris west of Bilal for today’s list.
+Meet ZamirBack to village
+PASS closing time, wall clearance, market dialogue
+== simulation ==
+Rebind, mount, ride, weather, reload and offline time advance passed []
+== delivery ==
+PASS story, validation and shelf 27
+PASS market
+['apple', 'bread']
+a -19.90443840950003,1.45
+w -19.90443840950003,-18.03343618999997
+d -11.67965558600006,-18.03343618999997
+Packed
+PASS paused order, restored cargo and lesson availability
+a -18.154185836000078,-18.03343618999997
+a -19.889224169000077,-18.03343618999997
+s -19.889224169000077,1.054636657000004
+d -10.9676295410001,1.054636657000004
+PASHTO QUEST　 /　 SAYKANDA
+Edris
+
+That’s everything for the reading group. Ready to unload?
+
+Hand over supplies
+Back to village
+PASS cycle, cargo, reload and single delivery
+== offline ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade ==
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== performance ==
+154.0.8037.57 startup 1.9163702279984136
+medium {'stats': '90,31478,131,5', 'width': 820, 'height': 600, 'fps': 4.762055938283756, 'p50': 200, 'p95': 283.39999999999964, 'gpu': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)'}
+low {'stats': '94,23186,139,5', 'width': 451, 'height': 330, 'fps': 8.612769866789161, 'p50': 100, 'p95': 183.3000000000011, 'gpu': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)'}
