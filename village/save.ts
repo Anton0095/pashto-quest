@@ -1,0 +1,31 @@
+import {freshEducation,validEducation} from './school'
+import {defaults} from './controls'
+import type {Ground} from './physics'
+export const key='pashto-quest:3d:prototype-1'
+export const initial=()=>({version:1,education:freshEducation(),x:0,z:5,view:{map:{...defaults},sensitivity:1,yaw:0,pitch:.15,first:false},options:{script:true,roman:true,english:true,type:false,low:false,size:17,voice:.8}})
+export type Save=ReturnType<typeof initial>
+function sameShape(a:any,b:any):boolean{
+if(typeof b==='number')return Number.isFinite(a)
+if(typeof b!=='object')return typeof a===typeof b
+return !!a&&Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(k=>Object.hasOwn(a,k)&&sameShape(a[k],b[k]))
+}
+export function store(ground:Ground){
+function validate(s:Save){
+const template=initial()
+if(s.version!==1||!sameShape({...s,education:''},{...template,education:''})||!validEducation(s.education)||!ground.free(s.x,s.z))throw Error('Invalid village or education record')
+const {options:o,view:v}=s
+const keys=Object.values(v.map)
+if(!keys.every(k=>/^(Key[A-Z]|Digit\d|Space|ShiftLeft|ShiftRight|Arrow(Left|Up|Down|Right))$/.test(k))||new Set(keys).size!==keys.length||v.sensitivity<.2||v.sensitivity>3||o.size<15||o.size>26||o.voice<0||o.voice>1||(!o.script&&!o.roman))throw Error('Invalid preferences')
+return s
+}
+let previous=localStorage.getItem(key)
+function load(){return previous===null?initial():validate(JSON.parse(previous))}
+function save(s:Save){
+const raw=JSON.stringify(validate(s))
+if(localStorage.getItem(key)!==previous)throw Error('Another copy changed this save')
+if(previous===raw)return
+if(previous!==null)localStorage.setItem(key+':previous',previous)
+localStorage.setItem(key,raw);previous=raw
+}
+return {load,save,validate}
+}

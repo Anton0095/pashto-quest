@@ -1,22 +1,43 @@
 import { controls, defaults, type Action } from "./controls";
-import { world } from "./world";
+import {store,type Save} from './save'
+import {download,restore,recovery,reloading} from './recovery'
+import {school,book,fresh,type Card} from './school'
+import {practice,stop} from './speech'
+import { world,person } from "./world";
 const $ = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const canvas = $<HTMLCanvasElement>("canvas"),
   modal = $<HTMLDialogElement>("dialog");
+function run(){
 const sim = world(canvas);
-const p = { x: 0, z: 5 };
+const db=store(sim.ground)
+let state:Save
+try{state=db.load()}catch(e){recovery(db,String(e));return}
+const p=state,o=p.options,lesson=school(p.education)
+const teacher=person(0x913f50,0xbd815d,false)
+teacher.g.position.set(1.1,0,1)
+sim.scene.add(teacher.g)
+function nearby(){return Math.hypot(p.x-1.1,p.z-1)<2.9}
+function save(){try{db.save(p)}catch(e){recovery(db,String(e))}}
+
 const pad = controls(canvas, () => !modal.open, press),
   i = pad.input;
-let low = false;
-window.onresize = () => sim.quality(low);
+Object.assign(i,p.view);p.view=i
+document.body.style.fontSize=o.size+'px'
+sim.quality(o.low)
+setInterval(()=>{if(!modal.open)save()},8000)
+window.addEventListener('pagehide',()=>{if(!reloading&&!modal.querySelector('output'))save();stop()})
+
+window.onresize = () => sim.quality(o.low);
 function press(a: Action) {
+if(a==='use'&&nearby())meet()
+
   if (a === "view") i.first = !i.first;
   if (a === "hide") document.body.classList.toggle("quiet");
   if (a === "journal") journal();
 }
 function panel(title: string, body: string) {
-  pad.clear();
+  stop();modal.onkeydown=null;pad.clear();
   modal.innerHTML =
     "<small>PASHTO QUEST　 /　 SAYKANDA</small><h2>" +
     title +
@@ -27,15 +48,24 @@ function panel(title: string, body: string) {
   $("#close").onclick = () => modal.close();
   modal.scrollTop = 0;
 }
-modal.onclose = () => canvas.focus();
+modal.onclose = () => {stop();save();canvas.focus()};
 function journal() {
-  panel("Field journal", "Walk through the turquoise doorway at the school.");
+panel('Field journal',`<p>Meet Ms Hameed outside the school. Help her identify supplies for the reading room.</p>
+<small>LANGUAGE • ${p.education.xp} XP</small>
+${[book,fresh].map(id=>{const st=lesson.stat(id);return st.totalAttempts?line(lesson.card(id))+'<p>'+st.correctAttempts+' / '+st.totalAttempts+' correct · SRS '+st.stage+'</p>':''}).join('')}
+<button id="grammar">Grammar notes</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`)
+$('#grammar').onclick=()=>panel('Descriptions',lesson.concept)
+$('#save').onclick=()=>{save();if(modal.querySelector('#save'))$('#save').textContent='Saved'}
+$('#export').onclick=()=>download(JSON.stringify(p))
+$('#import').onchange=async e=>{try{restore(db,await (e.target as HTMLInputElement).files![0].text())}catch{$('#error').textContent='Invalid file. Save unchanged.'}}
 }
 $("#journal").onclick = journal;
 function settings() {
   panel(
     "Settings",
-    `<label>Lower resolution<input id="low" type="checkbox" ${low ? "checked" : ""}></label>
+    `<small>LANGUAGE</small>${(['script','roman','english','type'] as const).map((k,j)=>'<label>'+['Pashto script','Roman reading','English meaning','Type English answers'][j]+'<input id="'+k+'" type="checkbox" '+(o[k]?'checked':'')+'></label>').join('')}
+<label>Voice volume<input type="range" min="0" max="1" step=".1" id="volume" value="${o.voice}"></label><hr>
+<label>Lower resolution<input id="low" type="checkbox" ${o.low ? "checked" : ""}></label>
 <label>Look speed<input id="speed" type="range" min=".2" max="3" step=".1" value="${i.sensitivity}"></label>
 <label>Text size<input id="size" type="range" min="15" max="26" value="${parseFloat(getComputedStyle(document.body).fontSize)}"></label>
 <hr>Choose a binding and press a key. Drag to look.
@@ -53,12 +83,16 @@ ${Object.entries(i.map)
   .join("")}
 <button id="reset">Reset keys</button>`,
   );
-  $<HTMLInputElement>("#low").onchange = () => sim.quality((low = !low));
+  $<HTMLInputElement>("#low").onchange = () => sim.quality((o.low = !o.low));
+for(const k of ['script','roman','english','type'] as const)$('#'+k).onchange=()=>{
+o[k]=!o[k];if(!o.script&&!o.roman){o[k]=true;$<HTMLInputElement>('#'+k).checked=true}
+}
+$('#volume').oninput=e=>o.voice=Number((e.target as HTMLInputElement).value)
   $("#speed").oninput = (e) =>
     (i.sensitivity = Number((e.target as HTMLInputElement).value));
   $("#size").oninput = (e) =>
     (document.body.style.fontSize =
-      (e.target as HTMLInputElement).value + "px");
+      (o.size=Number((e.target as HTMLInputElement).value)) + "px");
   $("#reset").onclick = () => {
     i.map = { ...defaults };
     settings();
@@ -89,7 +123,45 @@ ${Object.entries(i.map)
   );
 }
 $("#settings").onclick = settings;
-$("#objective").textContent = "Explore the school courtyard";
+$("#objective").textContent = "Meet Ms Hameed by the school";
+function line(c:Card,hide=false){
+return (o.script?'<bdi lang="ps" dir="rtl">'+c.ps+'</bdi>':'')+(o.roman?'<em>'+c.roman+'</em>':'')+(!hide&&o.english?'<p>'+c.en+'</p>':'')
+}
+function meet(){
+if(!p.education.library.grammar['grammar-day-1']){
+panel('Ms Hameed','<p>Welcome to Saykanda. We’re setting up a reading room. Can you help me check the labels?</p><small>HOW TO DESCRIBE THINGS</small><p>'+lesson.concept+'</p><button id="begin" class="primary">I’ve read this • Start</button>')
+$('#begin').onclick=()=>{lesson.begin();meet()}
+return
+}
+const id=lesson.due()||[book,fresh].find(k=>!lesson.stat(k).correctAttempts)
+if(!id){
+const c=lesson.sentence()
+panel('Ms Hameed','<p>Both labels are ready. Thank you!</p>'+(c?'<small>GENERATED EXAMPLE • REVIEW PENDING</small>'+line(c):'')+'<p>Come back when your next review is due.</p>')
+return
+}
+const card=lesson.preview(id)
+if(lesson.stat(id).correctAttempts)return ask(card)
+panel('Ms Hameed','<p>'+ (id===book?'First, learn the word for the item on our shelf.':'Now learn how to describe its condition.')+'</p>'+line(card)+'<div id="speech"></div><button class="primary" id="study">I’ve studied this</button>')
+practice(card,o.voice)
+$('#study').onclick=()=>{lesson.ack(id);ask(card)}
+}
+function ask(c:Card,failed=false){
+const typed=!failed&&(o.type||lesson.stat(c.id).stage>=2)
+panel('Ms Hameed','<p>'+(c.id===book?'Which item does this label belong to?':'Which condition does the label describe?')+'</p>'+line(c,true)+(typed?'<form><input aria-label="English answer" required autocomplete="off"><button>Check</button></form><button id="choices">Show choices</button>':lesson.choices(c.id).map(en=>'<button class="answer">'+en+'</button>').join('')))
+function answer(value:string){
+const result=lesson.answer(c.id,value)
+panel('Ms Hameed',result.correct?'<p>That’s the right label!　+'+result.gain+' XP</p>'+line(c)+'<button id="next">Continue</button>':'<p>Let’s check the label together. Try again when you’re ready.</p>'+line(c)+'<button id="retry">Try again</button>')
+if(result.correct)$('#next').onclick=meet
+else $('#retry').onclick=()=>ask(c,true)
+save()
+}
+if(typed){
+$('form').onsubmit=e=>{e.preventDefault();answer($<HTMLInputElement>('form input').value)}
+$('#choices').onclick=()=>ask(c,true)
+$('form input').focus()
+}else modal.querySelectorAll<HTMLButtonElement>('.answer').forEach(b=>b.onclick=()=>answer(b.textContent!))
+}
+
 let prev = performance.now();
 function frame(now: number) {
   const dt = Math.min(0.08, (now - prev) / 1000);
@@ -100,7 +172,7 @@ function frame(now: number) {
     sim.ground.move(p, dx, dz);
     if (dx || dz) sim.player.g.rotation.y = Math.atan2(dx, dz);
     sim.player.animate(dt, Math.hypot(p.x - x, p.z - z));
-    $("footer").textContent = [
+    $("footer").textContent = nearby()?i.map.use.replace("Key","")+"　 Talk to Ms Hameed":[ 
       i.map.forward + " · Walk",
       "Drag · Look",
       i.map.view + " · " + (i.first ? "Third" : "First") + " person",
@@ -114,3 +186,6 @@ function frame(now: number) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+}
+run()

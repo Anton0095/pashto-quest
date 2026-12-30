@@ -1,9 +1,11 @@
+import {plugin} from "./bridge.mjs"
 import { build } from "esbuild";
 import { readFileSync as read, writeFileSync as write } from "node:fs";
 const file = (p) => read(p, "utf8");
 const js = (
   await build({
-    entryPoints: ["main.ts"],
+    plugins:[plugin],
+    entryPoints: ["start.ts"],
     bundle: true,
     minify: true,
     write: false,
