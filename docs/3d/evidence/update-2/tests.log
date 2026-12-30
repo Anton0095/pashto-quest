@@ -1,0 +1,116 @@
+== finalnormal ==
+1 30 61699 612
+2 45 156351 1339
+3 60 242891 2084
+4 75 355537 2859
+5 90 449911 3674
+6 105 556297 4529
+7 130 663314 5394
+8 145 771331 6164
+9 160 895017 6974
+10 175 994390 7734
+11 190 1092762 8384
+12 205 1193763 9074
+13 220 1293490 9694
+14 245 1351999 10064
+Max storage characters (current plus recovery) 1587924
+PASS normal
+== finalskip ==
+1 30 33776 295
+2 45 85301 650
+3 60 127456 965
+4 75 181527 1300
+5 90 228188 1635
+6 105 280817 2010
+7 130 337271 2375
+8 145 387423 2645
+9 160 463959 3095
+10 175 522370 3475
+11 190 571959 3765
+12 205 630381 4115
+13 220 683619 4395
+14 245 712738 4645
+Max storage characters (current plus recovery) 846408
+PASS skip
+== update-verify ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'book', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== update-physics.test ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+== update-storage.test ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+== update-journey ==
+ready
+book
+PASHTO QUEST　 /　 SAYKANDA
+Ms Hameed
+
+Both labels are ready. Please collect the new book from the shelf inside the school for Bilal.
+
+GENERATED EXAMPLE • REVIEW PENDING
+کتاب نوی دی.
+kitaab naway day.
+
+The book is new.
+
+Replay voiceRecord 4 seconds
+
+No verified audio. Device voice is provisional. Microphone playback stays here.
+
+Come back when your next review is due.
+
+Back to village
+pass
+w 0,-5.629929999999996
+s 0,1.637285000000004
+a -5.604810000000004,1.637285000000004
+a -13.774619999999997,1.637285000000004
+d 7.020120000000011,1.637285000000004
+w 7.020120000000011,0.26016500000001197
+s 7.020120000000011,3.584975000000009
+a -0.05728499999998904,3.584975000000009
+s -0.05728499999998904,13.511809999999997
+a -6.94430999999999,13.511809999999997
+w -6.94430999999999,8.961499999999985
+home pass
+invalid rejected
+tab fenced
+restore pass
+recovered
+s -6.94430999999999,13.141309999999956
+d 0.07552500000001094,13.141309999999956
+w 0.07552500000001094,1.7894749999999626
+d 17.013360000000024,1.7894749999999626
+passed invite and once-only reward after reload
+== update-workshops ==
+school 4
+residential 13
+business 11
+nature 12
+15 / 15 correct. Stage 2 is open at school.
+PASS browser workshops, retry, reload, challenge and next-stage unlock []
+== update-ride ==
+PASS market
+['bread', 'apple']
+a -19.78979077550004,1.45
+w -19.78979077550004,-17.857320525499954
+d -17.98201177850004,-17.857320525499954
+Packed
+d -11.998661757500026,-17.857320525499954
+a -19.671816820999997,-17.857320525499954
+s -19.671816820999997,1.3484686644999917
+d -10.877444511499963,1.3484686644999917
+PASHTO QUEST　 /　 SAYKANDA
+Edris
+
+That’s everything for the reading group. Ready to unload?
+
+Hand over supplies
+Back to village
+PASS cycle, cargo, reload and single delivery
+== update-offline ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
