@@ -1,0 +1,36 @@
+export type Point = { x: number; z: number };
+export class Ground {
+  walls: number[][] = [];
+  wall(x: number, z: number, w: number, d: number) {
+    this.walls.push([x - w / 2, z - d / 2, x + w / 2, z + d / 2]);
+  }
+  free(x: number, z: number, r = 0.31) {
+    return (
+      Math.abs(x) < 26 &&
+      Math.abs(z) < 22 &&
+      !this.walls.some(
+        ([l, n, h, s]) =>
+          Math.hypot(
+            x - Math.max(l, Math.min(x, h)),
+            z - Math.max(n, Math.min(z, s)),
+          ) < r,
+      )
+    );
+  }
+  move(p: Point, dx: number, dz: number) {
+    const count = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.1));
+    for (let i = 0; i < count; i++) {
+      if (this.free(p.x + dx / count, p.z)) p.x += dx / count;
+      if (this.free(p.x, p.z + dz / count)) p.z += dz / count;
+    }
+  }
+  boom(p: Point, s: number, c: number) {
+    let d = 0;
+    while (
+      d < 4.4 &&
+      this.free(p.x - s * (d + 0.08), p.z + c * (d + 0.08), 0.19)
+    )
+      d += 0.08;
+    return d;
+  }
+}

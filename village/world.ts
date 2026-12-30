@@ -1,0 +1,286 @@
+import * as T from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { Ground, type Point } from "./physics";
+import type { controls } from "./controls";
+const cube = new T.BoxGeometry(),
+  ball = new T.DodecahedronGeometry(0.5, 0),
+  cone = new T.CylinderGeometry(0.28, 0.5, 1, 9);
+const mint = 0x297876,
+  wood = 0x854831,
+  cream = 0xffdfa5,
+  ink = 0x33283a,
+  clay = 0xbf6842;
+const materials = new Map<number, T.MeshStandardMaterial>();
+function part(
+  g: T.Object3D,
+  x: number,
+  y: number,
+  z: number,
+  w: number,
+  h: number,
+  d: number,
+  color: number,
+  geometry: T.BufferGeometry = cube,
+) {
+  if (!materials.has(color))
+    materials.set(
+      color,
+      new T.MeshStandardMaterial({ color, flatShading: true }),
+    );
+  const m = new T.Mesh(geometry, materials.get(color));
+  m.position.set(x, y, z);
+  m.scale.set(w, h, d);
+  m.castShadow = m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+export function person(coat: number, skin = 0xb86e46, hat = true, hair = ink) {
+  const g = new T.Group(),
+    limbs: T.Group[] = [];
+  part(g, 0, 0.88, 0, 0.59, 0.68, 0.44, coat, cone);
+  part(g, 0, 1.16, 0, 0.45, 0.27, 0.32, coat, ball);
+  part(g, 0, 1.31, 0, 0.19, 0.27, 0.19, skin);
+  part(g, 0, 1.55, 0, 0.53, 0.56, 0.49, skin, ball);
+  part(g, 0, 1.68, -0.05, 0.56, 0.39, 0.5, hair, ball);
+  part(g, 0, 1.52, -0.16, 0.43, 0.36, 0.22, hair, ball);
+  if (hat) {
+    part(g, 0, 1.82, 0, 0.59, 0.19, 0.56, cream, cone);
+    part(g, 0, 1.77, 0, 0.58, 0.08, 0.55, wood, cone);
+  }
+  part(g, 0, 1.49, 0.23, 0.074, 0.09, 0.07, skin, ball);
+  part(g, 0, 1.414, 0.192, 0.094, 0.018, 0.03, wood);
+  for (const i of [-1, 1]) {
+    part(g, i * 0.095, 1.55, 0.206, 0.045, 0.067, 0.047, ink, ball);
+    part(g, i * 0.095, 1.608, 0.206, 0.078, 0.022, 0.034, hair);
+    part(g, i * 0.084, 1.03, 0.174, 0.145, 0.41, 0.055, wood);
+    part(g, i * 0.24, 1.5, 0, 0.084, 0.14, 0.1, skin, ball);
+    for (const arm of [false, true]) {
+      const a = new T.Group();
+      limbs.push(a);
+      g.add(a);
+      a.position.set(i * (arm ? 0.258 : 0.124), arm ? 1.17 : 0.65, 0);
+      if (arm) {
+        part(a, 0, -0.19, 0, 0.158, 0.45, 0.18, coat);
+        part(a, 0, -0.46, 0, 0.15, 0.18, 0.17, skin, ball);
+      } else {
+        part(a, 0, -0.265, 0, 0.204, 0.52, 0.24, cream, cone);
+        part(a, 0, -0.576, 0.046, 0.19, 0.148, 0.32, wood, ball);
+      }
+    }
+  }
+  let stride = 0;
+  return {
+    g,
+    animate(dt: number, distance: number) {
+      stride += distance * 4.5;
+      limbs.forEach(
+        (a, i) =>
+          (a.rotation.x = T.MathUtils.damp(
+            a.rotation.x,
+            distance > 0.001 ? Math.sin(stride) * [1, -1, -1, 1][i] * 0.65 : 0,
+            16,
+            dt,
+          )),
+      );
+      g.position.y = Math.abs(limbs[0].rotation.x) * 0.07;
+    },
+  };
+}
+export function world(canvas: HTMLCanvasElement) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: false });
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(60, 1, 0.035, 140),
+    ground = new Ground();
+  scene.background = new T.Color(0x92d3eb);
+  scene.fog = new T.FogExp2(0xffedca, 0.019);
+  const sun = new T.DirectionalLight(0xffe3b4, 2.15);
+  sun.position.set(-18, 29, 14);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, {
+    left: -32,
+    right: 32,
+    top: 32,
+    bottom: -32,
+    far: 100,
+  });
+  sun.shadow.normalBias = 0.028;
+  scene.add(sun, new T.HemisphereLight(0xfff6ec, 0xe7b69e, 1.8));
+  const land = new T.Group();
+  let seed = 83;
+  function rnd() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+  function box(
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    color: number,
+    solid = false,
+    geo: T.BufferGeometry = cube,
+  ) {
+    if (solid) ground.wall(x, z, w, d);
+    return part(land, x, y, z, w, h, d, color, geo);
+  }
+  box(0, -0.21, 0, 170, 0.4, 170, 0xafbb69);
+  for (const x of [-13, 0, 13]) box(x, -0.01, 0, 6, 0.04, 46, 0xeac18a);
+  for (const z of [-12, 2, 15]) box(0, 0, z, 54, 0.05, 5.9, 0xeac18a);
+  for (let i = 0; i < 48; i++) {
+    const a = i * 2.4;
+    box(
+      Math.cos(a) * 57,
+      0,
+      Math.sin(a) * 57,
+      25,
+      19 + rnd() * 28,
+      24,
+      [0x867f91, 0x777d90, 0xb79184][i % 3],
+      false,
+      new T.ConeGeometry(0.6, 1, 6),
+    );
+  }
+  for (let i = 0; i < 550; i++) {
+    const x = rnd() * 56 - 28,
+      z = rnd() * 48 - 24;
+    if (Math.abs(x) < 3 || Math.abs(z - 2) < 3)
+      box(x, 0.029, z, 0.05 + rnd() * 0.23, 0.015, 0.1, 0xd9aa75, false, ball);
+    else box(x, 0.08, z, 0.23, 0.13 + rnd() * 0.28, 0.2, 0x819343, false, cone);
+  }
+  function tree(x: number, z: number) {
+    box(x, 1.2, z, 0.46, 2.4, 0.46, wood, true, cone);
+    for (let j = 0; j < 6; j++)
+      box(
+        x + rnd() * 1.9 - 0.95,
+        2.4 + rnd() * 1.7,
+        z + rnd() * 1.8 - 0.9,
+        2.2,
+        2.6,
+        2.1,
+        [0x50854a, 0x689847, 0x8fb64e][j % 3],
+        false,
+        ball,
+      );
+  }
+  for (let i = 0; i < 44; i++)
+    tree(rnd() * 65 - 32, (i % 2 ? -1 : 1) * (23 + rnd() * 9));
+  for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
+    for (const z of [-10, 5, 17]) tree(x, z);
+  function house(x: number, z: number, tone: number, trim: number) {
+    for (const i of [-1, 1]) {
+      box(x + i * 3.4, 1.6, z, 0.4, 3.2, 5.5, tone, true);
+      box(x + i * 2.22, 1.6, z + 2.6, 2.78, 3.2, 0.4, tone, true);
+      box(x + i * 2.22, 0.23, z + 2.8, 2.78, 0.46, 0.16, clay);
+      box(x + i * 2.22, 1.6, z + 2.83, 1.36, 1.48, 0.16, trim);
+      box(x + i * 2.22, 1.6, z + 2.93, 1.13, 1.24, 0.1, 0x294153);
+      for (const n of [-1, 0, 1])
+        box(x + i * 2.22 + n * 0.28, 1.6, z + 2.99, 0.05, 1.26, 0.08, trim);
+      box(x + i * 2.22, 0.84, z + 2.9, 1.62, 0.13, 0.41, wood);
+      box(x + i * 0.86, 1.24, z + 2.81, 0.16, 2.48, 0.21, trim, true);
+    }
+    box(x, 1.6, z - 2.6, 7, 3.2, 0.36, tone, true);
+    box(x, 2.84, z + 2.6, 2, 0.72, 0.4, tone);
+    box(x, 2.5, z + 2.86, 2.15, 0.22, 0.3, trim);
+    box(x, 3.26, z, 7.65, 0.26, 6.12, wood);
+    box(x, 3.55, z, 7.24, 0.42, 5.68, tone);
+    for (let j = -5; j <= 5; j++)
+      box(x + j * 0.62, 3.1, z + 3, 0.18, 0.2, 0.58, wood);
+    box(x, 0.028, z, 6.45, 0.05, 5, 0xc58855);
+    box(x, 0.068, z, 3, 0.05, 3, 0xa53f32);
+    for (const j of [-1, 1])
+      box(x + j * 1.26, 0.098, z, 0.13, 0.02, 2.9, cream);
+    box(x - 2, 0.41, z - 1.65, 1.8, 0.8, 0.82, wood, true);
+    for (let i = 0; i < 5; i++)
+      box(
+        x - 2.55 + i * 0.22,
+        0.99,
+        z - 1.67,
+        0.19,
+        0.36,
+        0.46,
+        [mint, clay, cream][i % 3],
+      );
+  }
+  house(0, -6, 0xeeb776, mint);
+  house(-7, 9, 0xffc587, clay);
+  house(8, 9, 0xe4a069, mint);
+  house(-14, -5, 0xe39d73, mint);
+  house(14, -5, 0xf1c68b, wood);
+  for (const x of [-7, 7]) {
+    for (const i of [-1, 1])
+      for (const j of [-1, 1])
+        box(x + i * 1.9, 1.24, -3 + j * 0.94, 0.12, 2.48, 0.12, wood, true);
+    for (let j = -4; j <= 4; j++) {
+      const c = j % 2 ? cream : x < 0 ? clay : mint;
+      box(x + j * 0.5, 2.55, -3, 0.51, 0.14, 2.72, c).rotation.x = 0.12;
+      box(x + j * 0.5, 2.32, -1.67, 0.5, 0.36, 0.1, c, false, ball);
+    }
+    box(x, 0.48, -2.3, 3.9, 0.96, 1, wood, true);
+    for (let j = 0; j < 48; j++)
+      box(
+        x - 1.68 + (j % 16) * 0.22,
+        1.07,
+        -2.63 + Math.floor(j / 16) * 0.26,
+        0.24,
+        0.25,
+        0.24,
+        [0xf5af31, 0xc63e22, 0x9bbc44][Math.floor(j / 6) % 3],
+        false,
+        ball,
+      );
+  }
+  const batches = new Map<T.Material, T.BufferGeometry[]>();
+  for (const obj of land.children as T.Mesh[]) {
+    const m = obj.material as T.Material;
+    obj.updateMatrix();
+    const geo = obj.geometry.index
+      ? obj.geometry.toNonIndexed()
+      : obj.geometry.clone();
+    if (!batches.has(m)) batches.set(m, []);
+    batches.get(m)!.push(geo.applyMatrix4(obj.matrix));
+  }
+  for (const [m, list] of batches) {
+    const mesh = new T.Mesh(mergeGeometries(list), m);
+    mesh.castShadow = mesh.receiveShadow = true;
+    scene.add(mesh);
+  }
+  const player = person(mint);
+  player.g.rotation.y = Math.PI;
+  player.g.traverse((o) => (o.castShadow = false));
+  scene.add(player.g);
+  function quality(low: boolean) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+    renderer.setPixelRatio(low ? 0.55 : Math.min(devicePixelRatio, 1.5));
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  }
+  quality(false);
+  return {
+    ground,
+    scene,
+    player,
+    quality,
+    draw(p: Point, i: ReturnType<typeof controls>["input"]) {
+      const s = Math.sin(i.yaw),
+        c = Math.cos(i.yaw),
+        d = i.first ? 0 : ground.boom(p, s, c);
+      player.g.position.x = p.x;
+      player.g.position.z = p.z;
+      player.g.visible = d > 1;
+      camera.position.set(
+        p.x - s * d,
+        1.55 + d * Math.max(-0.2, Math.min(0.32, Math.tan(i.pitch) + 0.14)),
+        p.z + c * d,
+      );
+      camera.rotation.order = "YXZ";
+      camera.rotation.set(-i.pitch - (i.first ? 0 : 0.08), -i.yaw, 0);
+      renderer.render(scene, camera);
+    },
+  };
+}

@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #fff6da;
+  font: 17px/1.45 system-ui;
+  background: #143e43;
+}
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  outline: 0;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+header,
+nav,
+footer {
+  position: absolute;
+  top: 4vh;
+  left: 3vw;
+}
+header,
+footer,
+dialog {
+  background: #123638ee;
+  border: 1px solid #ffe8a956;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px #11292940;
+  padding: 18px 24px;
+}
+header {
+  min-width: 250px;
+  max-width: 42vw;
+  pointer-events: none;
+}
+strong,
+h1,
+h2 {
+  font: bold 2.1em Georgia;
+  display: block;
+  margin: 0.15em 0 0.3em;
+}
+small {
+  font-size: 0.72em;
+  font-weight: bold;
+  color: #fcc878;
+  letter-spacing: 0.18em;
+}
+nav {
+  left: auto;
+  right: 3vw;
+}
+footer {
+  top: auto;
+  bottom: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 93vw;
+  padding: 10px 20px;
+  font-size: 0.9em;
+}
+dialog {
+  color: inherit;
+  width: min(510px, 95vw);
+  max-height: 90vh;
+  padding: 30px;
+  background: #123638;
+}
+dialog::backdrop {
+  background: linear-gradient(90deg, #08212766, #08212718);
+}
+button,
+input,
+select {
+  font: inherit;
+  padding: 0.58em 0.85em;
+  border: 1px solid #ffffff4d;
+  border-radius: 11px;
+  color: inherit;
+  background: #245256;
+  margin: 4px;
+  cursor: pointer;
+}
+button:hover,
+button:focus-visible,
+button.primary {
+  color: #183638;
+  background: #ffd088;
+}
+button:focus-visible {
+  outline: 3px solid white;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 6px 0;
+}
+input {
+  min-width: 0;
+  accent-color: #ffc478;
+}
+bdi {
+  display: block;
+  font:
+    2.3em/1.8 "Noto Naskh Arabic",
+    serif;
+  color: #ffd088;
+}
+p {
+  margin: 0.6em 0 1em;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #ffffff32;
+}
+body.quiet :is(header, nav, footer) {
+  display: none;
+}
+#objective {
+  color: #d8e9dd;
+  font-size: 0.9em;
+}

@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import { Ground } from "./physics.ts";
+const g = new Ground();
+g.wall(-2, 0, 2.5, 0.4);
+g.wall(2, 0, 2.5, 0.4);
+let p = { x: 0, z: 2 };
+g.move(p, 0, -4);
+assert.ok(p.z < -1.9);
+p = { x: 2, z: 2 };
+g.move(p, 0, -5);
+assert.ok(p.z > 0.5 && p.z < 0.62);
+assert.ok(g.boom(p, 0, -1) < 0.3);
+g.move(p, 1, -1);
+assert.ok(p.x > 2.9 && p.z > 0.5);
+console.log("Pass: doorway, swept movement, wall slide and camera");
