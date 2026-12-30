@@ -85,3 +85,107 @@ export function courtHeight(x: number, z: number) {
   const d = Math.hypot(x - yard.x, z - yard.z);
   return d > 3.8 ? 0 : d > 1.85 ? 0.056 : d > 0.96 ? 0.075 : 0.102;
 }
+
+// Only position() confers interaction hours. Outside those hours a resident
+// may still be visible on the way from or back to an interior.
+type Waypoint = [number, number];
+function makeWalk(points: Waypoint[], start: number, speed: number) {
+  const legs = points.slice(1).map(([x, z], i) => {
+    const [a, b] = points[i];
+    const duration = Math.hypot(x - a, z - b) / speed;
+    return { a, b, x, z, duration, yaw: Math.atan2(x - a, z - b) };
+  });
+  const end = start + legs.reduce((n, l) => n + l.duration, 0);
+  return {
+    start,
+    end,
+    at(t: number) {
+      let time = t - start;
+      for (const l of legs) {
+        if (time < l.duration) {
+          const k = Math.max(0, time / l.duration);
+          return {
+            x: l.a + k * (l.x - l.a),
+            z: l.b + k * (l.z - l.b),
+            yaw: l.yaw,
+            walking: true,
+            stop: -1,
+          };
+        }
+        time -= l.duration;
+      }
+      const [x, z] = points[points.length - 1];
+      return { x, z, yaw: legs[legs.length - 1].yaw, walking: false, stop: -1 };
+    },
+  };
+}
+export const hours = (id: Resident) =>
+  id === "zamir" ? ([420, 1140] as const) : ([480, 960] as const);
+function commute(id: Resident, north: boolean) {
+  const [open, close] = hours(id);
+  const i = pupils.indexOf(id as (typeof pupils)[number]);
+  const path: Waypoint[] =
+    id !== "zamir"
+      ? [
+          [0, -6],
+          [0, -1.1],
+          [4.29, -1.1],
+          [4.29, -9.52],
+          [6.75, -11.85],
+        ]
+      : north
+        ? [
+            [-14, -5],
+            [-14, -0.92],
+            [-19.65, -0.92],
+            [-19.65, -16.7],
+            [-17, -16.7],
+          ]
+        : [
+            [8, 9],
+            [8, 13.35],
+            [2.75, 13.35],
+            [2.75, 2.5],
+            [5.25, 2.5],
+          ];
+  const a = position(id, open, north)!,
+    b = position(id, close - 0.00001, north)!;
+  const incoming = makeWalk(
+    [...path, [a.x, a.z]],
+    i < 0 ? 375 : 441 + [4, 3, 1, 0, 2][i] * 2,
+    0.88,
+  );
+  const outgoing = makeWalk(
+    [[b.x, b.z], ...path.slice().reverse()],
+    close + (i < 0 ? 0 : [0, 1, 3, 4, 2][i] * 2),
+    0.88,
+  );
+  if (incoming.end > open) throw Error("Late arrival " + id);
+  return { incoming, outgoing, a, b };
+}
+const commutes = [false, true].map(
+  (n) => new Map(people.map((id) => [id, commute(id, n)])),
+);
+export function residentAt(
+  id: Resident,
+  minutes: number,
+  north: boolean,
+  playing = false,
+) {
+  const t = minutes % 1440,
+    [open, close] = hours(id);
+  const duty = position(id, t, north, playing);
+  if (duty) return { ...duty, phase: "active" as const };
+  const { incoming, outgoing, a, b } = commutes[Number(north)].get(id)!;
+  if (t < incoming.start || t >= outgoing.end) return;
+  if (t < open)
+    return {
+      ...(t >= incoming.end ? { ...a, walking: false } : incoming.at(t)),
+      phase: "arriving" as const,
+    };
+  if (t >= close)
+    return {
+      ...(t < outgoing.start ? { ...b, walking: false } : outgoing.at(t)),
+      phase: "leaving" as const,
+    };
+}

@@ -95,6 +95,59 @@ with sync_playwright() as w:
         == state["education"]
     )
     print("PASS three matches, visited", sorted(names))
+    click("#close")
+    page.reload()
+    page.wait_for_selector("canvas[data-view]")
+    press("j")
+    click("#launchKite")
+    page.wait_for_selector('canvas[data-view="kite"]')
+    page.screenshot(path="/tmp/paper6.jpg")
+
+    def steer(code, seconds):
+        page.evaluate(
+            """([codes,seconds])=>new Promise(resolve=>{
+          const send=type=>{for(const c of codes)window.dispatchEvent(new KeyboardEvent(type,{code:"Key"+c}))}
+          requestAnimationFrame(prev=>{
+            send('keydown')
+            function step(now){
+              seconds-=Math.min(.08,(now-prev)*.001)
+              prev=now
+              if(seconds>0)requestAnimationFrame(step)
+              else {send('keyup');resolve()}
+            }
+            requestAnimationFrame(step)
+          })
+        })""",
+            [code, seconds],
+        )
+
+    steer("AW", 0.29)
+    steer("A", 0.53)
+    steer("", 0.18)
+    print(page.inner_text("#objective"))
+    assert "1 / 3" in page.inner_text("#objective")
+    steer("DS", 0.51)
+    steer("D", 0.98)
+    steer("", 0.18)
+    print(page.inner_text("#objective"))
+    assert "2 / 3" in page.inner_text("#objective")
+    steer("AW", 0.44)
+    steer("W", 0.6)
+    steer("", 0.14)
+    print(page.inner_text("#objective"))
+    assert "Free flight" in page.inner_text("#objective")
+    page.screenshot(path="/tmp/star6.jpg")
+    press("e")
+    page.wait_for_selector('canvas[data-view="first"]')
+    page.reload()
+    page.wait_for_selector("canvas[data-view]")
+    press("j")
+    assert "STAR KITE" in page.inner_text("dialog")
+    assert (
+        page.evaluate("k=>JSON.parse(localStorage.getItem(k)).education", key)
+        == state["education"]
+    )
+    print("PASS launch, three rings, landing, persistent star and education isolation")
     state.update(x=7, z=-12.8, minutes=1000)
     enter()
     assert "Meet" not in page.inner_text("footer")

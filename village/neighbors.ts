@@ -114,10 +114,14 @@ export function neighbors(
       }
       if (++round === 3) {
         deck = [];
+        const first = !p.kite;
+        p.kite ??= "paper";
         panel(
           "Three matches",
           line(card) +
-            "<p>You found all three! Talk to a player to shuffle the cards again.</p>",
+            (first
+              ? "<p>Nayab hands you a paper kite. “We made it together. Let’s see how high it goes!”</p><p>Open Journal in the courtyard to fly it.</p>"
+              : "<p>You found all three! Talk to a player to shuffle the cards again.</p>"),
         );
         return;
       }

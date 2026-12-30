@@ -1,3 +1,5 @@
+import { kite } from "./kite";
+import { timetable } from "./timetable";
 import { gatheringUI } from "./gathering";
 import { gathering } from "./circle";
 import { labelsUI } from "./placards";
@@ -38,6 +40,7 @@ function run() {
     redraw = signs(sim.scene, p);
   redraw();
   const life = village(sim, p);
+  const flying = kite(p, sim.scene, save);
   const placards = labelsUI(p, panel, save);
   const community = neighbors(placards, sim, p, lesson, panel, line);
   const adventure = game(p, sim, lesson, panel, line, save);
@@ -79,6 +82,10 @@ function run() {
 
   window.onresize = () => sim.quality(o.low);
   function press(a: Action) {
+    if (flying.active()) {
+      if (a === "use" || a === "journal") flying.land();
+      if (a !== "journal") return;
+    }
     if (a === "ride" && !trade.ride() && (life.canRide() || p.riding))
       p.riding = !p.riding;
     if (
@@ -128,9 +135,10 @@ function run() {
     canvas.focus();
   };
   function journal() {
+    flying.land();
     panel(
       "Field journal",
-      `${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}${route.progress()}${adventure.info()}${community.info()}
+      `<button id="timetable">Timetable &amp; wait</button>${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}${route.progress()}${adventure.info()}${community.info()}
 <small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
@@ -149,6 +157,8 @@ ${[book, fresh]
   .join("")}
 <button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
+    $("#timetable").onclick = () => timetable(p, panel);
+    flying.bind();
     route.bind();
     placards.bind();
     community.bind();
@@ -176,6 +186,7 @@ ${[book, fresh]
   }
   $("#journal").onclick = journal;
   function settings() {
+    flying.land();
     panel(
       "Settings",
       `<small>LANGUAGE</small>${(["script", "roman", "english", "type"] as const).map((k, j) => "<label>" + ["Pashto script", "Roman reading", "English meaning", "Type English answers"][j] + '<input id="' + k + '" type="checkbox" ' + (o[k] ? "checked" : "") + "></label>").join("")}
@@ -399,7 +410,18 @@ ${Object.entries(i.devices)
     prev = Math.max(now, prev ?? now);
     if (modal.open) pad.menu(modal);
     else {
-      const { dx, dz } = pad.tick(dt);
+      const { dx, dz, side, up } = pad.tick(dt);
+      if (flying.active()) {
+        $("#clock").textContent = life.tick(dt, 0);
+        community.tick(dt);
+        $("#objective").textContent = flying.update(dt, side, up);
+        $("footer").textContent =
+          "Move to steer　·　" + i.map.use.replace("Key", "") + " to land";
+        canvas.dataset.view = "kite";
+        sim.draw(p, i, flying.view);
+        requestAnimationFrame(frame);
+        return;
+      }
       const { x, z } = p;
       const mounted = !!(p.riding || p.errand?.cycling);
       const factor = cycle.scale(dt, !!(dx || dz));

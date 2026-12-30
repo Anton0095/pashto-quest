@@ -39,6 +39,7 @@ export const initial = () => ({
   },
 });
 export type Save = ReturnType<typeof initial> & {
+  kite?: "paper" | "star";
   placards?: Placards;
   decor?: {
     picture: "left" | "right" | "stored";
@@ -67,6 +68,7 @@ export function store(ground: Ground) {
       !sameShape(
         {
           ...s,
+          kite: "",
           placards: "",
           decor: "",
           circle: "",
@@ -76,6 +78,7 @@ export function store(ground: Ground) {
         },
         {
           ...template,
+          kite: "",
           placards: "",
           decor: "",
           circle: "",
@@ -85,6 +88,8 @@ export function store(ground: Ground) {
         },
       ) ||
       !validEducation(s.education) ||
+      (s.kite !== undefined &&
+        (!s.quest.invited || !["paper", "star"].includes(s.kite))) ||
       !validCourse(s) ||
       !validErrand(s) ||
       !validCircle(s) ||

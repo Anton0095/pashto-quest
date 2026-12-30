@@ -128,7 +128,12 @@ export function controls(
         (dt * (digital("run") ? 5.4 : 2.85)) / Math.max(1, Math.hypot(x, z));
       const c = Math.cos(input.yaw),
         s = Math.sin(input.yaw);
-      return { dx: v * (x * c + z * s), dz: v * (x * s - z * c) };
+      return {
+        dx: v * (x * c + z * s),
+        dz: v * (x * s - z * c),
+        side: Math.max(-1, Math.min(1, x)),
+        up: Math.max(-1, Math.min(1, z)),
+      };
     },
   };
 }

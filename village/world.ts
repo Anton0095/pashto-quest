@@ -395,6 +395,7 @@ export function world(canvas: HTMLCanvasElement) {
     draw(
       p: Point & { riding: boolean; errand?: { cycling: boolean } },
       i: ReturnType<typeof controls>["input"],
+      flight?: { x: number; y: number; z: number; pitch: number },
     ) {
       const s = Math.sin(i.yaw),
         c = Math.cos(i.yaw),
@@ -413,6 +414,11 @@ export function world(canvas: HTMLCanvasElement) {
       );
       camera.rotation.order = "YXZ";
       camera.rotation.set(-i.pitch - (i.first ? 0 : 0.08), -i.yaw, 0);
+      if (flight) {
+        player.g.visible = false;
+        camera.position.set(flight.x, flight.y, flight.z);
+        camera.rotation.set(flight.pitch, 0, 0);
+      }
       visibility(camera, reduced);
       renderer.render(scene, camera);
       player.g.position.y -= lift;

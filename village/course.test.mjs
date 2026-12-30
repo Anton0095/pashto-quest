@@ -51,6 +51,7 @@ let p = initial(),
 p.education.library.requestedDailyTarget = Number(process.env.PACE || 24);
 const s = school(p.education),
   r = quest(p.quest, s);
+assert.throws(() => db.validate({ ...p, kite: "paper" }));
 assert(!track.available("school"));
 s.begin();
 for (const id of [book, fresh, welcome]) {
@@ -192,6 +193,8 @@ for (let day = 1; day <= 14; day++) {
       "PASS signed stalls, opening hours, duplicate rewards and learning isolation",
       skip ? "guided" : "recall",
     );
+    for (const kite of ["paper", "star"]) db.validate({ ...p, kite });
+    assert.throws(() => db.validate({ ...p, kite: "invalid" }));
     const sample = structuredClone(p);
     const lesson = school(sample.education);
     const story = circle(sample, lesson);

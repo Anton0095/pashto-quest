@@ -1,7 +1,7 @@
 import * as T from "three";
 import { part, person, type world } from "./world";
 import { rig, restSwitch } from "./batches";
-import { courtHeight, yard, people, position, type Resident } from "./rounds";
+import { courtHeight, yard, people, residentAt, type Resident } from "./rounds";
 import type { Save } from "./save";
 const brick = 0xb56846,
   ivory = 0xffdf9e,
@@ -138,26 +138,37 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
     sim.scene.add(actor.g);
     return { actor, id, rest: restSwitch(actor.g) };
   });
+  const movementEnabled = new Set<Resident>();
+  let lastTime = -1;
   function tick(dt: number, playing: boolean) {
     const north = !!p.education.challenges[1]?.passed && p.quest.invited;
     let best = 1.95,
       near: Resident | undefined;
     for (const { actor, id, rest } of actors) {
-      const r = position(id, p.minutes, north, playing);
+      const r = residentAt(id, p.minutes, north, playing);
       const d = r ? Math.hypot(r.x - p.x, r.z - p.z) : Infinity;
       actor.g.visible = d < (p.options.low ? 12 : 18);
-      if (!r || !actor.g.visible) continue;
-      if (playing && id !== "zamir") {
+      if (!r || !actor.g.visible) {
+        movementEnabled.delete(id);
+        continue;
+      }
+      if (id !== "zamir" && dt > 0) {
         const dx = r.x - actor.g.position.x,
           dz = r.z - actor.g.position.z,
           dist = Math.hypot(dx, dz);
-        if (dist > dt * 2.4 && dist < 6) {
+        if (
+          dist > dt * 2.4 &&
+          dist < 6 &&
+          movementEnabled.has(id) &&
+          Math.abs(p.minutes - lastTime) < 1
+        ) {
           r.x = actor.g.position.x + (dx * dt * 2.4) / dist;
           r.z = actor.g.position.z + (dz * dt * 2.4) / dist;
           r.walking = true;
           r.yaw = Math.atan2(dx, dz);
         }
       }
+      movementEnabled.add(id);
       const movement = Math.hypot(
         r.x - actor.g.position.x,
         r.z - actor.g.position.z,
@@ -168,16 +179,19 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       const delta = yaw - actor.g.rotation.y;
       actor.g.rotation.y +=
         Math.atan2(Math.sin(delta), Math.cos(delta)) * Math.min(1, dt * 10);
-      const still = !r.walking || d > (p.options.low ? 8 : 14);
+      const still =
+        !r.walking || (r.phase === "active" && d > (p.options.low ? 8 : 14));
       rest(still);
       if (still) actor.g.position.y = 0;
       else actor.animate(dt, Math.min(movement, 0.2));
       actor.g.position.y += courtHeight(r.x, r.z);
-      if (d < best) {
-        best = d;
+      const actual = Math.hypot(r.x - p.x, r.z - p.z);
+      if (r.phase === "active" && actual < best) {
+        best = actual;
         near = id;
       }
     }
+    lastTime = p.minutes;
     return near;
   }
   return { tick };

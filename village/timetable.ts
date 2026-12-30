@@ -1,0 +1,72 @@
+import { calendar } from "./calendar";
+import { residentAt, pupils } from "./rounds";
+import type { Save } from "./save";
+
+const events = [
+  [375, "Zamir leaves for work"],
+  [420, "Market opens"],
+  [441, "First pupils leave school"],
+  [480, "Courtyard game opens"],
+  [960, "Pupils return to school"],
+  [1140, "Market closes"],
+] as const;
+export function timetable(
+  p: Save,
+  panel: (title: string, body: string) => void,
+) {
+  const now = p.minutes % 1440;
+  const north = !!p.education.challenges[1]?.passed && p.quest.invited;
+  const zamir = residentAt("zamir", now, north);
+  const status =
+    zamir?.phase === "active"
+      ? north
+        ? "Checking the north stands"
+        : "Checking the green stall"
+      : zamir?.phase === "arriving"
+        ? "On the way to market"
+        : zamir?.phase === "leaving"
+          ? "Walking back"
+          : "Off duty";
+  const group = pupils.map((id) => residentAt(id, now, north));
+  const inTransit = group.filter(
+    (r) => r?.walking && r.phase !== "active",
+  ).length;
+  const school = group.some((r) => r?.phase === "active")
+    ? "Playing in the courtyard"
+    : inTransit
+      ? inTransit +
+        " walking " +
+        (now < 480 ? "to the courtyard" : "back to school")
+      : "No game in progress";
+  panel(
+    "Village timetable",
+    "<small>" +
+      calendar(p.minutes).label +
+      "</small><p>Zamir · " +
+      status +
+      "<br>Pupils · " +
+      school +
+      "</p><p>Choose an event to wait here until its next start. Blue dots on the map show residents walking to or from their activities.</p>" +
+      events
+        .map(
+          ([when, name], i) =>
+            '<button class="event" id="event' +
+            i +
+            '"><b>' +
+            calendar(when).time +
+            "</b><span>" +
+            name +
+            "</span><small>" +
+            (when <= now ? "Tomorrow" : "Today") +
+            "</small></button>",
+        )
+        .join(""),
+  );
+  events.forEach(([when], i) => {
+    document.getElementById("event" + i)!.onclick = () => {
+      p.minutes =
+        Math.floor(p.minutes / 1440) * 1440 + when + (when <= now ? 1440 : 0);
+      document.querySelector("dialog")!.close();
+    };
+  });
+}

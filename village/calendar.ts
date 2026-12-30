@@ -14,6 +14,7 @@ export function calendar(minutes: number) {
   return {
     day,
     hour,
+    time,
     season,
     weather,
     phase,

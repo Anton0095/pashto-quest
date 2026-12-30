@@ -1,4 +1,4 @@
-import { people, position, yard } from "./rounds";
+import { people, residentAt, yard } from "./rounds";
 import { buildings } from "./physics";
 import { locations, places } from "./quest";
 import { goods, merchant, counterX, depotZ } from "./orders";
@@ -16,10 +16,10 @@ export function chart(p: Save, playing = false) {
     );
   points.push({ ...yard, name: "Courtyard" });
   const neighbors = people
-    .map((id) => position(id, p.minutes, !!open, playing))
+    .map((id) => residentAt(id, p.minutes, !!open, playing))
     .map((r) =>
       r
-        ? `<circle cx="${r.x}" cy="${r.z}" r=".5" fill="#af3922" stroke="#ffe8aa" stroke-width=".15"/>`
+        ? `<circle cx="${r.x}" cy="${r.z}" r=".5" fill="${r.phase === "active" ? "#af3922" : "#23529d"}" stroke="#ffe8aa" stroke-width=".15"/>`
         : "",
     )
     .join("");
@@ -45,5 +45,5 @@ export function chart(p: Save, playing = false) {
  ${houses}${route}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}
  <g transform="translate(${p.x} ${p.z}) rotate(${(p.view.yaw * 180) / Math.PI})"><path d="M0 -1.95L1.15 1.2L0 .65L-1.15 1.2Z" fill="#ffcb42" stroke="#462509" stroke-width=".25"/></g>
  </svg><ol class="legend">${points.map((t) => "<li>" + t.name + "</li>").join("")}</ol>
- <p>Red dots show roaming residents. Enter buildings from the south.${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
+ <p>Red dots show available residents. Blue dots show those on their way. Enter buildings from the south.${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
 }
