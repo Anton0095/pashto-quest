@@ -111,7 +111,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     }
     residents.forEach((actor, index) => {
       const r = route(p.minutes, index * 32);
-      r.x += index ? -0.62 : 0.62;
+      r.x += index ? -1.75 : 0.62;
       const d = Math.hypot(r.x - actor.g.position.x, r.z - actor.g.position.z);
       actor.g.position.set(r.x, 0, r.z);
       actor.g.rotation.y = r.yaw;

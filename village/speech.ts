@@ -1,3 +1,13 @@
+declare const VOICE_BANK: Record<
+  string,
+  {
+    speaker: string;
+    ps: string;
+    status: string;
+    src?: string;
+    performer?: string;
+  }
+>;
 import type { Card } from "./school";
 let player: HTMLAudioElement | undefined,
   rec: MediaRecorder | undefined,
@@ -14,8 +24,22 @@ export function practice(card: Card, volume: number) {
   el.innerHTML =
     '<button id="listen">Replay voice</button><button id="record">Record 4 seconds</button><p id="status">No verified audio. Device voice is provisional. Microphone playback stays here.</p>';
   const status = (t: string) => (el.querySelector("#status")!.textContent = t);
+  const recording = VOICE_BANK[card.id];
+  const local = recording?.ps === card.ps ? recording.src : undefined;
+  if (local)
+    status(
+      "Reviewed take • " +
+        recording.performer +
+        " • Microphone playback stays local.",
+    );
   el.querySelector<HTMLButtonElement>("#listen")!.onclick = () => {
     stop();
+    if (local) {
+      player = new Audio(local);
+      player.volume = volume;
+      player.play().catch(() => status("Recording unavailable."));
+      return;
+    }
     const voice = window.speechSynthesis
       ?.getVoices()
       .find((v) => v.localService && /^ps(-|$)/i.test(v.lang));

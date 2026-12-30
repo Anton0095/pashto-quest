@@ -1,10 +1,12 @@
-import { book, fresh, school } from "./school";
+import { book, fresh, school, welcome } from "./school";
 import type { Point } from "./physics";
 export const locations = {
   hameed: { x: 1.1, z: 1, name: "Ms Hameed" },
   shelf: { x: -1.7, z: -6.8, name: "School shelf" },
   bilal: { x: -5.8, z: 0.7, name: "Bilal" },
   saleha: { x: 7, z: -1.4, name: "Deena’s stall" },
+  "muhammad-jan": { x: -14, z: 0, name: "Muhammad Jan" },
+  mina: { x: 17, z: 0, name: "Medina" },
   home: { x: -7, z: 9, name: "Your home" },
 };
 export type Place = keyof typeof locations;
@@ -28,6 +30,7 @@ export function target(p: Point) {
 }
 export const initialQuest = () => ({
   parcel: false,
+  invited: false,
   delivered: false,
   lamp: false,
   placed: false,
@@ -37,7 +40,8 @@ type Quest = ReturnType<typeof initialQuest>;
 export function quest(q: Quest, lesson: ReturnType<typeof school>) {
   const qualified = () =>
     [book, fresh].every((id) => lesson.stat(id).correctAttempts > 0);
-  const coins = () => Number(q.delivered) * 12 - Number(q.lamp) * 8;
+  const coins = () =>
+    Number(q.invited) * 6 + Number(q.delivered) * 12 - Number(q.lamp) * 8;
   const objective = (): [Place, string] =>
     !qualified()
       ? ["hameed", "Check the school labels"]
@@ -49,11 +53,23 @@ export function quest(q: Quest, lesson: ReturnType<typeof school>) {
             ? ["saleha", "Visit Deena’s stall"]
             : !q.placed
               ? ["home", "Place your lamp at home"]
-              : ["hameed", "Reading room • Complete"];
+              : q.invited
+                ? ["hameed", "Reading circle • Complete"]
+                : lesson.stat(welcome).correctAttempts
+                  ? ["mina", "Invite Medina by the lake"]
+                  : ["muhammad-jan", "Meet Muhammad Jan west of school"];
   return {
     coins,
     objective,
-    pickup() {
+    invite() {
+      if (!q.delivered || !lesson.stat(welcome).correctAttempts || q.invited)
+        return false;
+      q.invited = true;
+      return true;
+    },
+    pickup(value: string) {
+      const c = lesson.sentence();
+      if (!c || !lesson.matches(c, value)) return false;
       if (!qualified() || q.parcel || q.delivered) return false;
       q.parcel = true;
       return true;
@@ -71,6 +87,8 @@ export function quest(q: Quest, lesson: ReturnType<typeof school>) {
     },
     valid() {
       return (
+        (!q.invited ||
+          (q.delivered && lesson.stat(welcome).correctAttempts > 0)) &&
         !(q.parcel && q.delivered) &&
         (!q.placed || q.lamp) &&
         coins() >= 0 &&

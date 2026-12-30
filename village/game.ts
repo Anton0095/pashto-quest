@@ -1,7 +1,8 @@
 import type { Save } from "./save";
 import { locations, places, target, quest } from "./quest";
 import { person, type world } from "./world";
-import { school, type Card } from "./school";
+import { practice } from "./speech";
+import { school, welcome, type Card } from "./school";
 export function game(
   p: Save,
   sim: ReturnType<typeof world>,
@@ -19,8 +20,16 @@ export function game(
     ["hameed", 0x913f50],
     ["bilal", 0x3775a2],
     ["saleha", 0x824455],
+    ["muhammad-jan", 0x405d64],
+    ["mina", 0x54734b],
   ] as const) {
-    const body = person(color, 0xbd815d, k === "bilal");
+    const body = person(
+      color,
+      0xbd815d,
+      k === "bilal" || k === "muhammad-jan",
+      undefined,
+      k === "saleha" || k === "hameed" || k === "mina",
+    );
     const t = locations[k];
     body.g.position.set(t.x, 0, k === "saleha" ? -3.18 : t.z);
     sim.scene.add(body.g);
@@ -76,7 +85,8 @@ ${(["coat", "skin", "hair"] as const)
   }
   const info = () => `<p>${r.objective()[1]} · ${r.coins()} coins</p>
 <small>PACK</small>　${q.parcel ? "New book" : q.lamp && !q.placed ? "Brass lamp" : "Empty"}
-<p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered)}</p>
+<p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited)}</p>
+${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
 <button id="outfit">Wardrobe</button><button id="map">Map</button><button id="wait">Wait 6 hours</button><hr>`;
   function map() {
@@ -88,7 +98,7 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
             const t = locations[k];
             return (
               '<span style="left:' +
-              (50 + t.x * 4) +
+              (50 + t.x * 2.35) +
               "%;top:" +
               (42 + t.z * 4) +
               '%">' +
@@ -98,7 +108,7 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
           })
           .join("") +
         '<b style="left:' +
-        Math.min(98, Math.max(2, 50 + p.x * 4)) +
+        Math.min(98, Math.max(2, 50 + p.x * 2.35)) +
         "%;top:" +
         Math.min(98, Math.max(2, 42 + p.z * 4)) +
         '%">◆</b></div><p>Your front door faces south. Follow the path around the house.</p>',
@@ -112,7 +122,7 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
     const bearing = Math.atan2(dx, -dz) - p.view.yaw;
     return (
       task +
-      (q.placed
+      (q.invited && q.placed
         ? ""
         : "　" +
           ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"][
@@ -144,15 +154,18 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
             line(c, true) +
             '<button id="old">Used book</button><button id="take">New book</button><p id="hint"></p>',
         );
-        $("old").onclick = () =>
-          ($("hint").textContent =
-            "Look again at the word describing the book.");
-        $("take").onclick = () => {
-          if (r.pickup()) {
-            panel("Packed", "Take the new book to Bilal by the red awning.");
-            save();
-          }
-        };
+        for (const [id, description] of [
+          ["old", "The book is used."],
+          ["take", "The book is new."],
+        ])
+          $(id).onclick = () => {
+            if (r.pickup(description)) {
+              panel("Packed", "Take the new book to Bilal by the red awning.");
+              save();
+            } else
+              $("hint").textContent =
+                "Look again at the word describing the book.";
+          };
         break;
       }
       case "bilal":
@@ -204,6 +217,84 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
               save();
             }
           };
+        break;
+      case "muhammad-jan": {
+        if (!q.delivered)
+          return panel(
+            "Muhammad Jan",
+            "Our reading group is waiting for Bilal’s book. Ask at the school.",
+          );
+        const c = lesson.preview(welcome);
+        if (
+          lesson.stat(welcome).correctAttempts &&
+          lesson.stat(welcome).srsDueAt > Date.now()
+        ) {
+          panel(
+            "Muhammad Jan",
+            line(c) +
+              (q.invited
+                ? "The reading group is growing."
+                : "Invite Medina beside the lake, east of the market.") +
+              '<div id="speech"></div>',
+          );
+          practice(c, p.options.voice);
+          return;
+        }
+        panel(
+          "Muhammad Jan",
+          "<p>Bilal told me you’re helping out. Let’s invite Medina. Here’s what I say when a guest arrives.</p>" +
+            line(c) +
+            '<div id="speech"></div><button id="read">I’ve studied this</button>',
+        );
+        practice(c, p.options.voice);
+        $("read").onclick = () => {
+          lesson.ack(welcome);
+          panel(
+            "Muhammad Jan",
+            "What does our sign say?" +
+              line(c, true) +
+              '<button id="bye">Goodbye</button><button id="welcome">Welcome!</button><p id="hint"></p>',
+          );
+          for (const k of ["bye", "welcome"])
+            $(k).onclick = () => {
+              const result = lesson.answer(welcome, $(k).textContent!);
+              if (result.correct)
+                panel(
+                  "Muhammad Jan",
+                  line(c) +
+                    (q.invited
+                      ? "You remembered our greeting."
+                      : "Please tell Medina there’s a place for her at our reading circle. She’s by the lake, east of the market."),
+                );
+              else
+                $("hint").textContent =
+                  "It’s something we say when someone arrives. Try again.";
+              save();
+            };
+        };
+        break;
+      }
+      case "mina":
+        if (q.invited || !q.delivered || !lesson.stat(welcome).correctAttempts)
+          return panel(
+            "Medina",
+            q.invited
+              ? "See you at the next reading circle, my friend."
+              : "Have you seen the library? It’s west of the school.",
+          );
+        panel(
+          "Medina",
+          "I heard Bilal has a new book. Is there room for one more?<p><button id=invite>Invite Medina to the reading circle</button></p>",
+        );
+        $("invite").onclick = () => {
+          if (r.invite()) {
+            panel(
+              "Circle host",
+              "<p>Count me in! I’ll bring a story for the group.</p>+6 coins　•　+1 reputation<p>Medina is now a friend.</p>",
+            );
+            save();
+          }
+        };
         break;
       case "home":
         panel(

@@ -34,7 +34,13 @@ export function part(
   g.add(m);
   return m;
 }
-export function person(coat: number, skin = 0xb86e46, hat = true, hair = ink) {
+export function person(
+  coat: number,
+  skin = 0xb86e46,
+  hat = true,
+  hair = ink,
+  scarf = false,
+) {
   const g = new T.Group(),
     limbs: T.Group[] = [];
   part(g, 0, 0.88, 0, 0.59, 0.68, 0.44, coat, cone);
@@ -53,6 +59,13 @@ export function person(coat: number, skin = 0xb86e46, hat = true, hair = ink) {
     ball,
   );
   part(g, 0, 1.52, -0.16, 0.43, 0.36, 0.22, hair, ball);
+  if (scarf) {
+    part(g, 0, 1.66, -0.07, 0.69, 0.59, 0.62, coat, ball);
+    part(g, 0, 1.27, -0.21, 0.73, 0.85, 0.34, coat, cone);
+    for (const side of [-1, 1])
+      part(g, side * 0.252, 1.42, 0.03, 0.165, 0.58, 0.4, coat, ball);
+    part(g, 0, 1.24, 0.1, 0.62, 0.17, 0.36, cream, ball);
+  }
   if (hat) {
     part(g, 0, 1.82, 0, 0.59, 0.19, 0.56, cream, cone);
     part(g, 0, 1.75, 0, 0.62, 0.12, 0.62, wood, cone);
@@ -201,6 +214,24 @@ export function world(canvas: HTMLCanvasElement) {
       for (const n of [-1, 0, 1])
         box(x + i * 2.22 + n * 0.28, 1.6, z + 2.99, 0.05, 1.26, 0.08, trim);
       box(x + i * 2.22, 0.84, z + 2.9, 1.62, 0.13, 0.41, wood);
+      for (const j of [-1, 1])
+        box(x + i * 2.22, 1.6 + j * 0.19, z + 3, 0.99, 0.045, 0.065, trim);
+      for (let j = 0; j < 4; j++) {
+        const bx = x + i * (1.79 + 0.29 * j);
+        box(bx, 0.99, z + 3.04, 0.26, 0.32, 0.26, clay, false, cone);
+        box(bx, 1.19, z + 3.04, 0.24, 0.24, 0.22, 0x59753c, false, ball);
+        box(
+          bx,
+          1.32,
+          z + 3.04,
+          0.16,
+          0.14,
+          0.14,
+          j % 2 ? 0xffb435 : 0xda4756,
+          false,
+          ball,
+        );
+      }
       box(x + i * 0.86, 1.24, z + 2.81, 0.16, 2.48, 0.21, trim, true);
     }
     box(x, 1.6, z - 2.6, 7, 3.2, 0.36, tone, true);

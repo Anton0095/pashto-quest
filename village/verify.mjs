@@ -22,6 +22,7 @@ const {
   school,
   validEducation,
   freshEducation,
+  welcome,
   book,
   fresh,
 } = await import(
@@ -51,11 +52,19 @@ const state = initial();
 state.education = p;
 const r = quest(state.quest, s);
 assert(!r.deliver() && !r.buy());
-assert(r.pickup() && !r.pickup());
+assert(!r.pickup("The book is used."));
+assert(r.pickup("The book is new.") && !r.pickup("The book is new."));
 assert(r.deliver() && !r.deliver());
 assert.equal(r.coins(), 12);
 assert(r.buy() && !r.buy());
 assert.equal(r.coins(), 4);
+assert(!r.invite());
+s.ack(welcome);
+assert(!s.answer(welcome, "Goodbye").correct);
+assert(!r.invite());
+assert(s.answer(welcome, "Welcome!").correct);
+assert(r.invite() && !r.invite());
+assert.equal(r.coins(), 10);
 const memory = new Map();
 globalThis.localStorage = {
   getItem: (k) => memory.get(k) ?? null,
@@ -74,3 +83,12 @@ assert.throws(() => db.validate({ ...state, education: { ...p, xp: -1 } }));
 console.log(
   "passed quest, reward identity, reload, invalid import and stale writer",
 );
+import { pack } from "./voices.mjs";
+import { readFileSync } from "node:fs";
+const list = JSON.parse(readFileSync("voices.json"));
+const bank = pack(list);
+for (const card of [s.card(book), s.card(fresh), s.sentence(), s.card(welcome)])
+  assert.equal(bank[card.id].ps, card.ps);
+assert.throws(() => pack([...list, list[0]]));
+assert.throws(() => pack([{ ...list[0], status: "reviewed" }]));
+console.log("Voice manifest and incomplete review rejection passed");

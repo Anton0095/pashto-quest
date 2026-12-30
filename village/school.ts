@@ -13,6 +13,7 @@ const content = createContent(data, NARRATIVE_DATA),
 export const validEducation = createSaveValidator({ content, progression });
 export const freshEducation = () => progression.fresh();
 export type Card = { id: string; ps: string; en: string; roman: string };
+export const welcome = "phrase-d1-home-welcome";
 export const book = "library-form:lemma:n-book:form:0",
   fresh = "library-form:lemma:a-new:form:0";
 export function school(progress: ReturnType<typeof freshEducation>) {
@@ -37,9 +38,12 @@ export function school(progress: ReturnType<typeof freshEducation>) {
     learning.libraryExpose(id, "lesson-preview");
     return card(id);
   }
+  let welcomeStudied = false;
   function answer(id: string, value: string) {
     if (
-      !E.formallyTaught(progress, id.slice("library-form:".length)) ||
+      (id === welcome
+        ? !welcomeStudied
+        : !E.formallyTaught(progress, id.slice("library-form:".length))) ||
       !pool().includes(id)
     )
       throw Error("Study this form first");
@@ -71,12 +75,20 @@ export function school(progress: ReturnType<typeof freshEducation>) {
     ack(id: string) {
       preview(id);
       learning.acknowledgeForm(id);
+      if (id === welcome) welcomeStudied = true;
     },
     choices(id: string) {
       return QuestionEngine.shuffle([
         card(id).en,
         ...(id === book ? ["door", "house"] : ["old", "small"]),
       ]) as string[];
+    },
+    matches(c: Card, value: string): boolean {
+      return QuestionEngine.evaluate(
+        { kind: "word", direction: "ps-en" },
+        c,
+        value,
+      );
     },
     sentence(): Card | undefined {
       return learning
@@ -89,3 +101,20 @@ export function school(progress: ReturnType<typeof freshEducation>) {
     },
   };
 }
+
+// Read-only lookups never call expose, unlock or practise.
+export const entries: Card[] = data.entries
+  .filter((e: any) => e.reviewStatus === "user_approved")
+  .map((e: any) => ({
+    id: e.lemmaId,
+    ps: e.displayLemmaPs,
+    en: e.englishSenses.join(" · "),
+    roman: e.romanisation,
+  }));
+export const grammar: {
+  day: number;
+  explanation: string;
+  workedExample: { scenario: string; analysis: string };
+}[] = data.grammarReference.concepts;
+export const status = (progress: unknown) =>
+  progression.characterStatus(progress);

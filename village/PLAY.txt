@@ -1,0 +1,47 @@
+PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
+
+This is an early playable reading-circle quest. The legacy game and its saves
+are separate. No music. English guidance, Pashto text and provisional device
+speech only where available. No reviewed voices are included.
+
+START
+Extract the ZIP to its own folder. Use a current desktop browser with WebGL 2.
+The tested startup method uses Python 3 and the included loopback launcher.
+In that folder run
+
+    py -3 serve.py
+
+On macOS or Linux use python3 serve.py. Open http://127.0.0.1:8174/ and
+keep the terminal open while playing. Press Ctrl+C when finished. The launcher
+only serves the game to this computer. It needs no internet connection.
+
+The entire game also fits in Saykanda.html. Direct opening may work on browsers
+that permit local WebGL, storage and locks. Managed browsers can block local
+files. Direct file mode was not verified in the test environment. Keep using
+the same origin, port and browser profile for saves. Export before changing
+computers, clearing browser data or updating this prototype.
+
+CONTROLS
+WASD walk    Shift run    Drag mouse or left/right arrows turn
+V camera     E interact   R ride or dismount near the donkey
+J journal    H hide HUD   Esc close menus
+Middle click switches camera. Right click interacts. Rebind in Settings.
+Standard controller test mapping uses sticks, A interact, B run, X ride,
+Y camera and Start journal. D-pad up/down and A/B navigate basic menus.
+Keep a keyboard handy. Turn on lower resolution for slower graphics.
+Microphone self-playback starts only on request. No scores or uploads.
+
+FIRST WALK
+Choose a tunic and start. Walk toward Ms Hameed at the school and press E.
+Read the labels, then find the shelf inside the turquoise doorway. Turn,
+walk back outside and take the parcel to Bilal by the red awning.
+Visit Deena's green stall between 07:00 and 19:00. Journal lets you wait.
+Go around the southwest house to enter from the south. Place the lamp.
+Meet Muhammad Jan west of the red awning and invite Medina east of the
+market. Journal shows coins, relationships, the map and reference tools.
+
+SAVE AND RECOVERY
+Progress saves locally. Use Journal to save, export or import a 3D JSON
+snapshot. Close other game tabs before loading. If a save is rejected, export
+its stored bytes before restoring the previous copy. Legacy saves are never
+imported. No supported migration between prototype builds is guaranteed.

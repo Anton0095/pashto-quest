@@ -1,7 +1,7 @@
 import { initialQuest, quest } from "./quest";
 import { school } from "./school";
 import { freshEducation, validEducation } from "./school";
-import { defaults } from "./controls";
+import { defaults, deviceDefaults } from "./controls";
 import type { Ground } from "./physics";
 export const key = "pashto-quest:3d:prototype-1";
 export const initial = () => ({
@@ -15,6 +15,7 @@ export const initial = () => ({
   z: 5,
   view: {
     map: { ...defaults },
+    devices: { ...deviceDefaults },
     sensitivity: 1,
     yaw: 0,
     pitch: 0.15,
@@ -28,6 +29,8 @@ export const initial = () => ({
     low: false,
     size: 17,
     voice: 0.8,
+    environment: 0.45,
+    ui: 0.5,
   },
 });
 export type Save = ReturnType<typeof initial>;
@@ -65,6 +68,9 @@ export function store(ground: Ground) {
     const { options: o, view: v } = s;
     const keys = Object.values(v.map);
     if (
+      !Object.values(v.devices).every((action) =>
+        Object.hasOwn(defaults, action),
+      ) ||
       !keys.every((k) =>
         /^(Key[A-Z]|Digit\d|Space|ShiftLeft|ShiftRight|Arrow(Left|Up|Down|Right))$/.test(
           k,
@@ -75,6 +81,7 @@ export function store(ground: Ground) {
       v.sensitivity > 3 ||
       o.size < 15 ||
       o.size > 26 ||
+      [o.ui, o.environment].some((n) => n < 0 || n > 1) ||
       o.voice < 0 ||
       o.voice > 1 ||
       (!o.script && !o.roman)

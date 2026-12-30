@@ -1,11 +1,15 @@
+import { reference } from "./reference";
+import { status } from "./school";
+import { ambience } from "./sound";
+import { signs } from "./signs";
 import { village } from "./village";
 import { game } from "./game";
-import { controls, defaults, type Action } from "./controls";
+import { controls, defaults, deviceDefaults, type Action } from "./controls";
 import { store, type Save } from "./save";
 import { download, restore, recovery, reloading } from "./recovery";
 import { school, book, fresh, type Card } from "./school";
 import { practice, stop } from "./speech";
-import { world, person } from "./world";
+import { world } from "./world";
 const $ = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const canvas = $<HTMLCanvasElement>("canvas"),
@@ -23,6 +27,9 @@ function run() {
   const p = state,
     o = p.options,
     lesson = school(p.education);
+  const fx = ambience(p),
+    redraw = signs(sim.scene, p);
+  redraw();
   const life = village(sim, p);
   const adventure = game(p, sim, lesson, panel, line, save);
   function save() {
@@ -75,6 +82,7 @@ function run() {
   };
   modal.onclose = () => {
     stop();
+    redraw();
     save();
     canvas.focus();
   };
@@ -82,7 +90,7 @@ function run() {
     panel(
       "Field journal",
       `<p>${adventure.info()}</p>
-<small>LANGUAGE • ${p.education.xp} XP</small>
+<small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
     const st = lesson.stat(id);
@@ -98,7 +106,7 @@ ${[book, fresh]
       : "";
   })
   .join("")}
-<button id="grammar">Grammar notes</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
+<button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
     $("#outfit").onclick = adventure.avatar;
     $("#wait").onclick = () => {
@@ -106,7 +114,8 @@ ${[book, fresh]
       modal.close();
     };
     $("#map").onclick = adventure.map;
-    $("#grammar").onclick = () => panel("Descriptions", lesson.concept);
+    $("#grammar").onclick = () => reference(false, panel, line);
+    $("#dictionary").onclick = () => reference(true, panel, line);
     $("#save").onclick = () => {
       save();
       if (modal.querySelector("#save")) $("#save").textContent = "Saved";
@@ -125,7 +134,7 @@ ${[book, fresh]
     panel(
       "Settings",
       `<small>LANGUAGE</small>${(["script", "roman", "english", "type"] as const).map((k, j) => "<label>" + ["Pashto script", "Roman reading", "English meaning", "Type English answers"][j] + '<input id="' + k + '" type="checkbox" ' + (o[k] ? "checked" : "") + "></label>").join("")}
-<label>Voice volume<input type="range" min="0" max="1" step=".1" id="volume" value="${o.voice}"></label><hr>
+<label>Environment<input id="environment" type="range" min="0" max="1" step=".05" value="${o.environment}"></label><label>Interface<input id="ui" type="range" min="0" max="1" step=".05" value="${o.ui}"></label><label>Voice volume<input type="range" min="0" max="1" step=".1" id="volume" value="${o.voice}"></label><hr>
 <label>Lower resolution<input id="low" type="checkbox" ${o.low ? "checked" : ""}></label>
 <label>Look speed<input id="speed" type="range" min=".2" max="3" step=".1" value="${i.sensitivity}"></label>
 <label>Text size<input id="size" type="range" min="15" max="26" value="${parseFloat(getComputedStyle(document.body).fontSize)}"></label>
@@ -142,7 +151,29 @@ ${Object.entries(i.map)
       "</button></label>",
   )
   .join("")}
-<button id="reset">Reset keys</button>`,
+<hr>Mouse and standard gamepad
+${Object.entries(i.devices)
+  .map(
+    ([key, value]) =>
+      "<label>" +
+      key +
+      '<select data-device="' +
+      key +
+      '">' +
+      Object.keys(defaults)
+        .map(
+          (a) =>
+            "<option " +
+            (a === value ? "selected" : "") +
+            ">" +
+            a +
+            "</option>",
+        )
+        .join("") +
+      "</select></label>",
+  )
+  .join("")}
+<button id="reset">Reset controls</button>`,
     );
     $<HTMLInputElement>("#low").onchange = () => sim.quality((o.low = !o.low));
     for (const k of ["script", "roman", "english", "type"] as const)
@@ -153,6 +184,9 @@ ${Object.entries(i.map)
           $<HTMLInputElement>("#" + k).checked = true;
         }
       };
+    for (const k of ["environment", "ui"] as const)
+      $("#" + k).oninput = (e) =>
+        (o[k] = Number((e.target as HTMLInputElement).value));
     $("#volume").oninput = (e) =>
       (o.voice = Number((e.target as HTMLInputElement).value));
     $("#speed").oninput = (e) =>
@@ -160,8 +194,17 @@ ${Object.entries(i.map)
     $("#size").oninput = (e) =>
       (document.body.style.fontSize =
         (o.size = Number((e.target as HTMLInputElement).value)) + "px");
+    modal
+      .querySelectorAll<HTMLSelectElement>("[data-device]")
+      .forEach(
+        (el) =>
+          (el.onchange = () =>
+            (i.devices[el.dataset.device as keyof typeof deviceDefaults] =
+              el.value)),
+      );
     $("#reset").onclick = () => {
       i.map = { ...defaults };
+      i.devices = { ...deviceDefaults };
       settings();
     };
     modal.querySelectorAll<HTMLButtonElement>("[data-action]").forEach(
@@ -228,10 +271,13 @@ ${Object.entries(i.map)
         "Ms Hameed",
         "<p>Both labels are ready. Please collect the new book from the shelf inside the school for Bilal.</p>" +
           (c
-            ? "<small>GENERATED EXAMPLE • REVIEW PENDING</small>" + line(c)
+            ? "<small>GENERATED EXAMPLE • REVIEW PENDING</small>" +
+              line(c) +
+              '<div id="speech"></div>'
             : "") +
           "<p>Come back when your next review is due.</p>",
       );
+      if (c) practice(c, o.voice);
       return;
     }
     const card = lesson.preview(id);
@@ -304,7 +350,8 @@ ${Object.entries(i.map)
   function frame(now: number) {
     const dt = Math.min(0.08, (now - prev) / 1000);
     prev = now;
-    if (!modal.open) {
+    if (modal.open) pad.menu(modal);
+    else {
       const { dx, dz } = pad.tick(dt);
       const { x, z } = p;
       const factor = p.riding ? 1.95 : 1;
@@ -313,6 +360,7 @@ ${Object.entries(i.map)
       const moved = Math.hypot(p.x - x, p.z - z);
       sim.player.animate(dt, moved, p.riding);
       const time = life.tick(dt, moved);
+      fx(moved);
       $("#clock").textContent = time;
       $("footer").textContent = adventure.prompt()
         ? i.map.use.replace("Key", "") + "　 " + adventure.prompt()
