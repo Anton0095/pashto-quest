@@ -4,12 +4,13 @@ import { wetland } from "./wetland";
 import { yieldSpace } from "./clearance";
 import type { Point } from "./physics";
 import { courtHeight } from "./rounds";
-import { rig, restSwitch } from "./batches";
+import { rig } from "./batches";
 import * as T from "three";
-import { part, person, type world } from "./world";
+import { part, type world } from "./world";
 import type { Save } from "./save";
 import { buildings } from "./physics";
-import { calendar, route } from "./calendar";
+import { worker, type Worker } from "./work";
+import { calendar, shifts, shiftAt } from "./calendar";
 
 export function village(sim: ReturnType<typeof world>, p: Save) {
   const { scene, sun, ambient } = sim;
@@ -77,9 +78,10 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     }),
   );
   scene.add(rain);
-  const residents = [person(0xbe6550, 0xbc7949, false), person(0x5d7397)];
-  const resting = residents.map((actor) => restSwitch(actor.g));
-  for (const actor of residents) {
+  const residents = shifts.map((_, i) => worker(i));
+  let near: Worker | undefined;
+  const checkAgain = shifts.map(() => 0);
+  for (const { actor } of residents) {
     actor.g.traverse((o) => (o.castShadow = false));
     scene.add(actor.g);
   }
@@ -154,10 +156,19 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
       geometry.attributes.position.needsUpdate = true;
     }
     walkers.length = 0;
-    residents.forEach((actor, index) => {
-      const r = route(p.minutes, index * 32);
-      r.x += index ? -1.75 : 0.62;
-      actor.g.visible = Math.hypot(r.x - p.x, r.z - p.z) < 22;
+    near = undefined;
+    let best = 2;
+    residents.forEach(({ actor, rest }, index) => {
+      // Beyond the visibility radius, sample at most twice per village minute.
+      if (p.minutes < checkAgain[index]) return;
+      const r = shiftAt(p.minutes, index);
+      if (!r) {
+        actor.g.visible = false;
+        return;
+      }
+      const range = Math.hypot(r.x - p.x, r.z - p.z);
+      if (range > 27) checkAgain[index] = p.minutes + 0.5;
+      actor.g.visible = range < 22;
       if (!actor.g.visible) return;
       yieldSpace(
         r,
@@ -168,11 +179,17 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
         actor.g.position,
       );
       walkers.push(r);
+      const distance = Math.hypot(p.x - r.x, p.z - r.z);
+      if (distance < best && sim.ground.outdoors(p.x, p.z)) {
+        best = distance;
+        near = r;
+      }
       const d = Math.hypot(r.x - actor.g.position.x, r.z - actor.g.position.z);
       actor.g.position.set(r.x, 0, r.z);
       actor.g.rotation.y = r.yaw;
-      resting[index](d < 0.0001);
-      if (d < 0.0001) actor.g.position.y = 0;
+      const still = !r.walking || d < 0.0001;
+      rest(still, !r.walking && !r.lunch);
+      if (still) actor.g.position.y = 0;
       else actor.animate(dt, Math.min(0.1, d));
     });
     grow(walkers);
@@ -199,6 +216,13 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   return {
     tick,
     walkers,
+    colleague: () =>
+      !p.visit &&
+      !p.education.activeChallenge &&
+      !p.riding &&
+      !p.errand?.cycling
+        ? near
+        : undefined,
     canRide: () =>
       !p.riding &&
       sim.ground.free(p.x, p.z, 0.6) &&

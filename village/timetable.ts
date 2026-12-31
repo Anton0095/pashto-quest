@@ -1,5 +1,5 @@
 import { gardener } from "./garden";
-import { calendar } from "./calendar";
+import { calendar, shifts, shiftAt } from "./calendar";
 import { residentAt, pupils } from "./rounds";
 import type { Save } from "./save";
 
@@ -10,6 +10,9 @@ const events = [
   [420, "Market opens"],
   [441, "First pupil reaches the centre aisle"],
   [480, "Courtyard game opens"],
+  [470, "Farid collects books at the library"],
+  [720, "Lunch with Laila and Farid · West stall"],
+  [792, "Laila packs fruit at the east stall"],
   [960, "Pupils return to school"],
   [1020, "School art club"],
   [1080, "Pupils head home"],
@@ -74,6 +77,17 @@ export function timetable(
               ? "Walking " + (now < 420 ? "to the nursery" : "home")
               : "Off duty")
         : "") +
+      shifts
+        .map(
+          ({ name, job }, i) =>
+            "<br>" +
+            name +
+            " · " +
+            job +
+            " · " +
+            (shiftAt(now, i)?.place ?? "Home"),
+        )
+        .join("") +
       "</p><p>Choose an event to wait here until its next start. Blue dots on the map show residents walking to or from their activities. Green dots show pupils at school.</p>" +
       events
         .map(

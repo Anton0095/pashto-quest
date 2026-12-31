@@ -4,6 +4,7 @@ import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
 import { kite } from "./kite";
+import { talkWork } from "./work";
 import { timetable } from "./timetable";
 import { gatheringUI } from "./gathering";
 import { gathering } from "./circle";
@@ -131,6 +132,15 @@ function run() {
       !adventure.prompt()
     )
       return community.open();
+    const worker = life.colleague();
+    if (
+      a === "use" &&
+      worker &&
+      !gathering(p) &&
+      !trade.prompt() &&
+      !adventure.prompt()
+    )
+      return talkWork(worker, panel, line);
     if (a === "use" && !trade.interact())
       circle.interact(() => route.interact(() => adventure.interact(meet)));
 
@@ -159,6 +169,27 @@ function run() {
       talk.textContent = community.prompt();
       talk.onclick = community.open;
       modal.insertBefore(talk, $("#close"));
+    }
+    if (
+      [
+        "Bilal",
+        "Deena’s stall",
+        "Edris",
+        "Muhammad Jan",
+        "Medina",
+        "Field journal",
+      ].includes(title)
+    ) {
+      const nearby = life.colleague();
+      if (nearby) {
+        const talk = document.createElement("button");
+        talk.id = "meetWorker";
+        talk.textContent = "Meet " + nearby.name + " · " + nearby.job;
+        talk.onclick = () => talkWork(nearby, panel, line);
+        if (title === "Field journal")
+          modal.querySelector(".quick")!.after(talk);
+        else modal.insertBefore(talk, $("#close"));
+      }
     }
     if (watch.active()) $("#close").textContent = "Back to lake watch";
     if ((title === "Medina" || title === "Lake") && onShore(p)) {
@@ -590,7 +621,8 @@ ${Object.entries(i.devices)
           ridge.prompt() ||
           trade.prompt() ||
           adventure.prompt() ||
-          community.prompt();
+          community.prompt() ||
+          (life.colleague() ? "Meet " + life.colleague()!.name : "");
       let footer = prompt
         ? i.map.use.replace("Key", "") + "　 " + prompt
         : [
