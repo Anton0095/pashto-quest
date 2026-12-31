@@ -73,3 +73,34 @@ for (const [z, riding, expected] of [
   assert.equal(imported.decode(raw).z, expected);
 }
 console.log("PASS old save import at a post, nearby or mounted");
+
+const session = open();
+const existing = session.load();
+existing.avatar.created = true;
+existing.options.size = 24;
+existing.view.map.ride = "KeyF";
+existing.view.sensitivity = 1.7;
+existing.view.yaw = 1.5;
+session.save(existing);
+const beforeReset = memory.get(key);
+for (const k of [key + ":previous", key]) {
+  fail = k;
+  assert.throws(() => session.reset(existing), /quota/);
+  assert.equal(memory.get(key), beforeReset);
+}
+fail = "";
+const stale = open();
+session.reset(existing);
+const next = open().load();
+assert.equal(next.avatar.created, false);
+assert.equal(next.view.yaw, 0);
+assert.equal(next.view.map.ride, "KeyF");
+assert.equal(next.view.sensitivity, 1.7);
+assert.deepEqual(next.options, existing.options);
+assert.equal(unpackPrevious(memory.get(key + ":previous")), beforeReset);
+assert.throws(() => stale.reset(existing), /Another copy/);
+assert.equal(memory.get("pashto-town-days-v1"), "original");
+assert.equal(memory.get("pashto-quest-rpg-world-v1"), "legacy world");
+console.log(
+  "PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation",
+);

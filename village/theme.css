@@ -366,3 +366,13 @@ button:is(:hover, :focus-visible, .primary) bdi {
 .watching header {
   min-width: auto;
 }
+
+button.danger {
+  color: #ffd6c4;
+  background: #542e2c;
+  border-color: #e79980;
+}
+button.danger:is(:hover, :focus-visible) {
+  color: #fff;
+  background: #983f32;
+}

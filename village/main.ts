@@ -18,7 +18,13 @@ import { village } from "./village";
 import { game } from "./game";
 import { controls, defaults, deviceDefaults, type Action } from "./controls";
 import { store, type Save } from "./save";
-import { download, restore, recovery, reloading } from "./recovery";
+import {
+  download,
+  resetProgress,
+  restore,
+  recovery,
+  reloading,
+} from "./recovery";
 import { school, book, fresh, type Card } from "./school";
 import { practice, stop } from "./speech";
 import { world } from "./world";
@@ -62,6 +68,7 @@ function run() {
   const circle = gatheringUI(p, lesson, panel, line, save);
   const route = itinerary(p, panel, line, save);
   function save() {
+    if (reloading) return false;
     try {
       db.save(p);
       return true;
@@ -180,7 +187,7 @@ ${[book, fresh]
       : "";
   })
   .join("")}
-<button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
+<button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error" role="alert"></p><button id="resetProgress" class="danger">Reset Progress</button>`,
     );
     $("#timetable").onclick = () => timetable(p, panel);
     ridge.bind();
@@ -201,6 +208,45 @@ ${[book, fresh]
     $("#save").onclick = () => {
       save();
       if (modal.querySelector("#save")) $("#save").textContent = "Saved";
+    };
+    $("#resetProgress").onclick = () => {
+      panel(
+        "Reset progress?",
+        `
+        <p>This will replace your 3D save and return you to character creation. You’ll lose your lessons, XP, quests, friendships and collectibles.</p>
+        <p>Your settings, controls and original game saves will stay as they are.</p>
+        <p>To keep this journey, export a copy before you reset.</p>
+        <button id="backupReset">Export a copy</button>
+        <p id="resetError" role="alert"></p>`,
+      );
+      const cancel = $("#close");
+      cancel.textContent = "Cancel";
+      $("#backupReset").before(cancel);
+      cancel.onclick = () => {
+        journal();
+        $("#resetProgress").focus();
+      };
+      cancel.focus();
+      modal.onkeydown = (e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          cancel.click();
+        }
+      };
+      $("#backupReset").onclick = () => download(JSON.stringify(p));
+      const confirm = document.createElement("button");
+      confirm.className = "danger";
+      confirm.id = "confirmReset";
+      confirm.textContent = "Reset and start over";
+      confirm.onclick = () => {
+        try {
+          resetProgress(db, p);
+        } catch {
+          $("#resetError").textContent =
+            "Couldn’t reset. Your save is unchanged. Export a copy, check storage space and close other game tabs before retrying.";
+        }
+      };
+      modal.append(confirm);
     };
     $("#export").onclick = () => download(JSON.stringify(p));
     $("#import").onchange = async (e) => {

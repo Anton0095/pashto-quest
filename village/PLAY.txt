@@ -1,6 +1,6 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 11 adds the Three winds trail and a summit lookout.
+Update 12 adds Reset Progress to the Field journal.
 The legacy game and its saves
 are separate. No music. English guidance, Pashto text and provisional device
 speech only where available. No reviewed voices are included.
@@ -177,6 +177,14 @@ Unstudied words include English hints. Correct signs stay up after reload.
 Return to Zamir for a tea service on the desk in your home. The quest adds
 one reputation point and does not change XP, study status or review dates.
 You can still help Edris. Stop tracking the signs to see his route again.
+
+RESET PROGRESS
+Press J and scroll to Reset Progress. Choose Export a copy to keep a JSON
+backup, then Reset and start over to return to character creation. Cancel or
+Escape returns to the journal. Reset clears all 3D progress including lessons,
+XP and quests. Controls and display and audio settings stay in place.
+To return to a backed-up journey, begin the game, open the Journal and use
+Import with the exported file. This replaces the current 3D save.
 
 SAVE AND RECOVERY
 Progress saves locally. Use Journal to save, export or import a 3D JSON

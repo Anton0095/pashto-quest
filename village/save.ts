@@ -179,5 +179,12 @@ export function store(ground: Ground) {
     previous = raw;
     verified = true;
   }
-  return { load, save, validate, decode };
+  function reset(current: Save) {
+    const fresh = initial();
+    fresh.options = { ...current.options };
+    const { map, devices, sensitivity, first } = current.view;
+    Object.assign(fresh.view, { map, devices, sensitivity, first });
+    save(fresh);
+  }
+  return { load, save, validate, decode, reset };
 }
