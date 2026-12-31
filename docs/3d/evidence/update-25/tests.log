@@ -1,0 +1,163 @@
+== build25 ==
+
+> build
+> tsc && node build.mjs
+
+== package25 ==
+Saykanda.html OK
+PLAY.txt OK
+serve.py OK
+THREE-LICENSE.txt OK
+FFLATE-LICENSE.txt OK
+Saykanda-3D-Update-25.zip 1267674 8d5c6c7c9d8f480f873f2cc36c75140164afa7f55767671d9d26d0d673ec9e53
+== unit25 ==
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS identical five collision footprints, finite geometry, doorways and single furnishing batch per room
+PASS school clock hour and minute hands, noon, midnight and next day
+PASS desk range, north wall, riding and lesson gates
+door 0 { x: 0, z: -2.5 }
+door -7 { x: -7, z: 12.5 }
+door 8 { x: 8, z: 12.5 }
+door -14 { x: -14, z: -1.5 }
+door 14 { x: 14, z: -1.5 }
+PASS market, lake, school, nursery, trees and both workers across shifts on foot
+PASS market, lake, school, nursery, trees and both workers across shifts mounted
+Mounted west lane [
+  { x: -9.75, z: -4.5 },
+  { x: -9.75, z: -2.25 },
+  { x: -9.5, z: -1 },
+  { x: -8.6, z: -0.9 }
+] 8.469166997562818
+PASS 12 ordered pairs from Edris through both stands and back on foot
+PASS 12 ordered pairs from Edris through both stands and back mounted
+PASS new wall invalidates cache and sealed route returns no bearing
+PASS switching travel mode changes the route and preserves player and target coordinates
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS Laila daily path, repeatability, speed, clearance and lunch
+PASS Farid daily path, repeatability, speed, clearance and lunch
+PASS workers maintain separation through lunch and both commutes
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'door', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+== off25 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== up25 ==
+PASS active story preserved, tracking off by default
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== ride25 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+['apple', 'bread']
+[132, '-11.780628237413014,-17.208701819375783', 'Item 1 of 2 · Nearby\nCheck the list and pack']
+options ['bread', 'water', 'milk', 'apple']
+options ['apple', 'bread', 'water', 'milk']
+PASS wrong answer, retry and one learning attempt per choice
+Packed
+PASS paused order, restored cargo and lesson availability
+[58, '-16.291174228315576,-17.874348060789018', 'Item 2 of 2 · Nearby\nCheck the list and pack']
+options ['milk', 'water', 'bread', 'apple']
+[154, '-9.75575404101016,-1.1164160391538265', 'Edris · Nearby\nHand over supplies']
+PASHTO QUEST　 /　 SAYKANDA
+Edris
+
+That’s everything for the reading group. Ready to unload?
+
+Hand over supplies
+Meet Laila · Fruit packerBack to village
+PASS cycle, cargo, reload and single delivery
+== timing25 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-24.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 14.808507487559767, 'p95': 108, 'triangles': 30784, 'calls': 41}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 40.36530601935486, 'p95': 46.5, 'triangles': 28336, 'calls': 38}
+154.0.8037.57 /workspace/Saykanda-3D-Update-25.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 15.535790577525033, 'p95': 92.70000000298023, 'triangles': 27538, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 36.276243594902205, 'p95': 51.600000001490116, 'triangles': 24640, 'calls': 36}
+154.0.8037.57 /workspace/Saykanda-3D-Update-25.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 10.427800516180177, 'p95': 165.69999999552965, 'triangles': 27538, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 39.34684241583845, 'p95': 50.29999999701977, 'triangles': 24640, 'calls': 36}
+154.0.8037.57 /workspace/Saykanda-3D-Update-24.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 14.76368870761548, 'p95': 104.70000000298023, 'triangles': 30784, 'calls': 41}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 33.23225190051055, 'p95': 58.5, 'triangles': 28336, 'calls': 38}
+== visual25 ==
+24 street medium [41, 31228, 73, 5] OK
+24 street low [39, 30152, 74, 5] OK
+24 school medium [43, 30758, 73, 6] OK
+24 school low [40, 27058, 73, 6] OK
+24 east medium [38, 30608, 73, 5] OK
+24 east low [32, 23626, 74, 5] OK
+24 threshold medium [40, 26820, 80, 3] OK
+24 threshold low [20, 17630, 82, 3] OK
+24 inside medium [7, 5918, 91, 3] OK
+24 inside low [5, 5100, 92, 3] OK
+24 outside medium [37, 19734, 71, 4] OK
+24 outside low [34, 18494, 71, 4] OK
+24 nursery medium [48, 45726, 81, 3] OK
+24 nursery low [45, 43562, 82, 3] OK
+24 shore medium [15, 15856, 68, 2] OK
+24 shore low [15, 15856, 68, 2] OK
+25 street medium [36, 25256, 73, 5] pixel difference bounds None OK
+25 street low [34, 24180, 74, 5] pixel difference bounds None OK
+25 school medium [40, 25428, 73, 6] pixel difference bounds None OK
+25 school low [38, 23338, 73, 6] pixel difference bounds None OK
+25 east medium [37, 28748, 73, 5] pixel difference bounds None OK
+25 east low [31, 21766, 74, 5] pixel difference bounds None OK
+25 threshold medium [18, 15084, 80, 3] pixel difference bounds None OK
+25 threshold low [14, 12058, 80, 3] pixel difference bounds None OK
+25 inside medium [5, 4908, 91, 3] pixel difference bounds None OK
+25 inside low [4, 3490, 91, 3] pixel difference bounds None OK
+25 outside medium [31, 18226, 71, 4] pixel difference bounds None OK
+25 outside low [29, 17318, 71, 4] pixel difference bounds None OK
+25 nursery medium [47, 45222, 81, 3] pixel difference bounds None OK
+25 nursery low [44, 43058, 82, 3] pixel difference bounds None OK
+25 shore medium [15, 15856, 68, 2] pixel difference bounds None OK
+25 shore low [15, 15856, 68, 2] pixel difference bounds None OK
