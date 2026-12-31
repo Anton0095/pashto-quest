@@ -1,5 +1,8 @@
 import * as T from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import {
+  mergeGeometries,
+  mergeVertices,
+} from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 // All opaque village solids share one shader. Lighting and the display transfer
 // run per vertex. The fragment shader only mixes the cached sun shadow and fog.
@@ -10,7 +13,7 @@ export const paint = new T.ShaderMaterial({
   uniforms: T.UniformsUtils.merge([
     T.UniformsLib.lights,
     T.UniformsLib.fog,
-    { insideRoom: { value: false } },
+    { sunDepth: { value: null } },
   ]),
   vertexShader: `
     #include <common>
@@ -40,10 +43,12 @@ export const paint = new T.ShaderMaterial({
     #include <common>
     #include <packing>
     #include <shadowmap_pars_fragment>
-    uniform bool insideRoom;
     uniform bool receiveShadow;
-
-    // One depth comparison indoors. Outside, interpolate the four nearest comparisons.
+    #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+    uniform highp sampler2DShadow sunDepth;
+    #endif
+    // WebGL 2 compares neighbouring depths before interpolation. Keep the
+    // packed colour attachment for Three's built-in material shaders.
     float sunlight(){
       #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
       if(receiveShadow){
@@ -51,16 +56,7 @@ export const paint = new T.ShaderMaterial({
         vec3 coord=projected.xyz/projected.w;
         coord.z+=directionalLightShadows[0].shadowBias;
         if(any(lessThan(coord.xy,vec2(0.)))||any(greaterThan(coord,vec3(1.))))return 1.;
-        if(insideRoom)return texture2DCompare(directionalShadowMap[0],coord.xy,coord.z);
-        vec2 size=directionalLightShadows[0].shadowMapSize;
-        vec2 px=coord.xy*size-.5;
-        vec2 blend=fract(px);
-        vec2 uv=(floor(px)+.5)/size,stepUV=1./size;
-        float a=texture2DCompare(directionalShadowMap[0],uv,coord.z);
-        float b=texture2DCompare(directionalShadowMap[0],uv+vec2(stepUV.x,0.),coord.z);
-        float c=texture2DCompare(directionalShadowMap[0],uv+vec2(0.,stepUV.y),coord.z);
-        float d=texture2DCompare(directionalShadowMap[0],uv+stepUV,coord.z);
-        return mix(mix(a,b,blend.x),mix(c,d,blend.x),blend.y);
+        return texture(sunDepth,coord);
       }
       #endif
       return 1.;
@@ -77,15 +73,25 @@ export const paint = new T.ShaderMaterial({
 });
 
 type Solid = T.Mesh<T.BufferGeometry, T.MeshLambertMaterial>;
+// Each primitive is flat-shaded once in local space. Share only vertices
+// with matching face normals so sharp creases survive non-uniform scaling.
+const templates = new WeakMap<T.BufferGeometry, T.BufferGeometry>();
+function flat(source: T.BufferGeometry) {
+  let result = templates.get(source);
+  if (!result) {
+    const geo = source.index ? source.toNonIndexed() : source.clone();
+    geo.deleteAttribute("uv");
+    geo.computeVertexNormals();
+    result = mergeVertices(geo, 1e-6);
+    templates.set(source, result);
+  }
+  return result.clone();
+}
 function combine(list: Solid[]) {
   const parts = list.map((m) => {
     m.updateMatrix();
-    const geo = m.geometry.index
-      ? m.geometry.toNonIndexed()
-      : m.geometry.clone();
-    geo.deleteAttribute("uv");
+    const geo = flat(m.geometry);
     geo.applyMatrix4(m.matrix);
-    geo.computeVertexNormals();
     const colors = new Float32Array(geo.getAttribute("position").count * 3);
     for (let j = 0; j < colors.length; j += 3)
       m.material.color.toArray(colors, j);
@@ -127,23 +133,46 @@ export function landscape(land: T.Group, scene: T.Scene) {
   const exterior = new T.Group();
   scene.add(exterior);
   const detail: T.Mesh[] = [];
+  const distant = new T.IcosahedronGeometry(0.5);
+  const crowns: {
+    mesh: T.Mesh;
+    near: T.BufferGeometry;
+    far: T.BufferGeometry;
+    bounds: T.Box3;
+  }[] = [];
   for (const [key, list] of tiles) {
     const mesh = combine(list);
     if (key.endsWith(":detail")) {
-      mesh.geometry.computeBoundingSphere();
+      mesh.geometry.computeBoundingBox();
       mesh.castShadow = false;
       detail.push(mesh);
+    } else if (list.some((m) => m.userData.crown)) {
+      const near = mesh.geometry;
+      near.computeBoundingBox();
+      const far = combine(
+        list.map((m) => {
+          if (!m.userData.crown) return m;
+          const copy = m.clone();
+          copy.geometry = distant;
+          return copy;
+        }),
+      ).geometry;
+      crowns.push({ mesh, near, far, bounds: near.boundingBox! });
     }
     exterior.add(mesh);
   }
   return (camera: T.Camera, low: boolean, inside: boolean) => {
-    paint.uniforms.insideRoom.value = inside;
     exterior.visible = !inside;
     if (inside) return;
-    for (const m of detail) {
-      const b = m.geometry.boundingSphere!;
+    for (const m of detail)
       m.visible =
-        camera.position.distanceTo(b.center) < (low ? 9 : 19) + b.radius;
+        m.geometry.boundingBox!.distanceToPoint(camera.position) <
+        (low ? 9 : 19);
+    // Use the nearest point of each cluster and a two-metre hysteresis band.
+    for (const { mesh, near, far, bounds } of crowns) {
+      const limit = (low ? 12 : 18) + (mesh.geometry === near ? 2 : 0);
+      mesh.geometry =
+        bounds.distanceToPoint(camera.position) > limit ? far : near;
     }
   };
 }

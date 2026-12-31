@@ -2,7 +2,7 @@ import { terrain } from "./terrain";
 import { elevation } from "./physics";
 import { yard, courtHeight } from "./rounds";
 import * as T from "three";
-import { rig, landscape } from "./batches";
+import { rig, landscape, paint } from "./batches";
 import { buildings, Ground, type Point } from "./physics";
 import type { controls } from "./controls";
 const cube = new T.BoxGeometry(),
@@ -229,6 +229,16 @@ export function world(canvas: HTMLCanvasElement) {
     bottom: -32,
     far: 100,
   });
+  sun.shadow.camera.updateProjectionMatrix();
+  const depth = new T.DepthTexture(1024, 1024, T.UnsignedIntType);
+  depth.compareFunction = T.LessEqualCompare;
+  depth.minFilter = depth.magFilter = T.LinearFilter;
+  sun.shadow.map = new T.WebGLRenderTarget(1024, 1024, {
+    depthTexture: depth,
+    minFilter: T.NearestFilter,
+    magFilter: T.NearestFilter,
+  });
+  paint.uniforms.sunDepth.value = depth;
   sun.shadow.normalBias = 0.028;
   const ambient = new T.HemisphereLight(0xfff6ec, 0xe7b69e, 1.8);
   scene.add(sun, ambient);
@@ -257,6 +267,8 @@ export function world(canvas: HTMLCanvasElement) {
   for (let i = 0; i < 48; i++) rnd();
   const valley = terrain();
   scene.add(valley);
+  const pebble = new T.OctahedronGeometry(0.5);
+  const grass = new T.CylinderGeometry(0.28, 0.5, 1, 5);
   for (let i = 0; i < 550; i++) {
     const x = rnd() * 56 - 28,
       z = rnd() * 48 - 24;
@@ -278,7 +290,7 @@ export function world(canvas: HTMLCanvasElement) {
         0.1,
         0xd9aa75,
         false,
-        ball,
+        pebble,
       );
     else
       box(
@@ -290,16 +302,20 @@ export function world(canvas: HTMLCanvasElement) {
         0.2,
         0x819343,
         false,
-        cone,
+        grass,
       );
   }
-  function tree(x: number, z: number) {
+  function tree(x: number, z: number, roadside = false) {
     const y = elevation(x, z);
-    box(x, y + 1.14, z, 0.46, 2.4, 0.46, wood, true, cone);
+    // Keep the bottom of roadside crowns above the mounted camera (3.49 m).
+    // Trunks retain their original ground footprint and camera collision.
+    const rise = roadside ? 2.55 : 0;
+    const trunk = roadside ? 5.35 : 2.4;
+    box(x, y + trunk / 2 - 0.06, z, 0.46, trunk, 0.46, wood, true, cone);
     for (let j = 0; j < 6; j++)
       box(
         x + rnd() * 1.9 - 0.95,
-        y + 2.4 + rnd() * 1.7,
+        y + rise + 2.4 + rnd() * 1.7,
         z + rnd() * 1.2 - 0.6,
         2.2,
         2.6,
@@ -307,13 +323,13 @@ export function world(canvas: HTMLCanvasElement) {
         [0x50854a, 0x689847, 0x8fb64e][j % 3],
         false,
         ball,
-      );
+      ).userData.crown = true;
   }
   for (let i = 0; i < 44; i++)
     tree(rnd() * 65 - 32, (i % 2 ? -1 : 1) * (23 + rnd() * 9));
   // Keep the west road clear of foliage along the third-person camera path.
   for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
-    for (const z of [-11, 4.55, x <= -9 ? 23 : 17]) tree(x, z);
+    for (const z of [-11, 4.55, x <= -9 ? 23 : 17]) tree(x, z, z !== 23);
   function house(x: number, z: number, tone: number, trim: number) {
     solids = new T.Group();
     for (const i of [-1, 1]) {

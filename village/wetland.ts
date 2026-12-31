@@ -133,6 +133,9 @@ function fish() {
 }
 function landscape() {
   const g = new T.Group();
+  // These narrow highlights and reed tips are only a few pixels across.
+  const glint = new T.OctahedronGeometry(0.5);
+  const reed = new T.IcosahedronGeometry(0.5);
   let seed = 71;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let j = 0; j < 130; j++) {
@@ -148,7 +151,7 @@ function landscape() {
         0.009,
         0.16 + rand() * 0.5,
         j % 3 ? 0x68b7bb : 0xa9d5c6,
-        oval,
+        glint,
       );
   }
   for (const [x, z] of [
@@ -174,9 +177,9 @@ function landscape() {
         h * 0.57,
         0.06,
         0x54814a,
-        oval,
+        reed,
       ).rotation.x = 0.44;
-      if (j % 3 === 0) part(g, a, h, b, 0.083, 0.265, 0.083, 0x874127, oval);
+      if (j % 3 === 0) part(g, a, h, b, 0.083, 0.265, 0.083, 0x874127, reed);
     }
   }
   rig(g);

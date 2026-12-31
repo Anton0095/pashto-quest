@@ -10,6 +10,7 @@ const teal = 0x166668,
   clay = 0xb34b2a,
   wood = 0x75412b,
   cream = 0xffe6ad;
+const petal = new T.IcosahedronGeometry(0.5);
 const round = new T.DodecahedronGeometry(0.5),
   pot = new T.CylinderGeometry(0.5, 0.35, 1, 10);
 const colors = [0xe74a34, 0xffac13, 0xffdfb4, 0xc64268];
@@ -32,7 +33,7 @@ function flower(
       0.083,
       0.094,
       side < 0 ? 0x376847 : 0x729533,
-      round,
+      petal,
     ).rotation.z = side * 0.57;
   }
   for (let j = 0; j < 6; j++) {
@@ -46,7 +47,7 @@ function flower(
       0.122,
       0.104,
       colors[i % 4],
-      round,
+      petal,
     );
   }
   part(
@@ -58,7 +59,7 @@ function flower(
     0.112,
     0.11,
     i % 4 === 1 ? 0x813821 : 0xfabe20,
-    round,
+    petal,
   );
 }
 
@@ -173,7 +174,11 @@ export function flowers(sim: ReturnType<typeof world>, p: Save) {
     new T.BufferGeometry().setAttribute("position", stream),
     new T.PointsMaterial({ color: 0x75dcf1, size: 0.07 }),
   );
-  drops.frustumCulled = false;
+  // Local envelope of every drop trajectory as the can tips.
+  drops.geometry.boundingSphere = new T.Sphere(
+    new T.Vector3(0, 0.63, 1.1),
+    0.65,
+  );
   gul.g.add(drops);
   const nozzle = new T.Vector3();
   let last = -1;
