@@ -115,6 +115,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   const walkers: Point[] = [];
   function tick(dt: number, moved: number) {
     p.minutes += dt * 2;
+    sim.clock(p.minutes);
     shore();
     const state = calendar(p.minutes);
     const { light, phase, weather, season, hour } = state;

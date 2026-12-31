@@ -1,3 +1,4 @@
+import { readingDesk } from "./desk";
 import { gardening } from "./nursery";
 import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
@@ -50,6 +51,7 @@ function run() {
     redraw = signs(sim.scene, p);
   redraw();
   const life = village(sim, p);
+  const desk = readingDesk(p, panel, line);
   const garden = gardening(p, panel, line);
   const ridge = lookout(sim, p, panel, line);
   const watch = fieldJournal(p, panel, line);
@@ -117,6 +119,7 @@ function run() {
       if (a === "use" || a === "journal") flying.land();
       if (a !== "journal") return;
     }
+    if (a === "use" && desk.available()) return desk.browse();
     if (a === "use" && garden.open()) return;
     if (a === "use" && ridge.read()) return;
     if (a === "ride" && !trade.ride() && (life.canRide() || p.riding))
@@ -582,7 +585,8 @@ ${Object.entries(i.devices)
       $("#clock").textContent = time;
       const prompt = gathering(p)
         ? "Read with Medina"
-        : garden.prompt() ||
+        : (desk.available() ? "Library desk" : "") ||
+          garden.prompt() ||
           ridge.prompt() ||
           trade.prompt() ||
           adventure.prompt() ||

@@ -1,3 +1,4 @@
+import { house } from "./architecture";
 import { portrait } from "./portrait";
 import { tailor, sleeve, cuff, thigh, shin, shoe } from "./tailoring";
 import { gait, stepLength } from "./gait";
@@ -223,7 +224,7 @@ export function world(canvas: HTMLCanvasElement) {
   const ambient = new T.HemisphereLight(0xfff6ec, 0xe7b69e, 1.8);
   scene.add(sun, ambient);
   const land = new T.Group();
-  let solids = land;
+
   let seed = 83;
   function rnd() {
     seed = (seed * 16807) % 2147483647;
@@ -241,7 +242,7 @@ export function world(canvas: HTMLCanvasElement) {
     geo: T.BufferGeometry = cube,
   ) {
     if (solid) ground.wall(x, z, w, d);
-    return part(solids, x, y, z, w, h, d, color, geo);
+    return part(land, x, y, z, w, h, d, color, geo);
   }
   // Keep the vegetation seed sequence independent of the new skyline.
   for (let i = 0; i < 48; i++) rnd();
@@ -310,120 +311,12 @@ export function world(canvas: HTMLCanvasElement) {
   // Keep the west road clear of foliage along the third-person camera path.
   for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
     for (const z of [-11, 4.55, x <= -9 ? 23 : 17]) tree(x, z, z !== 23);
-  function house(x: number, z: number, tone: number, trim: number) {
-    solids = new T.Group();
-    for (const i of [-1, 1]) {
-      box(x + i * 3.4, 1.6, z, 0.4, 3.2, 5.5, tone, true);
-      box(x + i * 2.22, 1.6, z + 2.6, 2.78, 3.2, 0.4, tone, true);
-      box(x + i * 2.22, 0.23, z + 2.8, 2.78, 0.46, 0.16, clay);
-      box(x + i * 2.22, 1.6, z + 2.83, 1.36, 1.48, 0.16, trim);
-      box(x + i * 2.22, 1.6, z + 2.93, 1.13, 1.24, 0.1, 0x294153);
-      for (const n of [-1, 0, 1])
-        box(x + i * 2.22 + n * 0.28, 1.6, z + 2.99, 0.05, 1.26, 0.08, trim);
-      box(x + i * 2.22, 0.84, z + 2.9, 1.62, 0.13, 0.41, wood);
-      for (const j of [-1, 1])
-        box(x + i * 2.22, 1.6 + j * 0.19, z + 3, 0.99, 0.045, 0.065, trim);
-      for (let j = 0; j < 4; j++) {
-        const bx = x + i * (1.79 + 0.29 * j);
-        box(bx, 0.99, z + 3.04, 0.26, 0.32, 0.26, clay, false, cone);
-        box(bx, 1.19, z + 3.04, 0.24, 0.24, 0.22, 0x59753c, false, ball);
-        box(
-          bx,
-          1.32,
-          z + 3.04,
-          0.16,
-          0.14,
-          0.14,
-          j % 2 ? 0xffb435 : 0xda4756,
-          false,
-          ball,
-        );
-      }
-      box(x + i * 0.86, 1.24, z + 2.81, 0.16, 2.48, 0.21, trim, true);
-    }
-    box(x, 1.6, z - 2.6, 7, 3.2, 0.36, tone, true);
-    box(x, 2.84, z + 2.6, 2, 0.72, 0.4, tone);
-    box(x, 2.5, z + 2.86, 2.15, 0.22, 0.3, trim);
-    box(x, 3.26, z, 7.65, 0.26, 6.12, wood);
-    box(x, 3.55, z, 7.24, 0.42, 5.68, tone);
-    for (let j = -5; j <= 5; j++)
-      box(x + j * 0.62, 3.1, z + 3, 0.18, 0.2, 0.58, wood);
-    box(x, 0.028, z, 6.45, 0.05, 5, 0xc58855);
-    box(x, 0.068, z, 3, 0.05, 3, 0xa53f32);
-    for (const j of [-1, 1])
-      box(x + j * 1.26, 0.098, z, 0.13, 0.02, 2.9, cream);
-    box(x - 2, 0.41, z - 1.65, 1.8, 0.8, 0.82, wood, true);
-    for (let i = 0; i < 5; i++)
-      box(
-        x - 2.71 + i * 0.184,
-        0.99,
-        z - 1.67,
-        0.19,
-        0.36,
-        0.46,
-        [mint, clay, cream][i % 3],
-      );
-    // Mark the two family homes with the same motif at the door and on the back wall.
-    if (x === 8 || x === 14) {
-      const ground = x === 8 ? 0x21645e : 0x29456e;
-      const accent = x === 8 ? 0xe15436 : 0x45b0ba;
-      for (const outside of [false, true]) {
-        const scale = outside ? 0.36 : 1;
-        const y = outside ? 2.86 : 1.94,
-          bz = z + (outside ? 3.02 : -2.34);
-        const tile = (
-          u: number,
-          v: number,
-          w: number,
-          h: number,
-          layer: number,
-          c: number,
-          diamond = false,
-        ) => {
-          const block = box(
-            x + u * scale,
-            y + v * scale,
-            bz + layer * 0.025,
-            w * scale,
-            h * scale,
-            0.025,
-            c,
-          );
-          if (diamond) block.rotation.z = Math.PI / 4;
-        };
-        tile(0, 0, 2.62, 1.82, 0, wood);
-        tile(0, 0, 2.49, 1.7, 1, cream);
-        tile(0, 0, 2.39, 1.6, 2, ground);
-        for (const sign of [-1, 1]) {
-          for (let j = -4; j <= 4; j++)
-            tile(
-              0.24 * j,
-              sign * 0.66,
-              0.11,
-              0.11,
-              3,
-              j % 2 ? cream : accent,
-              true,
-            );
-          tile(sign * 0.84, 0, 0.4, 0.4, 3, accent, true);
-          tile(sign * 0.84, 0, 0.22, 0.22, 4, cream, true);
-          tile(0, sign * 0.93, 2.83, 0.09, 0, wood);
-        }
-        tile(0, 0, 0.76, 0.76, 3, cream, true);
-        tile(0, 0, 0.6, 0.6, 4, accent, true);
-        tile(0, 0, 0.44, 0.44, 5, ground);
-        tile(0, 0, 0.21, 0.21, 6, cream, true);
-      }
-    }
-    rig(solids);
-    scene.add(solids);
-    solids = land;
-  }
-  house(0, -6, 0xeeb776, mint);
-  house(-7, 9, 0xffc587, clay);
-  house(8, 9, 0xe4a069, mint);
-  house(-14, -5, 0xe39d73, mint);
-  house(14, -5, 0xf1c68b, wood);
+  const houses = buildings.map(([x, z], i) => {
+    const model = house(part, ground, x, z, i);
+    scene.add(model.shell, model.room);
+    return model;
+  });
+  const fruit = new T.IcosahedronGeometry(0.5);
   for (const x of [-7, 7]) {
     for (const i of [-1, 1])
       for (const j of [-1, 1])
@@ -444,7 +337,7 @@ export function world(canvas: HTMLCanvasElement) {
         0.24,
         [0xf5af31, 0xc63e22, 0x9bbc44][Math.floor(j / 6) % 3],
         false,
-        ball,
+        fruit,
       );
   }
   const visibility = landscape(land, scene);
@@ -457,13 +350,8 @@ export function world(canvas: HTMLCanvasElement) {
   );
   const frustum = new T.Frustum(),
     projection = new T.Matrix4();
-  function enclosed() {
+  function buildingVisibility(flying: boolean) {
     const { x, y, z } = camera.position;
-    if (y < 0.2 || y > 2.95) return false;
-    const room = buildings.findIndex(
-      ([a, b]) => Math.abs(x - a) < 3.1 && Math.abs(z - b) < 2.28,
-    );
-    if (room < 0) return false;
     camera.updateMatrixWorld();
     frustum.setFromProjectionMatrix(
       projection.multiplyMatrices(
@@ -471,7 +359,26 @@ export function world(canvas: HTMLCanvasElement) {
         camera.matrixWorldInverse,
       ),
     );
-    return !frustum.intersectsBox(doors[room]);
+    const current = buildings.findIndex(
+      ([a, b]) =>
+        Math.abs(x - a) < 3.2 && Math.abs(z - b) < 2.41 && y > 0 && y < 3.13,
+    );
+    const inside =
+      !flying &&
+      current >= 0 &&
+      !frustum.intersectsBox(doors[current]) &&
+      (reduced || !renderer.shadowMap.needsUpdate);
+    houses.forEach(({ room, shell }, index) => {
+      // Only the south entrance is open. Keep furniture in sight from the
+      // threshold, even as the camera crosses into the room.
+      shell.visible = !inside || index === current;
+      room.visible =
+        index === current ||
+        (!inside &&
+          z >= buildings[index][1] + 2.4 &&
+          frustum.intersectsBox(doors[index]));
+    });
+    return inside;
   }
   const lamp = new T.Group();
   scene.add(lamp);
@@ -500,6 +407,7 @@ export function world(canvas: HTMLCanvasElement) {
   quality(false);
   return {
     ground,
+    clock: houses[0].clock!,
     sun,
     ambient,
     shadows: () => {
@@ -582,8 +490,7 @@ export function world(canvas: HTMLCanvasElement) {
         camera.updateProjectionMatrix();
       }
       // Keep all casters on the frames that refresh the outdoor shadow atlas.
-      const inside =
-        !flight && enclosed() && (reduced || !renderer.shadowMap.needsUpdate);
+      const inside = buildingVisibility(!!flight);
       const far = inside ? 10 : 140;
       if (camera.far !== far) {
         camera.far = far;
