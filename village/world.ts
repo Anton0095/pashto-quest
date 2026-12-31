@@ -1,8 +1,11 @@
+import { portrait } from "./portrait";
+import { tailor, sleeve, cuff, thigh, shin, shoe } from "./tailoring";
+import { gait, stepLength } from "./gait";
 import { terrain } from "./terrain";
 import { elevation } from "./physics";
 import { yard, courtHeight } from "./rounds";
 import * as T from "three";
-import { rig, landscape, paint } from "./batches";
+import { rig, landscape, paint, limbBatch } from "./batches";
 import { buildings, Ground, type Point } from "./physics";
 import type { controls } from "./controls";
 const cube = new T.BoxGeometry(),
@@ -43,70 +46,41 @@ export function person(
   hat = true,
   hair = ink,
   scarf = false,
-  gestures = false,
 ) {
   const g = new T.Group(),
     elbows: T.Group[] = [],
     knees: T.Group[] = [],
+    ankles: T.Group[] = [],
     limbs: T.Group[] = [];
-  part(g, 0, 0.88, 0, 0.59, 0.68, 0.44, coat, cone);
-  part(g, 0, 1.16, 0, 0.45, 0.27, 0.32, coat, ball);
-  part(g, 0, 1.31, 0, 0.19, 0.27, 0.19, skin);
-  part(g, 0, 1.55, 0, 0.53, 0.56, 0.49, skin, ball);
-  part(
-    g,
-    0,
-    hat ? 1.61 : 1.68,
-    -0.05,
-    0.53,
-    hat ? 0.27 : 0.39,
-    0.5,
-    hair,
-    ball,
-  );
-  part(g, 0, 1.52, -0.16, 0.43, 0.36, 0.22, hair, ball);
-  if (scarf) {
-    part(g, 0, 1.66, -0.07, 0.69, 0.59, 0.62, coat, ball);
-    part(g, 0, 1.27, -0.21, 0.73, 0.85, 0.34, coat, cone);
-    for (const side of [-1, 1])
-      part(g, side * 0.252, 1.42, 0.03, 0.165, 0.58, 0.4, coat, ball);
-    part(g, 0, 1.24, 0.1, 0.62, 0.17, 0.36, cream, ball);
-  }
-  if (hat) {
-    part(g, 0, 1.82, 0, 0.59, 0.19, 0.56, cream, cone);
-    part(g, 0, 1.75, 0, 0.62, 0.12, 0.62, wood, cone);
-  }
-  part(g, 0, 1.49, 0.23, 0.074, 0.09, 0.07, skin, ball);
-  part(g, 0, 1.414, 0.192, 0.094, 0.018, 0.03, wood);
+  tailor(part, g, coat, skin, hat, hair, scarf);
+  const cloth = coat === 0x614591 ? 0x535371 : 0x42556a;
   for (const i of [-1, 1]) {
-    part(g, i * 0.095, 1.55, 0.206, 0.045, 0.067, 0.047, ink, ball);
-    part(g, i * 0.095, 1.608, 0.206, 0.078, 0.022, 0.034, hair);
-    part(g, i * 0.084, 1.03, 0.174, 0.145, 0.41, 0.055, wood);
-    part(g, i * 0.24, 1.5, 0, 0.084, 0.14, 0.1, skin, ball);
     for (const arm of [false, true]) {
       const a = new T.Group();
       limbs.push(a);
       g.add(a);
       a.position.set(i * (arm ? 0.258 : 0.124), arm ? 1.17 : 0.65, 0);
-      if (arm && gestures) {
+      if (arm) {
         const elbow = new T.Group();
         elbow.position.y = -0.24;
         elbows.push(elbow);
         a.add(elbow);
-        part(a, 0, -0.104, 0, 0.158, 0.29, 0.18, coat);
-        part(elbow, 0, -0.085, 0, 0.15, 0.2, 0.17, coat);
-        part(elbow, 0, -0.22, 0, 0.15, 0.18, 0.17, skin, ball);
-      } else if (arm) {
-        part(a, 0, -0.19, 0, 0.158, 0.45, 0.18, coat);
-        part(a, 0, -0.46, 0, 0.15, 0.18, 0.17, skin, ball);
+        part(a, 0, 0, 0, 1, 1, 1, coat, sleeve);
+        part(elbow, 0, 0, 0, 1, 1, 1, coat, cuff);
+        part(elbow, 0, -0.152, 0, 0.136, 0.022, 0.156, cream);
+        part(elbow, 0, -0.226, 0.012, 0.127, 0.168, 0.143, skin, ball);
       } else {
-        part(a, 0, -0.131, 0, 0.21, 0.31, 0.245, cream, cone);
-        const knee = new T.Group();
+        part(a, 0, 0, 0, 1, 1, 1, cloth, thigh);
+        const knee = new T.Group(),
+          ankle = new T.Group();
         knee.position.y = -0.262;
+        ankle.position.y = -0.314;
         knees.push(knee);
+        ankles.push(ankle);
         a.add(knee);
-        part(knee, 0, -0.126, 0, 0.197, 0.283, 0.216, cream, cone);
-        part(knee, 0, -0.314, 0.046, 0.19, 0.148, 0.32, wood, ball);
+        knee.add(ankle);
+        part(knee, 0, 0, 0, 1, 1, 1, cloth, shin);
+        part(ankle, 0, 0, 0, 1, 1, 1, 0x542f28, shoe);
       }
     }
   }
@@ -118,7 +92,10 @@ export function person(
   g.add(parcel);
   parcel.visible = false;
   rig(g);
-  let stride = 0;
+  let stride = 0,
+    weight = 0,
+    run = 0,
+    breath = 0;
   return {
     g,
     gesture(wave: number, reach: number, phase: number) {
@@ -139,6 +116,7 @@ export function person(
         );
       });
     },
+    batchLimbs: () => limbBatch(g, limbs),
     workingArm: limbs[3],
     forearm: elbows[1],
     study(amount: number, lift = 0, sweep = 0, seated = true) {
@@ -146,6 +124,7 @@ export function person(
       for (const j of [0, 1]) {
         limbs[2 * j].rotation.x = -bend;
         knees[j].rotation.x = bend;
+        ankles[j].rotation.x = 0;
         const side = j ? 1 : -1;
         const arm = limbs[2 * j + 1];
         arm.rotation.set(-0.57 * amount, 0, -side * 0.15 * amount, "ZXY");
@@ -159,57 +138,58 @@ export function person(
     },
     animate(dt: number, distance: number, riding = false, carry = false) {
       parcel.visible = carry;
-      for (const elbow of elbows) elbow.rotation.set(0, 0, 0);
-      for (const j of [1, 3]) {
-        limbs[j].rotation.z = T.MathUtils.damp(
-          limbs[j].rotation.z,
-          carry ? (j === 1 ? 0.54 : -0.54) : 0,
-          14,
-          dt,
-        );
-      }
-      for (const j of [0, 2])
-        limbs[j].position.x = (j === 0 ? -1 : 1) * (riding ? 0.32 : 0.124);
-      // Flex the recovering leg behind the hip, keeping the stance leg extended.
-      stride += distance * (riding ? 3.4 : 4.5);
-      knees.forEach((k, j) => {
-        const phase = stride + j * Math.PI;
-        const bend = riding
-          ? 0.91 + 0.27 * Math.sin(phase)
-          : distance > 0.001
-            ? 0.7 * Math.max(0, Math.cos(phase))
-            : 0;
-        k.rotation.x = T.MathUtils.damp(k.rotation.x, bend, 20, dt);
-      });
-      if (riding) {
-        limbs.forEach(
-          (l, n) =>
-            (l.rotation.x =
-              n % 2
-                ? -0.96
-                : -1.04 + 0.18 * Math.sin(stride + (n === 0 ? 0 : Math.PI))),
-        );
-        g.position.y = 0.53;
-        return;
-      }
-
-      limbs.forEach(
-        (a, i) =>
-          (a.rotation.x = T.MathUtils.damp(
-            a.rotation.x,
-            carry && i % 2
-              ? -0.94
-              : distance > 0.001
-                ? Math.sin(stride) * [-1, 1, 1, -1][i] * 0.54 -
-                  (i % 2 ? 0 : knees[i / 2].rotation.x * 0.48)
-                : 0,
-            16,
-            dt,
-          )),
+      const scale = g.scale.y;
+      breath = (breath + dt * 1.9) % (2 * Math.PI);
+      const speed = dt > 0 ? distance / dt : 0;
+      run = T.MathUtils.damp(
+        run,
+        T.MathUtils.smoothstep(speed, 3.1, 5.2),
+        12,
+        dt,
       );
-      g.position.y = Math.abs(limbs[0].rotation.x) * 0.07;
+      weight = T.MathUtils.damp(weight, Math.min(1, speed / 1.1), 16, dt);
+      stride = (stride + distance / (scale * stepLength(run))) % 2;
+      const pose = gait(stride, run, weight);
+      for (const j of [0, 1]) {
+        const side = j ? 1 : -1,
+          leg = limbs[j * 2],
+          arm = limbs[j * 2 + 1];
+        const foot = j ? pose.right : pose.left;
+        leg.position.x = side * (riding ? 0.32 : 0.124);
+        leg.rotation.x = riding ? -1.04 + side * 0.18 * pose.swing : foot.hip;
+        knees[j].rotation.x = riding
+          ? 0.91 + side * 0.27 * pose.swing
+          : foot.knee;
+        ankles[j].rotation.x = riding ? 0.13 : foot.ankle;
+        const swing = -side * pose.swing;
+        const angle = riding
+          ? -0.82
+          : carry
+            ? -0.58
+            : swing * (0.38 + run * 0.23) +
+              0.024 * Math.sin(breath) * (1 - weight);
+        arm.rotation.set(angle, 0, carry ? -side * 0.15 : side * 0.048, "ZXY");
+        elbows[j].rotation.set(
+          carry
+            ? -1.02
+            : riding
+              ? -0.38
+              : -0.105 - weight * (0.19 + 0.59 * run),
+          0,
+          0,
+        );
+      }
+      g.position.y = riding ? 0.53 : pose.height * scale;
     },
   };
+}
+function dressed(coat: number, skin: number, hair: number, hat: boolean) {
+  return person(
+    [mint, 0xb65432, 0x614591][coat],
+    [0x945038, 0xbe7750, 0xe4a271][skin],
+    hat,
+    [ink, 0x593125, 0xb6b3aa][hair],
+  );
 }
 export function world(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: false });
@@ -502,6 +482,7 @@ export function world(canvas: HTMLCanvasElement) {
   part(lamp, 0, 1.38, 0, 0.12, 0.12, 0.12, wood, ball);
   let outfit = "";
   let player = person(mint);
+  let poseLimbs = player.batchLimbs();
   player.g.rotation.y = Math.PI;
   player.g.traverse((o) => (o.castShadow = false));
   scene.add(player.g);
@@ -528,17 +509,25 @@ export function world(canvas: HTMLCanvasElement) {
     get player() {
       return player;
     },
+    preview(
+      target: HTMLCanvasElement,
+      turn: number,
+      coat: number,
+      skin: number,
+      hair: number,
+      hat: boolean,
+    ) {
+      const model = dressed(coat, skin, hair, hat);
+      model.animate(0, 0);
+      portrait(renderer, target, model.g, turn);
+    },
     dress(coat: number, skin: number, hair: number, hat: boolean) {
       const next = [coat, skin, hair, hat].join();
       if (next === outfit) return;
       outfit = next;
       const old = player.g;
-      player = person(
-        [mint, 0xb65432, 0x614591][coat],
-        [0x945038, 0xbe7750, 0xe4a271][skin],
-        hat,
-        [ink, 0x593125, 0x89645a][hair],
-      );
+      player = dressed(coat, skin, hair, hat);
+      poseLimbs = player.batchLimbs();
       player.g.rotation.copy(old.rotation);
       player.g.traverse((o) => (o.castShadow = false));
       scene.remove(old);
@@ -604,6 +593,7 @@ export function world(canvas: HTMLCanvasElement) {
       visibility(camera, reduced, inside);
       canvas.dataset.height = lift.toFixed(3);
       canvas.dataset.enclosed = String(inside);
+      if (player.g.visible) poseLimbs();
       renderer.render(scene, camera);
       player.g.position.y -= lift;
       const info = renderer.info;

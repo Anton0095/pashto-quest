@@ -1,6 +1,6 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 17 improves outdoor rendering and clears the roadside camera view.
+Update 18 adds new character models, movement and a live outfit preview.
 The legacy game and its saves
 are separate. No music. English guidance, Pashto text and provisional device
 speech only where available. No reviewed voices are included.
@@ -21,6 +21,11 @@ that permit local WebGL, storage and locks. Managed browsers can block local
 files. Direct file mode was not verified in the test environment. Keep using
 the same origin, port and browser profile for saves. Export before changing
 computers, clearing browser data or updating this prototype.
+
+YOUR APPEARANCE
+Choose a tunic, skin tone, hair colour and cap. Turn shows each side of your
+character. Open J and choose Wardrobe to preview changes. Change outfit saves
+your selections. Escape cancels them. Bilal’s delivery unlocks Iris.
 
 CONTROLS
 WASD walk    Shift run    Drag mouse or left/right arrows turn

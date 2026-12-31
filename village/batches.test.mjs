@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import * as T from "three";
-import { landscape, rig, restMesh } from "./batches.ts";
+import { landscape, rig, restMesh, limbBatch } from "./batches.ts";
 
 const material = new T.MeshLambertMaterial({ color: 0x759819 });
 const root = new T.Group();
@@ -63,4 +63,52 @@ view(0, true);
 assert(exterior.visible && detail.visible);
 console.log(
   "PASS near/far geometry reuse, hysteresis, detail distance and indoor exit",
+);
+
+// Compare the moving geometry to the same two rigid segments under a
+// transformed parent. A second pose must reuse the original buffer.
+const player = new T.Group(),
+  arm = new T.Group(),
+  hand = new T.Group();
+player.position.set(18, 1, 3);
+player.rotation.y = 0.71;
+player.add(arm);
+arm.position.set(0.3, 1, 0);
+arm.add(hand);
+hand.position.y = -0.24;
+arm.add(new T.Mesh(cube, material));
+hand.add(new T.Mesh(cube, material));
+rig(player);
+const update = limbBatch(player, [arm]);
+const batch = player.children.at(-1);
+const positions = batch.geometry.attributes.position;
+assert(!arm.visible);
+for (let i = 0; i < 90; i++) {
+  arm.rotation.x = 0.7 * Math.sin(i * 0.1);
+  hand.rotation.z = -0.9 * Math.cos(i * 0.11);
+  update();
+  player.updateMatrixWorld(true);
+  assert.equal(batch.geometry.attributes.position, positions);
+  const expected = restMeshFromSources();
+  function restMeshFromSources() {
+    arm.visible = true;
+    batch.visible = false;
+    const mesh = restMesh(player);
+    arm.visible = false;
+    batch.visible = true;
+    return mesh.geometry;
+  }
+  for (const attribute of ["position", "normal"]) {
+    const reference = expected.attributes[attribute].array;
+    assert.equal(
+      batch.geometry.attributes[attribute].array.length,
+      reference.length,
+    );
+    batch.geometry.attributes[attribute].array.forEach((n, j) =>
+      assert(Math.abs(n - reference[j]) < 1e-5),
+    );
+  }
+}
+console.log(
+  "PASS 90 articulated poses match source positions and normals in one buffer",
 );

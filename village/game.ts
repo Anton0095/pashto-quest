@@ -51,7 +51,10 @@ export function game(
   function avatar() {
     panel(
       a.created ? "Wardrobe" : "Welcome to Saykanda",
-      `<p>Help Ms Hameed open a reading room. Find her by the turquoise school door.</p>
+      `${a.created ? "" : "<p>Help Ms Hameed open a reading room. Find her by the turquoise school door.</p>"}
+<div class="fitting"><div class="mirror">
+<canvas id="look" width="360" height="500" role="img" aria-label="Outfit preview"></canvas>
+<button id="turn" type="button">↻ Turn</button></div><div class="choices">
 ${(["coat", "skin", "hair"] as const)
   .map(
     (k, j) =>
@@ -79,13 +82,39 @@ ${(["coat", "skin", "hair"] as const)
       "</select></label>",
   )
   .join("")}
-<label>Cap<input type="checkbox" id="hat" ${a.hat ? "checked" : ""}></label><button class="primary" id="arrive">${a.created ? "Change outfit" : "Begin your journey"}</button>`,
+<label>Cap<input type="checkbox" id="hat" ${a.hat ? "checked" : ""}></label></div></div><button class="primary" id="arrive">${a.created ? "Change outfit" : "Begin your journey"}</button>`,
     );
+    const look = document.querySelector<HTMLCanvasElement>("#look")!;
+    const hat = document.querySelector<HTMLInputElement>("#hat")!;
+    let turn = -0.22;
+    function show() {
+      sim.preview(
+        look,
+        turn,
+        Number($("coat").value),
+        Number($("skin").value),
+        Number($("hair").value),
+        hat.checked,
+      );
+      look.setAttribute(
+        "aria-label",
+        "Outfit preview · " +
+          ["Front", "Side", "Back", "Side"][
+            Math.round((turn * 2) / Math.PI) % 4
+          ],
+      );
+    }
+    $("turn").onclick = () => {
+      turn += Math.PI / 2;
+      show();
+    };
+    for (const key of ["coat", "hair", "skin", "hat"]) $(key).onchange = show;
+    show();
     if (!a.created) $("close").hidden = true;
     $("arrive").onclick = () => {
       for (const k of ["coat", "skin", "hair"] as const)
         a[k] = Number($(k).value);
-      a.hat = ($("hat") as unknown as HTMLInputElement).checked;
+      a.hat = hat.checked;
       a.created = true;
       update();
       document.querySelector("dialog")!.close();

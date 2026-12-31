@@ -110,7 +110,6 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       false,
       hair,
       false,
-      true,
     );
     const detail = new T.Group(),
       ball = new T.DodecahedronGeometry(0.5);
@@ -120,9 +119,9 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
         for (let j = 0; j < 5; j++)
           part(
             detail,
-            side * (0.222 - j * 0.01),
+            side * (0.19 - j * 0.007),
             1.53 - j * 0.094,
-            0.14 + j * 0.02,
+            0.106 + j * 0.026,
             0.12,
             0.15,
             0.125,
@@ -132,14 +131,14 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
         part(detail, side * 0.18, 1.08, 0.235, 0.14, 0.08, 0.09, trim);
       }
     }
-    if (adult) part(detail, 0, 1.39, 0.116, 0.41, 0.26, 0.28, hair, ball);
+    if (adult) part(detail, 0, 1.368, 0.085, 0.339, 0.211, 0.238, hair, ball);
     if (id === "omar")
       for (let j = 0; j < 7; j++)
         part(
           detail,
-          0.2 * Math.sin(j),
-          1.79,
-          0.17 * Math.cos(j),
+          0.16 * Math.sin(j),
+          1.744,
+          0.135 * Math.cos(j),
           0.196,
           0.2,
           0.176,
@@ -147,7 +146,7 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
           ball,
         );
     if (id === "afiya")
-      part(detail, 0, 1.52, -0.145, 0.58, 0.55, 0.36, hair, ball);
+      part(detail, 0, 1.52, -0.145, 0.455, 0.48, 0.303, hair, ball);
     part(detail, 0, 0.83, 0, 0.54, 0.06, 0.414, trim);
     rig(detail);
     actor.g.add(detail);

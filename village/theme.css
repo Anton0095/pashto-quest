@@ -600,3 +600,53 @@ dialog input[type="range"] {
 #gardenHint {
   color: #ffd088;
 }
+
+dialog:has(.fitting) {
+  width: min(35em, 95vw);
+}
+.fitting {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  gap: 1.15em;
+  align-items: center;
+  margin: 1em 0;
+}
+.mirror {
+  text-align: center;
+}
+#look {
+  width: 100%;
+  height: auto;
+  cursor: default;
+  border: 2px solid #ffc778;
+  border-radius: 50% 50% 14px 14px / 35% 35% 14px 14px;
+  background:
+    radial-gradient(
+      ellipse 27% 3.4% at 50% 95%,
+      #87513085 0 85%,
+      transparent 95%
+    ),
+    linear-gradient(#96c9c0, #ffe0a5 79%, #dc9d60 79%);
+}
+#turn {
+  padding: 0.3em 0.95em;
+  margin-top: 0.55em;
+}
+.fitting select {
+  min-width: 0;
+}
+@media (max-width: 490px) {
+  .fitting {
+    gap: 0.6em;
+  }
+  .fitting label {
+    gap: 0;
+  }
+  .fitting select {
+    width: 100%;
+    padding: 0.35em;
+  }
+  #turn {
+    padding: 0.28em 0.45em;
+  }
+}

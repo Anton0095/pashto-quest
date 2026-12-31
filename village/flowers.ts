@@ -144,7 +144,7 @@ export function flowers(sim: ReturnType<typeof world>, p: Save) {
     sim.scene.add(g);
   }
   blooms.position.y = plants.position.y = 0.399;
-  const gul = person(0x2c7973, 0xad6941, true, 0x493126, false, true);
+  const gul = person(0x2c7973, 0xad6941, true, 0x493126, false);
   const rest = restSwitch(gul.g, (held) =>
     gul.study(held ? 1 : 0, 0, 0, false),
   );

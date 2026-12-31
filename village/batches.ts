@@ -230,3 +230,52 @@ export function restSwitch(
       c.visible = !rest || (holding && c === workingArm);
   };
 }
+
+// Player limbs are rigid segments. Keep one dynamic position/normal buffer
+// for all of them, leaving torso, colours, indices and the parcel static.
+// Joint matrices have unit scale. The player's world transform stays on root.
+export function limbBatch(root: T.Group, limbs: T.Group[]) {
+  const sources: T.Mesh<T.BufferGeometry>[] = [];
+  for (const limb of limbs) {
+    limb.traverse((obj) => {
+      if (obj instanceof T.Mesh) sources.push(obj);
+    });
+    limb.visible = false;
+  }
+  const geometry = mergeGeometries(sources.map((m) => m.geometry));
+  const position = geometry.getAttribute("position") as T.BufferAttribute;
+  const normal = geometry.getAttribute("normal") as T.BufferAttribute;
+  position.setUsage(T.DynamicDrawUsage);
+  normal.setUsage(T.DynamicDrawUsage);
+  geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.83, 0), 1.36);
+  const mesh = new T.Mesh(geometry, paint);
+  mesh.receiveShadow = true;
+  root.add(mesh);
+  const vector = new T.Vector3(),
+    matrix = new T.Matrix4();
+  return () => {
+    let start = 0;
+    for (const source of sources) {
+      matrix.identity();
+      for (
+        let joint: T.Object3D | null = source;
+        joint && joint !== root;
+        joint = joint.parent
+      ) {
+        joint.updateMatrix();
+        matrix.premultiply(joint.matrix);
+      }
+      const p = source.geometry.getAttribute("position"),
+        n = source.geometry.getAttribute("normal");
+      for (let i = 0; i < p.count; i++) {
+        vector.fromBufferAttribute(p, i).applyMatrix4(matrix);
+        position.setXYZ(start + i, vector.x, vector.y, vector.z);
+        vector.fromBufferAttribute(n, i).transformDirection(matrix);
+        normal.setXYZ(start + i, vector.x, vector.y, vector.z);
+      }
+      start += p.count;
+    }
+    position.needsUpdate = true;
+    normal.needsUpdate = true;
+  };
+}
