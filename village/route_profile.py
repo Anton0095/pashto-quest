@@ -40,7 +40,7 @@ with sync_playwright() as w:
             page.wait_for_selector("#storyCompass:visible")
             assert "Item 1" in page.inner_text("#destination")
         result = page.evaluate("""async hill=>{
-         const c=document.querySelector("canvas"), frames=[],calls=[]
+         const c=document.querySelector("canvas"), frames=[],calls=[],triangles=[]
          for(let i=0;i<8;i++)await new Promise(realFrame)
          const send=type=>window.dispatchEvent(new KeyboardEvent(type,{code:hill?"KeyA":"KeyD"}))
          send("keydown")
@@ -48,10 +48,10 @@ with sync_playwright() as w:
          for(let i=0;i<80;i++){
             await new Promise(realFrame)
             const now=performance.now()
-            frames.push(now-prev);prev=now;calls.push(+c.dataset.stats.split(",")[0])
+            frames.push(now-prev);prev=now;triangles.push(+c.dataset.stats.split(",")[1]);calls.push(+c.dataset.stats.split(",")[0])
          }
          send("keyup")
-         return {end:c.dataset.position,elevation:c.dataset.height,width:c.width,height:c.height,fps:80000/(prev-start),p95:frames.sort((a,b)=>a-b)[75],calls:calls.sort((a,b)=>a-b)[39]}
+         return {end:c.dataset.position,elevation:c.dataset.height,width:c.width,height:c.height,fps:80000/(prev-start),p95:frames.sort((a,b)=>a-b)[75],triangles:triangles.sort((a,b)=>a-b)[39],calls:calls.sort((a,b)=>a-b)[39]}
         }""",hill)
         print("low" if low else "medium",result,flush=True)
         assert abs(float(result["end"].split(",")[0])-(-24.1 if hill else 7.1))<.001

@@ -551,6 +551,8 @@ ${Object.entries(i.devices)
   // A frame timestamp can predate module initialization. Start at zero elapsed
   // time and stay in the animation clock domain, including on restored saves.
   const compass = routeCompass(p, sim.navigate);
+  const clockText = $("#clock"),
+    objective = $("#objective");
   let prev: number | undefined;
   function frame(now: number) {
     const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);
@@ -626,7 +628,7 @@ ${Object.entries(i.devices)
       compass.update(life.tracked(), life.colleague()?.name);
       community.tick(dt, life.walkers);
       fx(moved);
-      $("#clock").textContent = time;
+      if (clockText.textContent !== time) clockText.textContent = time;
       const prompt = gathering(p)
         ? "Read with Medina"
         : (desk.available() ? "Library desk" : "") ||
@@ -663,9 +665,12 @@ ${Object.entries(i.devices)
               ? "Ride cycle"
               : "Ride donkey");
       if ($("footer").textContent !== footer) $("footer").textContent = footer;
-      canvas.dataset.position = [p.x, p.z].join(",");
-      canvas.dataset.view = i.first ? "first" : "third";
-      $("#objective").textContent = gathering(p)
+      const position = p.x + "," + p.z,
+        view = i.first ? "first" : "third";
+      if (canvas.dataset.position !== position)
+        canvas.dataset.position = position;
+      if (canvas.dataset.view !== view) canvas.dataset.view = view;
+      const task = gathering(p)
         ? "Reading circle • Speak with Medina"
         : garden.guidance() ||
           ridge.guidance() ||
@@ -674,6 +679,7 @@ ${Object.entries(i.devices)
           trade.guidance() ||
           route.guidance() ||
           adventure.status();
+      if (objective.textContent !== task) objective.textContent = task;
       sim.draw(p, i);
       if (!p.avatar.created) adventure.avatar();
     }

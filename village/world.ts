@@ -1,3 +1,4 @@
+import { screenVillage } from "./visibility";
 import { navigatorFor } from "./path";
 import { house } from "./architecture";
 import { portrait } from "./portrait";
@@ -198,6 +199,7 @@ export function world(canvas: HTMLCanvasElement) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(60, 1, 0.035, 140),
     ground = new Ground();
+  screenVillage(scene, paint, buildings);
   scene.background = new T.Color(0x92d3eb);
   scene.fog = new T.FogExp2(0xffedca, 0.019);
   const sun = new T.DirectionalLight(0xffe3b4, 2.15);
@@ -500,18 +502,21 @@ export function world(canvas: HTMLCanvasElement) {
       }
       valley.visible = !inside;
       visibility(camera, reduced, inside);
-      canvas.dataset.height = lift.toFixed(3);
-      canvas.dataset.enclosed = String(inside);
+      const height = lift.toFixed(3);
+      if (canvas.dataset.height !== height) canvas.dataset.height = height;
+      if (canvas.dataset.enclosed !== String(inside))
+        canvas.dataset.enclosed = String(inside);
       if (player.g.visible) poseLimbs();
       renderer.render(scene, camera);
       player.g.position.y -= lift;
       const info = renderer.info;
-      canvas.dataset.stats = [
+      const stats = [
         info.render.calls,
         info.render.triangles,
         info.memory.geometries,
         info.memory.textures,
       ].join(",");
+      if (canvas.dataset.stats !== stats) canvas.dataset.stats = stats;
     },
   };
 }
