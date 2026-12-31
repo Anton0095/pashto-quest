@@ -101,6 +101,8 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       [0xc4875c, 0xae6c49, 0xc28a62, 0xac6a43, 0xca9268, 0xb57246][i],
       false,
       hair,
+      false,
+      true,
     );
     const detail = new T.Group(),
       ball = new T.DodecahedronGeometry(0.5);
@@ -147,6 +149,8 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
     return {
       actor,
       id,
+      wave: 0,
+      greeting: 0,
       rest: restSwitch(actor.g, adult ? undefined : actor.holdSupplies),
       carry: adult ? undefined : supplies(actor.g, trim),
     };
@@ -160,7 +164,8 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
     const north = !!p.education.challenges[1]?.passed && p.quest.invited;
     let best = 1.95,
       near: Resident | undefined;
-    for (const { actor, id, rest, carry } of actors) {
+    for (const entry of actors) {
+      const { actor, id, rest, carry } = entry;
       const r = residentAt(id, p.minutes, north, playing);
       const d = r ? Math.hypot(r.x - p.x, r.z - p.z) : Infinity;
       actor.g.visible = d < (p.options.low ? 12 : 18);
@@ -200,13 +205,33 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       );
       actor.g.position.set(r.x, 0, r.z);
       const yaw =
-        d < 2.3 && !r.walking ? Math.atan2(p.x - r.x, p.z - r.z) : r.yaw;
+        d < 3.6 && !r.walking ? Math.atan2(p.x - r.x, p.z - r.z) : r.yaw;
       const delta = yaw - actor.g.rotation.y;
       actor.g.rotation.y +=
         Math.atan2(Math.sin(delta), Math.cos(delta)) * Math.min(1, dt * 10);
       const still =
         !r.walking || (r.phase === "active" && d > (p.options.low ? 8 : 14));
-      rest(still, r.phase === "school");
+      const greet =
+        still &&
+        !playing &&
+        r.phase === "active" &&
+        d < 3.6 &&
+        Math.abs(p.minutes - lastTime) < 1;
+      // Greet once on approach instead of waving for the entire visit.
+      if (d > 4.2 || Math.abs(p.minutes - lastTime) > 1) entry.greeting = 0;
+      if (greet) entry.greeting += dt;
+      entry.wave = T.MathUtils.damp(
+        entry.wave,
+        greet && entry.greeting < 1.5 ? 1 : 0,
+        10,
+        dt,
+      );
+      const waving = still && r.phase === "active" && entry.wave > 0.03;
+      rest(still && !waving, r.phase === "school");
+      if (waving) {
+        actor.animate(dt, 0);
+        actor.gesture(entry.wave, 0, p.minutes / 2);
+      }
       carry?.(r.phase === "school", p.minutes % 1440);
       if (still) actor.g.position.y = 0;
       else actor.animate(dt, Math.min(movement, 0.2));
@@ -228,5 +253,38 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
     lastTime = p.minutes;
     return near;
   }
-  return { tick };
+  function lineup(
+    selected: number,
+    reach: number,
+    cheering: boolean,
+    seconds: number,
+    dt: number,
+  ) {
+    movementEnabled.clear();
+    actors.forEach((entry, j) => {
+      const { actor, rest, carry, id } = entry;
+      const g = actor.g;
+      if (id === "zamir") {
+        g.visible = false;
+        return;
+      }
+      g.visible = true;
+      const x = j < 3 ? (j - 1) * 2.05 : j === 3 ? -3.36 : 3.36;
+      const z = j < 3 ? -15.5 : -16.38;
+      g.position.set(7 + x, courtHeight(7 + x, z), z);
+      g.rotation.y = Math.atan2(-x, -10.25 - z);
+      const wave =
+        cheering && j !== selected ? 1 : j === selected && !reach ? 0.94 : 0;
+      entry.wave = T.MathUtils.damp(entry.wave, wave, 13, dt);
+      const moving = entry.wave > 0.02 || j === selected;
+      rest(!moving);
+      carry?.(false, 0);
+      if (moving) {
+        actor.animate(dt, 0);
+        g.position.y += courtHeight(7 + x, z);
+        actor.gesture(entry.wave, j === selected ? reach : 0, seconds + j);
+      }
+    });
+  }
+  return { tick, lineup };
 }

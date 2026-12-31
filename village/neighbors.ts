@@ -1,3 +1,5 @@
+import { relay } from "./relay";
+import { canPass, shuffle } from "./pass";
 import { visit, atHouse } from "./post";
 import { inClub, club } from "./mural";
 import type { Point } from "./physics";
@@ -23,6 +25,15 @@ export function neighbors(
   line: (c: Card, hide?: boolean) => string,
 ) {
   const actors = cast(sim, p);
+  const game = relay(sim, actors, p, panel, line);
+  function offer() {
+    return !deck.length && canPass(p) && cards().length >= 3;
+  }
+  function start() {
+    if (!offer()) return;
+    gathering = tracking = false;
+    game.start(cards());
+  }
   let targets: Card[] = [];
   let near: Resident | undefined,
     deck: Card[] = [],
@@ -75,10 +86,13 @@ export function neighbors(
           (task
             ? '<button class="primary" id="makeLight">Make a lantern together</button>'
             : "") +
+          (offer() ? '<button id="throwGame">Pass the Word</button>' : "") +
           (canPlay
             ? '<button class="primary" id="playCards">Play Find the Word</button>'
             : ""),
       );
+      const throwGame = $("throwGame");
+      if (throwGame) throwGame.onclick = start;
       $("spoken").textContent = friend
         ? "★ Friend · " + thanks
         : character.line;
@@ -133,13 +147,6 @@ export function neighbors(
         };
       if (canPlay)
         $("playCards").onclick = () => {
-          const shuffle = (items: Card[]) => {
-            for (let i = items.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [items[i], items[j]] = [items[j], items[i]];
-            }
-            return items;
-          };
           gathering = false;
           deck = shuffle(cards()).slice(0, 5);
           targets = shuffle(deck.slice()).slice(0, 3);
@@ -242,8 +249,11 @@ export function neighbors(
   }
   function info() {
     return (
+      (offer()
+        ? '<button class="primary" id="passGame">Pass the Word</button>'
+        : "") +
       lights() +
-      '<hr><small>SCHOOL COURTYARD　08:00 – 16:00</small><p>North of the school. Meet the five players. After the invitation, bring five studied cards to play between lessons.</p><button id="yard">' +
+      '<hr><small>SCHOOL COURTYARD　08:00 – 16:00</small><p>North of the school. Meet the five players. After the invitation, bring three studied words for Pass the Word or five for Find the Word. Play on foot between lessons.</p><button id="yard">' +
       (deck.length
         ? "End word game"
         : tracking
@@ -253,6 +263,8 @@ export function neighbors(
     );
   }
   function bind() {
+    const pass = $("passGame");
+    if (pass) pass.onclick = start;
     const join = $("printClub");
     if (join) join.onclick = () => club(p, cards(), panel, line);
     const gather = $("gather");
@@ -294,6 +306,7 @@ export function neighbors(
     );
   }
   return {
+    game,
     playing: () => !!deck.length,
     assembled: () => !!deck.length || gathering,
     tick,

@@ -18,7 +18,7 @@ with sync_playwright() as w:
         args=["--no-sandbox", "--enable-unsafe-swiftshader"],
     )
     print(b.version)
-    for name, x, z in ([("school", 0, -4.62)] if "--school" in sys.argv else [
+    for name, x, z in ([("court",7,-10.9),("pass",7,-11.25)] if "--pass" in sys.argv else [("school", 0, -4.62)] if "--school" in sys.argv else [
         ("market", 0, 5),
         ("court", 7, -10.9),
         ("walk", 7, -10.9),
@@ -54,6 +54,11 @@ with sync_playwright() as w:
             )
             page.goto("http://localhost:8173/Saykanda.html")
             page.wait_for_selector("canvas[data-view]")
+            if name=="pass":
+                page.keyboard.press("j")
+                page.click("#passGame")
+                page.wait_for_selector('canvas[data-view="pass"]')
+                page.keyboard.press("e")
             if name == "flight":
                 page.keyboard.press("j")
                 page.click("#launchKite")

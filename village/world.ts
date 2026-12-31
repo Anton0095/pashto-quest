@@ -43,8 +43,10 @@ export function person(
   hat = true,
   hair = ink,
   scarf = false,
+  gestures = false,
 ) {
   const g = new T.Group(),
+    elbows: T.Group[] = [],
     knees: T.Group[] = [],
     limbs: T.Group[] = [];
   part(g, 0, 0.88, 0, 0.59, 0.68, 0.44, coat, cone);
@@ -86,7 +88,15 @@ export function person(
       limbs.push(a);
       g.add(a);
       a.position.set(i * (arm ? 0.258 : 0.124), arm ? 1.17 : 0.65, 0);
-      if (arm) {
+      if (arm && gestures) {
+        const elbow = new T.Group();
+        elbow.position.y = -0.24;
+        elbows.push(elbow);
+        a.add(elbow);
+        part(a, 0, -0.104, 0, 0.158, 0.29, 0.18, coat);
+        part(elbow, 0, -0.085, 0, 0.15, 0.2, 0.17, coat);
+        part(elbow, 0, -0.22, 0, 0.15, 0.18, 0.17, skin, ball);
+      } else if (arm) {
         part(a, 0, -0.19, 0, 0.158, 0.45, 0.18, coat);
         part(a, 0, -0.46, 0, 0.15, 0.18, 0.17, skin, ball);
       } else {
@@ -111,6 +121,24 @@ export function person(
   let stride = 0;
   return {
     g,
+    gesture(wave: number, reach: number, phase: number) {
+      elbows.forEach((elbow, j) => {
+        const arm = limbs[1 + 2 * j],
+          side = j === 0 ? -1 : 1;
+        const raised = j === 1 ? wave : 0;
+        arm.rotation.set(
+          -1.16 * reach - 0.3 * raised,
+          0,
+          side * (2.02 * raised - 0.26 * reach),
+          "ZXY",
+        );
+        elbow.rotation.set(
+          -0.63 * reach - 0.36 * raised,
+          0,
+          raised * (0.98 + 0.36 * Math.sin(phase * 9)),
+        );
+      });
+    },
     holdSupplies(held: boolean) {
       for (const j of [1, 3]) {
         limbs[j].rotation.x = held ? -0.91 : 0;
@@ -119,6 +147,7 @@ export function person(
     },
     animate(dt: number, distance: number, riding = false, carry = false) {
       parcel.visible = carry;
+      for (const elbow of elbows) elbow.rotation.set(0, 0, 0);
       for (const j of [1, 3]) {
         limbs[j].rotation.z = T.MathUtils.damp(
           limbs[j].rotation.z,
@@ -270,8 +299,8 @@ export function world(canvas: HTMLCanvasElement) {
   }
   for (let i = 0; i < 44; i++)
     tree(rnd() * 65 - 32, (i % 2 ? -1 : 1) * (23 + rnd() * 9));
+  // Keep the west road clear of foliage along the third-person camera path.
   for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
-    // Keep the west road clear of foliage along the third-person camera path.
     for (const z of [-11, 4.55, x <= -9 ? 23 : 17]) tree(x, z);
   function house(x: number, z: number, tone: number, trim: number) {
     solids = new T.Group();

@@ -94,6 +94,13 @@ function run() {
 
   window.onresize = () => sim.quality(o.low);
   function press(a: Action) {
+    if (community.game.active()) {
+      if (a === "use") community.game.toss();
+      if (a === "left" || a === "right")
+        community.game.move(a === "left" ? -1 : 1);
+      if (a === "journal") journal();
+      return;
+    }
     if (ridge.active()) {
       if (a === "use" || a === "journal") ridge.stop();
       if (a === "journal") journal();
@@ -167,6 +174,7 @@ function run() {
     canvas.focus();
   };
   function journal() {
+    community.game.stop();
     ridge.stop();
     watch.stop();
     flying.land();
@@ -269,6 +277,7 @@ ${[book, fresh]
   }
   $("#journal").onclick = journal;
   function settings() {
+    community.game.stop();
     ridge.stop();
     watch.stop();
     flying.land();
@@ -321,7 +330,7 @@ ${Object.entries(i.devices)
   .join("")}
 <button id="reset">Reset controls</button>`,
     );
-    $("#size").focus({preventScroll:true});
+    $("#size").focus({ preventScroll: true });
     $("#steady").onchange = () =>
       (p.steady = $<HTMLInputElement>("#steady").checked);
     $<HTMLInputElement>("#low").onchange = () => sim.quality((o.low = !o.low));
@@ -507,6 +516,14 @@ ${Object.entries(i.devices)
     else {
       const { dx, dz, side, up } = pad.tick(dt);
       ridge.tick();
+      if (community.game.active()) {
+        $("#clock").textContent = life.tick(dt, 0);
+        community.game.tick(dt, side);
+        canvas.dataset.view = "pass";
+        sim.draw(p, i, community.game.view);
+        requestAnimationFrame(frame);
+        return;
+      }
       if (ridge.active()) {
         $("#clock").textContent = life.tick(dt, 0);
         community.tick(dt, life.walkers);
