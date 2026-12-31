@@ -1,0 +1,100 @@
+import { build } from "esbuild";
+import assert from "node:assert/strict";
+import { plugin } from "./bridge.mjs";
+const out = await build({
+  stdin: {
+    contents:
+      "export {house} from './architecture';export {part} from './world';export {buildings,Ground} from './physics';export {navigatorFor,lengthOf} from './path';export {shiftAt} from './calendar'",
+    resolveDir: process.cwd(),
+  },
+  plugins: [plugin],
+  bundle: true,
+  write: false,
+  format: "esm",
+});
+const { house, part, buildings, Ground, navigatorFor, lengthOf, shiftAt } =
+  await import(
+    "data:text/javascript;base64," +
+      Buffer.from(out.outputFiles[0].text).toString("base64")
+  );
+const ground = new Ground(),
+  route = navigatorFor(ground);
+const pt = (x, z) => ({ x, z });
+const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+for (const [i, [x, z]] of buildings.entries()) house(part, ground, x, z, i);
+for (const x of [-7, 7]) {
+  ground.wall(x, -2.3, 3.9, 1);
+  for (const i of [-1, 1])
+    for (const j of [-1, 1])
+      ground.wall(x + i * 1.9, -3 + j * 0.94, 0.12, 0.12);
+}
+for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
+  for (const z of [-11, 4.55, x <= -9 ? 23 : 17]) ground.wall(x, z, 0.46, 0.46);
+ground.wall(18.5, 10, 6.4, 1.5);
+ground.wall(7, -19.2, 10.3, 0.43);
+function check(start, end, ride, detour = false) {
+  const path = route(start, end, ride);
+  const title = JSON.stringify({ start, end, ride, path });
+  assert(path.length > (detour ? 1 : 0), title);
+  assert(distance(path.at(-1), end) < 0.001, title);
+  const p = { ...start };
+  for (const q of path) {
+    const n = Math.max(1, Math.ceil(distance(p, q) / 0.08));
+    const dx = (q.x - p.x) / n,
+      dz = (q.z - p.z) / n;
+    for (let i = 0; i < n; i++) ground.move(p, dx, dz, ride);
+    assert(distance(p, q) < 0.001, title + JSON.stringify(p));
+  }
+  return path;
+}
+for (const [x, z] of buildings) {
+  const p = pt(x, z),
+    end = shiftAt(540, 0);
+  console.log("door", x, check(p, end, false, true)[0]);
+  assert.equal(route(p, end, true).length, 0);
+}
+for (const ride of [false, true]) {
+  for (const [start, end] of [
+    [pt(-7, -7), pt(-7, 1)],
+    [pt(25, -5.5), pt(25, 7.5)],
+    [pt(0, -12), pt(0, 1)],
+    [pt(17, 13), pt(17, 7)],
+    [pt(0, 4.55), pt(8, 4.55)],
+  ])
+    check(start, end, ride, true);
+  for (let t = 420; t < 1055; t += 17)
+    for (const index of [0, 1]) check(pt(24, -7), shiftAt(t, index), ride);
+  console.log(
+    "PASS market, lake, school, nursery, trees and both workers across shifts",
+    ride ? "mounted" : "on foot",
+  );
+}
+const market = pt(-6, -6);
+const shortcut = check(market, shiftAt(540, 0), true, true);
+console.log("Mounted west lane", shortcut, lengthOf(market, shortcut));
+assert(lengthOf(market, shortcut) < 12);
+const a = pt(-20, 1),
+  b = pt(-20, 6);
+assert.equal(check(a, b, false).length, 1);
+ground.wall(-20, 3, 2, 1);
+check(a, b, false, true);
+ground.wall(0, 0, 60, 1);
+assert.deepEqual(route(pt(1, 1), pt(1, -1), false), []);
+console.log(
+  "PASS new wall invalidates cache and sealed route returns no bearing",
+);
+// A narrow gap is walkable but the donkey and cycle must go around.
+const gate = new Ground();
+gate.wall(-3, 0, 5, 1);
+gate.wall(3, 0, 5, 1);
+const find = navigatorFor(gate),
+  south = pt(0, 2),
+  north = pt(0, -2);
+assert.equal(find(south, north, false).length, 1);
+assert(find(south, north, true).length > 1);
+assert.equal(find(south, north, false).length, 1);
+assert.deepEqual(south, pt(0, 2));
+assert.deepEqual(north, pt(0, -2));
+console.log(
+  "PASS switching travel mode changes the route and preserves player and target coordinates",
+);

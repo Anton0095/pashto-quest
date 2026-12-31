@@ -1,10 +1,11 @@
+import { lengthOf, type Navigator } from "./path";
 import { trackedWorker, nextWork } from "./story";
 import { buildings } from "./physics";
 import { shifts } from "./calendar";
 import type { Save } from "./save";
 import type { Worker } from "./work";
 
-export function storyCompass(p: Save) {
+export function storyCompass(p: Save, navigate: Navigator) {
   const root = document.getElementById("storyCompass")!,
     dial = document.getElementById("dial")!,
     destination = document.getElementById("destination")!,
@@ -20,41 +21,41 @@ export function storyCompass(p: Save) {
     const name = shifts[index].name;
     let heading = name,
       detail: string;
-    // Stand in the centre aisle before turning south through the narrow door.
-    const room =
-      r &&
-      buildings.find(
-        ([x, z]) =>
-          Math.abs(p.x - x) < 3.2 &&
-          p.z > z - 2.4 &&
-          (p.z < z + 2.4 || (Math.abs(p.x - x) < 0.78 && p.z < z + 3.28)),
-      );
-    let dx = r ? r.x - p.x : 0,
-      dz = r ? r.z - p.z : 0;
-    const distance = Math.hypot(dx, dz);
+    const riding = !!(p.riding || p.errand?.cycling);
+    const path = r ? navigate(p, r, riding) : [];
+    const next = path[0];
+    const distance = lengthOf(p, path);
+    const room = buildings.some(
+      ([x, z]) => Math.abs(p.x - x) < 3.2 && Math.abs(p.z - z) < 2.4,
+    );
     if (!r) {
       heading += " · Off duty";
       detail = nextWork(p.minutes, index).label;
-    } else if (room) {
-      const [x, z] = room;
-      dx = x - p.x;
-      dz = z + (Math.abs(dx) > 0.38 ? 1 : 3.5) - p.z;
-      heading += " · Outside";
-      detail = "Leave by the south door";
     } else if (near === name) {
       heading += " · Nearby";
       detail = "Open Journal → Meet " + name;
+    } else if (riding && Math.hypot(p.x - r.x, p.z - r.z) < 2) {
+      heading += " · Nearby";
+      detail = "Dismount to talk";
+    } else if (!next) {
+      heading += " · No clear route";
+      detail = riding ? "Dismount to continue" : "Move into the open";
     } else {
       heading += " · " + Math.max(1, Math.round(distance)) + " m";
-      detail =
-        distance < 2 && (p.riding || p.errand?.cycling)
-          ? "Dismount to talk"
-          : r.place;
+      detail = room ? "Leave by the south door" : r.place;
+      if (path.length > 1)
+        detail +=
+          " · Turn in " +
+          Math.max(1, Math.round(Math.hypot(next.x - p.x, next.z - p.z))) +
+          " m";
     }
-    const arrow = !!r && near !== name;
+    const arrow =
+      !!next &&
+      near !== name &&
+      !(riding && r && Math.hypot(p.x - r.x, p.z - r.z) < 2);
     if (dial.hidden === arrow) dial.hidden = !arrow;
     if (arrow) {
-      const angle = Math.atan2(dx, -dz) - p.view.yaw;
+      const angle = Math.atan2(next.x - p.x, p.z - next.z) - p.view.yaw;
       const transform =
         "rotate(" + Math.round((angle * 180) / Math.PI) + "deg)";
       if (dial.style.transform !== transform) dial.style.transform = transform;

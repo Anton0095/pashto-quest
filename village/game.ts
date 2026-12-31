@@ -138,7 +138,7 @@ ${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered 
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
 <button id="outfit">Wardrobe</button><button id="wait">Wait 6 hours</button><hr>`;
   function map(playing = false) {
-    panel("Village map", chart(p, playing));
+    panel("Village map", chart(p, sim.navigate, playing));
   }
   function status() {
     const [key, task] = r.objective(),

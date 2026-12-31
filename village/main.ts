@@ -550,7 +550,7 @@ ${Object.entries(i.devices)
 
   // A frame timestamp can predate module initialization. Start at zero elapsed
   // time and stay in the animation clock domain, including on restored saves.
-  const compass = storyCompass(p);
+  const compass = storyCompass(p, sim.navigate);
   let prev: number | undefined;
   function frame(now: number) {
     const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);

@@ -1,3 +1,4 @@
+import { lengthOf, type Navigator } from "./path";
 import { trackedWorker, nextWork } from "./story";
 import { shifts, shiftAt } from "./calendar";
 import { nursery, gardener } from "./garden";
@@ -8,7 +9,7 @@ import { locations, places } from "./quest";
 import { goods, merchant, counterX, depotZ } from "./orders";
 import type { Save } from "./save";
 
-export function chart(p: Save, playing = false) {
+export function chart(p: Save, navigate: Navigator, playing = false) {
   const open = p.quest.invited && p.education.challenges[1]?.passed;
   const points: { x: number; z: number; name: string }[] = places.map(
     (k) => locations[k],
@@ -25,14 +26,40 @@ export function chart(p: Save, playing = false) {
     ? `<rect x="15.3" y="9.25" width="6.4" height="1.5" rx=".4" fill="#527437"/>${gul ? '<circle cx="' + gul.x + '" cy="' + gul.z + '" r=".55" fill="#1a6360" stroke="#f7ce66" stroke-width=".16"/>' : ""}`
     : "";
   const target = trackedWorker(p);
+  const active = target === undefined ? undefined : shiftAt(p.minutes, target);
+  const mounted = !!(p.riding || p.errand?.cycling);
+  const path = active ? navigate(p, active, mounted) : [];
+  const pointsList = [p, ...path]
+    .map((q) => q.x.toFixed(2) + "," + q.z.toFixed(2))
+    .join(" ");
+  const guide = path.length
+    ? `<g id="storyRoute" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="${pointsList}" stroke="#164341" stroke-width=".88"/>
+  <polyline points="${pointsList}" stroke="#ffdf78" stroke-width=".44"/>
+  ${path
+    .slice(0, -1)
+    .map(
+      (q) =>
+        `<circle cx="${q.x}" cy="${q.z}" r=".48" fill="#ffdf78" stroke="#164341" stroke-width=".19"/>`,
+    )
+    .join("")}</g>`
+    : "";
   const tracking =
     target === undefined
       ? ""
       : "<div id=trackedMap>" +
         shifts[target].name +
         " · " +
-        (shiftAt(p.minutes, target)?.place ??
-          "Off duty · " + nextWork(p.minutes, target).label) +
+        (active?.place ?? "Off duty · " + nextWork(p.minutes, target).label) +
+        (path.length
+          ? " · " +
+            (mounted ? "Ride" : "Walk") +
+            " · " +
+            Math.round(lengthOf(p, path)) +
+            " m"
+          : active
+            ? " · No clear route"
+            : "") +
         "</div>";
   const workers = shifts
     .map(({ name }, i) => {
@@ -65,6 +92,12 @@ export function chart(p: Save, playing = false) {
         )
         .join("")
     : "";
+  const stalls = [-7, 7]
+    .map(
+      (x) =>
+        `<g transform="translate(${x} -3)" fill="${x < 0 ? "#a9442e" : "#246759"}"><rect x="-2" y="-1.1" width="4" height="2.3" rx=".2"/><path stroke="#ffe3ad" stroke-width=".47" d="M-1.5 -1.1v2.3M-.5 -1.1v2.3M.5 -1.1v2.3M1.5 -1.1v2.3"/></g>`,
+    )
+    .join("");
   const houses = buildings
     .map(
       ([x, z]) =>
@@ -84,8 +117,8 @@ export function chart(p: Save, playing = false) {
  <svg class="map" viewBox="-27 -23 54 46" role="img" aria-label="Village plan, north up. You are at ${Math.round(p.x)} east and ${Math.round(-p.z)} north.">
  <path d="M-27 1H27M0 -6V23" stroke="#edd59b" stroke-width="3"/>
  <ellipse cx="29" cy="1" rx="8" ry="6" fill="#439998"/>
- ${houses}${plot}${route}${ridge}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}${workers}
+ ${houses}${stalls}${plot}${route}${ridge}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}${guide}${workers}
  <g transform="translate(${p.x} ${p.z}) rotate(${(p.view.yaw * 180) / Math.PI})"><path d="M0 -1.95L1.15 1.2L0 .65L-1.15 1.2Z" fill="#ffcb42" stroke="#462509" stroke-width=".25"/></g>
  </svg><ol class="legend">${points.map((t) => "<li>" + t.name + "</li>").join("")}</ol>
- <p>L marks Laila, the fruit packer. F marks Farid, the book courier. Red dots show available residents. Blue dots show travel, green shows school and purple shows pupils at home. Enter buildings from the south.${plot ? " Gul tends the bed east of Garden house from 07:00 to 17:00." : ""}${ridge ? " Gold marks the Three winds trail. Green circles are completed markers." : ""}${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
+ <p>${guide ? "Follow the gold line to the tracked worker. Dots on the line mark turns. " : ""}L marks Laila, the fruit packer. F marks Farid, the book courier. Red dots show available residents. Blue dots show travel, green shows school and purple shows pupils at home. Enter buildings from the south.${plot ? " Gul tends the bed east of Garden house from 07:00 to 17:00." : ""}${ridge ? " Gold marks the Three winds trail. Green circles are completed markers." : ""}${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
 }

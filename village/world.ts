@@ -1,3 +1,4 @@
+import { navigatorFor } from "./path";
 import { house } from "./architecture";
 import { portrait } from "./portrait";
 import { tailor, sleeve, cuff, thigh, shin, shoe } from "./tailoring";
@@ -407,6 +408,7 @@ export function world(canvas: HTMLCanvasElement) {
   quality(false);
   return {
     ground,
+    navigate: navigatorFor(ground),
     clock: houses[0].clock!,
     sun,
     ambient,

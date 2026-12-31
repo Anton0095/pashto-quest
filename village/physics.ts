@@ -6,14 +6,21 @@ export const buildings = [
   [14, -5],
 ];
 export type Point = { x: number; z: number };
+export const clearance = (riding: boolean) => (riding ? 0.58 : 0.31);
+export const indoorBounds = buildings.map(([x, z]) => [
+  x - 3.7,
+  z - 3.28,
+  x + 3.7,
+  z + 3.28,
+]);
 export class Ground {
   constructor() {
     for (let j = -5; j <= 5; j++)
       this.wall(29, 1 + j, 16 * Math.sqrt(1 - (j / 6) ** 2), 1.05);
   }
   outdoors(x: number, z: number) {
-    return !buildings.some(
-      ([a, b]) => Math.abs(x - a) < 3.7 && Math.abs(z - b) < 3.28,
+    return !indoorBounds.some(
+      ([l, n, h, s]) => x > l && x < h && z > n && z < s,
     );
   }
   walls: number[][] = [];
@@ -37,12 +44,12 @@ export class Ground {
     const count = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.1));
     for (let i = 0; i < count; i++) {
       if (
-        this.free(p.x + dx / count, p.z, riding ? 0.58 : 0.31) &&
+        this.free(p.x + dx / count, p.z, clearance(riding)) &&
         (!riding || this.outdoors(p.x + dx / count, p.z))
       )
         p.x += dx / count;
       if (
-        this.free(p.x, p.z + dz / count, riding ? 0.58 : 0.31) &&
+        this.free(p.x, p.z + dz / count, clearance(riding)) &&
         (!riding || this.outdoors(p.x, p.z + dz / count))
       )
         p.z += dz / count;
