@@ -1,0 +1,135 @@
+== build17.log ==
+
+> build
+> tsc && node build.mjs
+
+== batches17.log ==
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+== rounds.test-17.log ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+== storage.test-17.log ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+== physics.test-17.log ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+== pass.test-17.log ==
+PASS time, location, invitation, lesson and transport gates, 1300 decks, symmetric flight, contact and return
+== flight.test-17.log ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== verify-17.log ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'door', 'house', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided17.log ==
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market
+== normal17.log ==
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+== isolate17.log ==
+street end none ['44', '37666']
+street end bed ['44', '37666']
+street end gul ['43', '37666']
+street end lake ['44', '37666']
+nursery none ['48', '96610']
+nursery bed ['44', '84742']
+nursery gul ['45', '95454']
+nursery lake ['41', '45606']
+== render17c.log ==
+16 street [43, 35494, 82, 4]
+16 nursery [46, 94354, 80, 2]
+16 shore [16, 55324, 69, 1]
+17 street [42, 29546, 81, 5]
+17 nursery [47, 47062, 80, 3]
+PASS repeated medium/low switches [[44, 44130, 81, 3], [47, 47062, 83, 3], [44, 44130, 83, 3], [47, 47062, 83, 3], [44, 44130, 83, 3], [47, 47062, 83, 3]]
+17 shore [15, 15856, 68, 2]
+== street16a.log ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-16.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 11.397959765200818, 'p95': 138.69999999925494, 'calls': 45}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 40.46739845207625, 'p95': 47.099999997764826, 'calls': 40}
+== flowers16a.log ==
+154.0.8037.57
+garden medium {'end': '18.5,14.6', 'width': 820, 'height': 600, 'fps': 10.17, 'calls': 48, 'triangles': 96610, 'p50': 100, 'p95': 150}
+garden low {'end': '18.5,14.6', 'width': 451, 'height': 330, 'fps': 22.22, 'calls': 44, 'triangles': 92758, 'p50': 33.40000000000009, 'p95': 66.70000000000027}
+== paired17.log ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-17.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 18.483434222081645, 'p95': 81.19999999925494, 'calls': 44}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 44.44691371746554, 'p95': 48.70000000298023, 'calls': 40}
+154.0.8037.57
+garden medium {'end': '18.5,14.6', 'width': 820, 'height': 600, 'fps': 16.51, 'calls': 48, 'triangles': 48322, 'p50': 66.59999999999991, 'p95': 83.30000000000018}
+garden low {'end': '18.5,14.6', 'width': 451, 'height': 330, 'fps': 32.14, 'calls': 44, 'triangles': 45390, 'p50': 16.700000000000273, 'p95': 66.69999999999982}
+154.0.8037.57 /workspace/Saykanda-3D-Update-16.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 9.22509225092251, 'p95': 178.80000000074506, 'calls': 45}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 37.31865466251239, 'p95': 49.5, 'calls': 40}
+154.0.8037.57
+garden medium {'end': '18.5,14.6', 'width': 820, 'height': 600, 'fps': 9, 'calls': 48, 'triangles': 96610, 'p50': 100.10000000000036, 'p95': 150}
+garden low {'end': '18.5,14.6', 'width': 451, 'height': 330, 'fps': 21.18, 'calls': 45, 'triangles': 92758, 'p50': 33.40000000000009, 'p95': 66.70000000000027}
+154.0.8037.57 /workspace/Saykanda-3D-Update-17.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 16.716118517277685, 'p95': 89.19999999925494, 'calls': 44}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 46.92357323014249, 'p95': 44, 'calls': 40}
+154.0.8037.57
+garden medium {'end': '18.5,14.6', 'width': 820, 'height': 600, 'fps': 16.98, 'calls': 48, 'triangles': 48322, 'p50': 66.60000000000036, 'p95': 100}
+garden low {'end': '18.5,14.6', 'width': 451, 'height': 330, 'fps': 25.72, 'calls': 44, 'triangles': 45390, 'p50': 33.40000000000009, 'p95': 66.70000000000027}
+== offline17.log ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade17.log ==
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== simulation17.log ==
+Rebind, mount, ride, weather, reload and offline time advance passed []
+== lake17.log ==
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+Duck Sketch labelled
+Flower Sketch labelled
+Fish A family on the lake
+PASS Medina, guide, pan, retry, partial reload, all sightings, repeat, exit and unchanged position and education
+== garden17.log ==
+Soil spread
+Seeds sown
+Bed watered
+A bouquet for home
+PASS wrong choice, four steps, reload at each step, time gate, one bouquet, map and education isolation
+PASS older save moved clear of bed and signs available after hours
+PASS Roman labels and guide at size 26 in 680 x 540
