@@ -1,0 +1,173 @@
+== build26 ==
+
+> build
+> tsc && node build.mjs
+
+== package26 ==
+Saykanda.html OK
+PLAY.txt OK
+serve.py OK
+THREE-LICENSE.txt OK
+FFLATE-LICENSE.txt OK
+Saykanda-3D-Update-26.zip 1268232 a066f10b85bf22580bd7839170f995997b63e53bf969fad8d9902b2dea13da16
+== unit26 ==
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+Visibility cache follows transforms, geometry swaps, turns and clipping changes.
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS identical five collision footprints, finite geometry, doorways and single furnishing batch per room
+PASS school clock hour and minute hands, noon, midnight and next day
+PASS desk range, north wall, riding and lesson gates
+door 0 { x: 0, z: -2.5 }
+door -7 { x: -7, z: 12.5 }
+door 8 { x: 8, z: 12.5 }
+door -14 { x: -14, z: -1.5 }
+door 14 { x: 14, z: -1.5 }
+PASS market, lake, school, nursery, trees and both workers across shifts on foot
+PASS market, lake, school, nursery, trees and both workers across shifts mounted
+Mounted west lane [
+  { x: -9.75, z: -4.5 },
+  { x: -9.75, z: -2.25 },
+  { x: -9.5, z: -1 },
+  { x: -8.6, z: -0.9 }
+] 8.469166997562818
+PASS 12 ordered pairs from Edris through both stands and back on foot
+PASS 12 ordered pairs from Edris through both stands and back mounted
+PASS new wall invalidates cache and sealed route returns no bearing
+PASS switching travel mode changes the route and preserves player and target coordinates
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS Laila daily path, repeatability, speed, clearance and lunch
+PASS Farid daily path, repeatability, speed, clearance and lunch
+PASS workers maintain separation through lunch and both commutes
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'door', 'house', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+== off26 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== up26 ==
+PASS active story preserved, tracking off by default
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== reride26 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+['apple', 'bread']
+[77, '-11.770799784879596,-17.241652744821046', 'Item 1 of 2 · Nearby\nCheck the list and pack']
+options ['bread', 'water', 'milk', 'apple']
+options ['bread', 'water', 'milk', 'apple']
+PASS wrong answer, retry and one learning attempt per choice
+Packed
+PASS paused order, restored cargo and lesson availability
+[57, '-16.275754235244875,-17.862835060936984', 'Item 2 of 2 · Nearby\nCheck the list and pack']
+options ['water', 'apple', 'milk', 'bread']
+[174, '-9.769664076791251,-1.0585350202921657', 'Edris · Nearby\nHand over supplies']
+PASHTO QUEST　 /　 SAYKANDA
+Edris
+
+That’s everything for the reading group. Ready to unload?
+
+Hand over supplies
+Meet Laila · Fruit packerBack to village
+PASS cycle, cargo, reload and single delivery
+== check26 ==
+25 boot 1 820
+25 resize 2 740
+25 restore 3 820
+25 hour 4 820
+26 boot 1 820
+26 resize 1 740
+26 restore 1 820
+26 hour 2 820
+26 off 2 820
+26 live re-enable 3 820
+26 live disable again 3 820
+26 off after reload 0 820
+26 low 0 451
+26 on 1 820
+26 restored 2 820
+== probe26 ==
+154.0.8037.57 /tmp/control.zip
+Shadow refresh frames [1, 42]
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 13.130683123786303, 'p95': 138.09999999403954, 'triangles': 28946, 'calls': 40}
+154.0.8037.57 /tmp/frozen.zip
+Shadow refresh frames [1]
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 16.089780977851618, 'p95': 91.70000000298023, 'triangles': 28946, 'calls': 40}
+154.0.8037.57 /tmp/unculled.zip
+Shadow refresh frames [1, 42]
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 15.28555324148393, 'p95': 94, 'triangles': 33332, 'calls': 42}
+154.0.8037.57 /tmp/unshadowed.zip
+Shadow refresh frames []
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 20.080321285140563, 'p95': 85.60000000149012, 'triangles': 28946, 'calls': 40}
+== timing26 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-25.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 13.607756421160062, 'p95': 104.59999999403954, 'triangles': 27538, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 38.974958589078206, 'p95': 48.19999999552965, 'triangles': 24640, 'calls': 36}
+154.0.8037.57 /workspace/Saykanda-3D-Update-26.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 17.61299839280812, 'p95': 85.40000000596046, 'triangles': 27538, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 39.81089823339139, 'p95': 48.100000001490116, 'triangles': 24640, 'calls': 36}
+154.0.8037.57 /workspace/Saykanda-3D-Update-26.zip
+Sun shadows off
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 25.02737368997341, 'p95': 65.19999999552965, 'triangles': 27538, 'calls': 39}
+154.0.8037.57 /workspace/Saykanda-3D-Update-26.zip
+Sun shadows off
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 23.695980569337767, 'p95': 75.29999999701977, 'triangles': 27538, 'calls': 39}
+154.0.8037.57 /workspace/Saykanda-3D-Update-26.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 15.085231558317137, 'p95': 98.10000000149012, 'triangles': 27538, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 37.01818518344586, 'p95': 48.099999994039536, 'triangles': 24640, 'calls': 36}
+154.0.8037.57 /workspace/Saykanda-3D-Update-25.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 15.420497696567585, 'p95': 108.10000000149012, 'triangles': 27538, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 36.77315559641462, 'p95': 48.399999998509884, 'triangles': 24640, 'calls': 36}
+== final26 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-26.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 13.91086612530573, 'p95': 112.80000000447035, 'triangles': 27538, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 30.62552637619965, 'p95': 63.79999999701977, 'triangles': 24640, 'calls': 36}
+154.0.8037.57 /workspace/Saykanda-3D-Update-26.zip
+Sun shadows off
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 25.043826696730942, 'p95': 64.10000000149012, 'triangles': 27538, 'calls': 39}
