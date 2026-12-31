@@ -1,0 +1,74 @@
+== rounds.test ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+== flight.test ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== physics.test ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+== storage.test ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+== verify ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'door', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS story, validation and shelf 3
+PASS market
+== finaltrail ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+Tree 0.315
+Mountain 2.918
+Sky 4.791
+PASS ascent, retry, three pennants, partial and full reload, pan, map, descent and learning isolation
+PASS older save cleared marker footprint
+PASS valid nearby save, mounted ascent, reload and dismount
+== lake ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+Duck Sketch labelled
+Flower Sketch labelled
+Fish A family on the lake
+PASS Medina, guide, pan, retry, partial reload, all sightings, repeat, exit and unchanged position and education
+== simulation ==
+Rebind, mount, ride, weather, reload and offline time advance passed []
+== offline ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade ==
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== before ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-10.zip
+medium {'end': '7.099999999999983,2.5', 'width': 820, 'height': 600, 'fps': 8.43614889802805, 'p95': 165.59999999962747, 'calls': 60}
+low {'end': '7.099999999999983,2.5', 'width': 451, 'height': 330, 'fps': 34.81439575263808, 'p95': 50.90000000037253, 'calls': 55}
+== after ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-11.zip
+medium {'end': '7.099999999999983,2.5', 'width': 820, 'height': 600, 'fps': 11.610187939917278, 'p95': 144.69999999925494, 'calls': 44}
+low {'end': '7.099999999999983,2.5', 'width': 451, 'height': 330, 'fps': 38.769081657378244, 'p95': 49.69999999925494, 'calls': 40}
