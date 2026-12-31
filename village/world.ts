@@ -370,7 +370,7 @@ export function world(canvas: HTMLCanvasElement) {
       !flying &&
       current >= 0 &&
       !frustum.intersectsBox(doors[current]) &&
-      (reduced || !renderer.shadowMap.needsUpdate);
+      (!renderer.shadowMap.enabled || !renderer.shadowMap.needsUpdate);
     houses.forEach(({ room, shell }, index) => {
       // Only the south entrance is open. Keep furniture in sight from the
       // threshold, even as the camera crosses into the room.
@@ -397,17 +397,34 @@ export function world(canvas: HTMLCanvasElement) {
   player.g.traverse((o) => (o.castShadow = false));
   scene.add(player.g);
   let reduced = false;
-  function quality(low: boolean) {
-    reduced = low;
-    renderer.shadowMap.enabled = !low;
-    renderer.shadowMap.autoUpdate = false;
-    renderer.shadowMap.needsUpdate = true;
-    renderer.setPixelRatio(low ? 0.55 : Math.min(devicePixelRatio, 1.5));
-    renderer.setSize(innerWidth, innerHeight, false);
+  renderer.shadowMap.autoUpdate = false;
+  function resize() {
+    const ratio = reduced ? 0.55 : Math.min(devicePixelRatio, 1.5);
+    if (
+      canvas.width === Math.floor(innerWidth * ratio) &&
+      canvas.height === Math.floor(innerHeight * ratio) &&
+      renderer.getPixelRatio() === ratio &&
+      camera.aspect === innerWidth / innerHeight
+    )
+      return;
+    renderer.setDrawingBufferSize(innerWidth, innerHeight, ratio);
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
   }
-  quality(false);
+  function quality(low: boolean, shadows: boolean) {
+    reduced = low;
+    const enabled = !low && shadows;
+    // The shadow camera is independent of the window dimensions.
+    if (enabled !== renderer.shadowMap.enabled) {
+      // Switching the renderer flag alone leaves existing objects using
+      // the previous shader program until another material change.
+      renderer.shadowMap.enabled = enabled;
+      renderer.shadowMap.needsUpdate = enabled;
+      paint.needsUpdate = true;
+      for (const material of materials.values()) material.needsUpdate = true;
+    }
+    resize();
+  }
   return {
     ground,
     navigate: navigatorFor(ground),
@@ -450,6 +467,7 @@ export function world(canvas: HTMLCanvasElement) {
     },
     lamp,
     quality,
+    resize,
     draw(
       p: Point & { riding: boolean; errand?: { cycling: boolean } },
       i: ReturnType<typeof controls>["input"],

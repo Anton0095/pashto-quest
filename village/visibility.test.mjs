@@ -97,3 +97,32 @@ console.log(
   hidden,
   "occluded boxes verified by ray tests.",
 );
+
+// Repeated frames can reuse bounds only while both transform and buffer match.
+function drawn(mesh) {
+  scene.updateMatrixWorld();
+  camera.updateMatrixWorld();
+  scene.onBeforeRender({ shadowMap }, scene, camera);
+  const visible = mesh.visible;
+  scene.onAfterRender();
+  return visible;
+}
+assert(!drawn(back));
+back.position.z = -1;
+assert(drawn(back));
+const original = back.geometry;
+back.geometry = new T.BoxGeometry().translate(0, 0, -7);
+assert(!drawn(back));
+back.geometry = original;
+assert(drawn(back));
+camera.rotation.y = Math.PI;
+assert(!drawn(back));
+assert(drawn(behind));
+camera.rotation.y = 0;
+assert(drawn(back));
+camera.far = 0.3;
+camera.updateProjectionMatrix();
+assert(!drawn(back));
+console.log(
+  "Visibility cache follows transforms, geometry swaps, turns and clipping changes.",
+);

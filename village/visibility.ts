@@ -61,21 +61,32 @@ export function screenVillage(
 ) {
   const panels = wallPanels(houses);
   const hidden: T.Mesh[] = [],
-    bounds = new T.Box3(),
+    cache = new WeakMap<
+      T.Mesh,
+      {
+        world: T.Matrix4;
+        geometry: T.BufferGeometry;
+        bounds: T.Box3;
+        revision: number;
+        hidden: boolean;
+      }
+    >(),
     frustum = new T.Frustum(),
     matrix = new T.Matrix4();
+  const lastView = new T.Matrix4();
+  let revision = 0;
   scene.onBeforeRender = (renderer, _, camera) => {
     if (
       renderer.shadowMap.enabled &&
       (renderer.shadowMap.autoUpdate || renderer.shadowMap.needsUpdate)
     )
       return;
-    frustum.setFromProjectionMatrix(
-      matrix.multiplyMatrices(
-        camera.projectionMatrix,
-        camera.matrixWorldInverse,
-      ),
-    );
+    matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    if (!revision || !lastView.equals(matrix)) {
+      revision++;
+      lastView.copy(matrix);
+      frustum.setFromProjectionMatrix(matrix);
+    }
     scene.traverseVisible((o) => {
       if (
         !(o instanceof T.Mesh) ||
@@ -86,12 +97,36 @@ export function screenVillage(
         return;
       const geo = o.geometry;
       if (geo.attributes.position.usage !== T.StaticDrawUsage) return;
-      if (!geo.boundingBox) geo.computeBoundingBox();
-      bounds.copy(geo.boundingBox).applyMatrix4(o.matrixWorld);
+      // Static buffers can still move with their parent or swap tree detail.
+      let entry = cache.get(o);
+      if (!entry) {
+        entry = {
+          world: new T.Matrix4(),
+          geometry: geo,
+          bounds: new T.Box3(),
+          revision: 0,
+          hidden: false,
+        };
+        cache.set(o, entry);
+      }
       if (
-        !frustum.intersectsBox(bounds) ||
-        covered(camera.position, bounds, panels)
+        !entry.revision ||
+        entry.geometry !== geo ||
+        !entry.world.equals(o.matrixWorld)
       ) {
+        if (!geo.boundingBox) geo.computeBoundingBox();
+        entry.geometry = geo;
+        entry.world.copy(o.matrixWorld);
+        entry.bounds.copy(geo.boundingBox).applyMatrix4(entry.world);
+        entry.revision = 0;
+      }
+      if (entry.revision !== revision) {
+        entry.hidden =
+          !frustum.intersectsBox(entry.bounds) ||
+          covered(camera.position, entry.bounds, panels);
+        entry.revision = revision;
+      }
+      if (entry.hidden) {
         o.visible = false;
         hidden.push(o);
       }

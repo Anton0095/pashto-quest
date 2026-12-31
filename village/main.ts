@@ -90,7 +90,10 @@ function run() {
   Object.assign(i, p.view);
   p.view = i;
   document.body.style.fontSize = o.size + "px";
-  sim.quality(o.low);
+  // Device preference, kept separate from progress and portable backups.
+  const shadowKey = "pashto-quest:3d:sun-shadows";
+  let shadows = localStorage.getItem(shadowKey) !== "off";
+  sim.quality(o.low, shadows);
   setInterval(() => {
     if (!modal.open) save();
   }, 8000);
@@ -99,7 +102,7 @@ function run() {
     stop();
   });
 
-  window.onresize = () => sim.quality(o.low);
+  window.onresize = sim.resize;
   function press(a: Action) {
     if (community.game.active()) {
       if (a === "use") community.game.toss();
@@ -333,6 +336,8 @@ ${[book, fresh]
 <hr><small>LANGUAGE</small>${(["script", "roman", "english", "type"] as const).map((k, j) => "<label>" + ["Pashto script", "Roman reading", "English meaning", "Type English answers"][j] + '<input id="' + k + '" type="checkbox" ' + (o[k] ? "checked" : "") + "></label>").join("")}
 <label>Environment<input id="environment" type="range" min="0" max="1" step=".05" value="${o.environment}"></label><label>Interface<input id="ui" type="range" min="0" max="1" step=".05" value="${o.ui}"></label><label>Voice volume<input type="range" min="0" max="1" step=".1" id="volume" value="${o.voice}"></label><hr>
 <label>Lower resolution<input id="low" type="checkbox" ${o.low ? "checked" : ""}></label>
+<label>Sun shadows<input id="shadows" type="checkbox" ${shadows && !o.low ? "checked" : ""} ${o.low ? "disabled" : ""} aria-describedby="shadowHint"></label>
+<p id="shadowHint" class="hint">Try turning shadows off if full resolution feels slow. Lower resolution always turns shadows off.</p>
 <label>Look speed<input id="speed" type="range" min=".2" max="3" step=".1" value="${i.sensitivity}"></label>
 
 <hr>Choose a binding and press a key. Drag to look.
@@ -375,7 +380,24 @@ ${Object.entries(i.devices)
     $("#size").focus({ preventScroll: true });
     $("#steady").onchange = () =>
       (p.steady = $<HTMLInputElement>("#steady").checked);
-    $<HTMLInputElement>("#low").onchange = () => sim.quality((o.low = !o.low));
+    const low = $<HTMLInputElement>("#low"),
+      sun = $<HTMLInputElement>("#shadows");
+    low.onchange = () => {
+      o.low = low.checked;
+      sun.disabled = o.low;
+      sun.checked = !o.low && shadows;
+      sim.quality(o.low, shadows);
+    };
+    sun.onchange = () => {
+      shadows = sun.checked;
+      sim.quality(o.low, shadows);
+      try {
+        localStorage.setItem(shadowKey, shadows ? "on" : "off");
+      } catch {
+        $("#shadowHint").textContent =
+          "Could not save this preference. It applies until reload.";
+      }
+    };
     for (const k of ["script", "roman", "english", "type"] as const)
       $("#" + k).onchange = () => {
         o[k] = !o[k];
