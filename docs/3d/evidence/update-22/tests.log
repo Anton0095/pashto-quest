@@ -1,0 +1,81 @@
+== build22 ==
+
+> build
+> tsc && node build.mjs
+
+== unit22 ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS Laila daily path, repeatability, speed, clearance and lunch
+PASS Farid daily path, repeatability, speed, clearance and lunch
+PASS workers maintain separation through lunch and both commutes
+PASS identical five collision footprints, finite geometry, doorways and single furnishing batch per room
+PASS school clock hour and minute hands, noon, midnight and next day
+PASS desk range, north wall, riding and lesson gates
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'house', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== skip22 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market
+== normal22 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+== track22f ==
+PASS movement, turning, map, quiet mode, off-duty wait across midnight and opt-out
+PASS indoor compass points south then reacquires the worker outside
+PASS tracked handoffs, reload, lunch overlap, no stale map marker, completion and learning isolation
+== reset22 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS Escape, default Cancel and export
+PASS failed write, retry, fresh character, cleared learning and world, settings and legacy isolation after reload
+PASS imported pre-reset backup restored progress
+== off22 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== up22 ==
+PASS active story preserved, tracking off by default
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== street22 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-22.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 13.502793390392824, 'p95': 107.79999999701977, 'calls': 41}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 31.992321842738672, 'p95': 54.79999999701977, 'calls': 38}
