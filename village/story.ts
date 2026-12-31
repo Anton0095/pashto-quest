@@ -1,4 +1,4 @@
-import { shifts, shiftAt } from "./calendar";
+import { calendar, shifts, shiftAt } from "./calendar";
 import { shuffle } from "./pass";
 import type { Save } from "./save";
 import { entries, type Card } from "./school";
@@ -37,6 +37,11 @@ const words = steps.map((step) => {
   return card;
 });
 export function validStory(p: Save) {
+  if (
+    p.trackStory !== undefined &&
+    (p.trackStory !== true || !p.quest.invited || p.story === "friends")
+  )
+    return false;
   return (
     p.story === undefined ||
     (p.quest.invited && steps.some((s) => s.result === p.story))
@@ -67,7 +72,29 @@ export function handOver(p: Save, worker: string, answer: string) {
   )
     return false;
   p.story = step.result;
+  if (p.story === "friends") delete p.trackStory;
   return true;
+}
+export function trackedWorker(p: Save) {
+  return p.trackStory ? steps[current(p)]?.worker : undefined;
+}
+// Choose the first stationary stop after leaving home. The player waits in place.
+export function nextWork(minutes: number, index: number) {
+  const [start, , , , , place] = shifts[index].stops.find(
+    ([arrival, end]) => end > arrival,
+  )!;
+  const today = minutes % 1440 < start;
+  const at = Math.floor(minutes / 1440) * 1440 + start + (today ? 0 : 1440);
+  return {
+    at,
+    place,
+    label:
+      (today ? "Today" : "Tomorrow") +
+      " · " +
+      calendar(at).time +
+      " · " +
+      place,
+  };
 }
 function directions(p: Save) {
   const next = steps[current(p)];
@@ -76,7 +103,7 @@ function directions(p: Save) {
   const r = shiftAt(p.minutes, next.worker);
   const where = r
     ? r.place + " · " + Math.round(Math.hypot(p.x - r.x, p.z - r.z)) + " m"
-    : "Off duty";
+    : "Off duty · " + nextWork(p.minutes, next.worker).label;
   return (
     "<b>" +
     next.task +
@@ -96,8 +123,44 @@ export function storyJournal(p: Save) {
     (p.story === "friends" ? "Complete" : current(p) + " / 3") +
     "</small><div>" +
     directions(p) +
-    "</div></section>"
+    "</div>" +
+    (p.story === "friends" ? "" : storyControls(p)) +
+    "</section>"
   );
+}
+function storyControls(p: Save) {
+  const index = steps[current(p)].worker;
+  const wait = nextWork(p.minutes, index);
+  return (
+    '<button id="trackStory" aria-pressed="' +
+    !!p.trackStory +
+    '">' +
+    (p.trackStory ? "Stop tracking" : "Track errand") +
+    "</button>" +
+    (!shiftAt(p.minutes, index) && wait.at <= 52560000
+      ? '<button id="waitStory">Wait here until ' +
+        calendar(wait.at).time +
+        "</button>"
+      : "")
+  );
+}
+export function bindStory(p: Save, save: () => boolean) {
+  const button = document.getElementById("trackStory");
+  if (!button) return;
+  const close = () => {
+    if (save()) document.querySelector("dialog")!.close();
+  };
+  button.onclick = () => {
+    if (p.trackStory) delete p.trackStory;
+    else p.trackStory = true;
+    close();
+  };
+  const wait = document.getElementById("waitStory");
+  if (wait)
+    wait.onclick = () => {
+      p.minutes = nextWork(p.minutes, steps[current(p)].worker).at;
+      close();
+    };
 }
 export function storyOffer(
   p: Save,

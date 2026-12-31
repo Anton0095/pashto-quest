@@ -1,3 +1,4 @@
+import { trackedWorker } from "./story";
 import { flowers } from "./flowers";
 import { elevation, tilt } from "./physics";
 import { wetland } from "./wetland";
@@ -80,6 +81,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   scene.add(rain);
   const residents = shifts.map((_, i) => worker(i));
   let near: Worker | undefined;
+  let tracked: Worker | undefined;
   const checkAgain = shifts.map(() => 0);
   for (const { actor } of residents) {
     actor.g.traverse((o) => (o.castShadow = false));
@@ -156,12 +158,14 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
       geometry.attributes.position.needsUpdate = true;
     }
     walkers.length = 0;
-    near = undefined;
+    near = tracked = undefined;
+    const target = trackedWorker(p);
     let best = 2;
     residents.forEach(({ actor, rest }, index) => {
       // Beyond the visibility radius, sample at most twice per village minute.
-      if (p.minutes < checkAgain[index]) return;
+      if (target !== index && p.minutes < checkAgain[index]) return;
       const r = shiftAt(p.minutes, index);
+      if (index === target) tracked = r;
       if (!r) {
         actor.g.visible = false;
         return;
@@ -180,8 +184,12 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
       );
       walkers.push(r);
       const distance = Math.hypot(p.x - r.x, p.z - r.z);
-      if (distance < best && sim.ground.outdoors(p.x, p.z)) {
-        best = distance;
+      if (
+        distance < 2 &&
+        (index === target || distance < best) &&
+        sim.ground.outdoors(p.x, p.z)
+      ) {
+        best = index === target ? 0 : distance;
         near = r;
       }
       const d = Math.hypot(r.x - actor.g.position.x, r.z - actor.g.position.z);
@@ -216,6 +224,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   return {
     tick,
     walkers,
+    tracked: () => tracked,
     colleague: () =>
       !p.visit &&
       !p.education.activeChallenge &&

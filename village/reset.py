@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 subprocess.run(["node", "course.test.mjs", "market"], check=True)
 state = json.loads(Path("/tmp/club.json").read_text())
-state.update(story="book", garden=dict(stage=4, watered=0), notes=["duck"], trail=["tree", "mountain"])
+state.update(trackStory=True, story="book", garden=dict(stage=4, watered=0), notes=["duck"], trail=["tree", "mountain"])
 state["avatar"]["created"] = True
 state["options"].update(low=True, size=19, voice=0.3)
 state["view"]["map"]["ride"] = "KeyF"
@@ -55,6 +55,7 @@ with sync_playwright() as w:
     exported = json.loads(backup.read_text())
     assert exported["education"] == state["education"]
     assert exported["trail"] == state["trail"]
+    assert exported["trackStory"] is True
     assert exported["story"] == "book"
     assert exported["garden"] == state["garden"]
     print("PASS Escape, default Cancel and export")
@@ -70,7 +71,7 @@ with sync_playwright() as w:
     reset = saved()
     assert not reset["avatar"]["created"] and not reset["quest"]["invited"]
     assert reset["education"]["xp"] == 0 and not reset["education"]["library"]["acquired"]
-    assert not {"story","garden","notes","trail","friends","kite","visit","errand"}.intersection(reset)
+    assert not {"trackStory","story","garden","notes","trail","friends","kite","visit","errand"}.intersection(reset)
     assert reset["options"] == state["options"]
     for field in ["map", "devices", "first", "sensitivity"]:
         assert reset["view"][field] == state["view"][field]
@@ -84,7 +85,7 @@ with sync_playwright() as w:
     with page.expect_navigation():
         page.set_input_files("#import", {"name":"Saykanda.json","mimeType":"application/json","buffer":backup.read_bytes()})
     page.wait_for_selector('canvas[data-view="first"]')
-    for field in ["education","quest","friends","kite","trail","notes","garden","story","avatar"]:
+    for field in ["education","quest","friends","kite","trail","notes","garden","trackStory","story","avatar"]:
         assert saved()[field] == exported[field]
     assert not errors, errors
     print("PASS imported pre-reset backup restored progress")

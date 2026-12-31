@@ -1,3 +1,4 @@
+import { trackedWorker, nextWork } from "./story";
 import { shifts, shiftAt } from "./calendar";
 import { nursery, gardener } from "./garden";
 import { markers as trail } from "./trail";
@@ -23,11 +24,21 @@ export function chart(p: Save, playing = false) {
   const plot = p.quest.invited
     ? `<rect x="15.3" y="9.25" width="6.4" height="1.5" rx=".4" fill="#527437"/>${gul ? '<circle cx="' + gul.x + '" cy="' + gul.z + '" r=".55" fill="#1a6360" stroke="#f7ce66" stroke-width=".16"/>' : ""}`
     : "";
+  const target = trackedWorker(p);
+  const tracking =
+    target === undefined
+      ? ""
+      : "<div id=trackedMap>" +
+        shifts[target].name +
+        " · " +
+        (shiftAt(p.minutes, target)?.place ??
+          "Off duty · " + nextWork(p.minutes, target).label) +
+        "</div>";
   const workers = shifts
     .map(({ name }, i) => {
       const r = shiftAt(p.minutes, i);
       return r
-        ? `<g transform="translate(${r.x} ${r.z})"><title>${name} · ${r.place}</title><circle r=".87" fill="#492969" stroke="#ffe4a1" stroke-width=".12"/><text text-anchor="middle" y=".45" fill="white" font-size="1.25">${name[0]}</text></g>`
+        ? `<g transform="translate(${r.x} ${r.z})">${target === i ? '<circle id="targetRing" r="1.32" fill="none" stroke="#ffcc55" stroke-width=".42"/>' : ""}<title>${name} · ${r.place}</title><circle r=".87" fill="#492969" stroke="#ffe4a1" stroke-width=".12"/><text text-anchor="middle" y=".45" fill="white" font-size="1.25">${name[0]}</text></g>`
         : "";
     })
     .join("");
@@ -69,7 +80,7 @@ export function chart(p: Save, playing = false) {
         `<g transform="translate(${x} ${z})"><circle r="1.6" fill="#153a39"/><text text-anchor="middle" y=".72" fill="white" font-size="2.2">${i + 1}</text></g>`,
     )
     .join("");
-  return `<small>NORTH ↑　•　Gold arrow shows your view</small>
+  return `<small>NORTH ↑　•　Gold arrow shows your view</small>${tracking}
  <svg class="map" viewBox="-27 -23 54 46" role="img" aria-label="Village plan, north up. You are at ${Math.round(p.x)} east and ${Math.round(-p.z)} north.">
  <path d="M-27 1H27M0 -6V23" stroke="#edd59b" stroke-width="3"/>
  <ellipse cx="29" cy="1" rx="8" ry="6" fill="#439998"/>

@@ -17,6 +17,8 @@ const code = (
 ).outputFiles[0].text;
 const {
   handOver,
+  trackedWorker,
+  nextWork,
   morning,
   tend,
   remaining,
@@ -180,6 +182,15 @@ for (let day = 1; day <= 14; day++) {
       const story = structuredClone(p);
       Object.assign(story, { x: -5.3, z: 4.5, minutes: 720 });
       const before = JSON.stringify(story.education);
+      assert.equal(trackedWorker(story), undefined);
+      for (const trackStory of [null, false, 1, "Laila", {}])
+        assert.throws(() => db.validate({ ...story, trackStory }));
+      assert.throws(() => db.validate({ ...initial(), trackStory: true }));
+      assert.equal(nextWork(1100, 0).at, 1890);
+      assert.equal(nextWork(1441, 1).at, 1910);
+      assert.equal(nextWork(1439, 1).at, 1910);
+      story.trackStory = true;
+      assert.equal(trackedWorker(db.decode(JSON.stringify(story))), 0);
       const apple = "lemma:n-apple",
         bookLabel = "lemma:n-book",
         flower = "lemma:expansion:noun:flower";
@@ -200,17 +211,24 @@ for (let day = 1; day <= 14; day++) {
       assert(!handOver(story, "Laila", flower));
       assert(handOver(story, "Laila", apple));
       assert.equal(db.decode(JSON.stringify(story)).story, "apple");
+      assert.equal(trackedWorker(story), 1);
       assert(!handOver(story, "Laila", apple));
       Object.assign(story, { minutes: 1200, x: -3.85 });
       assert(!handOver(story, "Farid", bookLabel));
       story.minutes = 2160;
       assert(handOver(story, "Farid", bookLabel));
       assert.equal(db.decode(JSON.stringify(story)).story, "book");
+      assert.equal(trackedWorker(story), 0);
       story.x = -5.3;
       assert(handOver(story, "Laila", flower));
       for (const choice of [apple, bookLabel, flower])
         assert(!handOver(story, "Laila", choice));
       assert.equal(db.decode(JSON.stringify(story)).story, "friends");
+      assert(!("trackStory" in story));
+      assert.throws(() => db.validate({ ...story, trackStory: true }));
+      console.log(
+        "PASS track validation, handoff targets, midnight waits and automatic removal",
+      );
       assert.equal(JSON.stringify(story.education), before);
       console.log(
         "PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation",

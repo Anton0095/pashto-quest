@@ -47,6 +47,7 @@ export const initial = () => ({
 });
 export type Save = ReturnType<typeof initial> & {
   story?: Story;
+  trackStory?: true;
   garden?: Garden;
   steady?: boolean;
   trail?: Crest[];
@@ -83,6 +84,7 @@ export function store(ground: Ground) {
       !sameShape(
         {
           ...s,
+          trackStory: "",
           story: "",
           garden: "",
           steady: "",
@@ -101,6 +103,7 @@ export function store(ground: Ground) {
         },
         {
           ...template,
+          trackStory: "",
           story: "",
           garden: "",
           steady: "",

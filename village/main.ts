@@ -4,7 +4,8 @@ import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
 import { kite } from "./kite";
-import { storyJournal } from "./story";
+import { storyCompass } from "./compass";
+import { bindStory, storyJournal } from "./story";
 import { talkWork } from "./work";
 import { timetable } from "./timetable";
 import { gatheringUI } from "./gathering";
@@ -247,6 +248,7 @@ ${[book, fresh]
       modal.scrollTop = modal.scrollHeight;
     };
     $("#timetable").onclick = () => timetable(p, panel);
+    bindStory(p, save);
     ridge.bind();
     garden.bind();
     watch.bind();
@@ -548,6 +550,7 @@ ${Object.entries(i.devices)
 
   // A frame timestamp can predate module initialization. Start at zero elapsed
   // time and stay in the animation clock domain, including on restored saves.
+  const compass = storyCompass(p);
   let prev: number | undefined;
   function frame(now: number) {
     const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);
@@ -556,6 +559,14 @@ ${Object.entries(i.devices)
     else {
       const { dx, dz, side, up } = pad.tick(dt);
       ridge.tick();
+      if (
+        p.trackStory &&
+        (community.game.active() ||
+          ridge.active() ||
+          watch.active() ||
+          flying.active())
+      )
+        compass.hide();
       if (community.game.active()) {
         $("#clock").textContent = life.tick(dt, 0);
         community.game.tick(dt, side);
@@ -613,6 +624,7 @@ ${Object.entries(i.devices)
       if (p.circle === "visiting" && !gathering(p)) p.circle = "planned";
       adventure.drawRoom();
       const time = life.tick(dt, moved);
+      compass.update(life.tracked(), life.colleague()?.name);
       community.tick(dt, life.walkers);
       fx(moved);
       $("#clock").textContent = time;

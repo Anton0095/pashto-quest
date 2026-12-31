@@ -12,6 +12,8 @@ fixture = "/tmp/club.json" if friends else "/tmp/market-normal.json"
 state = json.loads(Path(fixture).read_text())
 state["avatar"]["created"] = True
 state["options"]["low"] = True
+if "--story" in argv:
+    state["story"] = "apple"
 if "--notes" in argv:
     state["notes"] = ["duck", "fish"]
 state.update(x=-10.4, z=1.45)
@@ -54,6 +56,10 @@ with sync_playwright() as w:
     assert current()["errand"]["paused"]
     assert current()["errand"]["order"] == record["errand"]["order"]
     assert current()["education"] == record["education"]
+    if "--story" in argv:
+        assert current()["story"] == record["story"] == "apple"
+        assert "trackStory" not in current()
+        print("PASS active story preserved, tracking off by default")
     if "--notes" in argv:
         assert current()["notes"] == record["notes"] == state["notes"]
         print("PASS two field notes preserved across the upgrade")
