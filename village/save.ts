@@ -1,3 +1,4 @@
+import { clearPosts, validTrail, type Crest } from "./trail";
 import { validNotes, type Sighting } from "./field";
 import { validPost, type Post } from "./post";
 import { validMural, type Sky } from "./mural";
@@ -43,6 +44,7 @@ export const initial = () => ({
   },
 });
 export type Save = ReturnType<typeof initial> & {
+  trail?: Crest[];
   notes?: Sighting[];
   post?: Post;
   mural?: Sky;
@@ -76,6 +78,7 @@ export function store(ground: Ground) {
       !sameShape(
         {
           ...s,
+          trail: "",
           notes: "",
           post: "",
           mural: "",
@@ -90,6 +93,7 @@ export function store(ground: Ground) {
         },
         {
           ...template,
+          trail: "",
           notes: "",
           post: "",
           mural: "",
@@ -108,6 +112,7 @@ export function store(ground: Ground) {
         (!s.quest.invited || !["paper", "star"].includes(s.kite))) ||
       !validFriends(s) ||
       !validMural(s) ||
+      !validTrail(s) ||
       !validNotes(s) ||
       !validPost(s) ||
       !validCourse(s) ||
@@ -153,9 +158,13 @@ export function store(ground: Ground) {
   }
   let previous = localStorage.getItem(key);
   let verified = false;
+  function decode(raw: string) {
+    const value: Save = JSON.parse(raw);
+    clearPosts(value);
+    return validate(value);
+  }
   function load() {
-    const value =
-      previous === null ? initial() : validate(JSON.parse(previous));
+    const value = previous === null ? initial() : decode(previous);
     verified = true;
     return value;
   }
@@ -170,5 +179,5 @@ export function store(ground: Ground) {
     previous = raw;
     verified = true;
   }
-  return { load, save, validate };
+  return { load, save, validate, decode };
 }

@@ -63,3 +63,32 @@ export class Ground {
     return d;
   }
 }
+
+// The southwest ridge joins flat ground before the houses and the west market.
+// The renderer and movement sample the same two triangles in each metre square.
+function smooth(t: number) {
+  const u = Math.min(1, Math.max(0, t));
+  return u * u * (3 - 2 * u);
+}
+export function ridgeVertex(x: number, z: number) {
+  return 4.8 * smooth((-x - 12) / 12) * smooth((z - 5) / 10);
+}
+export function elevation(x: number, z: number) {
+  if (x >= -12 || z <= 5) return 0;
+  const a = Math.floor(x),
+    b = Math.floor(z),
+    u = x - a,
+    v = z - b;
+  const nw = ridgeVertex(a, b),
+    se = ridgeVertex(a + 1, b + 1);
+  return u < v
+    ? (1 - v) * nw + (v - u) * ridgeVertex(a, b + 1) + u * se
+    : (1 - u) * nw + (u - v) * ridgeVertex(a + 1, b) + v * se;
+}
+export function tilt(x: number, z: number, yaw: number) {
+  const s = Math.sin(yaw),
+    c = Math.cos(yaw);
+  const rise = (a: number, b: number) =>
+    elevation(x + a * 0.5, z + b * 0.5) - elevation(x - a * 0.5, z - b * 0.5);
+  return { pitch: -Math.atan(rise(s, c)), roll: Math.atan(rise(c, -s)) };
+}

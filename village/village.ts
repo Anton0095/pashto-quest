@@ -1,3 +1,4 @@
+import { elevation, tilt } from "./physics";
 import { wetland } from "./wetland";
 import { yieldSpace } from "./clearance";
 import type { Point } from "./physics";
@@ -141,7 +142,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     );
     rain.visible = !p.options.low && weather !== "Clear" && !indoor;
     if (rain.visible) {
-      rain.position.set(p.x, 3, p.z);
+      rain.position.set(p.x, 3 + elevation(p.x, p.z), p.z);
       rain.material.size = weather === "Snow" ? 0.09 : 0.048;
       for (let i = 1; i < drops.length; i += 3) {
         drops[i] -= dt * (weather === "Snow" ? 1 : 7);
@@ -173,8 +174,10 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     });
     ride.visible = !p.riding || !p.view.first;
     if (p.riding) {
-      ride.position.set(p.x, courtHeight(p.x, p.z), p.z);
-      ride.rotation.y = sim.player.g.rotation.y;
+      ride.position.set(p.x, courtHeight(p.x, p.z) + elevation(p.x, p.z), p.z);
+      const yaw = sim.player.g.rotation.y;
+      const { pitch, roll } = tilt(p.x, p.z, yaw);
+      ride.rotation.set(pitch, yaw, roll, "YXZ");
       stride += moved * 3;
       legs.forEach(
         (l, index) =>
@@ -184,7 +187,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
       );
     } else {
       ride.position.set(-2.6, 0, 4.5);
-      ride.rotation.y = 1.9;
+      ride.rotation.set(0, 1.9, 0);
       legs.forEach((l) => (l.rotation.x = 0));
     }
     return state.label;

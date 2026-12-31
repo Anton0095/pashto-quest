@@ -1,3 +1,4 @@
+import { markers as trail } from "./trail";
 import { homes, people, residentAt, yard } from "./rounds";
 import { buildings } from "./physics";
 import { locations, places } from "./quest";
@@ -23,6 +24,21 @@ export function chart(p: Save, playing = false) {
         : "",
     )
     .join("");
+  const ridge = p.quest.invited
+    ? '<path d="M-10 14H-25" stroke="#ffd066" stroke-width="1.2"/>' +
+      trail
+        .map(
+          (m) =>
+            '<circle cx="' +
+            m.x +
+            '" cy="' +
+            m.z +
+            '" r="1.05" fill="' +
+            (p.trail?.includes(m.id) ? "#285541" : "#713127") +
+            '" stroke="#fff1b9" stroke-width=".3"/>',
+        )
+        .join("")
+    : "";
   const houses = buildings
     .map(
       ([x, z]) =>
@@ -42,8 +58,8 @@ export function chart(p: Save, playing = false) {
  <svg class="map" viewBox="-27 -23 54 46" role="img" aria-label="Village plan, north up. You are at ${Math.round(p.x)} east and ${Math.round(-p.z)} north.">
  <path d="M-27 1H27M0 -6V23" stroke="#edd59b" stroke-width="3"/>
  <ellipse cx="29" cy="1" rx="8" ry="6" fill="#439998"/>
- ${houses}${route}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}
+ ${houses}${route}${ridge}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}
  <g transform="translate(${p.x} ${p.z}) rotate(${(p.view.yaw * 180) / Math.PI})"><path d="M0 -1.95L1.15 1.2L0 .65L-1.15 1.2Z" fill="#ffcb42" stroke="#462509" stroke-width=".25"/></g>
  </svg><ol class="legend">${points.map((t) => "<li>" + t.name + "</li>").join("")}</ol>
- <p>Red dots show available residents. Blue dots show travel, green shows school and purple shows pupils at home. Enter buildings from the south.${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
+ <p>Red dots show available residents. Blue dots show travel, green shows school and purple shows pupils at home. Enter buildings from the south.${ridge ? " Gold marks the Three winds trail. Green circles are completed markers." : ""}${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
 }

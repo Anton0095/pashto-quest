@@ -60,3 +60,16 @@ assert.equal(memory.get("pashto-quest-rpg-world-v1"), "legacy world");
 console.log(
   "PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation",
 );
+
+const trailGround = new Ground();
+trailGround.wall(-19, 14, 0.84, 0.84);
+const imported = store(trailGround);
+for (const [z, riding, expected] of [
+  [14, false, 15.15],
+  [14.85, false, 14.85],
+  [14.85, true, 15.15],
+]) {
+  const raw = JSON.stringify({ ...initial(), x: -19, z, riding });
+  assert.equal(imported.decode(raw).z, expected);
+}
+console.log("PASS old save import at a post, nearby or mounted");

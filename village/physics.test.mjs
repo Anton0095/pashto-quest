@@ -25,3 +25,23 @@ const mount = { x: -7, z: 13 };
 g.move(mount, 0, -4, true);
 assert.ok(mount.z >= 12.28);
 console.log("Pass: weather, seasons, schedule, lake and riding boundary");
+import { elevation, ridgeVertex, tilt } from "./physics.ts";
+for (let x = -26; x <= 26; x++)
+  for (let z = -22; z <= 22; z++) {
+    assert.equal(elevation(x, z), ridgeVertex(x, z));
+    if (x >= -12 || z <= 5) assert.equal(elevation(x, z), 0);
+    for (const [u, v] of [
+      [0.2, 0.75],
+      [0.75, 0.2],
+      [0.5, 0.5],
+    ]) {
+      const h = elevation(x + u, z + v);
+      assert(h >= 0 && h <= 4.800001);
+      assert(Math.abs(h - elevation(x + u + 0.001, z + v)) < 0.00061);
+      assert(Math.abs(h - elevation(x + u, z + v + 0.001)) < 0.00073);
+    }
+  }
+assert.equal(elevation(-25, 17), 4.8);
+assert(tilt(-18, 16, -Math.PI / 2).pitch < 0);
+assert(tilt(-18, 16, Math.PI / 2).pitch > 0);
+console.log("PASS ridge heights, terrain bounds and mount direction");

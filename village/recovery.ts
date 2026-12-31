@@ -1,5 +1,5 @@
 import { unpackPrevious } from "./checkpoint";
-import { key, store, type Save } from "./save";
+import { key, store } from "./save";
 export function download(raw: string | null) {
   if (!raw) return;
   const a = document.createElement("a");
@@ -10,7 +10,7 @@ export function download(raw: string | null) {
 }
 export let reloading = false;
 export function restore(db: ReturnType<typeof store>, raw: string) {
-  const save = db.validate(JSON.parse(raw) as Save);
+  const save = db.decode(raw);
   if (confirm("Replace the 3D save and reload? Export first if needed.")) {
     db.save(save);
     reloading = true;

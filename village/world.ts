@@ -1,3 +1,5 @@
+import { terrain } from "./terrain";
+import { elevation } from "./physics";
 import { yard, courtHeight } from "./rounds";
 import * as T from "three";
 import { rig, landscape } from "./batches";
@@ -210,23 +212,10 @@ export function world(canvas: HTMLCanvasElement) {
     if (solid) ground.wall(x, z, w, d);
     return part(solids, x, y, z, w, h, d, color, geo);
   }
-  box(0, -0.21, 0, 170, 0.4, 170, 0xafbb69);
-  for (const x of [-13, 0, 13]) box(x, -0.01, 0, 6, 0.04, 46, 0xeac18a);
-  for (const z of [-12, 2, 15]) box(0, 0, z, 54, 0.05, 5.9, 0xeac18a);
-  for (let i = 0; i < 48; i++) {
-    const a = i * 2.4;
-    box(
-      Math.cos(a) * 57,
-      0,
-      Math.sin(a) * 57,
-      25,
-      14 + rnd() * 21,
-      24,
-      [0x867f91, 0x777d90, 0xb79184][i % 3],
-      false,
-      new T.ConeGeometry(0.91, 1, 7),
-    );
-  }
+  // Keep the vegetation seed sequence independent of the new skyline.
+  for (let i = 0; i < 48; i++) rnd();
+  const valley = terrain();
+  scene.add(valley);
   for (let i = 0; i < 550; i++) {
     const x = rnd() * 56 - 28,
       z = rnd() * 48 - 24;
@@ -239,15 +228,37 @@ export function world(canvas: HTMLCanvasElement) {
       continue;
     }
     if (Math.abs(x) < 3 || Math.abs(z - 2) < 3)
-      box(x, 0.029, z, 0.05 + rnd() * 0.23, 0.015, 0.1, 0xd9aa75, false, ball);
-    else box(x, 0.08, z, 0.23, 0.13 + rnd() * 0.28, 0.2, 0x819343, false, cone);
+      box(
+        x,
+        elevation(x, z) + 0.006,
+        z,
+        0.05 + rnd() * 0.23,
+        0.015,
+        0.1,
+        0xd9aa75,
+        false,
+        ball,
+      );
+    else
+      box(
+        x,
+        elevation(x, z) + 0.08,
+        z,
+        0.23,
+        0.13 + rnd() * 0.28,
+        0.2,
+        0x819343,
+        false,
+        cone,
+      );
   }
   function tree(x: number, z: number) {
-    box(x, 1.2, z, 0.46, 2.4, 0.46, wood, true, cone);
+    const y = elevation(x, z);
+    box(x, y + 1.14, z, 0.46, 2.4, 0.46, wood, true, cone);
     for (let j = 0; j < 6; j++)
       box(
         x + rnd() * 1.9 - 0.95,
-        2.4 + rnd() * 1.7,
+        y + 2.4 + rnd() * 1.7,
         z + rnd() * 1.2 - 0.6,
         2.2,
         2.6,
@@ -495,7 +506,7 @@ export function world(canvas: HTMLCanvasElement) {
       const s = Math.sin(i.yaw),
         c = Math.cos(i.yaw),
         d = i.first ? 0 : ground.boom(p, s, c);
-      const lift = courtHeight(p.x, p.z);
+      const lift = courtHeight(p.x, p.z) + elevation(p.x, p.z);
       player.g.position.y += lift;
       player.g.position.x = p.x;
       player.g.position.z = p.z;
@@ -506,6 +517,10 @@ export function world(canvas: HTMLCanvasElement) {
           (p.riding || p.errand?.cycling ? 2.08 : 1.55) +
           d * Math.max(-0.2, Math.min(0.32, Math.tan(i.pitch) + 0.14)),
         p.z + c * d,
+      );
+      camera.position.y = Math.max(
+        camera.position.y,
+        elevation(camera.position.x, camera.position.z) + 0.55,
       );
       camera.rotation.order = "YXZ";
       camera.rotation.set(-i.pitch - (i.first ? 0 : 0.08), -i.yaw, 0);
@@ -527,7 +542,9 @@ export function world(canvas: HTMLCanvasElement) {
         camera.far = far;
         camera.updateProjectionMatrix();
       }
+      valley.visible = !inside;
       visibility(camera, reduced, inside);
+      canvas.dataset.height = lift.toFixed(3);
       canvas.dataset.enclosed = String(inside);
       renderer.render(scene, camera);
       player.g.position.y -= lift;

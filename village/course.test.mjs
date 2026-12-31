@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,8 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  unlock: unlockTrail,
+  markers,
   labels,
   observe,
   mail,
@@ -59,6 +61,8 @@ const s = school(p.education),
 assert.throws(() => db.validate({ ...p, kite: "paper" }));
 assert.throws(() => db.validate({ ...p, notes: ["duck"] }));
 assert(!track.available("school"));
+assert(!unlockTrail({ ...p, x: -14, z: 15 }, 0, "Tree"));
+assert.throws(() => db.validate({ ...p, trail: ["tree"] }));
 s.begin();
 for (const id of [book, fresh, welcome]) {
   s.ack(id);
@@ -165,6 +169,32 @@ for (let day = 1; day <= 14; day++) {
       "/tmp/market-" + (skip ? "skip" : "normal") + ".json",
       JSON.stringify(p),
     );
+    const ridge = structuredClone(p);
+    db.validate(ridge);
+    for (const trail of [[], ["sky", "sky"], ["cloud"], "tree", null])
+      assert.throws(() => db.validate({ ...ridge, trail }));
+    assert.deepEqual(
+      markers.map((m) => m.word.en),
+      ["Tree", "Mountain", "Sky"],
+    );
+    for (const i of [2, 0, 1]) {
+      const { x, z, word } = markers[i];
+      Object.assign(ridge, { x, z: z + 1.3 });
+      for (const change of [
+        { visit: {} },
+        { x: 1 },
+        { education: { ...p.education, activeChallenge: {} } },
+      ])
+        assert(!unlockTrail({ ...ridge, ...change }, i, word.en));
+      assert(!unlockTrail(ridge, i, "Cloud"));
+      assert(unlockTrail(ridge, i, word.en));
+      assert(!unlockTrail(ridge, i, word.en));
+      db.validate(ridge);
+    }
+    assert.deepEqual(ridge.education, p.education);
+    console.log(
+      "PASS trail access, order, retries, duplicate prevention, validation and education isolation",
+    );
     const lake = structuredClone(p);
     Object.assign(lake, { x: 18.1, z: 1 });
     assert.deepEqual(
@@ -255,7 +285,13 @@ for (let day = 1; day <= 14; day++) {
     assert.throws(() => db.validate({ ...sample, circle: "planned" }));
     const collection = shelf(sample, lesson);
     if (!skip) {
-      const cards = collection.map((i) => i.card);
+      // Match the distinct prompts offered by neighbors.ts even on tied due dates.
+      const cards = [];
+      for (const { card } of collection) {
+        if (!cards.some((c) => c.ps === card.ps || c.en === card.en))
+          cards.push(card);
+        if (cards.length === 12) break;
+      }
       writeFileSync("/tmp/light-tags.json", JSON.stringify(cards));
       const yard = structuredClone(p);
       yard.minutes = 480;

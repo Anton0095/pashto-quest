@@ -12,6 +12,8 @@ fixture = "/tmp/club.json" if friends else "/tmp/market-normal.json"
 state = json.loads(Path(fixture).read_text())
 state["avatar"]["created"] = True
 state["options"]["low"] = True
+if "--notes" in argv:
+    state["notes"] = ["duck", "fish"]
 state.update(x=-10.4, z=1.45)
 url = "http://localhost:8173/Saykanda.html"
 with sync_playwright() as w:
@@ -52,6 +54,9 @@ with sync_playwright() as w:
     assert current()["errand"]["paused"]
     assert current()["errand"]["order"] == record["errand"]["order"]
     assert current()["education"] == record["education"]
+    if "--notes" in argv:
+        assert current()["notes"] == record["notes"] == state["notes"]
+        print("PASS two field notes preserved across the upgrade")
     if friends:
         assert current()["friends"] == record["friends"] == state["friends"]
         assert current()["kite"] == record["kite"] == state["kite"]

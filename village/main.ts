@@ -1,3 +1,4 @@
+import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
 import { kite } from "./kite";
@@ -42,6 +43,7 @@ function run() {
     redraw = signs(sim.scene, p);
   redraw();
   const life = village(sim, p);
+  const ridge = lookout(sim, p, panel, line);
   const watch = fieldJournal(p, panel, line);
   const flying = kite(p, sim.scene, save);
   const placards = labelsUI(p, panel, save);
@@ -85,6 +87,11 @@ function run() {
 
   window.onresize = () => sim.quality(o.low);
   function press(a: Action) {
+    if (ridge.active()) {
+      if (a === "use" || a === "journal") ridge.stop();
+      if (a === "journal") journal();
+      return;
+    }
     if (watch.active()) {
       if (a === "use") watch.inspect();
       if (a === "journal") journal();
@@ -94,6 +101,7 @@ function run() {
       if (a === "use" || a === "journal") flying.land();
       if (a !== "journal") return;
     }
+    if (a === "use" && ridge.read()) return;
     if (a === "ride" && !trade.ride() && (life.canRide() || p.riding))
       p.riding = !p.riding;
     if (
@@ -150,11 +158,12 @@ function run() {
     canvas.focus();
   };
   function journal() {
+    ridge.stop();
     watch.stop();
     flying.land();
     panel(
       "Field journal",
-      `<button id="timetable">Timetable &amp; wait</button>${watch.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}${route.progress()}${adventure.info()}${community.info()}
+      `<button id="timetable">Timetable &amp; wait</button>${watch.info()}${ridge.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}${route.progress()}${adventure.info()}${community.info()}
 <small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
 ${[book, fresh]
   .map((id) => {
@@ -174,6 +183,7 @@ ${[book, fresh]
 <button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error"></p>`,
     );
     $("#timetable").onclick = () => timetable(p, panel);
+    ridge.bind();
     watch.bind();
     flying.bind();
     route.bind();
@@ -203,6 +213,7 @@ ${[book, fresh]
   }
   $("#journal").onclick = journal;
   function settings() {
+    ridge.stop();
     watch.stop();
     flying.land();
     panel(
@@ -429,6 +440,19 @@ ${Object.entries(i.devices)
     if (modal.open) pad.menu(modal);
     else {
       const { dx, dz, side, up } = pad.tick(dt);
+      ridge.tick();
+      if (ridge.active()) {
+        $("#clock").textContent = life.tick(dt, 0);
+        community.tick(dt, life.walkers);
+        ridge.pan(dt, side, up);
+        $("#objective").textContent = "Three winds · Summit lookout";
+        $("footer").textContent =
+          "Move to pan · " + i.map.use.replace("Key", "") + " Return";
+        canvas.dataset.view = "summit";
+        sim.draw(p, i, ridge.view);
+        requestAnimationFrame(frame);
+        return;
+      }
       if (watch.active()) {
         $("#clock").textContent = life.tick(dt, 0);
         community.tick(dt, life.walkers);
@@ -471,7 +495,10 @@ ${Object.entries(i.devices)
       $("#clock").textContent = time;
       const prompt = gathering(p)
         ? "Read with Medina"
-        : trade.prompt() || adventure.prompt() || community.prompt();
+        : ridge.prompt() ||
+          trade.prompt() ||
+          adventure.prompt() ||
+          community.prompt();
       let footer = prompt
         ? i.map.use.replace("Key", "") + "　 " + prompt
         : [
@@ -500,7 +527,8 @@ ${Object.entries(i.devices)
       canvas.dataset.view = i.first ? "first" : "third";
       $("#objective").textContent = gathering(p)
         ? "Reading circle • Speak with Medina"
-        : community.guidance() ||
+        : ridge.guidance() ||
+          community.guidance() ||
           placards.guide() ||
           trade.guidance() ||
           route.guidance() ||

@@ -1,3 +1,4 @@
+import { elevation, tilt } from "./physics";
 import { courtHeight } from "./rounds";
 import * as T from "three";
 import { person, part, type world } from "./world";
@@ -142,12 +143,14 @@ export function cargo(sim: ReturnType<typeof world>, p: Save) {
       const a = p.errand;
       g.visible = !a?.cycling || !p.view.first;
       if (a?.cycling) {
-        g.position.set(p.x, courtHeight(p.x, p.z), p.z);
-        g.rotation.y = sim.player.g.rotation.y;
+        g.position.set(p.x, courtHeight(p.x, p.z) + elevation(p.x, p.z), p.z);
+        const yaw = sim.player.g.rotation.y;
+        const { pitch, roll } = tilt(p.x, p.z, yaw);
+        g.rotation.set(pitch, yaw, roll, "YXZ");
         for (const wheel of wheels) wheel.rotation.x += moved / 0.35;
       } else {
         g.position.set(merchant.x - 1.4, 0, merchant.z);
-        g.rotation.y = 1.9;
+        g.rotation.set(0, 1.9, 0);
       }
       boxes.forEach((box, j) => {
         const n = a?.order.indexOf(goods[j]) ?? -1;
