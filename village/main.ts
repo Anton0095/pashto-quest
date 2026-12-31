@@ -4,6 +4,7 @@ import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
 import { kite } from "./kite";
+import { storyJournal } from "./story";
 import { talkWork } from "./work";
 import { timetable } from "./timetable";
 import { gatheringUI } from "./gathering";
@@ -140,7 +141,7 @@ function run() {
       !trade.prompt() &&
       !adventure.prompt()
     )
-      return talkWork(worker, panel, line);
+      return talkWork(worker, panel, line, p, save);
     if (a === "use" && !trade.interact())
       circle.interact(() => route.interact(() => adventure.interact(meet)));
 
@@ -185,7 +186,7 @@ function run() {
         const talk = document.createElement("button");
         talk.id = "meetWorker";
         talk.textContent = "Meet " + nearby.name + " · " + nearby.job;
-        talk.onclick = () => talkWork(nearby, panel, line);
+        talk.onclick = () => talkWork(nearby, panel, line, p, save);
         if (title === "Field journal")
           modal.querySelector(".quick")!.after(talk);
         else modal.insertBefore(talk, $("#close"));
@@ -219,6 +220,7 @@ function run() {
       "Field journal",
       `<div class="journalBar"><small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small><button id="journalSettings">Settings</button></div>
 <div class="quick"><button id="map">Map</button><button id="timetable">Timetable &amp; wait</button><button id="manage">Save options</button></div>
+${storyJournal(p)}
 <section class="journey"><small>AROUND SAYKANDA</small><div>${community.readingButton()}${watch.info()}${ridge.info()}${garden.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
 ${route.progress()}${adventure.info()}${community.info()}
 <hr><small>STUDY RECORD</small>

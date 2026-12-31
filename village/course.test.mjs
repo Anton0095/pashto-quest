@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './garden';export * from './reading';export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './story';export * from './garden';export * from './reading';export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,7 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  handOver,
   morning,
   tend,
   remaining,
@@ -175,6 +176,46 @@ for (let day = 1; day <= 14; day++) {
       "/tmp/market-" + (skip ? "skip" : "normal") + ".json",
       JSON.stringify(p),
     );
+    {
+      const story = structuredClone(p);
+      Object.assign(story, { x: -5.3, z: 4.5, minutes: 720 });
+      const before = JSON.stringify(story.education);
+      const apple = "lemma:n-apple",
+        bookLabel = "lemma:n-book",
+        flower = "lemma:expansion:noun:flower";
+      for (const invalid of [null, false, "done", ["apple"], {}, 3])
+        assert.throws(() => db.validate({ ...story, story: invalid }));
+      assert.throws(() => db.validate({ ...initial(), story: "friends" }));
+      for (const patch of [
+        { minutes: 1140 },
+        { x: 8 },
+        { riding: true },
+        { errand: { cycling: true } },
+        { education: { activeChallenge: true } },
+        { visit: true },
+        { quest: { invited: false } },
+      ])
+        assert(!handOver({ ...story, ...patch }, "Laila", apple));
+      assert(!handOver(story, "Farid", apple));
+      assert(!handOver(story, "Laila", flower));
+      assert(handOver(story, "Laila", apple));
+      assert.equal(db.decode(JSON.stringify(story)).story, "apple");
+      assert(!handOver(story, "Laila", apple));
+      Object.assign(story, { minutes: 1200, x: -3.85 });
+      assert(!handOver(story, "Farid", bookLabel));
+      story.minutes = 2160;
+      assert(handOver(story, "Farid", bookLabel));
+      assert.equal(db.decode(JSON.stringify(story)).story, "book");
+      story.x = -5.3;
+      assert(handOver(story, "Laila", flower));
+      for (const choice of [apple, bookLabel, flower])
+        assert(!handOver(story, "Laila", choice));
+      assert.equal(db.decode(JSON.stringify(story)).story, "friends");
+      assert.equal(JSON.stringify(story.education), before);
+      console.log(
+        "PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation",
+      );
+    }
     const plot = structuredClone(p);
     Object.assign(plot, { x: 16.5, z: 12 });
     db.validate(plot);

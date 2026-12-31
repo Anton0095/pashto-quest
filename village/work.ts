@@ -1,3 +1,5 @@
+import type { Save } from "./save";
+import { storyOffer } from "./story";
 import * as T from "three";
 import { part, person } from "./world";
 import { restSwitch, rig } from "./batches";
@@ -66,6 +68,8 @@ export function talkWork(
   r: Worker,
   panel: (title: string, body: string) => void,
   line: (card: Card, hide?: boolean) => string,
+  p: Save,
+  save: () => boolean,
 ) {
   const fruit = r.name === shifts[0].name;
   const goal = fruit ? "lemma:n-apple" : "lemma:n-book";
@@ -84,7 +88,7 @@ export function talkWork(
       r.place +
       "</small><p>“" +
       r.line +
-      "”</p><hr><small>OPTIONAL PRACTICE · NO XP OR REVIEW CHANGES</small><p>" +
+      "”</p><div id=story></div><hr><small>OPTIONAL PRACTICE · NO XP OR REVIEW CHANGES</small><p>" +
       (fruit
         ? "Which label goes on an apple crate?"
         : "Which label goes on a book cover?") +
@@ -92,6 +96,7 @@ export function talkWork(
       cards.map((c) => "<button>" + line(c, true) + "</button>").join("") +
       '</div><p role="status" id="workHint"></p>',
   );
+  storyOffer(p, r.name, panel, line, save);
   const buttons =
     document.querySelectorAll<HTMLButtonElement>("#workWords button");
   buttons.forEach(

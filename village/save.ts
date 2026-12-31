@@ -1,3 +1,4 @@
+import { validStory, type Story } from "./story";
 import { clearBed, validGarden, type Garden } from "./garden";
 import { clearPosts, validTrail, type Crest } from "./trail";
 import { validNotes, type Sighting } from "./field";
@@ -45,6 +46,7 @@ export const initial = () => ({
   },
 });
 export type Save = ReturnType<typeof initial> & {
+  story?: Story;
   garden?: Garden;
   steady?: boolean;
   trail?: Crest[];
@@ -81,6 +83,7 @@ export function store(ground: Ground) {
       !sameShape(
         {
           ...s,
+          story: "",
           garden: "",
           steady: "",
           trail: "",
@@ -98,6 +101,7 @@ export function store(ground: Ground) {
         },
         {
           ...template,
+          story: "",
           garden: "",
           steady: "",
           trail: "",
@@ -120,6 +124,7 @@ export function store(ground: Ground) {
       !validFriends(s) ||
       !validMural(s) ||
       (s.steady !== undefined && typeof s.steady !== "boolean") ||
+      !validStory(s) ||
       !validGarden(s) ||
       !validTrail(s) ||
       !validNotes(s) ||

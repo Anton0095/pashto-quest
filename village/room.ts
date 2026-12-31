@@ -43,6 +43,45 @@ export function room(
     part(service, s * 0.134, 0.19, 0.12, 0.145, 0.025, 0.145, teal, cylinder);
     part(service, s * 0.134, 0.205, 0.12, 0.107, 0.01, 0.107, wood, cylinder);
   }
+  // Keep the western half of the desk separate from the tea service.
+  const gift = new T.Group();
+  gift.position.set(-9.44, 0.815, 7.36);
+  for (let i = 0; i < 2; i++) {
+    const y = 0.067 + i * 0.135,
+      cover = i ? teal : rust;
+    part(gift, 0, y, 0, 0.55, 0.098, 0.39, ivory);
+    for (const s of [-1, 1])
+      part(gift, 0, y + s * 0.057, 0, 0.59, 0.018, 0.42, cover);
+    part(gift, 0, y, 0.204, 0.59, 0.11, 0.026, cover);
+    for (const s of [-1, 1])
+      part(gift, s * 0.2, y, 0.22, 0.03, 0.103, 0.012, gold);
+  }
+  for (const s of [-1, 1])
+    part(
+      gift,
+      s * 0.058,
+      0.417,
+      0,
+      0.251,
+      0.295,
+      0.288,
+      0xc73728,
+      sphere,
+    ).rotation.z = -s * 0.24;
+  part(gift, 0, 0.584, 0, 0.032, 0.144, 0.034, wood).rotation.z = -0.22;
+  part(
+    gift,
+    -0.076,
+    0.609,
+    0,
+    0.22,
+    0.082,
+    0.105,
+    0x548436,
+    sphere,
+  ).rotation.z = -0.38;
+  rig(gift);
+  sim.scene.add(gift);
   rig(service);
   sim.scene.add(service);
   // A shallow wall shelf above the writing desk.
@@ -197,6 +236,7 @@ export function room(
   sim.scene.add(evening, shelf);
   return () => {
     const here = gathering(p);
+    gift.visible = p.story === "friends" && Math.hypot(p.x + 7, p.z - 9) < 7;
     service.visible = !!p.placards?.rewarded;
     document.body.classList.toggle("gathering", here);
     evening.visible = here;

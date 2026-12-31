@@ -120,8 +120,19 @@ ${(["coat", "skin", "hair"] as const)
       document.querySelector("dialog")!.close();
     };
   }
+  const pack = () =>
+    [
+      q.parcel ? "New book" : q.lamp && !q.placed ? "Brass lamp" : "",
+      p.story === "apple"
+        ? "Laila’s apple"
+        : p.story === "book"
+          ? "Farid’s storybook"
+          : "",
+    ]
+      .filter(Boolean)
+      .join(" · ") || "Empty";
   const info = () => `<p>${r.objective()[1]} · ${r.coins()} coins</p>
-${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${q.parcel ? "New book" : q.lamp && !q.placed ? "Brass lamp" : "Empty"}
+${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${pack()}
 <p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited) + Number(p.circle === "hosted") + Number(!!p.placards?.rewarded)}</p>
 ${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
