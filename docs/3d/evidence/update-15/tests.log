@@ -1,0 +1,114 @@
+== rounds.test-15.log ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+== pass.test-15.log ==
+PASS time, location, invitation, lesson and transport gates, 1300 decks, symmetric flight, contact and return
+== physics.test-15.log ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+== flight.test-15.log ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== storage.test-15.log ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+== verify-15.log ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'house', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided15.log ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market
+== model15.log ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+== reading15-final.log ==
+PASS three studied words, two misses, one delayed retry, recap and unchanged education after reload
+PASS Roman only, large text, cancellation and school departure
+PASS classroom and market views without browser errors
+== studio15-final.log ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS morning reading, map, art club wait and school access
+PASS wrong match, five pairs, saved moonlight and learning isolation
+PASS wrong match, five pairs, saved sunrise and learning isolation
+== labels15-final.log ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS six starts at 07:00 including forced early first frame
+d -11.96769,-17.8
+d -5.9926650000000325,-17.8
+d 0.029954999999966578,-17.8
+PASS wrong label, four restored signs, mid-quest reload, one reward, tea service and learning isolation
+== timetable15-final.log ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+PASS end of school, walk home and next morning
+PASS morning departure, game opening, blue return markers, reloaded walk and next-day trading
+== relay15.log ==
+دروازه door ['apple', 'door', 'shop']
+دوکان shop ['apple', 'Father', 'shop']
+مڼه apple ['clean', 'Father', 'apple']
+PASS retry, target selection, double throw lock, three matches, camera, position and learning isolation
+PASS journal exit, reload, 16:00 closing and availability
+== offline15.log ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade15.log ==
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== base15.log ==
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 27.27, 'calls': 10, 'triangles': 6898, 'p50': 33.399999999999636, 'p95': 66.69999999999982}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 60, 'calls': 10, 'triangles': 6898, 'p50': 16.699999999999818, 'p95': 16.799999999999955}
+== after15.log ==
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 30, 'calls': 18, 'triangles': 7000, 'p50': 33.30000000000018, 'p95': 50.09999999999991}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 59.99, 'calls': 18, 'triangles': 7000, 'p50': 16.699999999999818, 'p95': 16.700000000000045}
