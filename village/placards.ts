@@ -1,4 +1,12 @@
-import { goods, counterX, depotZ, label, usable, type Good } from "./orders";
+import {
+  atCounter,
+  goods,
+  counterX,
+  depotZ,
+  label,
+  usable,
+  type Good,
+} from "./orders";
 import { position } from "./rounds";
 import type { Save } from "./save";
 
@@ -30,7 +38,7 @@ export function validPlacards(p: Save) {
 }
 export function stand(p: Save) {
   if (!marketOpen(p)) return;
-  return goods.find((g) => Math.hypot(counterX(g) - p.x, depotZ - p.z) < 2.8);
+  return goods.find((g) => atCounter(p, g));
 }
 // An engaged stand also reaches the merchant inspecting its front counter.
 // Consult the schedule directly, even if the first frame has not yet rendered.

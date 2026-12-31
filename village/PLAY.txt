@@ -1,6 +1,10 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 23 routes the tracked story errand around obstacles. Choose Track
+Update 24 adds automatic navigation for market orders after Stage 1.
+The gold route leads to each pickup and back to Edris. Pause the order
+in the Journal to return to a tracked story without losing supplies.
+
+For An apple for a story, choose Track
 errand in the Journal. Turn to follow the compass to the next bend. The
 number beside the worker is the remaining route length. The gold line on
 the map shows the route. It adjusts to the wider donkey and cargo cycle.
@@ -93,8 +97,10 @@ remain unstudied even if you pass. A pass unlocks the next stage.
 MARKET RUNS
 After your first pass, find Edris between Bilal and Muhammad Jan. Take an
 order between lessons. Finish or pause the delivery before starting another lesson.
-Press R near Edris for the cargo cycle or go on foot. Follow the dashed
-route on the map. Check the Pashto list and use E at each stand in order.
+Press R near Edris for the cargo cycle or go on foot. Follow the gold
+route and use E at each stand. Choose the English meaning of the Pashto
+word to pack that item. Looking at a different stand does not submit an
+answer. A wrong answer counts as a review attempt. Retry at that stand.
 Return both items to Edris for five coins. Each stage pass unlocks one run.
 The cycle returns to Edris on dismount. To pause, open Journal and choose
 Pause order and keep cargo. Resume there between lessons.
@@ -251,7 +257,7 @@ each stall and choose Hang a sign. Match the Pashto label to the picture.
 Unstudied words include English hints. Correct signs stay up after reload.
 Return to Zamir for a tea service on the desk in your home. The quest adds
 one reputation point and does not change XP, study status or review dates.
-You can still help Edris. Stop tracking the signs to see his route again.
+You can still help Edris. Market orders have their own compass.
 
 RESET PROGRESS
 Press J and choose Save options, then Reset Progress. Choose Export a copy to keep a JSON

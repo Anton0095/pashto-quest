@@ -4,7 +4,7 @@ import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
 import { kite } from "./kite";
-import { storyCompass } from "./compass";
+import { routeCompass } from "./compass";
 import { bindStory, storyJournal } from "./story";
 import { talkWork } from "./work";
 import { timetable } from "./timetable";
@@ -550,7 +550,7 @@ ${Object.entries(i.devices)
 
   // A frame timestamp can predate module initialization. Start at zero elapsed
   // time and stay in the animation clock domain, including on restored saves.
-  const compass = storyCompass(p, sim.navigate);
+  const compass = routeCompass(p, sim.navigate);
   let prev: number | undefined;
   function frame(now: number) {
     const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);
@@ -560,11 +560,10 @@ ${Object.entries(i.devices)
       const { dx, dz, side, up } = pad.tick(dt);
       ridge.tick();
       if (
-        p.trackStory &&
-        (community.game.active() ||
-          ridge.active() ||
-          watch.active() ||
-          flying.active())
+        community.game.active() ||
+        ridge.active() ||
+        watch.active() ||
+        flying.active()
       )
         compass.hide();
       if (community.game.active()) {

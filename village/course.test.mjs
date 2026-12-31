@@ -16,6 +16,7 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  deliveryStop,
   handOver,
   trackedWorker,
   nextWork,
@@ -576,13 +577,21 @@ for (let day = 1; day <= 14; day++) {
     console.log("PASS story, validation and shelf", collection.length);
     const task = orders(p);
     assert(task.begin());
+    p.trackStory = true;
+    assert.equal(trackedWorker(p), undefined);
+    const firstStop = deliveryStop(p);
+    assert.equal(firstStop.x, counterX(p.errand.order[0]));
     assert(!task.deliver());
     assert(!task.take(p.errand.order[1]));
+    assert.deepEqual(deliveryStop(p), firstStop);
     assert(task.take(p.errand.order[0]));
+    assert.equal(deliveryStop(p).x, counterX(p.errand.order[1]));
     const cargo = JSON.stringify(p.errand);
     assert(task.pause() && !task.pause() && track.available("school"));
     db.validate(p);
     assert.throws(() => task.take(p.errand.order[1]));
+    assert.equal(deliveryStop(p), undefined);
+    assert.equal(trackedWorker(p), 0);
     const copy = structuredClone(p);
     course(copy).start("school");
     db.validate(copy);
@@ -590,8 +599,15 @@ for (let day = 1; day <= 14; day++) {
     assert(!task.deliver() && task.resume() && !task.resume());
     assert.equal(JSON.stringify(p.errand), cargo);
     assert(task.take(p.errand.order[1]));
+    assert.equal(deliveryStop(p).name, "Edris");
     assert(task.deliver());
+    assert.equal(deliveryStop(p), undefined);
+    assert.equal(trackedWorker(p), 0);
+    delete p.trackStory;
     assert(!task.deliver() && !task.begin());
+    console.log(
+      "PASS market navigation, wrong answer, pause and story restoration",
+    );
     checkpoint();
     if (process.argv.includes("market")) {
       console.log("PASS market");

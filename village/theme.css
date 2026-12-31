@@ -664,3 +664,20 @@ dialog:has(.fitting) {
 #destination, #trackedMap { color: #ffce80; }
 #bearing { font-size: 0.89em; }
 #trackStory[aria-pressed="true"] { border-color: #ffce80; }
+
+.marketItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5em;
+  margin: .55em 0;
+  padding: .6em .95em;
+  border: 1px solid #ffe8a93d;
+  border-radius: 12px;
+  background: #092a2d;
+}
+.marketItem div { text-align: right; }
+.marketItem bdi { line-height: 1.42; font-size: 1.95em; }
+.marketItem em { display: block; }
+#packGoods { grid-template-columns: repeat(2,minmax(0,1fr)); }

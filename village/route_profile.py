@@ -10,6 +10,8 @@ state["avatar"]["created"] = True
 state.update(x=-10, z=2.5, minutes=540)
 if "--track" in argv:
     state["trackStory"] = True
+if "--delivery" in argv:
+    state["errand"] = dict(completed=0, packed=0, cycling=False, order=["bread", "apple"])
 hill = "--hill" in argv
 if hill:
     state.update(x=-7, z=15.45)
@@ -34,6 +36,9 @@ with sync_playwright() as w:
         page.wait_for_selector("canvas[data-view]")
         if "--track" in argv:
             page.wait_for_selector("#storyCompass:visible")
+        if "--delivery" in argv:
+            page.wait_for_selector("#storyCompass:visible")
+            assert "Item 1" in page.inner_text("#destination")
         result = page.evaluate("""async hill=>{
          const c=document.querySelector("canvas"), frames=[],calls=[]
          for(let i=0;i<8;i++)await new Promise(realFrame)

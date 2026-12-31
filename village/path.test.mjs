@@ -4,7 +4,7 @@ import { plugin } from "./bridge.mjs";
 const out = await build({
   stdin: {
     contents:
-      "export {house} from './architecture';export {part} from './world';export {buildings,Ground} from './physics';export {navigatorFor,lengthOf} from './path';export {shiftAt} from './calendar'",
+      "export {goods,merchant,deliveryStop,counterX,depotZ} from './orders';export {house} from './architecture';export {part} from './world';export {buildings,Ground} from './physics';export {navigatorFor,lengthOf} from './path';export {shiftAt} from './calendar'",
     resolveDir: process.cwd(),
   },
   plugins: [plugin],
@@ -12,11 +12,23 @@ const out = await build({
   write: false,
   format: "esm",
 });
-const { house, part, buildings, Ground, navigatorFor, lengthOf, shiftAt } =
-  await import(
-    "data:text/javascript;base64," +
-      Buffer.from(out.outputFiles[0].text).toString("base64")
-  );
+const {
+  goods,
+  merchant,
+  deliveryStop,
+  counterX,
+  depotZ,
+  house,
+  part,
+  buildings,
+  Ground,
+  navigatorFor,
+  lengthOf,
+  shiftAt,
+} = await import(
+  "data:text/javascript;base64," +
+    Buffer.from(out.outputFiles[0].text).toString("base64")
+);
 const ground = new Ground(),
   route = navigatorFor(ground);
 const pt = (x, z) => ({ x, z });
@@ -73,6 +85,32 @@ const market = pt(-6, -6);
 const shortcut = check(market, shiftAt(540, 0), true, true);
 console.log("Mounted west lane", shortcut, lengthOf(market, shortcut));
 assert(lengthOf(market, shortcut) < 12);
+for (const g of goods) ground.wall(counterX(g), depotZ, 3.55, 1.4);
+for (const riding of [false, true]) {
+  for (const first of goods)
+    for (const second of goods) {
+      if (first === second) continue;
+      const player = {
+        ...merchant,
+        education: {},
+        errand: { order: [first, second], packed: 0 },
+      };
+      for (const item of [first, second, undefined]) {
+        const goal = deliveryStop(player);
+        assert(!goal.arrived);
+        assert.equal(goal.x, item ? counterX(item) : merchant.x);
+        check(player, goal, riding);
+        player.x = goal.x;
+        player.z = goal.z;
+        assert(deliveryStop(player).arrived);
+        player.errand.packed++;
+      }
+    }
+  console.log(
+    "PASS 12 ordered pairs from Edris through both stands and back",
+    riding ? "mounted" : "on foot",
+  );
+}
 const a = pt(-20, 1),
   b = pt(-20, 6);
 assert.equal(check(a, b, false).length, 1);

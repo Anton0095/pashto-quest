@@ -1,3 +1,4 @@
+import { deliveryStop } from "./orders";
 import { lengthOf, type Navigator } from "./path";
 import { trackedWorker, nextWork } from "./story";
 import { buildings } from "./physics";
@@ -5,7 +6,7 @@ import { shifts } from "./calendar";
 import type { Save } from "./save";
 import type { Worker } from "./work";
 
-export function storyCompass(p: Save, navigate: Navigator) {
+export function routeCompass(p: Save, navigate: Navigator) {
   const root = document.getElementById("storyCompass")!,
     dial = document.getElementById("dial")!,
     destination = document.getElementById("destination")!,
@@ -13,12 +14,18 @@ export function storyCompass(p: Save, navigate: Navigator) {
   const hide = () => {
     if (!root.hidden) root.hidden = true;
   };
-  function update(r: Worker | undefined, near?: string) {
+  function update(worker: Worker | undefined, near?: string) {
+    const delivery = deliveryStop(p);
+    const r = delivery ?? worker;
     const index = trackedWorker(p);
-    if (index === undefined || p.visit || p.education.activeChallenge)
+    if (
+      (!delivery && index === undefined) ||
+      p.visit ||
+      p.education.activeChallenge
+    )
       return hide();
     if (root.hidden) root.hidden = false;
-    const name = shifts[index].name;
+    const name = delivery?.name ?? shifts[index!].name;
     let heading = name,
       detail: string;
     const riding = !!(p.riding || p.errand?.cycling);
@@ -30,11 +37,14 @@ export function storyCompass(p: Save, navigate: Navigator) {
     );
     if (!r) {
       heading += " · Off duty";
-      detail = nextWork(p.minutes, index).label;
+      detail = nextWork(p.minutes, index!).label;
+    } else if (delivery?.arrived) {
+      heading += " · Nearby";
+      detail = delivery.action;
     } else if (near === name) {
       heading += " · Nearby";
       detail = "Open Journal → Meet " + name;
-    } else if (riding && Math.hypot(p.x - r.x, p.z - r.z) < 2) {
+    } else if (!delivery && riding && Math.hypot(p.x - r.x, p.z - r.z) < 2) {
       heading += " · Nearby";
       detail = "Dismount to talk";
     } else if (!next) {
@@ -51,8 +61,9 @@ export function storyCompass(p: Save, navigate: Navigator) {
     }
     const arrow =
       !!next &&
+      !delivery?.arrived &&
       near !== name &&
-      !(riding && r && Math.hypot(p.x - r.x, p.z - r.z) < 2);
+      !(!delivery && riding && r && Math.hypot(p.x - r.x, p.z - r.z) < 2);
     if (dial.hidden === arrow) dial.hidden = !arrow;
     if (arrow) {
       const angle = Math.atan2(next.x - p.x, p.z - next.z) - p.view.yaw;

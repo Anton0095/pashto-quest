@@ -1,3 +1,4 @@
+import { deliveryStop } from "./orders";
 import { calendar, shifts, shiftAt } from "./calendar";
 import { shuffle } from "./pass";
 import type { Save } from "./save";
@@ -76,7 +77,9 @@ export function handOver(p: Save, worker: string, answer: string) {
   return true;
 }
 export function trackedWorker(p: Save) {
-  return p.trackStory ? steps[current(p)]?.worker : undefined;
+  return p.trackStory && !deliveryStop(p)
+    ? steps[current(p)]?.worker
+    : undefined;
 }
 // Choose the first stationary stop after leaving home. The player waits in place.
 export function nextWork(minutes: number, index: number) {
@@ -125,6 +128,9 @@ export function storyJournal(p: Save) {
     directions(p) +
     "</div>" +
     (p.story === "friends" ? "" : storyControls(p)) +
+    (deliveryStop(p) && p.trackStory
+      ? "<p>Pause or finish the market order to follow this errand.</p>"
+      : "") +
     "</section>"
   );
 }

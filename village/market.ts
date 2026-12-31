@@ -1,5 +1,6 @@
 import { atZamir, stand, type labelsUI } from "./placards";
-import { orders, goods, merchant, label, counterX, depotZ } from "./orders";
+import { atEdris, orders, goods, label, usable } from "./orders";
+import { shuffle } from "./pass";
 import type { Save } from "./save";
 import type { Card } from "./school";
 import type { Ground } from "./physics";
@@ -14,10 +15,10 @@ export function market(
 ) {
   const tasks = orders(p);
   const $ = (id: string) => document.getElementById(id)!;
-  const distance = (x: number, z: number) => Math.hypot(p.x - x, p.z - z);
+
   function here() {
     if (!tasks.eligible()) return;
-    if (distance(merchant.x, merchant.z) < 2.15) return "edris";
+    if (atEdris(p)) return "edris";
     return stand(p);
   }
   function prompt() {
@@ -39,6 +40,15 @@ export function market(
     p.errand.cycling = true;
     return true;
   }
+  function itemRow(g: (typeof goods)[number], caption: string) {
+    return (
+      '<div class="marketItem"><small>' +
+      caption +
+      "</small><div>" +
+      line(label(g), true) +
+      "</div></div>"
+    );
+  }
   function info() {
     if (!tasks.eligible()) return "";
     const a = p.errand;
@@ -53,14 +63,27 @@ export function market(
         "</p>"
       );
     const list = a?.order
-      .map((g, i) => (i < a.packed ? "✓ " : "") + line(label(g), true))
+      .map((g, i) =>
+        itemRow(
+          g,
+          i < a.packed
+            ? "✓ PACKED"
+            : i === a.packed
+              ? "NEXT"
+              : "ITEM " + (i + 1),
+        ),
+      )
       .join("");
     return (
-      "<hr><small>MARKET RUNS　" +
-      (a?.completed || 0) +
+      "<hr><small>" +
+      (list
+        ? "MARKET ORDER · " + a!.packed + " / 2 PACKED"
+        : "MARKET RUNS · " + (a?.completed || 0)) +
       "</small><p>" +
       (list
-        ? "Go west past the library, then north to the striped stands. Collect in list order, then return to Edris."
+        ? a?.packed === 2
+          ? "Follow the gold route back to Edris."
+          : "Follow the gold route to each stand. Choose the English meaning of the Pashto item to pack it."
         : tasks.canStart()
           ? "Visit Edris west of Bilal to collect an order."
           : "One order opens per stage passed.") +
@@ -134,6 +157,14 @@ export function market(
       return true;
     }
     const wanted = a?.order[a.packed];
+    if (a?.packed === 2) {
+      panel(
+        "Order packed",
+        "Both items are ready. Follow the compass back to Edris.",
+      );
+      counterActions();
+      return true;
+    }
     if (!wanted) {
       panel(
         "Growers’ market",
@@ -142,52 +173,70 @@ export function market(
       counterActions();
       return true;
     }
+    if (near !== wanted) {
+      panel(
+        "Another stand",
+        "<p>Follow the gold route to the next stand.</p>" +
+          itemRow(wanted, "NEXT"),
+      );
+      counterActions();
+      return true;
+    }
+    // Navigation now identifies the right counter. Require recall before
+    // crediting a pickup, using the original learning transaction exactly once.
+    const choices = shuffle(goods.filter((g) => usable(p, g)));
     panel(
       "Growers’ market",
       "<small>ITEM " +
         (a!.packed + 1) +
-        " OF 2</small>" +
-        line(label(wanted), true) +
-        '<button id="packGoods" class="primary">Pack from this stand</button>',
+        " OF 2</small><p>What does this item on Edris’s list mean?</p>" +
+        itemRow(wanted, "PACK") +
+        '<div class="readChoices" id="packGoods">' +
+        choices.map((g) => "<button>" + label(g).en + "</button>").join("") +
+        "</div>",
     );
     counterActions();
-    $("packGoods").onclick = () => {
-      const correct = tasks.take(near);
-      if (save())
-        panel(
-          correct ? "Packed" : "Try another stand",
-          line(label(near)) +
-            (correct
-              ? a!.packed === 2
-                ? "Return to Edris."
-                : "Next on the list" + line(label(a!.order[1]), true)
-              : "Look for" + line(label(wanted), true)),
-        );
-    };
+    $("packGoods")
+      .querySelectorAll("button")
+      .forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            const chosen = choices[i];
+            const correct = tasks.take(chosen);
+            if (!save()) return;
+            if (correct) {
+              panel(
+                "Packed",
+                itemRow(chosen, "✓ PACKED") +
+                  (a!.packed === 2
+                    ? "<p>Both items packed. Follow the compass back to Edris.</p>"
+                    : itemRow(a!.order[1], "NEXT")),
+              );
+            } else {
+              panel(
+                "Check the list",
+                "<p>You chose " +
+                  label(chosen).en +
+                  ". The requested item is " +
+                  label(wanted).en +
+                  ".</p>" +
+                  itemRow(wanted, "REVIEW") +
+                  '<button class="primary" id="retryGoods">Try again</button>',
+              );
+              $("retryGoods").onclick = interact;
+            }
+          }),
+      );
     return true;
   }
   function guidance() {
     const a = p.errand;
     if (!a?.order.length || a.paused) return "";
     const item = a.order[a.packed];
-    const dest = item ? { x: -9, z: depotZ } : merchant;
-    const angle = Math.atan2(dest.x - p.x, p.z - dest.z) - p.view.yaw;
-    const arrow = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"][
-      (Math.round((angle * 4) / Math.PI) + 8) % 8
-    ];
-    const c = item && label(item);
-    const text = c ? (p.options.script ? c.ps : c.roman) : "Edris";
-    if (item && Math.abs(p.z - depotZ) < 4 && p.x >= -21 && p.x <= 3)
-      return "At the stands • Find \u2068" + text + "\u2069";
+    if (!item) return "Return both items to Edris";
+    const c = label(item);
     return (
-      (item ? "Market • Find " : "Return to ") +
-      "\u2068" +
-      text +
-      "\u2069　" +
-      arrow +
-      " " +
-      Math.round(distance(dest.x, dest.z)) +
-      " m"
+      "Market • Find \u2068" + (p.options.script ? c.ps : c.roman) + "\u2069"
     );
   }
   return { toggle, bind, here, info, interact, ride, prompt, guidance };

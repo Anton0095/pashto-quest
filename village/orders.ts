@@ -8,6 +8,33 @@ export type Good = (typeof goods)[number];
 export const counterX = (item: Good) => -18 + 6 * goods.indexOf(item);
 export const merchant = { x: -10, z: 1 };
 export const depotZ = -20;
+// Stop on the public side of the counter, outside its collision rectangle.
+export const atCounter = (p: Save, item: Good) =>
+  Math.hypot(counterX(item) - p.x, depotZ - p.z) < 2.8;
+export const atEdris = (p: Save) =>
+  Math.hypot(merchant.x - p.x, merchant.z - p.z) < 2.15;
+export function deliveryStop(p: Save) {
+  const a = p.errand;
+  if (!a?.order.length || a.paused || p.visit || p.education.activeChallenge)
+    return;
+  const item = a.order[a.packed];
+  if (!item)
+    return {
+      ...merchant,
+      name: "Edris",
+      place: "Return supplies",
+      arrived: atEdris(p),
+      action: "Hand over supplies",
+    };
+  return {
+    x: counterX(item),
+    z: depotZ + 1.8,
+    name: "Item " + (a.packed + 1) + " of " + a.order.length,
+    place: "North market",
+    arrived: atCounter(p, item),
+    action: "Check the list and pack",
+  };
+}
 export type Errand = {
   completed: number;
   order: Good[];

@@ -6,7 +6,7 @@ import { markers as trail } from "./trail";
 import { homes, people, residentAt, yard } from "./rounds";
 import { buildings } from "./physics";
 import { locations, places } from "./quest";
-import { goods, merchant, counterX, depotZ } from "./orders";
+import { deliveryStop, goods, merchant, counterX, depotZ } from "./orders";
 import type { Save } from "./save";
 
 export function chart(p: Save, navigate: Navigator, playing = false) {
@@ -26,7 +26,9 @@ export function chart(p: Save, navigate: Navigator, playing = false) {
     ? `<rect x="15.3" y="9.25" width="6.4" height="1.5" rx=".4" fill="#527437"/>${gul ? '<circle cx="' + gul.x + '" cy="' + gul.z + '" r=".55" fill="#1a6360" stroke="#f7ce66" stroke-width=".16"/>' : ""}`
     : "";
   const target = trackedWorker(p);
-  const active = target === undefined ? undefined : shiftAt(p.minutes, target);
+  const delivery = deliveryStop(p);
+  const active =
+    delivery ?? (target === undefined ? undefined : shiftAt(p.minutes, target));
   const mounted = !!(p.riding || p.errand?.cycling);
   const path = active ? navigate(p, active, mounted) : [];
   const pointsList = [p, ...path]
@@ -45,12 +47,12 @@ export function chart(p: Save, navigate: Navigator, playing = false) {
     .join("")}</g>`
     : "";
   const tracking =
-    target === undefined
+    !delivery && target === undefined
       ? ""
       : "<div id=trackedMap>" +
-        shifts[target].name +
+        (delivery?.name ?? shifts[target!].name) +
         " · " +
-        (active?.place ?? "Off duty · " + nextWork(p.minutes, target).label) +
+        (active?.place ?? "Off duty · " + nextWork(p.minutes, target!).label) +
         (path.length
           ? " · " +
             (mounted ? "Ride" : "Walk") +
@@ -105,7 +107,7 @@ export function chart(p: Save, navigate: Navigator, playing = false) {
     )
     .join("");
   const route = open
-    ? `<path d="M-10 1H-19.5V-17.7H0" stroke="#814322" stroke-width=".4" stroke-dasharray=".8 .5" fill="none"/>${goods.map((g) => `<rect x="${counterX(g) - 1.8}" y="${depotZ - 0.7}" width="3.6" height="1.4" fill="#994934"/>`).join("")}`
+    ? `${delivery ? "" : '<path d="M-10 1H-19.5V-17.7H0" stroke="#814322" stroke-width=".4" stroke-dasharray=".8 .5" fill="none"/>'}${goods.map((g) => `<rect x="${counterX(g) - 1.8}" y="${depotZ - 0.7}" width="3.6" height="1.4" fill="#994934"/>`).join("")}`
     : "";
   const markers = points
     .map(
@@ -118,7 +120,8 @@ export function chart(p: Save, navigate: Navigator, playing = false) {
  <path d="M-27 1H27M0 -6V23" stroke="#edd59b" stroke-width="3"/>
  <ellipse cx="29" cy="1" rx="8" ry="6" fill="#439998"/>
  ${houses}${stalls}${plot}${route}${ridge}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}${guide}${workers}
+ ${delivery ? `<circle id="targetRing" cx="${delivery.x}" cy="${delivery.z}" r="1.85" stroke="#ffcc55" stroke-width=".48" fill="none"/>` : ""}
  <g transform="translate(${p.x} ${p.z}) rotate(${(p.view.yaw * 180) / Math.PI})"><path d="M0 -1.95L1.15 1.2L0 .65L-1.15 1.2Z" fill="#ffcb42" stroke="#462509" stroke-width=".25"/></g>
  </svg><ol class="legend">${points.map((t) => "<li>" + t.name + "</li>").join("")}</ol>
- <p>${guide ? "Follow the gold line to the tracked worker. Dots on the line mark turns. " : ""}L marks Laila, the fruit packer. F marks Farid, the book courier. Red dots show available residents. Blue dots show travel, green shows school and purple shows pupils at home. Enter buildings from the south.${plot ? " Gul tends the bed east of Garden house from 07:00 to 17:00." : ""}${ridge ? " Gold marks the Three winds trail. Green circles are completed markers." : ""}${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
+ <p>${guide ? "Follow the gold line to the next destination. Dots on the line mark turns. " : ""}L marks Laila, the fruit packer. F marks Farid, the book courier. Red dots show available residents. Blue dots show travel, green shows school and purple shows pupils at home. Enter buildings from the south.${plot ? " Gul tends the bed east of Garden house from 07:00 to 17:00." : ""}${ridge ? " Gold marks the Three winds trail. Green circles are completed markers." : ""}${open && !delivery ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
 }
