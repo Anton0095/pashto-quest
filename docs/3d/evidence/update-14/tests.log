@@ -1,0 +1,87 @@
+== pass.test-14.log ==
+PASS time, location, invitation, lesson and transport gates, 1300 decks, symmetric flight, contact and return
+== rounds.test-14.log ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+== physics.test-14.log ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+== storage.test-14.log ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+== flight.test-14.log ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== verify-14.log ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'door', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== finalrelay14.log ==
+اوبه water ['Mother', 'water', 'Milk']
+مور Mother ['Mother', 'big', 'Milk']
+شیدې Milk ['big', 'Milk', 'river']
+PASS retry, target selection, double throw lock, three matches, camera, position and learning isolation
+PASS journal exit, reload, 16:00 closing and availability
+== pad14.log ==
+PASS pupil entry, Roman only, stick selection, A throw and Start exit during flight
+== court14.log ==
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+0 Keep looking
+1 A match
+2 Keep looking
+3 Keep looking
+4 A match
+5 Keep looking
+6 Keep looking
+7 Three matches
+PASS three matches, visited ['Afiya', 'Nayab', 'Omar', 'Sanaa', 'Sara']
+Fly through the gold rings　1 / 3
+Fly through the gold rings　2 / 3
+★ Star kite · Free flight
+PASS launch, three rings, landing, persistent star and education isolation
+Making a lantern with Nayab
+Making a lantern with Sara
+Making a lantern with Omar
+Making a lantern with Afiya
+Making a lantern with Sanaa
+PASS retry, five friendships, partial reload, evening lights and unchanged study record
+Stand -18,-17.5 PASHTO QUEST
+Saykanda
+Spring　07:00　Clear
+Stage 2 · School　↘ 27 m
+Journal Settings
+E　 Inspect supplies
+PASHTO QUEST　 /　 SAYKANDA
+Growers’ market
+Speak with Edris west of Bilal for today’s list.
+Meet ZamirBack to village
+PASS closing time, wall clearance, market dialogue
+== offline14.log ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade14.log ==
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== profile14.log ==
+154.0.8037.57
+court medium {'end': '7,-10.9', 'width': 820, 'height': 600, 'fps': 11.04, 'calls': 47, 'triangles': 20368, 'p50': 83.40000000000055, 'p95': 116.70000000000073}
+court low {'end': '7,-10.9', 'width': 451, 'height': 330, 'fps': 48.65, 'calls': 42, 'triangles': 20572, 'p50': 16.700000000000045, 'p95': 33.40000000000009}
+pass medium {'end': '7,-11.25', 'width': 820, 'height': 600, 'fps': 13.53, 'calls': 31, 'triangles': 21896, 'p50': 83.29999999999927, 'p95': 100}
+pass low {'end': '7,-11.25', 'width': 451, 'height': 330, 'fps': 54.55, 'calls': 31, 'triangles': 21896, 'p50': 16.699999999999818, 'p95': 33.299999999999955}
