@@ -262,6 +262,12 @@ export function residentAt(
       walking: false,
       stop: -1,
       yaw: Math.atan2(-x, -6 - z),
+      // Sit down after reaching a seat and rise before the next walk.
+      seated: seatWeight(
+        t,
+        t < 480 ? morning.end : desk.returnTo.end,
+        t < 480 ? desk.leave.start : evening.start,
+      ),
       phase: "school" as const,
     };
   }
@@ -275,4 +281,28 @@ export function residentAt(
       ...(t < outgoing.start ? { ...b, walking: false } : outgoing.at(t)),
       phase: "leaving" as const,
     };
+}
+
+export function seatWeight(time: number, arrival: number, departure: number) {
+  // Normalize sub-millisecond noise from time modulo a village day.
+  time = Math.round(time * 1e6) / 1e6;
+  const u = Math.max(
+    0,
+    Math.min(1, (time - arrival) / 1.8, (departure - time) / 1.8),
+  );
+  return u * u * (3 - 2 * u);
+}
+export function seatDrop(blend: number) {
+  return 0.262 * (1 - Math.cos((blend * Math.PI) / 2));
+}
+export function studyMotion(minutes: number, index: number) {
+  const clock = (minutes % 1440) + index * 2.7;
+  const turn = Math.min(1, (clock % 11) / 2);
+  const page = turn * turn * (3 - 2 * turn);
+  return {
+    page,
+    lift: Math.sin(Math.PI * page),
+    dab: 0.5 + 0.5 * Math.sin(clock * 1.7),
+    sweep: Math.sin(clock * 0.92),
+  };
 }

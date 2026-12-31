@@ -571,3 +571,25 @@ dialog input[type="range"] {
     top: 1vh;
   }
 }
+.readChoices {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7em, 100%), 1fr));
+  gap: 0.36em;
+}
+.readChoices button {
+  padding: 0.5em 0.2em;
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.readChoices bdi {
+  font-size: 1.6em;
+  line-height: 1.55;
+}
+.readChoices em {
+  display: block;
+}
+#readHint {
+  color: #ffd088;
+}

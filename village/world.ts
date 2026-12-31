@@ -139,10 +139,22 @@ export function person(
         );
       });
     },
-    holdSupplies(held: boolean) {
-      for (const j of [1, 3]) {
-        limbs[j].rotation.x = held ? -0.91 : 0;
-        limbs[j].rotation.z = held ? (j === 1 ? 0.12 : -0.12) : 0;
+    workingArm: limbs[3],
+    forearm: elbows[1],
+    study(amount: number, lift = 0, sweep = 0, seated = true) {
+      const bend = seated ? (amount * Math.PI) / 2 : 0;
+      for (const j of [0, 1]) {
+        limbs[2 * j].rotation.x = -bend;
+        knees[j].rotation.x = bend;
+        const side = j ? 1 : -1;
+        const arm = limbs[2 * j + 1];
+        arm.rotation.set(-0.57 * amount, 0, -side * 0.15 * amount, "ZXY");
+        elbows[j].rotation.set(
+          -amount * (1.03 + (j ? lift * 0.54 : 0)),
+          j ? amount * sweep * 0.47 : 0,
+          0,
+          "YXZ",
+        );
       }
     },
     animate(dt: number, distance: number, riding = false, carry = false) {

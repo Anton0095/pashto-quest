@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './reading';export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -16,6 +16,9 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  morning,
+  readingList,
+  workbook,
   journal: lakeJournal,
   unlock: unlockTrail,
   markers,
@@ -312,6 +315,63 @@ for (let day = 1; day <= 14; day++) {
       db.validate({ ...sample, decor: { picture: "lost", rug: "pine" } }),
     );
     assert.throws(() => db.validate({ ...sample, circle: "planned" }));
+    const seated = { ...p, x: 0, z: -5, minutes: 390 };
+    assert(morning(seated) && morning({ ...seated, minutes: 1830 }));
+    for (const change of [
+      { minutes: 389.999 },
+      { minutes: 435 },
+      { visit: {} },
+      { quest: {} },
+      { riding: true },
+      { errand: { cycling: true } },
+      { education: { activeChallenge: {} } },
+      { x: 3.2 },
+      { z: -3 },
+    ]) {
+      assert(!morning({ ...seated, ...change }));
+    }
+    const rows = shelf(p, school(p.education));
+    if (!skip)
+      writeFileSync(
+        "/tmp/reading-shelf.json",
+        JSON.stringify(rows.map((r) => r.card)),
+      );
+    const snapshot = structuredClone(p.education);
+    const selected = readingList(rows, Date.now());
+    assert(selected.every((c) => rows.some((r) => r.card === c)));
+    const example = [0, 1, 2, 3, 4].map((i) => ({
+      card: { ps: "p" + i, roman: "r" + i, en: "e" + i },
+      stat: {
+        stage: 1,
+        totalAttempts: 4,
+        correctAttempts: i === 3 ? 2 : 4,
+        srsDueAt: i === 4 ? 1 : 200,
+      },
+    }));
+    example[0].card.roman = example[4].card.roman;
+    example[1].card.en = example[3].card.en.toUpperCase();
+    const list = readingList(example, 100);
+    assert.deepEqual(
+      list,
+      [4, 3, 2].map((i) => example[i].card),
+    );
+    const practice = workbook(list);
+    assert(!practice.answer(list[1]) && !practice.answer(list[2]));
+    for (const word of [...list, list[0]]) {
+      assert.equal(practice.current(), word);
+      assert(practice.answer(word));
+    }
+    assert.deepEqual(practice.progress(), {
+      index: 4,
+      count: 4,
+      attempts: 6,
+      repeats: 1,
+    });
+    assert(!practice.answer(list[0]));
+    assert.deepEqual(p.education, snapshot);
+    console.log(
+      "PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation",
+    );
     const collection = shelf(sample, lesson);
     if (!skip) {
       // Match the distinct prompts offered by neighbors.ts even on tied due dates.

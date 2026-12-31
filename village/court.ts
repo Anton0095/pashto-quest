@@ -1,13 +1,21 @@
 import { atHouse } from "./post";
 import { buildings } from "./physics";
-import { exhibition, supplies } from "./studio";
+import { exhibition, supplies, ledger } from "./studio";
 import { lanterns } from "./lanterns";
 import { yieldSpace } from "./clearance";
 import type { Point } from "./physics";
 import * as T from "three";
 import { part, person, type world } from "./world";
 import { rig, restSwitch } from "./batches";
-import { courtHeight, yard, people, residentAt, type Resident } from "./rounds";
+import {
+  seatDrop,
+  studyMotion,
+  courtHeight,
+  yard,
+  people,
+  residentAt,
+  type Resident,
+} from "./rounds";
 import type { Save } from "./save";
 const brick = 0xb56846,
   ivory = 0xffdf9e,
@@ -151,8 +159,15 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       id,
       wave: 0,
       greeting: 0,
-      rest: restSwitch(actor.g, adult ? undefined : actor.holdSupplies),
-      carry: adult ? undefined : supplies(actor.g, trim),
+      sit: 0,
+      index: i,
+      rest: restSwitch(
+        actor.g,
+        (held) => actor.study(held ? 1 : 0, 0, 0, !adult),
+        actor.workingArm,
+      ),
+      tally: adult ? ledger(actor.g, actor.forearm) : undefined,
+      carry: adult ? undefined : supplies(actor.g, trim, actor.forearm),
     };
   });
   const movementEnabled = new Set<Resident>();
@@ -205,7 +220,9 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       );
       actor.g.position.set(r.x, 0, r.z);
       const yaw =
-        d < 3.6 && !r.walking ? Math.atan2(p.x - r.x, p.z - r.z) : r.yaw;
+        d < 3.6 && !r.walking && r.phase !== "school"
+          ? Math.atan2(p.x - r.x, p.z - r.z)
+          : r.yaw;
       const delta = yaw - actor.g.rotation.y;
       actor.g.rotation.y +=
         Math.atan2(Math.sin(delta), Math.cos(delta)) * Math.min(1, dt * 10);
@@ -227,14 +244,47 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
         dt,
       );
       const waving = still && r.phase === "active" && entry.wave > 0.03;
-      rest(still && !waving, r.phase === "school");
+      const school = r.phase === "school" && !r.walking;
+      const target = school && d > 0.88 ? r.seated : 0;
+      if (!school || Math.abs(p.minutes - lastTime) > 1) entry.sit = target;
+      else entry.sit += T.MathUtils.clamp(target - entry.sit, -dt * 2, dt * 2);
+      const sit = entry.sit;
+      const checking =
+        id === "zamir" &&
+        r.phase === "active" &&
+        !r.walking &&
+        !waving &&
+        r.stop < (north ? 4 : 2);
+      rest(still && !waving && (sit === 0 || sit === 1), sit === 1 || checking);
+      entry.tally?.(checking);
+      if (checking) {
+        const beat = p.minutes * 4;
+        actor.study(
+          1,
+          0.12 + 0.11 * Math.sin(beat),
+          -0.92 + 0.39 * Math.cos(beat * 0.64),
+          false,
+        );
+      }
       if (waving) {
         actor.animate(dt, 0);
         actor.gesture(entry.wave, 0, p.minutes / 2);
       }
-      carry?.(r.phase === "school", p.minutes % 1440);
-      if (still) actor.g.position.y = 0;
-      else actor.animate(dt, Math.min(movement, 0.2));
+      if (sit > 0) {
+        const motion = studyMotion(p.minutes, entry.index);
+        const reading = p.minutes % 1440 < 480;
+        actor.study(
+          sit,
+          reading ? motion.lift : motion.dab,
+          reading ? -motion.lift : motion.sweep,
+        );
+        carry?.(sit, reading, motion);
+        actor.g.position.y = -seatDrop(sit) * actor.g.scale.y;
+      } else {
+        carry?.(0);
+        if (still) actor.g.position.y = 0;
+        else actor.animate(dt, Math.min(movement, 0.2));
+      }
       actor.g.position.y += buildings.some(
         ([x, z]) => Math.abs(r.x - x) < 3.2 && Math.abs(r.z - z) < 2.4,
       )
@@ -278,7 +328,8 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       entry.wave = T.MathUtils.damp(entry.wave, wave, 13, dt);
       const moving = entry.wave > 0.02 || j === selected;
       rest(!moving);
-      carry?.(false, 0);
+      carry?.(0);
+      entry.sit = 0;
       if (moving) {
         actor.animate(dt, 0);
         g.position.y += courtHeight(7 + x, z);

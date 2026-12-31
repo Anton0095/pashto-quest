@@ -1,3 +1,5 @@
+import { morning, readingList, readTogether } from "./reading";
+import { readingBoard } from "./board";
 import { relay } from "./relay";
 import { canPass, shuffle } from "./pass";
 import { visit, atHouse } from "./post";
@@ -25,6 +27,26 @@ export function neighbors(
   line: (c: Card, hide?: boolean) => string,
 ) {
   const actors = cast(sim, p);
+  const board = readingBoard(sim.scene, p);
+  let pages: Card[] = [];
+  let lastReading = -1;
+  function refreshReading() {
+    if (!morning(p)) {
+      if (lastReading !== -1) {
+        pages = [];
+        board(pages);
+        lastReading = -1;
+      }
+      return;
+    }
+    const today = Math.floor(p.minutes / 1440);
+    if (lastReading !== today) {
+      pages = readingList(shelf(p, lesson), Date.now());
+      lastReading = today;
+    }
+    board(pages);
+  }
+  const reading = () => morning(p) && pages.length === 3;
   const game = relay(sim, actors, p, panel, line);
   function offer() {
     return !deck.length && canPass(p) && cards().length >= 3;
@@ -52,6 +74,7 @@ export function neighbors(
     return chosen;
   }
   function tick(dt: number, walkers: Point[]) {
+    refreshReading();
     near = actors.tick(dt, deck.length > 0 || gathering, walkers);
     if (
       !available() ||
@@ -263,6 +286,17 @@ export function neighbors(
     );
   }
   function bind() {
+    const read = $("morning");
+    if (read)
+      read.onclick = () => {
+        if (reading())
+          readTogether(
+            pages,
+            pupils.map((id) => CAST[id]),
+            panel,
+            line,
+          );
+      };
     const pass = $("passGame");
     if (pass) pass.onclick = start;
     const join = $("printClub");
@@ -307,6 +341,9 @@ export function neighbors(
   }
   return {
     game,
+    reading,
+    readingButton: () =>
+      reading() ? '<button id="morning">Read with the pupils</button>' : "",
     playing: () => !!deck.length,
     assembled: () => !!deck.length || gathering,
     tick,

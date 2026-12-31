@@ -182,7 +182,7 @@ function run() {
       "Field journal",
       `<div class="journalBar"><small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small><button id="journalSettings">Settings</button></div>
 <div class="quick"><button id="map">Map</button><button id="timetable">Timetable &amp; wait</button><button id="manage">Save options</button></div>
-<section class="journey"><small>AROUND SAYKANDA</small><div>${watch.info()}${ridge.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
+<section class="journey"><small>AROUND SAYKANDA</small><div>${community.readingButton()}${watch.info()}${ridge.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
 ${route.progress()}${adventure.info()}${community.info()}
 <hr><small>STUDY RECORD</small>
 ${[book, fresh]
@@ -591,6 +591,9 @@ ${Object.entries(i.devices)
           ]
             .join("　　 ")
             .replaceAll("Key", "");
+      if (community.reading())
+        footer +=
+          "　·　" + i.map.journal.replace("Key", "") + " Morning reading";
       if (onShore(p))
         footer += "　·　" + i.map.journal.replace("Key", "") + " Field notes";
       if (inClub(p) && !p.mural)

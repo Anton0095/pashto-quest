@@ -1,3 +1,4 @@
+import { seatDrop, type studyMotion } from "./rounds";
 import { content } from "./school";
 import * as T from "three";
 import { part } from "./world";
@@ -201,7 +202,7 @@ export function exhibition(scene: T.Scene, p: Save) {
     painting.visible = Math.abs(p.x) < 6 && Math.abs(p.z + 6) < 10;
   };
 }
-export function supplies(root: T.Group, color: number) {
+export function supplies(root: T.Group, color: number, forearm: T.Group) {
   const book = new T.Group(),
     brush = new T.Group();
   for (const side of [-1, 1]) {
@@ -234,30 +235,96 @@ export function supplies(root: T.Group, color: number) {
       [0xe87641, 0x297a76, 0xfdd654, 0xfcf0c1][i],
       new T.CylinderGeometry(0.5, 0.5, 1, 8),
     );
-  part(brush, 0.18, 0.24, -0.06, 0.035, 0.51, 0.035, 0xfec773).rotation.z =
-    -0.28;
-  part(
-    brush,
-    0.26,
-    0.53,
-    -0.06,
-    0.07,
-    0.13,
-    0.07,
-    color,
-    new T.ConeGeometry(0.5, 1, 7),
-  ).rotation.z = -0.28;
-  for (const prop of [book, brush]) {
+  const stool = new T.Group(),
+    page = new T.Group(),
+    tool = new T.Group();
+  // The root descends with the hips. The feet of the stool stay at floor level.
+  for (const side of [-1, 1])
+    for (const corner of [-1, 1])
+      part(
+        stool,
+        0.193 * side,
+        0.124,
+        corner * 0.153,
+        0.075,
+        0.248,
+        0.075,
+        0x854831,
+      );
+  part(stool, 0, 0.232, 0, 0.53, 0.08, 0.45, 0x603325);
+  part(stool, 0, 0.292, 0, 0.52, 0.06, 0.445, color);
+  part(stool, 0, 0.3, 0, 0.53, 0.016, 0.455, 0xffdf9e);
+  part(page, -0.124, 0, 0, 0.247, 0.008, 0.298, 0xfff6d4);
+  for (let j = 0; j < 4; j++)
+    part(page, -0.124, 0.005, -0.09 + j * 0.052, 0.162, 0.005, 0.011, 0x905e42);
+  // The brush shaft crosses the fist and moves with the forearm.
+  part(tool, 0, -0.22, 0.068, 0.032, 0.033, 0.42, 0xf5be77);
+  part(tool, 0, -0.22, -0.105, 0.047, 0.046, 0.084, 0x422e2a);
+  part(tool, 0, -0.22, -0.167, 0.046, 0.048, 0.06, color);
+  rig(tool);
+  tool.visible = false;
+  forearm.add(tool);
+  for (const prop of [book, brush, page, stool]) {
     rig(prop);
     root.add(prop);
-    prop.position.set(0, 0.93, 0.37);
     prop.visible = false;
   }
-  return (school: boolean, time: number) => {
-    book.visible = school && time < 480;
-    brush.visible = school && !book.visible;
-    if (school)
-      (book.visible ? book : brush).rotation.x =
-        0.27 + 0.08 * Math.sin(time * 1.6);
+  book.add(page);
+  page.position.set(0, 0.073, 0);
+  book.position.set(0, 1.015, 0.393);
+  book.rotation.x = -0.32;
+  brush.position.set(0, 0.886, 0.375);
+  return (
+    sit: number,
+    reading = false,
+    motion?: ReturnType<typeof studyMotion>,
+  ) => {
+    const show = sit > 0 && !!motion;
+    stool.visible = show;
+    book.visible = show && reading;
+    brush.visible = show && !reading;
+    tool.visible = brush.visible;
+    if (!show || !motion) return;
+    stool.position.y = seatDrop(sit);
+    stool.scale.setScalar(sit);
+    book.scale.setScalar(sit);
+    brush.scale.setScalar(sit);
+    tool.scale.setScalar(sit);
+    page.visible = motion.lift > 0.01;
+    page.rotation.z = -0.16 - motion.page * (Math.PI - 0.32);
+  };
+}
+
+// Zamir keeps his tally board in his left hand while checking the stalls.
+export function ledger(root: T.Group, forearm: T.Group) {
+  const board = new T.Group(),
+    pencil = new T.Group();
+  part(board, 0, 0, 0, 0.56, 0.052, 0.397, 0x672f23);
+  part(board, 0, 0.032, 0, 0.515, 0.015, 0.36, 0xffe3ac);
+  for (let j = 0; j < 4; j++) {
+    const z = -0.115 + j * 0.077;
+    part(
+      board,
+      -0.175,
+      0.044,
+      z,
+      0.095,
+      0.009,
+      0.047,
+      [0xd99136, 0xb44231, 0x266876, 0x3e7842][j],
+    );
+    part(board, 0.046, 0.044, z, 0.275, 0.008, 0.011, 0x4d342d);
+  }
+  part(board, 0, 0.04, 0.18, 0.14, 0.045, 0.054, 0x344956);
+  part(pencil, 0, -0.22, 0.045, 0.032, 0.03, 0.34, 0xf8b746);
+  part(pencil, 0, -0.22, -0.141, 0.024, 0.022, 0.045, 0x30252a);
+  rig(board);
+  rig(pencil);
+  board.position.set(0, 0.89, 0.375);
+  root.add(board);
+  forearm.add(pencil);
+  board.visible = pencil.visible = false;
+  return (writing: boolean) => {
+    board.visible = pencil.visible = writing;
   };
 }

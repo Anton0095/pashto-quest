@@ -152,3 +152,43 @@ for (const riding of [true, false]) {
   assert(Math.hypot(pair[0].x - pair[1].x, pair[0].z - pair[1].z) >= 0.61);
 }
 console.log("PASS continuous sidestep and shared space");
+
+import { seatDrop, seatWeight, studyMotion } from "./rounds.ts";
+for (let j = 0; j < pupils.length; j++) {
+  const id = pupils[j];
+  let last = 0,
+    starts = 0,
+    ends = 0;
+  for (let frame = 0; frame < 14400; frame++) {
+    const t = frame / 10;
+    const r = residentAt(id, t, true);
+    const sitting = r?.seated ?? 0;
+    assert(sitting >= 0 && sitting <= 1);
+    assert(Math.abs(sitting - last) < 0.085);
+    if (sitting > 0 && !last) starts++;
+    if (!sitting && last) ends++;
+    if (sitting > 0) assert(!r.walking && r.phase === "school");
+    if ([390, 430, 1020].includes(t)) assert.equal(sitting, 1);
+    // Opposing hip and knee bends keep the lower leg vertical.
+    const foot =
+      0.65 -
+      seatDrop(sitting) -
+      0.262 * Math.cos((sitting * Math.PI) / 2) -
+      0.388;
+    assert(Math.abs(foot) < 1e-10);
+    last = sitting;
+  }
+  assert.equal(starts, 2);
+  assert.equal(ends, 2);
+  assert.deepEqual(studyMotion(390, j), studyMotion(1830, j));
+  for (let t = 390; t < 401; t += 0.01) {
+    const { page, lift, dab, sweep } = studyMotion(t, j);
+    assert(
+      [page, lift, dab].every((v) => v >= 0 && v <= 1) && Math.abs(sweep) <= 1,
+    );
+  }
+}
+assert.equal(seatWeight(2, 2, 7), 0);
+console.log(
+  "PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion",
+);
