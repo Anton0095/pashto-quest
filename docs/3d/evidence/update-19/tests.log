@@ -1,0 +1,159 @@
+== rebuild19.log ==
+
+> build
+> tsc && node build.mjs
+
+== model19.log ==
+PASS identical five collision footprints, finite geometry, doorways and single furnishing batch per room
+PASS school clock hour and minute hands, noon, midnight and next day
+PASS desk range, north wall, riding and lesson gates
+== gait.test-19.log ==
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+== batches.test-19.log ==
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+== rounds.test-19.log ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+== physics.test-19.log ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+== storage.test-19.log ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+== pass.test-19.log ==
+PASS time, location, invitation, lesson and transport gates, 1300 decks, symmetric flight, contact and return
+== flight.test-19.log ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== verify-19.log ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'door', 'house' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== guided19.log ==
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market
+== course19.log ==
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+== base19.log ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-18.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 14.371687775083087, 'p95': 101.5, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 29.7342501393793, 'p95': 59.399999998509884, 'calls': 35}
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 24.66, 'calls': 18, 'triangles': 8190, 'p50': 33.399999999999636, 'p95': 66.70000000000027}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 60, 'calls': 18, 'triangles': 8190, 'p50': 16.699999999999818, 'p95': 16.799999999999955}
+== ab19.log ==
+/workspace/pashto-quest/village/isolate18.py:25: SyntaxWarning: invalid escape sequence '\/'
+  build.onLoad({filter:/\/(world|tailoring|batches)\.ts$/},args=>({
+154.0.8037.57 /tmp/tmp5n4oe501/reference.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 18.14182370684652, 'p95': 76.5, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 44.57072817430855, 'p95': 43.69999999552965, 'calls': 35}
+154.0.8037.57 /tmp/tmpgkybqzxs/freeze.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 17.116326836266396, 'p95': 76.60000000149012, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 27.80674313521029, 'p95': 67.5, 'calls': 35}
+154.0.8037.57 /tmp/tmp7gzc6t3b/plain.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 18.607680320065, 'p95': 75.40000000596046, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 48.67660480681472, 'p95': 42.100000001490116, 'calls': 35}
+== paired19.log ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-19.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 15.275337966843825, 'p95': 107.39999999850988, 'calls': 42}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 26.296758924436798, 'p95': 65.70000000298023, 'calls': 38}
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 25.72, 'calls': 19, 'triangles': 8174, 'p50': 33.399999999999636, 'p95': 66.69999999999982}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 58.07, 'calls': 19, 'triangles': 8174, 'p50': 16.699999999999818, 'p95': 16.799999999999955}
+154.0.8037.57 /workspace/Saykanda-3D-Update-18.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 14.508786884060578, 'p95': 124.10000000149012, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 26.38000395705244, 'p95': 67.40000000596046, 'calls': 35}
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 28.13, 'calls': 18, 'triangles': 8190, 'p50': 33.30000000000018, 'p95': 66.59999999999991}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 54.56, 'calls': 18, 'triangles': 8190, 'p50': 16.700000000000045, 'p95': 33.399999999999864}
+154.0.8037.57 /workspace/Saykanda-3D-Update-19.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 17.717930545700565, 'p95': 76.5, 'calls': 42}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 45.88734656402804, 'p95': 43.600000001490116, 'calls': 38}
+154.0.8037.57
+school medium {'end': '0,-4.62', 'width': 820, 'height': 600, 'fps': 24.32, 'calls': 19, 'triangles': 8174, 'p50': 33.40000000000009, 'p95': 66.69999999999982}
+school low {'end': '0,-4.62', 'width': 451, 'height': 330, 'fps': 60.01, 'calls': 19, 'triangles': 8174, 'p50': 16.699999999999818, 'p95': 16.700000000000045}
+== teaching19.log ==
+libraryOutside -14,3.6999999999999993 31,24836,65,3
+threshold -14,-3.3013100000000057 true
+libraryInside -14,-3.3013100000000057 2,3670,66,3
+PASS library entry, cameras, exit, learning preserved
+schoolOutside 0,2.6999999999999993 33,25896,92,4
+threshold 0,-4.282500000000003 true
+schoolInside 0,-4.282500000000003 5,5100,150,4
+PASS school entry, cameras, exit, learning preserved
+homeOutside -7,17.7 60,38176,102,8
+threshold -7,10.75540499999996 true
+homeInside -7,10.75540499999996 15,8302,105,8
+PASS home entry, cameras, exit, learning preserved
+gardenOutside 8,17.7 55,37162,102,6
+threshold 8,10.631999999999952 true
+gardenInside 8,10.631999999999952 4,4850,104,6
+PASS garden entry, cameras, exit, learning preserved
+lakeOutside 14,3.6999999999999993 26,19334,65,2
+threshold 14,-3.253715000000001 true
+lakeInside 14,-3.253715000000001 4,5204,95,2
+PASS lake entry, cameras, exit, learning preserved
+== low19.log ==
+libraryOutside -14,3.6999999999999993 28,23320,28,1
+threshold -14,-3.2252150000000017 true
+libraryInside -14,-3.2252150000000017 2,3670,28,1
+PASS library entry, cameras, exit, learning preserved
+schoolOutside 0,2.6999999999999993 30,23318,52,2
+threshold 0,-4.234905000000002 true
+schoolInside 0,-4.234905000000002 5,5100,56,2
+PASS school entry, cameras, exit, learning preserved
+homeOutside -7,17.7 57,36044,79,6
+threshold -7,10.765095000000011 true
+homeInside -7,10.765095000000011 15,8302,82,6
+PASS home entry, cameras, exit, learning preserved
+gardenOutside 8,17.7 52,34710,74,4
+threshold 8,10.774785000000008 true
+gardenInside 8,10.774785000000008 3,3660,75,4
+PASS garden entry, cameras, exit, learning preserved
+lakeOutside 14,3.6999999999999993 24,18462,24,0
+threshold 14,-3.2346200000000023 true
+lakeInside 14,-3.2346200000000023 4,5204,25,0
+PASS lake entry, cameras, exit, learning preserved
+== desk19final.log ==
+PASS all six matches, two misses on one object, reference links, reload and education isolation
+PASS Roman only, maximum type size, 680 x 540 and cancellation
+== reading19.log ==
+PASS three studied words, two misses, one delayed retry, recap and unchanged education after reload
+PASS Roman only, large text, cancellation and school departure
+PASS classroom and market views without browser errors
+== offline19.log ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== upgrade19.log ==
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
