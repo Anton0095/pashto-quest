@@ -1,3 +1,4 @@
+import { clearBed, validGarden, type Garden } from "./garden";
 import { clearPosts, validTrail, type Crest } from "./trail";
 import { validNotes, type Sighting } from "./field";
 import { validPost, type Post } from "./post";
@@ -44,6 +45,7 @@ export const initial = () => ({
   },
 });
 export type Save = ReturnType<typeof initial> & {
+  garden?: Garden;
   steady?: boolean;
   trail?: Crest[];
   notes?: Sighting[];
@@ -79,6 +81,7 @@ export function store(ground: Ground) {
       !sameShape(
         {
           ...s,
+          garden: "",
           steady: "",
           trail: "",
           notes: "",
@@ -95,6 +98,7 @@ export function store(ground: Ground) {
         },
         {
           ...template,
+          garden: "",
           steady: "",
           trail: "",
           notes: "",
@@ -116,6 +120,7 @@ export function store(ground: Ground) {
       !validFriends(s) ||
       !validMural(s) ||
       (s.steady !== undefined && typeof s.steady !== "boolean") ||
+      !validGarden(s) ||
       !validTrail(s) ||
       !validNotes(s) ||
       !validPost(s) ||
@@ -165,6 +170,7 @@ export function store(ground: Ground) {
   function decode(raw: string) {
     const value: Save = JSON.parse(raw);
     clearPosts(value);
+    clearBed(value);
     return validate(value);
   }
   function load() {

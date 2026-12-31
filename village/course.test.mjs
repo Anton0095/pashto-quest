@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './reading';export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './garden';export * from './reading';export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -17,6 +17,8 @@ const code = (
 ).outputFiles[0].text;
 const {
   morning,
+  tend,
+  remaining,
   readingList,
   workbook,
   journal: lakeJournal,
@@ -172,6 +174,47 @@ for (let day = 1; day <= 14; day++) {
     writeFileSync(
       "/tmp/market-" + (skip ? "skip" : "normal") + ".json",
       JSON.stringify(p),
+    );
+    const plot = structuredClone(p);
+    Object.assign(plot, { x: 16.5, z: 12 });
+    db.validate(plot);
+    for (const garden of [
+      { stage: 0 },
+      { stage: 2, watered: 0 },
+      { stage: 3 },
+      { stage: 3, watered: p.minutes + 1 },
+      { stage: 4, watered: p.minutes },
+      null,
+      [],
+    ])
+      assert.throws(() => db.validate({ ...plot, garden }));
+    for (const patch of [
+      { riding: true },
+      { errand: { cycling: true } },
+      { visit: true },
+      { education: { activeChallenge: true } },
+      { quest: { invited: false } },
+      { x: 18.5 },
+      { z: 16 },
+    ])
+      assert(!tend({ ...plot, ...patch }, 0, "soil"));
+    assert(!tend(plot, 0, "seed"));
+    assert(!tend(plot, 1, "seed"));
+    for (const [step, word] of ["soil", "seed", "water", "flower"].entries()) {
+      plot.x = [16.5, 18.5, 20.5, 18.5][step];
+      if (step === 3) {
+        plot.minutes += 179;
+        assert.equal(remaining(plot), 1);
+        assert(!tend(plot, step, word));
+        plot.minutes++;
+      }
+      assert(tend(plot, step, word));
+      db.validate(plot);
+      assert(!tend(plot, step, word));
+    }
+    assert.deepEqual(plot.education, p.education);
+    console.log(
+      "PASS nursery gates, invalid saves, growth boundary and one bouquet",
     );
     const ridge = structuredClone(p);
     db.validate(ridge);

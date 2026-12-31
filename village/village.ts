@@ -1,3 +1,4 @@
+import { flowers } from "./flowers";
 import { elevation, tilt } from "./physics";
 import { wetland } from "./wetland";
 import { yieldSpace } from "./clearance";
@@ -12,6 +13,7 @@ import { calendar, route } from "./calendar";
 
 export function village(sim: ReturnType<typeof world>, p: Save) {
   const { scene, sun, ambient } = sim;
+  const grow = flowers(sim, p);
   const shore = wetland(scene, p);
   const sky = scene.background as T.Color;
   const night = new T.Color(0x243555),
@@ -172,6 +174,7 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
       if (d < 0.0001) actor.g.position.y = 0;
       else actor.animate(dt, Math.min(0.1, d));
     });
+    grow(walkers);
     ride.visible = !p.riding || !p.view.first;
     if (p.riding) {
       ride.position.set(p.x, courtHeight(p.x, p.z) + elevation(p.x, p.z), p.z);

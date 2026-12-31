@@ -56,7 +56,9 @@ for (const id of pupils) {
 }
 console.log("PASS school hours, indoor positions and daily repeatability");
 import { Ground, buildings } from "./physics.ts";
+import { gardener, nursery } from "./garden.ts";
 const world = new Ground();
+world.wall(nursery.x, nursery.z, nursery.width, nursery.depth);
 for (const [x, z] of buildings) {
   for (const s of [-1, 1]) {
     world.wall(x + s * 3.4, z, 0.4, 5.5);
@@ -192,3 +194,18 @@ assert.equal(seatWeight(2, 2, 7), 0);
 console.log(
   "PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion",
 );
+
+let previousGul;
+for (let i = 0; i < 14400; i++) {
+  const t = i / 10,
+    g = gardener(t);
+  assert.equal(!!g, t >= 400 && t < 1040);
+  if (!g) continue;
+  assert.equal(g.working, t >= 420 && t < 1020);
+  assert(world.free(g.x, g.z, 0.31));
+  if (previousGul)
+    assert(Math.hypot(previousGul.x - g.x, previousGul.z - g.z) < 0.09);
+  previousGul = g;
+}
+assert.deepEqual(gardener(542), gardener(1982));
+console.log("PASS Gul's commute and rounds at 14400 times");

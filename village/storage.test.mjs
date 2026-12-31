@@ -74,6 +74,18 @@ for (const [z, riding, expected] of [
 }
 console.log("PASS old save import at a post, nearby or mounted");
 
+const beds = new Ground();
+beds.wall(18.5, 10, 6.4, 1.5);
+const nurseryStore = store(beds);
+for (const [z, riding, expected] of [
+  [10, false, 11.55],
+  [11.2, false, 11.2],
+  [11.2, true, 11.55],
+]) {
+  const raw = JSON.stringify({ ...initial(), x: 18.5, z, riding });
+  assert.equal(nurseryStore.decode(raw).z, expected);
+}
+console.log("PASS older foot and mounted saves at the nursery");
 const session = open();
 const existing = session.load();
 existing.avatar.created = true;

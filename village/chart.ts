@@ -1,3 +1,4 @@
+import { nursery, gardener } from "./garden";
 import { markers as trail } from "./trail";
 import { homes, people, residentAt, yard } from "./rounds";
 import { buildings } from "./physics";
@@ -16,6 +17,11 @@ export function chart(p: Save, playing = false) {
       { x: -9, z: depotZ, name: "North market" },
     );
   points.push({ ...yard, name: "Courtyard" }, ...homes);
+  if (p.quest.invited) points.push(nursery);
+  const gul = gardener(p.minutes);
+  const plot = p.quest.invited
+    ? `<rect x="15.3" y="9.25" width="6.4" height="1.5" rx=".4" fill="#527437"/>${gul ? '<circle cx="' + gul.x + '" cy="' + gul.z + '" r=".55" fill="#1a6360" stroke="#f7ce66" stroke-width=".16"/>' : ""}`
+    : "";
   const neighbors = people
     .map((id) => residentAt(id, p.minutes, !!open, playing))
     .map((r) =>
@@ -58,8 +64,8 @@ export function chart(p: Save, playing = false) {
  <svg class="map" viewBox="-27 -23 54 46" role="img" aria-label="Village plan, north up. You are at ${Math.round(p.x)} east and ${Math.round(-p.z)} north.">
  <path d="M-27 1H27M0 -6V23" stroke="#edd59b" stroke-width="3"/>
  <ellipse cx="29" cy="1" rx="8" ry="6" fill="#439998"/>
- ${houses}${route}${ridge}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}
+ ${houses}${plot}${route}${ridge}<circle cx="7" cy="-15" r="3.8" fill="#ebb67f"/>${markers}${neighbors}
  <g transform="translate(${p.x} ${p.z}) rotate(${(p.view.yaw * 180) / Math.PI})"><path d="M0 -1.95L1.15 1.2L0 .65L-1.15 1.2Z" fill="#ffcb42" stroke="#462509" stroke-width=".25"/></g>
  </svg><ol class="legend">${points.map((t) => "<li>" + t.name + "</li>").join("")}</ol>
- <p>Red dots show available residents. Blue dots show travel, green shows school and purple shows pupils at home. Enter buildings from the south.${ridge ? " Gold marks the Three winds trail. Green circles are completed markers." : ""}${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
+ <p>Red dots show available residents. Blue dots show travel, green shows school and purple shows pupils at home. Enter buildings from the south.${plot ? " Gul tends the bed east of Garden house from 07:00 to 17:00." : ""}${ridge ? " Gold marks the Three winds trail. Green circles are completed markers." : ""}${open ? " The dashed route skirts the west side of the library and leads to the striped stands." : ""}</p>`;
 }

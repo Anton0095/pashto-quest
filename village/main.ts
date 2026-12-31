@@ -1,3 +1,4 @@
+import { gardening } from "./nursery";
 import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
@@ -49,6 +50,7 @@ function run() {
     redraw = signs(sim.scene, p);
   redraw();
   const life = village(sim, p);
+  const garden = gardening(p, panel, line);
   const ridge = lookout(sim, p, panel, line);
   const watch = fieldJournal(p, panel, line);
   const flying = kite(p, sim.scene, save);
@@ -115,6 +117,7 @@ function run() {
       if (a === "use" || a === "journal") flying.land();
       if (a !== "journal") return;
     }
+    if (a === "use" && garden.open()) return;
     if (a === "use" && ridge.read()) return;
     if (a === "ride" && !trade.ride() && (life.canRide() || p.riding))
       p.riding = !p.riding;
@@ -182,7 +185,7 @@ function run() {
       "Field journal",
       `<div class="journalBar"><small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small><button id="journalSettings">Settings</button></div>
 <div class="quick"><button id="map">Map</button><button id="timetable">Timetable &amp; wait</button><button id="manage">Save options</button></div>
-<section class="journey"><small>AROUND SAYKANDA</small><div>${community.readingButton()}${watch.info()}${ridge.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
+<section class="journey"><small>AROUND SAYKANDA</small><div>${community.readingButton()}${watch.info()}${ridge.info()}${garden.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
 ${route.progress()}${adventure.info()}${community.info()}
 <hr><small>STUDY RECORD</small>
 ${[book, fresh]
@@ -209,6 +212,7 @@ ${[book, fresh]
     };
     $("#timetable").onclick = () => timetable(p, panel);
     ridge.bind();
+    garden.bind();
     watch.bind();
     flying.bind();
     route.bind();
@@ -578,7 +582,8 @@ ${Object.entries(i.devices)
       $("#clock").textContent = time;
       const prompt = gathering(p)
         ? "Read with Medina"
-        : ridge.prompt() ||
+        : garden.prompt() ||
+          ridge.prompt() ||
           trade.prompt() ||
           adventure.prompt() ||
           community.prompt();
@@ -613,7 +618,8 @@ ${Object.entries(i.devices)
       canvas.dataset.view = i.first ? "first" : "third";
       $("#objective").textContent = gathering(p)
         ? "Reading circle • Speak with Medina"
-        : ridge.guidance() ||
+        : garden.guidance() ||
+          ridge.guidance() ||
           community.guidance() ||
           placards.guide() ||
           trade.guidance() ||

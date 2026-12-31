@@ -593,3 +593,10 @@ dialog input[type="range"] {
 #readHint {
   color: #ffd088;
 }
+
+.gardenWords {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#gardenHint {
+  color: #ffd088;
+}

@@ -18,7 +18,7 @@ with sync_playwright() as w:
         args=["--no-sandbox", "--enable-unsafe-swiftshader"],
     )
     print(b.version)
-    for name, x, z in ([("court",7,-10.9),("pass",7,-11.25)] if "--pass" in sys.argv else [("school", 0, -4.62)] if "--school" in sys.argv else [
+    for name, x, z in ([("garden",18.5,14.6)] if "--garden" in sys.argv else [("court",7,-10.9),("pass",7,-11.25)] if "--pass" in sys.argv else [("school", 0, -4.62)] if "--school" in sys.argv else [
         ("market", 0, 5),
         ("court", 7, -10.9),
         ("walk", 7, -10.9),
@@ -27,6 +27,9 @@ with sync_playwright() as w:
     ]):
         state.update(x=x, z=z)
         state["view"]["first"] = name != "market"
+        if name == "garden":
+            state.update(minutes=540, garden=dict(stage=4, watered=300))
+            state["view"].update(pitch=0, yaw=0)
         if name == "school":
             state.update(minutes=1020, kite="paper", mural="sunrise",
                          friends=["nayab", "sara", "omar", "afiya", "sanaa"])

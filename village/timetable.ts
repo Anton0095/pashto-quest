@@ -1,3 +1,4 @@
+import { gardener } from "./garden";
 import { calendar } from "./calendar";
 import { residentAt, pupils } from "./rounds";
 import type { Save } from "./save";
@@ -20,6 +21,7 @@ export function timetable(
 ) {
   const now = p.minutes % 1440;
   const north = !!p.education.challenges[1]?.passed && p.quest.invited;
+  const gul = gardener(now);
   const zamir = residentAt("zamir", now, north);
   const status =
     zamir?.phase === "active"
@@ -64,6 +66,14 @@ export function timetable(
       status +
       "<br>Pupils · " +
       school +
+      (p.quest.invited
+        ? "<br>Gul · " +
+          (gul?.working
+            ? "At the flower bed"
+            : gul
+              ? "Walking " + (now < 420 ? "to the nursery" : "home")
+              : "Off duty")
+        : "") +
       "</p><p>Choose an event to wait here until its next start. Blue dots on the map show residents walking to or from their activities. Green dots show pupils at school.</p>" +
       events
         .map(
