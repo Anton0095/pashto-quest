@@ -1,0 +1,101 @@
+== build24 ==
+
+> build
+> tsc && node build.mjs
+
+== path24 ==
+door 0 { x: 0, z: -2.5 }
+door -7 { x: -7, z: 12.5 }
+door 8 { x: 8, z: 12.5 }
+door -14 { x: -14, z: -1.5 }
+door 14 { x: 14, z: -1.5 }
+PASS market, lake, school, nursery, trees and both workers across shifts on foot
+PASS market, lake, school, nursery, trees and both workers across shifts mounted
+Mounted west lane [
+  { x: -9.75, z: -4.5 },
+  { x: -9.75, z: -2.25 },
+  { x: -9.5, z: -1 },
+  { x: -8.6, z: -0.9 }
+] 8.469166997562818
+PASS 12 ordered pairs from Edris through both stands and back on foot
+PASS 12 ordered pairs from Edris through both stands and back mounted
+PASS new wall invalidates cache and sealed route returns no bearing
+PASS switching travel mode changes the route and preserves player and target coordinates
+== unit24 ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS Laila daily path, repeatability, speed, clearance and lunch
+PASS Farid daily path, repeatability, speed, clearance and lunch
+PASS workers maintain separation through lunch and both commutes
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'door', 'house', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== skip24 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+== ride24 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+['bread', 'apple']
+[130, '-18.204212103051344,-17.21412282373278', 'Item 1 of 2 · Nearby\nCheck the list and pack']
+options ['water', 'apple', 'bread', 'milk']
+options ['milk', 'apple', 'bread', 'water']
+PASS wrong answer, retry and one learning attempt per choice
+Packed
+PASS paused order, restored cargo and lesson availability
+[20, '-13.55361601687133,-17.908759131560892', 'Item 2 of 2 · Nearby\nCheck the list and pack']
+options ['milk', 'water', 'bread', 'apple']
+[71, '-9.67096071404231,-0.690851482596166', 'Edris · Nearby\nHand over supplies']
+PASHTO QUEST　 /　 SAYKANDA
+Edris
+
+That’s everything for the reading group. Ready to unload?
+
+Hand over supplies
+Meet Laila · Fruit packerBack to village
+PASS cycle, cargo, reload and single delivery
+== counter24 ==
+PASS wrong stand leaves learning and order unchanged, on-foot pickup in Roman only, 680 x 540 maximum text size
+== tracking24 ==
+PASS movement, turning, map, quiet mode, off-duty wait across midnight and opt-out
+PASS indoor compass points south then reacquires the worker outside
+PASS tracked handoffs, reload, lunch overlap, no stale map marker, completion and learning isolation
+== off24 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== up24 ==
+PASS active story preserved, tracking off by default
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== street24 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-24.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 15.37633581916108, 'p95': 91.39999999850988, 'calls': 41}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 28.963469823669254, 'p95': 64.30000000447035, 'calls': 38}
