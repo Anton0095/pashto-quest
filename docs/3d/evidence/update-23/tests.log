@@ -1,0 +1,120 @@
+== build23 ==
+
+> build
+> tsc && node build.mjs
+
+== planner23 ==
+door 0 { x: 0, z: -2.5 }
+door -7 { x: -7, z: 12.5 }
+door 8 { x: 8, z: 12.5 }
+door -14 { x: -14, z: -1.5 }
+door 14 { x: 14, z: -1.5 }
+PASS market, lake, school, nursery, trees and both workers across shifts on foot
+PASS market, lake, school, nursery, trees and both workers across shifts mounted
+Mounted west lane [
+  { x: -9.75, z: -4.5 },
+  { x: -9.75, z: -2.25 },
+  { x: -9.5, z: -1 },
+  { x: -8.6, z: -0.9 }
+] 8.469166997562818
+PASS new wall invalidates cache and sealed route returns no bearing
+PASS switching travel mode changes the route and preserves player and target coordinates
+== unit23 ==
+door 0 { x: 0, z: -2.5 }
+door -7 { x: -7, z: 12.5 }
+door 8 { x: 8, z: 12.5 }
+door -14 { x: -14, z: -1.5 }
+door 14 { x: 14, z: -1.5 }
+PASS market, lake, school, nursery, trees and both workers across shifts on foot
+PASS market, lake, school, nursery, trees and both workers across shifts mounted
+Mounted west lane [
+  { x: -9.75, z: -4.5 },
+  { x: -9.75, z: -2.25 },
+  { x: -9.5, z: -1 },
+  { x: -8.6, z: -0.9 }
+] 8.469166997562818
+PASS new wall invalidates cache and sealed route returns no bearing
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS identical five collision footprints, finite geometry, doorways and single furnishing batch per room
+PASS school clock hour and minute hands, noon, midnight and next day
+PASS desk range, north wall, riding and lesson gates
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS Laila daily path, repeatability, speed, clearance and lunch
+PASS Farid daily path, repeatability, speed, clearance and lunch
+PASS workers maintain separation through lunch and both commutes
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'book', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== skip23 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market
+== normal23 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market
+== ride23 ==
+cycle -6.00,-6.00 -9.75,-4.50 -9.75,-2.25 -9.50,-1.00 -8.60,-0.90
+[37, '-9.694292265288508,-2.51223513671989', 'Laila · Nearby\nDismount to talk']
+PASS cycle arrived using compass alone
+market -6.00,-6.00 -9.75,-4.50 -9.75,-2.25 -9.50,-1.00 -8.60,-0.90
+[27, '-9.658171084779621,-2.352332039875073', 'Laila · Nearby\nDismount to talk']
+PASS market arrived using compass alone
+school 5.00,-10.00 -4.50,-9.25 -4.50,-1.25 -8.60,-0.90
+[155, '-6.73982073412856,-1.278043697747398', 'Laila · Nearby\nOpen Journal → Meet Laila']
+PASS school arrived using compass alone
+lake 25.72,-5.20 18.25,-5.25 18.25,-2.25 18.25,-1.50 8.55,-0.72
+[61, '10.409183556775918,-1.0982512091756085', 'Laila · Nearby\nDismount to talk']
+PASS lake arrived using compass alone
+home -7.00,9.00 -7.00,12.50 -11.25,12.25 -11.00,5.75 -8.60,-0.90
+[189, '-9.192942297358641,0.7982889237778695', 'Laila · Nearby\nOpen Journal → Meet Laila']
+PASS home arrived using compass alone
+== tracking23final ==
+PASS movement, turning, map, quiet mode, off-duty wait across midnight and opt-out
+PASS indoor compass points south then reacquires the worker outside
+PASS tracked handoffs, reload, lunch overlap, no stale map marker, completion and learning isolation
+== off23 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== up23 ==
+PASS active story preserved, tracking off by default
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== street23 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-23.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 12.414071349866472, 'p95': 158.60000000149012, 'calls': 41}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 40.55972419390612, 'p95': 46.30000000447035, 'calls': 38}
