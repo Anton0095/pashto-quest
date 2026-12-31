@@ -82,7 +82,7 @@ export function journal(
   function update(dt: number, side: number) {
     angle = Math.min(0.75, Math.max(-0.75, angle + side * dt * 0.78));
     const i = focus();
-    if (i >= 0 && Math.abs(side) < 0.08)
+    if (!p.steady && i >= 0 && Math.abs(side) < 0.08)
       angle += (centres[i] - angle) * (1 - Math.exp(-10 * dt));
     // Gently follow the duck near the middle. Widen the view for the family.
     const bird = duckPosition(p.minutes / 2);
@@ -92,9 +92,11 @@ export function journal(
       bird.z - view.z - (family ? 0.56 : 0),
       bird.x - view.x,
     );
-    view.yaw = Math.PI / 2 + angle + centre * offset;
-    view.fov = 31 + (family ? centre * 9 : 0);
-    view.pitch = -0.251 + 0.022 * Math.min(1, Math.abs(angle) / 0.6);
+    view.yaw = Math.PI / 2 + angle + (p.steady ? 0 : centre * offset);
+    view.fov = p.steady ? 40 : 31 + (family ? centre * 9 : 0);
+    view.pitch = p.steady
+      ? -0.25
+      : -0.251 + 0.022 * Math.min(1, Math.abs(angle) / 0.6);
     document.body.classList.toggle("focused", i >= 0);
     return (
       "Lake watch　" +

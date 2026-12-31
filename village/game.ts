@@ -96,7 +96,7 @@ ${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${q.
 <p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited) + Number(p.circle === "hosted") + Number(!!p.placards?.rewarded)}</p>
 ${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
-<button id="outfit">Wardrobe</button><button id="map">Map</button><button id="wait">Wait 6 hours</button><hr>`;
+<button id="outfit">Wardrobe</button><button id="wait">Wait 6 hours</button><hr>`;
   function map(playing = false) {
     panel("Village map", chart(p, playing));
   }

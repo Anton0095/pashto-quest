@@ -78,31 +78,94 @@ export function controls(
       );
     }
   };
+  // A disconnected controller can leave an empty slot before the active one.
+  const gamepad = () =>
+    navigator.getGamepads?.().find((p) => p?.connected !== false && p);
   let last: boolean[] = [];
+  let direction = 0,
+    repeatAt = 0;
+  function adjust(el: HTMLElement, delta: number) {
+    if (el instanceof HTMLSelectElement) {
+      let index = el.selectedIndex + delta;
+      while (el.options[index]?.disabled) index += delta;
+      if (!el.options[index]) return;
+      el.selectedIndex = index;
+    } else if (el instanceof HTMLInputElement && el.type === "range") {
+      el.stepUp(delta);
+    } else return;
+    for (const type of ["input", "change"])
+      el.dispatchEvent(new Event(type, { bubbles: true }));
+    el.scrollIntoView({ block: "nearest" });
+  }
   return {
     input,
     clear: () => keys.clear(),
-    menu(modal: HTMLDialogElement) {
-      const buttons =
-        navigator.getGamepads?.()[0]?.buttons.map((b) => b.pressed) || [];
+    menu(modal: HTMLDialogElement, now: number, dt: number) {
+      const pad = gamepad();
+      const buttons = pad?.buttons.map((b) => b.pressed) ?? [];
       const hit = (n: number) => buttons[n] && !last[n];
-      const controls = [
-        ...modal.querySelectorAll<HTMLElement>(
-          "button:not([hidden]),input,select,summary",
-        ),
-      ].filter((el) => el.offsetWidth && !el.matches(":disabled"));
-      const current = controls.indexOf(document.activeElement as HTMLElement);
-      if (hit(12) || hit(13))
-        controls[
-          (current + (hit(12) ? -1 : 1) + controls.length) % controls.length
-        ]?.focus();
-      if (hit(0)) controls[Math.max(0, current)]?.click();
-      if (hit(1))
-        modal.querySelector<HTMLButtonElement>("#close:not([hidden])")?.click();
+      const back = hit(1),
+        use = hit(0);
       last = buttons;
+      const y = pad?.axes[1] ?? 0,
+        x = pad?.axes[0] ?? 0;
+      const next =
+        buttons[12] || y < -0.6
+          ? -1
+          : buttons[13] || y > 0.6
+            ? 1
+            : buttons[14] || x < -0.6
+              ? -2
+              : buttons[15] || x > 0.6
+                ? 2
+                : 0;
+      const move = next && (direction !== next || now >= repeatAt);
+      if (move) repeatAt = now + (direction === next ? 150 : 430);
+      direction = next;
+      if (back) {
+        modal.querySelector<HTMLButtonElement>("#close:not([hidden])")?.click();
+        return;
+      }
+      const scroll = pad?.axes[3] ?? 0;
+      if (Math.abs(scroll) > 0.2) modal.scrollTop += scroll * dt * 600;
+      if (!move && !use) return;
+      const items = [
+        ...modal.querySelectorAll<HTMLElement>("button,input,select,summary"),
+      ].filter((el) => el.offsetWidth && !el.matches(":disabled"));
+      if (!items.length) return;
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const current = items[Math.max(0, index)];
+      if (move && Math.abs(next) === 1) {
+        const target =
+          items[
+            index < 0
+              ? next > 0
+                ? 0
+                : items.length - 1
+              : (index + next + items.length) % items.length
+          ];
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "nearest" });
+      } else if (move) {
+        current.focus();
+        adjust(current, next / 2);
+      } else if (use) {
+        const box = current.getBoundingClientRect(),
+          bounds = modal.getBoundingClientRect();
+        if (index < 0 || box.bottom > bounds.bottom || box.top < bounds.top) {
+          current.focus();
+          current.scrollIntoView({ block: "center" });
+        } else if (
+          current instanceof HTMLSelectElement ||
+          current.matches('input[type="range"]')
+        )
+          current.focus();
+        else current.click();
+      }
     },
     tick(dt: number) {
-      const pad = navigator.getGamepads?.()[0];
+      const pad = gamepad();
+      direction = 0;
       const axis = (i: number) =>
         Math.abs(pad?.axes[i] || 0) > 0.18 ? pad!.axes[i] : 0;
       const buttons = pad?.buttons.map((b) => b.pressed) || [];

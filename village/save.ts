@@ -44,6 +44,7 @@ export const initial = () => ({
   },
 });
 export type Save = ReturnType<typeof initial> & {
+  steady?: boolean;
   trail?: Crest[];
   notes?: Sighting[];
   post?: Post;
@@ -78,6 +79,7 @@ export function store(ground: Ground) {
       !sameShape(
         {
           ...s,
+          steady: "",
           trail: "",
           notes: "",
           post: "",
@@ -93,6 +95,7 @@ export function store(ground: Ground) {
         },
         {
           ...template,
+          steady: "",
           trail: "",
           notes: "",
           post: "",
@@ -112,6 +115,7 @@ export function store(ground: Ground) {
         (!s.quest.invited || !["paper", "star"].includes(s.kite))) ||
       !validFriends(s) ||
       !validMural(s) ||
+      (s.steady !== undefined && typeof s.steady !== "boolean") ||
       !validTrail(s) ||
       !validNotes(s) ||
       !validPost(s) ||
@@ -180,7 +184,8 @@ export function store(ground: Ground) {
     verified = true;
   }
   function reset(current: Save) {
-    const fresh = initial();
+    const fresh: Save = initial();
+    if (current.steady) fresh.steady = true;
     fresh.options = { ...current.options };
     const { map, devices, sensitivity, first } = current.view;
     Object.assign(fresh.view, { map, devices, sensitivity, first });

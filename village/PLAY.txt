@@ -1,6 +1,6 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 12 adds Reset Progress to the Field journal.
+Update 13 adds controller navigation, Journal shortcuts and steady scenic views.
 The legacy game and its saves
 are separate. No music. English guidance, Pashto text and provisional device
 speech only where available. No reviewed voices are included.
@@ -28,7 +28,14 @@ V camera     E interact   R ride or dismount (donkey or cargo cycle)
 J journal    H hide HUD   Esc close menus
 Middle click switches camera. Right click interacts. Rebind in Settings.
 Standard controller test mapping uses sticks, A interact, B run, X ride,
-Y camera and Start journal. D-pad up/down and A/B navigate basic menus.
+Y camera and Start journal. Use the D-pad or left stick up/down to move
+between menu items and left/right to adjust sliders and choices. A activates
+buttons and checkboxes. B goes back. The right stick scrolls longer pages.
+Use the Journal shortcuts for Settings, Map, Timetable and Save options.
+In Settings, Text size ranges from 15 to 26. Steady scenic views stops
+automatic tracking, centring and zoom at the lake and slows summit panning.
+Release the stick when the lake ring turns gold. Press A to inspect.
+Keyboard entry and browser file dialogs may still require a keyboard or mouse.
 Keep a keyboard handy. Turn on lower resolution for slower graphics.
 Microphone self-playback starts only on request. No scores or uploads.
 
@@ -179,7 +186,7 @@ one reputation point and does not change XP, study status or review dates.
 You can still help Edris. Stop tracking the signs to see his route again.
 
 RESET PROGRESS
-Press J and scroll to Reset Progress. Choose Export a copy to keep a JSON
+Press J and choose Save options, then Reset Progress. Choose Export a copy to keep a JSON
 backup, then Reset and start over to return to character creation. Cancel or
 Escape returns to the journal. Reset clears all 3D progress including lessons,
 XP and quests. Controls and display and audio settings stay in place.

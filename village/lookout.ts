@@ -243,6 +243,7 @@ export function lookout(
       active = false;
     },
     pan(dt: number, side: number, up: number) {
+      if (p.steady) dt *= 0.55;
       view.yaw = Math.min(2.14, Math.max(-0.34, view.yaw + side * dt * 0.8));
       view.pitch = Math.max(-0.65, Math.min(0.27, view.pitch + up * dt * 0.6));
     },

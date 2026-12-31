@@ -271,7 +271,8 @@ export function world(canvas: HTMLCanvasElement) {
   for (let i = 0; i < 44; i++)
     tree(rnd() * 65 - 32, (i % 2 ? -1 : 1) * (23 + rnd() * 9));
   for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
-    for (const z of [-11, 4.55, 17]) tree(x, z);
+    // Keep the west road clear of foliage along the third-person camera path.
+    for (const z of [-11, 4.55, x <= -9 ? 23 : 17]) tree(x, z);
   function house(x: number, z: number, tone: number, trim: number) {
     solids = new T.Group();
     for (const i of [-1, 1]) {

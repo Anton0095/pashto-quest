@@ -8,6 +8,9 @@ from playwright.sync_api import sync_playwright
 state = json.loads(Path("/tmp/market-normal.json").read_text())
 state["avatar"]["created"] = True
 state.update(x=-10, z=2.5, minutes=540)
+hill = "--hill" in argv
+if hill:
+    state.update(x=-7, z=15.45)
 html = ZipFile(argv[1]).read("Saykanda.html")
 with sync_playwright() as w:
     browser = w.chromium.launch(executable_path="/usr/bin/chromium",
@@ -27,10 +30,10 @@ with sync_playwright() as w:
         page.route("**/Saykanda.html",lambda r:r.fulfill(body=html,content_type="text/html; charset=utf-8"))
         page.goto("http://localhost:8173/Saykanda.html")
         page.wait_for_selector("canvas[data-view]")
-        result = page.evaluate("""async()=>{
+        result = page.evaluate("""async hill=>{
          const c=document.querySelector("canvas"), frames=[],calls=[]
          for(let i=0;i<8;i++)await new Promise(realFrame)
-         const send=type=>window.dispatchEvent(new KeyboardEvent(type,{code:"KeyD"}))
+         const send=type=>window.dispatchEvent(new KeyboardEvent(type,{code:hill?"KeyA":"KeyD"}))
          send("keydown")
          let start=performance.now(),prev=start
          for(let i=0;i<80;i++){
@@ -39,9 +42,11 @@ with sync_playwright() as w:
             frames.push(now-prev);prev=now;calls.push(+c.dataset.stats.split(",")[0])
          }
          send("keyup")
-         return {end:c.dataset.position,width:c.width,height:c.height,fps:80000/(prev-start),p95:frames.sort((a,b)=>a-b)[75],calls:calls.sort((a,b)=>a-b)[39]}
-        }""")
+         return {end:c.dataset.position,elevation:c.dataset.height,width:c.width,height:c.height,fps:80000/(prev-start),p95:frames.sort((a,b)=>a-b)[75],calls:calls.sort((a,b)=>a-b)[39]}
+        }""",hill)
         print("low" if low else "medium",result,flush=True)
-        assert abs(float(result["end"].split(",")[0])-7.1)<.001
+        assert abs(float(result["end"].split(",")[0])-(-24.1 if hill else 7.1))<.001
+        if hill:
+            assert float(result["elevation"])>4.75
         assert not errors,errors
         page.close()

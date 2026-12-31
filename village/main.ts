@@ -129,6 +129,8 @@ function run() {
     stop();
     modal.onkeydown = null;
     pad.clear();
+    modal.classList.toggle("journal", title === "Field journal");
+    modal.setAttribute("aria-label", title);
     modal.innerHTML =
       "<small>PASHTO QUEST　 /　 SAYKANDA</small><h2>" +
       title +
@@ -170,8 +172,11 @@ function run() {
     flying.land();
     panel(
       "Field journal",
-      `<button id="timetable">Timetable &amp; wait</button>${watch.info()}${ridge.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}${route.progress()}${adventure.info()}${community.info()}
-<small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small>
+      `<div class="journalBar"><small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small><button id="journalSettings">Settings</button></div>
+<div class="quick"><button id="map">Map</button><button id="timetable">Timetable &amp; wait</button><button id="manage">Save options</button></div>
+<section class="journey"><small>AROUND SAYKANDA</small><div>${watch.info()}${ridge.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
+${route.progress()}${adventure.info()}${community.info()}
+<hr><small>STUDY RECORD</small>
 ${[book, fresh]
   .map((id) => {
     const st = lesson.stat(id);
@@ -187,8 +192,13 @@ ${[book, fresh]
       : "";
   })
   .join("")}
-<button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><button id="save">Save</button><button id="export">Export</button><label>Import<input id="import" type="file"></label><p id="error" role="alert"></p><button id="resetProgress" class="danger">Reset Progress</button>`,
+<button id="dictionary">Dictionary</button><button id="grammar">Grammar journal</button><hr><small>YOUR SAVE</small><div><button id="save">Save</button><button id="export">Export</button></div><label>Import<input id="import" type="file"></label><p id="error" role="alert"></p><button id="resetProgress" class="danger">Reset Progress</button>`,
     );
+    $("#journalSettings").onclick = settings;
+    $("#manage").onclick = () => {
+      $("#save").focus();
+      modal.scrollTop = modal.scrollHeight;
+    };
     $("#timetable").onclick = () => timetable(p, panel);
     ridge.bind();
     watch.bind();
@@ -264,11 +274,16 @@ ${[book, fresh]
     flying.land();
     panel(
       "Settings",
-      `<small>LANGUAGE</small>${(["script", "roman", "english", "type"] as const).map((k, j) => "<label>" + ["Pashto script", "Roman reading", "English meaning", "Type English answers"][j] + '<input id="' + k + '" type="checkbox" ' + (o[k] ? "checked" : "") + "></label>").join("")}
+      `<small>DISPLAY &amp; CAMERA</small>
+<label>Text size <span id="textSize">${o.size}</span><input aria-label="Text size" id="size" type="range" min="15" max="26" value="${o.size}"></label>
+<label>Steady scenic views<input id="steady" type="checkbox" ${p.steady ? "checked" : ""}></label>
+<p class="hint">Stops camera tracking and zoom at the lake and slows summit panning.</p>
+<p class="hint">Controller · Up and down to move, left and right to adjust. Use the right stick to scroll.</p>
+<hr><small>LANGUAGE</small>${(["script", "roman", "english", "type"] as const).map((k, j) => "<label>" + ["Pashto script", "Roman reading", "English meaning", "Type English answers"][j] + '<input id="' + k + '" type="checkbox" ' + (o[k] ? "checked" : "") + "></label>").join("")}
 <label>Environment<input id="environment" type="range" min="0" max="1" step=".05" value="${o.environment}"></label><label>Interface<input id="ui" type="range" min="0" max="1" step=".05" value="${o.ui}"></label><label>Voice volume<input type="range" min="0" max="1" step=".1" id="volume" value="${o.voice}"></label><hr>
 <label>Lower resolution<input id="low" type="checkbox" ${o.low ? "checked" : ""}></label>
 <label>Look speed<input id="speed" type="range" min=".2" max="3" step=".1" value="${i.sensitivity}"></label>
-<label>Text size<input id="size" type="range" min="15" max="26" value="${parseFloat(getComputedStyle(document.body).fontSize)}"></label>
+
 <hr>Choose a binding and press a key. Drag to look.
 ${Object.entries(i.map)
   .map(
@@ -306,6 +321,9 @@ ${Object.entries(i.devices)
   .join("")}
 <button id="reset">Reset controls</button>`,
     );
+    $("#size").focus({preventScroll:true});
+    $("#steady").onchange = () =>
+      (p.steady = $<HTMLInputElement>("#steady").checked);
     $<HTMLInputElement>("#low").onchange = () => sim.quality((o.low = !o.low));
     for (const k of ["script", "roman", "english", "type"] as const)
       $("#" + k).onchange = () => {
@@ -322,9 +340,11 @@ ${Object.entries(i.devices)
       (o.voice = Number((e.target as HTMLInputElement).value));
     $("#speed").oninput = (e) =>
       (i.sensitivity = Number((e.target as HTMLInputElement).value));
-    $("#size").oninput = (e) =>
-      (document.body.style.fontSize =
-        (o.size = Number((e.target as HTMLInputElement).value)) + "px");
+    $("#size").oninput = (e) => {
+      document.body.style.fontSize =
+        (o.size = Number((e.target as HTMLInputElement).value)) + "px";
+      $("#textSize").textContent = String(o.size);
+    };
     modal
       .querySelectorAll<HTMLSelectElement>("[data-device]")
       .forEach(
@@ -483,7 +503,7 @@ ${Object.entries(i.devices)
   function frame(now: number) {
     const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);
     prev = Math.max(now, prev ?? now);
-    if (modal.open) pad.menu(modal);
+    if (modal.open) pad.menu(modal, now, dt);
     else {
       const { dx, dz, side, up } = pad.tick(dt);
       ridge.tick();

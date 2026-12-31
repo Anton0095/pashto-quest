@@ -16,6 +16,7 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  journal: lakeJournal,
   unlock: unlockTrail,
   markers,
   labels,
@@ -220,6 +221,34 @@ for (let day = 1; day <= 14; day++) {
     assert.deepEqual(lake.education, p.education);
     console.log(
       "PASS lake gates, approved labels, wrong answers, duplicates and learning isolation",
+    );
+    // Simulate the focus ring while testing the camera without a renderer.
+    const steady = { ...lake, steady: true };
+    const scope = lakeJournal(
+      steady,
+      () => {},
+      () => "",
+    );
+    const originalDocument = globalThis.document;
+    globalThis.document = { body: { classList: { toggle() {} } } };
+    try {
+      scope.update(0.08, 1);
+      const held = { ...scope.view };
+      for (let frame = 0; frame < 100; frame++) {
+        steady.minutes += 0.1;
+        scope.update(0.08, 0);
+        assert.deepEqual(scope.view, held);
+      }
+      for (let frame = 0; frame < 9; frame++) scope.update(0.08, 1);
+      assert(scope.view.yaw > held.yaw + 0.5);
+      assert.equal(scope.view.fov, held.fov);
+      assert.equal(scope.view.pitch, held.pitch);
+    } finally {
+      if (originalDocument === undefined) delete globalThis.document;
+      else globalThis.document = originalDocument;
+    }
+    console.log(
+      "PASS steady lake holds framing for 100 frames and allows manual pan",
     );
     const marketState = structuredClone(p);
     const mission = placards(marketState);
