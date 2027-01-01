@@ -1,0 +1,216 @@
+== build33 ==
+
+> build
+> tsc && node build.mjs
+
+== package33 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-33.zip 1278317 644ac081f82341b7b36da3bc544861777022beba561fc81a0bd23ca5f48e026c
+== unit33 ==
+PASS arrival clearance, motion and seating at 120 Hz, minimum separation 1.216759143640328
+PASS departure clearance 1.216759143640328
+door 0 { x: 0, z: -2.5 }
+door -7 { x: -7, z: 12.5 }
+door 8 { x: 8, z: 12.5 }
+door -14 { x: -14, z: -1.5 }
+door 14 { x: 14, z: -1.5 }
+PASS market, lake, school, nursery, trees and both workers across shifts on foot
+PASS market, lake, school, nursery, trees and both workers across shifts mounted
+Mounted west lane [
+  { x: -9.75, z: -4.5 },
+  { x: -9.75, z: -2.25 },
+  { x: -9.5, z: -1 },
+  { x: -8.6, z: -0.9 }
+] 8.469166997562818
+PASS 12 ordered pairs from Edris through both stands and back on foot
+PASS 12 ordered pairs from Edris through both stands and back mounted
+PASS newcomer stops, school and home on foot
+PASS newcomer stops, school and home with dismounts
+PASS market opening boundaries
+PASS new wall invalidates cache and sealed route returns no bearing
+PASS switching travel mode changes the route and preserves player and target coordinates
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS identical five collision footprints, finite geometry, doorways and single furnishing batch per room
+PASS school clock hour and minute hands, noon, midnight and next day
+PASS desk range, north wall, riding and lesson gates
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+Visibility cache follows transforms, geometry swaps, turns and clipping changes.
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS Laila daily path, repeatability, speed, clearance and lunch
+PASS Farid daily path, repeatability, speed, clearance and lunch
+PASS workers maintain separation through lunch and both commutes
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'door', 'book', 'house' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== full33 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+1 30 62165 612
+2 45 154207 1311
+3 60 240926 2056
+4 75 351766 2831
+5 90 445805 3646
+6 105 551203 4501
+7 130 656114 5366
+8 145 764981 6136
+9 160 888477 6946
+10 175 988296 7706
+11 190 1086356 8356
+12 205 1186926 9036
+13 220 1286202 9656
+14 245 1344679 10036
+Max storage characters (current plus recovery) 1579273
+PASS normal
+== skip33 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+== campaign33 ==
+Testing /workspace/Saykanda-3D-Update-33.zip
+[6, '0.33208182879417303,3.776027992528858', 'Ms Hameed · Nearby\nStudy the two labels']
+[38, '0.158064025010764,-4.747142598841944', 'School shelf · Nearby\nRead the parcel note']
+[26, '-3.363314997825333,-0.851376530638019', 'Bilal · Nearby\nHand over the new book']
+[35, '4.4376886011926295,-0.5033409230712023', 'Deena’s stall · Nearby\nBuy a lamp for 8 coins']
+[87, '-6.6557468323850255,11.183604134207087', 'Your home · Nearby\nChoose a side for your lamp']
+[67, '-13.364386466067518,2.6407542480575326', 'Muhammad Jan · Nearby\nLearn the welcome sign']
+[123, '14.239697655475393,0.5525406026566294', 'Medina · Nearby\nInvite Medina']
+[46, '3.878034857237904,0.5525406026566294', 'Ms Hameed · Nearby\nOpen the Stage 1 lesson']
+PASS fresh arrival, wrong answers, reloads, invitation and Stage 1 resumption
+PASS 1 school 4
+[82, '-6.69807379045206,11.191961136006473', 'Your home · Nearby\nOpen the Stage 1 lesson']
+PASS 1 residential 13
+[89, '6.411259892784291,1.2386198508474768', 'Deena’s stall · Nearby\nOpen the Stage 1 lesson']
+PASS 1 business 11
+[35, '14.178854550555801,0.5425486357138416', 'Medina · Nearby\nOpen the Stage 1 lesson']
+PASS 1 nature 12
+[112, '-11.21231465299951,0.5425486357138416', 'Muhammad Jan · Nearby\nStart the library challenge']
+15 / 15 correct. Stage 2 is open at school.
+[15, '-7.895614568336805,0.5425486357138416', 'Bilal · Nearby\nRead Medina’s sign']
+[77, '-7.338977695138296,11.34775527305463', 'Your home · Nearby\nToday at 17:00']
+[68, '-5.113502905519174,3.4066424337501835', 'Bilal · Nearby\nCollect the sketch']
+[87, '14.280671526169566,0.5353486713239485', 'Medina · Nearby\nFinish Medina’s illustration']
+[68, '0.3405211031472551,-3.769430300932153', 'School · Nearby\nTimetable · Morning reading at 06:30']
+PASS single fresh save through class story, decoration, friendships and unchanged education
+[10, '0.5963524258963002,-1.6348312427081317', 'Ms Hameed · Nearby\nOpen the Stage 2 lesson']
+PASS 2 school 11
+[85, '-6.67539644731231,11.303766459584754', 'Your home · Nearby\nOpen the Stage 2 lesson']
+PASS Stage 2 compass, worker switch, home lesson priority, shelf access and lesson reload
+== later33 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+1 30 63141 619
+PASS Stage 2 school fixture
+== lake33 ==
+PASS Stage 2 Lake pin, alternate sketch, lesson launch and reload with sketch intact
+== delivery33 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+['apple', 'bread']
+[79, '-11.828513680972668,-17.440517441712803', 'Item 1 of 2 · Nearby\nCheck the list and pack']
+options ['apple', 'milk', 'water', 'bread']
+options ['water', 'bread', 'milk', 'apple']
+PASS wrong answer, retry and one learning attempt per choice
+Packed
+PASS paused order, restored cargo and lesson availability
+[22, '-16.340155804981123,-17.883161640384003', 'Item 2 of 2 · Nearby\nCheck the list and pack']
+options ['milk', 'bread', 'apple', 'water']
+[111, '-9.778991044131374,-1.0909965813243698', 'Edris · Nearby\nHand over supplies']
+PASHTO QUEST　 /　 SAYKANDA
+Edris
+
+That’s everything for the reading group. Ready to unload?
+
+Hand over supplies
+Meet Laila · Fruit packerBack to village
+PASS cycle, cargo, reload and single delivery
+== off33 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== up33 ==
+PASS existing Story keeper, decoration and new route availability
+PASS active story preserved, tracking off by default
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== timing33 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-33.zip
+medium {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 820, 'height': 600, 'fps': 18.148820326678766, 'p95': 87.59999999403954, 'triangles': 27538, 'calls': 39}
+low {'end': '7.099999999999983,2.5', 'elevation': '0.000', 'width': 451, 'height': 330, 'fps': 46.019328117651696, 'p95': 44.399999998509884, 'triangles': 24640, 'calls': 36}
