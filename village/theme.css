@@ -697,3 +697,11 @@ dialog:has(.fitting) {
   padding-top: .6em;
   border-top: 1px solid #ffe8a94d;
 }
+.circleSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35em 1em;
+  color: #ffce80;
+}
+.circleSteps .ready { color: #9be1ca; }
+#trackCircle[aria-pressed="true"] { border-color: #ffce80; }

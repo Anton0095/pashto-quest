@@ -22,7 +22,12 @@ const actions: Record<Place, string> = {
 
 // Route to walkable positions, clear of the school desk and market counter.
 // The interaction check stays authoritative even if we approach from the side.
-export function newcomerStop(p: Save, key: Place, task: string) {
+export function newcomerStop(
+  p: Save,
+  key: Place,
+  task: string,
+  action?: string,
+) {
   const indoor = key === "shelf" || key === "home";
   const door = key === "home" ? { x: -7, z: 12.8 } : { x: 0, z: -2.2 };
   const parking = indoor && p.riding;
@@ -34,12 +39,24 @@ export function newcomerStop(p: Save, key: Place, task: string) {
         ? { x: 7, z: 0 }
         : locations[key];
   const closed =
-    !p.quest.invited &&
+    (!p.quest.invited || !!action) &&
     key === "saleha" &&
     (p.minutes % 1440 < 420 || p.minutes % 1440 >= 1140);
   const arrived = parking
     ? Math.hypot(p.x - door.x, p.z - door.z) < 1
     : target(p) === key;
+  let prompt = action ?? actions[key];
+  if (parking) prompt = "Dismount at the door";
+  else if (closed) prompt = "Timetable · Wait for 07:00";
+  else if (!action && p.quest.invited) {
+    if (p.education.activeChallenge) prompt = "Resume the challenge";
+    else if (p.visit) prompt = "Resume the lesson";
+    else
+      prompt =
+        key === "muhammad-jan"
+          ? "Start the library challenge"
+          : "Open the Stage 1 lesson";
+  }
   return {
     x: spot.x,
     z: spot.z,
@@ -47,19 +64,7 @@ export function newcomerStop(p: Save, key: Place, task: string) {
     task,
     arrived,
     place: closed ? "Closed · Opens at 07:00" : approach[key],
-    action: parking
-      ? "Dismount at the door"
-      : closed
-        ? "Timetable · Wait for 07:00"
-        : p.quest.invited
-          ? p.education.activeChallenge
-            ? "Resume the challenge"
-            : p.visit
-              ? "Resume the lesson"
-              : key === "muhammad-jan"
-                ? "Start the library challenge"
-                : "Open the Stage 1 lesson"
-          : actions[key],
+    action: prompt,
   };
 }
 export type NewcomerStop = ReturnType<typeof newcomerStop>;

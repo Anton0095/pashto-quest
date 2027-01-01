@@ -1,4 +1,5 @@
-import { stationary } from "./batches";
+import { restMesh, stationary } from "./batches";
+import { seatDrop } from "./rounds";
 import { room } from "./room";
 import { newcomerStop, type NewcomerStop } from "./newcomer";
 import { chart } from "./chart";
@@ -20,7 +21,7 @@ export function game(
     a = p.avatar;
   const $ = (id: string) =>
     document.querySelector<HTMLButtonElement>("#" + id)!;
-  const guests = new Map<string, ReturnType<typeof person>["g"]>();
+  const guests = new Map<string, (seated: boolean) => void>();
   for (const [k, color] of [
     ["hameed", 0x913f50],
     ["bilal", 0x3775a2],
@@ -36,9 +37,33 @@ export function game(
       k === "hameed",
     );
     if (k === "mina") body.g.scale.setScalar(0.78);
-    stationary(body.g);
-    guests.set(k, body.g);
     const t = locations[k];
+    if (k === "bilal" || k === "mina") {
+      // Bake each pose once. The courtyard rig bends hips, knees and elbows
+      // together and keeps the feet on the floor at either character scale.
+      const standing = restMesh(body.g);
+      standing.castShadow = true;
+      body.study(1, k === "mina" ? 0.55 : 0, k === "mina" ? -0.45 : 0);
+      const reading = restMesh(body.g);
+      reading.visible = false;
+      body.g.clear().add(standing, reading);
+      const side = k === "bilal" ? -1 : 1;
+      guests.set(k, (seated) => {
+        standing.visible = !seated;
+        reading.visible = seated;
+        if (seated) {
+          body.g.position.set(
+            -7 + side * 1.2,
+            0.063 - seatDrop(1) * body.g.scale.y,
+            8.72,
+          );
+          body.g.rotation.y = -side * 0.74;
+        } else {
+          body.g.position.set(t.x, 0, t.z);
+          body.g.rotation.y = 0;
+        }
+      });
+    } else stationary(body.g);
     body.g.position.set(t.x, 0, k === "saleha" ? -3.18 : t.z);
     sim.scene.add(body.g);
   }

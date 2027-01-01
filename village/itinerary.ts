@@ -28,6 +28,7 @@ export function itinerary(
   panel: (title: string, body: string) => void,
   line: (c: Card, hide?: boolean) => string,
   save: () => boolean,
+  evening: { track: () => void; pause: () => void },
 ) {
   const track = course(p);
   let pin: Stop | undefined;
@@ -79,6 +80,7 @@ export function itinerary(
     document.querySelectorAll<HTMLButtonElement>("[data-pin]").forEach(
       (b) =>
         (b.onclick = () => {
+          evening.pause();
           pin = b.dataset.pin as Stop;
           document.querySelector("dialog")!.close();
         }),
@@ -217,7 +219,9 @@ export function itinerary(
       caption + "<p>" + task + "</p>" + prompt + '<div id="response"></div>',
     );
     const submit = (value: string) => {
+      const firstChallenge = place === "challenge" && day() === 1;
       const result = track.submit(value);
+      const invitation = firstChallenge && day() === 2;
       if (!save()) return;
       const feedback = result.correct
         ? "Correct　+" + result.gain + " XP"
@@ -234,8 +238,16 @@ export function itinerary(
                 ? "Continue"
                 : "Try again") +
               "</button>") +
+          (invitation
+            ? '<section class="journey"><small>AN EVENING OF STORIES</small><p>Bilal and Medina are ready to visit. Meet Bilal under the red awning to check the welcome sign.</p><button id="findBilal">' +
+              (p.trackStory
+                ? "Switch from errand to Bilal"
+                : "Show the way to Bilal") +
+              "</button></section>"
+            : "") +
           '<div id="speech"></div>',
       );
+      if (invitation) $("findBilal").onclick = evening.track;
       practice(c, p.options.voice);
       if (!result.finish) $("advance").onclick = step;
     };

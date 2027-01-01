@@ -1,6 +1,8 @@
 import type { Save } from "./save";
 import { stage } from "./course";
 import { school, welcome, book, content } from "./school";
+import { newcomerStop } from "./newcomer";
+import { atEdris } from "./orders";
 import { target } from "./quest";
 export type Circle = "planned" | "visiting" | "hosted";
 export function unlocked(p: Save) {
@@ -24,6 +26,60 @@ export function validCircle(p: Save) {
           p.quest.placed &&
           !p.visit &&
           !p.education.activeChallenge)))
+  );
+}
+// Guests can join at any point in the displayed 17:00 hour.
+export function hostingTime(minutes: number) {
+  const now = minutes % 1440;
+  if (now >= 1020 && now < 1080) return { at: minutes, label: "Host now" };
+  const tomorrow = now >= 1080;
+  return {
+    at: minutes - now + 1020 + (tomorrow ? 1440 : 0),
+    label: tomorrow ? "Tomorrow at 17:00" : "Today at 17:00",
+  };
+}
+export function circleStop(p: Save) {
+  if (
+    !unlocked(p) ||
+    p.circle === "hosted" ||
+    p.circle === "visiting" ||
+    p.visit ||
+    p.education.activeChallenge ||
+    p.trackStory ||
+    (p.errand?.order.length && !p.errand.paused)
+  )
+    return;
+  if (!p.circle) {
+    const stop = newcomerStop(
+      p,
+      "bilal",
+      "Check the welcome sign",
+      "Read Medina’s sign",
+    );
+    // Coming from the library, the cycle depot takes the use action
+    // until the player has cleared Edris's side of the red awning.
+    if (atEdris(p)) stop.arrived = false;
+    return stop;
+  }
+  if (!p.quest.lamp)
+    return newcomerStop(
+      p,
+      "saleha",
+      "Find a reading lamp",
+      "Buy a lamp for 8 coins",
+    );
+  if (!p.quest.placed)
+    return newcomerStop(
+      p,
+      "home",
+      "Set up the reading lamp",
+      "Choose a side for the lamp",
+    );
+  return newcomerStop(
+    p,
+    "home",
+    "Host the reading circle",
+    hostingTime(p.minutes).label,
   );
 }
 export function gathering(p: Save) {
@@ -53,7 +109,9 @@ export function circle(p: Save, lesson: ReturnType<typeof school>) {
       !p.quest.placed
     )
       return false;
-    p.minutes += (17 * 60 - (p.minutes % 1440) + 1440) % 1440;
+    const { at } = hostingTime(p.minutes);
+    if (at > 52560000) return false;
+    p.minutes = at;
     p.circle = "visiting";
     return true;
   }

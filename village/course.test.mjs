@@ -39,6 +39,8 @@ const {
   goods,
   counterX,
   circle,
+  circleStop,
+  hostingTime,
   shelf,
   orders,
   Ground,
@@ -395,6 +397,21 @@ for (let day = 1; day <= 14; day++) {
     const sample = structuredClone(p);
     const lesson = school(sample.education);
     const story = circle(sample, lesson);
+    for (const [now, at] of [
+      [1019.9, 1020],
+      [1020, 1020],
+      [1020.1, 1020.1],
+      [1079.9, 1079.9],
+      [1080, 2460],
+      [1439, 2460],
+      [2492, 2492],
+    ]) {
+      assert.equal(hostingTime(now).at, at);
+    }
+    assert(!circleStop({ ...sample, x: -8.6, z: 1 }).arrived);
+    assert(!circleStop({ ...sample, trackStory: true }));
+    assert(!circleStop({ ...sample, errand: { order: ["bread", "apple"] } }));
+    assert(!circleStop({ ...sample, visit: { place: "school" } }));
     sample.x = -5.8;
     sample.z = 1;
     assert(
@@ -402,10 +419,22 @@ for (let day = 1; day <= 14; day++) {
         story.plan("Welcome!") &&
         !story.plan("Welcome!"),
     );
+    assert.equal(circleStop(sample).name, "Deena’s stall");
     sample.x = -7;
     sample.z = 10;
     assert(!story.host());
-    sample.quest.lamp = sample.quest.placed = true;
+    sample.quest.lamp = true;
+    assert.match(circleStop(sample).action, /Choose a side/);
+    sample.quest.placed = true;
+    assert.match(circleStop(sample).action, /Today/);
+    const during = structuredClone(sample);
+    during.minutes = 1035.5;
+    assert(circle(during, lesson).host());
+    assert.equal(during.minutes, 1035.5);
+    assert(!circleStop(during));
+    console.log(
+      "PASS circle hours, Edris overlap, route priority and lamp steps",
+    );
     sample.minutes = 1185;
     assert(story.host());
     assert.equal(sample.minutes, 2460);

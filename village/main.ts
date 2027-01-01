@@ -74,9 +74,12 @@ function run() {
     ),
     cycle = cargo(sim, p);
   const circle = gatheringUI(p, lesson, panel, line, save);
-  const route = itinerary(p, panel, line, save);
-  function newcomer() {
-    if (!p.avatar.created || p.trackStory || community.guidance()) return;
+  const route = itinerary(p, panel, line, save, circle);
+  function guidedStop() {
+    if (!p.avatar.created || p.trackStory) return;
+    const evening = circle.guide();
+    if (evening && !community.playing()) return evening;
+    if (community.guidance()) return;
     if (!p.quest.invited) return adventure.newcomer();
     const next = route.firstStop();
     if (next) return newcomerStop(p, next.key, next.task);
@@ -154,7 +157,10 @@ function run() {
     )
       return talkWork(worker, panel, line, p, save);
     if (a === "use" && !trade.interact())
-      circle.interact(() => route.interact(() => adventure.interact(meet)));
+      circle.interact(
+        () => route.interact(() => adventure.interact(meet)),
+        () => adventure.interact(meet),
+      );
 
     if (a === "view") i.first = !i.first;
     if (a === "hide") document.body.classList.toggle("quiet");
@@ -231,8 +237,8 @@ function run() {
       "Field journal",
       `<div class="journalBar"><small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small><button id="journalSettings">Settings</button></div>
 <div class="quick"><button id="map">Map</button><button id="timetable">Timetable &amp; wait</button><button id="manage">Save options</button></div>
-${adventure.welcomeJournal()}${storyJournal(p)}
-<section class="journey"><small>AROUND SAYKANDA</small><div>${community.readingButton()}${watch.info()}${ridge.info()}${garden.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
+${adventure.welcomeJournal()}${circle.info()}${storyJournal(p)}
+<section class="journey"><small>AROUND SAYKANDA</small><div>${community.readingButton()}${watch.info()}${ridge.info()}${garden.info()}${community.playing() ? "" : flying.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
 ${route.progress()}${adventure.info()}${community.info()}
 <hr><small>STUDY RECORD</small>
 ${[book, fresh]
@@ -259,6 +265,7 @@ ${[book, fresh]
     };
     $("#timetable").onclick = () => timetable(p, panel);
     bindStory(p, save);
+    circle.bind();
     ridge.bind();
     garden.bind();
     watch.bind();
@@ -272,7 +279,8 @@ ${[book, fresh]
       p.minutes += 360;
       modal.close();
     };
-    $("#map").onclick = () => adventure.map(community.assembled(), newcomer());
+    $("#map").onclick = () =>
+      adventure.map(community.assembled(), guidedStop());
     $("#grammar").onclick = () => reference(false, panel, line);
     $("#dictionary").onclick = () => reference(true, panel, line);
     $("#save").onclick = () => {
@@ -654,8 +662,9 @@ ${Object.entries(i.devices)
       if (p.circle === "visiting" && !gathering(p)) p.circle = "planned";
       adventure.drawRoom();
       const time = life.tick(dt, moved);
-      const guide = newcomer();
-      compass.update(life.tracked(), life.colleague()?.name, guide);
+      const guide = guidedStop();
+      if (gathering(p)) compass.hide();
+      else compass.update(life.tracked(), life.colleague()?.name, guide);
       community.tick(dt, life.walkers);
       fx(moved);
       if (clockText.textContent !== time) clockText.textContent = time;
@@ -702,7 +711,10 @@ ${Object.entries(i.devices)
       if (canvas.dataset.view !== view) canvas.dataset.view = view;
       const task = gathering(p)
         ? "Reading circle • Speak with Medina"
-        : garden.guidance() ||
+        : (p.quest.invited &&
+            p.education.challenges[1]?.passed &&
+            guide?.task) ||
+          garden.guidance() ||
           ridge.guidance() ||
           community.guidance() ||
           placards.guide() ||

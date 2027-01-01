@@ -1,4 +1,11 @@
-import { circle, shelf, unlocked, gathering } from "./circle";
+import {
+  circle,
+  shelf,
+  unlocked,
+  gathering,
+  circleStop,
+  hostingTime,
+} from "./circle";
 import { target } from "./quest";
 import { book, welcome, school, type Card } from "./school";
 import type { Save } from "./save";
@@ -12,18 +19,97 @@ export function gatheringUI(
 ) {
   const story = circle(p, lesson),
     $ = (id: string) => document.getElementById(id)!;
+  // The plan itself is saved. Temporary map selections last until reload.
+  let following = p.circle === "planned" || p.circle === "visiting";
+  function guide() {
+    return following && p.circle !== "hosted" ? circleStop(p) : undefined;
+  }
+  function pause() {
+    following = false;
+  }
+  function track() {
+    following = true;
+    if (p.trackStory) {
+      delete p.trackStory;
+      if (!save()) return;
+    }
+    document.querySelector("dialog")!.close();
+  }
+  function bind() {
+    const button = $("trackCircle");
+    if (!button) return;
+    button.onclick =
+      following && !p.trackStory
+        ? () => {
+            pause();
+            document.querySelector("dialog")!.close();
+          }
+        : track;
+  }
   function info() {
     if (!unlocked(p)) return "";
+    const hosted = p.circle === "hosted";
+    const here = gathering(p);
+    const next = !p.circle
+      ? "Meet Bilal under the red awning to check Medina’s sign."
+      : hosted
+        ? "★ Story keeper · +1 reputation. Read your collection at home."
+        : here
+          ? "Bilal and Medina are here. Speak to Medina to begin."
+          : !p.quest.lamp
+            ? "Buy a brass lamp from Deena for 8 coins. Her stall opens at 07:00."
+            : !p.quest.placed
+              ? "Your lamp is in your pack. Place it at home."
+              : "Enter your home from the south. " +
+                hostingTime(p.minutes).label +
+                ".";
+    const blocked = !story.free()
+      ? "Finish your lesson to continue."
+      : p.errand?.order.length && !p.errand.paused
+        ? "Pause or finish your order to follow the route."
+        : "";
+    const selected = following && !p.trackStory;
+    const button =
+      hosted || here
+        ? ""
+        : blocked
+          ? "<p>" + blocked + "</p>"
+          : '<button id="trackCircle" aria-pressed="' +
+            selected +
+            '">' +
+            (p.trackStory
+              ? "Switch from errand to circle"
+              : selected
+                ? "Pause circle route"
+                : "Track reading circle") +
+            "</button>";
+    const checklist = hosted
+      ? ""
+      : '<div class="circleSteps">' +
+        [
+          ["Welcome sign", !!p.circle],
+          ["Lamp at home", p.quest.placed],
+          ["Guests", here],
+        ]
+          .map(
+            ([text, done]) =>
+              '<span class="' +
+              (done ? "ready" : "") +
+              '">' +
+              (done ? "✓ " : "○ ") +
+              text +
+              "</span>",
+          )
+          .join("") +
+        "</div>";
     return (
-      "<hr><small>AN EVENING OF STORIES</small><p>" +
-      (!p.circle
-        ? "Bilal needs a sign for the reading circle. Meet him under the red awning between lessons."
-        : p.circle === "hosted"
-          ? "★ Story keeper · +1 reputation. Read your collection at home."
-          : !p.quest.placed
-            ? "Buy a lamp from Deena and place it at home."
-            : "Enter your home from the south and press E to meet Bilal and Medina.") +
-      "</p>"
+      '<section class="journey" id="circlePlan"><small>AN EVENING OF STORIES</small>' +
+      checklist +
+      "<p>" +
+      next +
+      "</p>" +
+      button +
+      "</section>"
     );
   }
   function read() {
@@ -92,7 +178,7 @@ export function gatheringUI(
       if (save()) document.querySelector("dialog")!.close();
     };
   }
-  function interact(normal: () => void) {
+  function interact(normal: () => void, ordinary: () => void) {
     const near = target(p);
     if (!unlocked(p) || !story.free()) return normal();
     if (near === "bilal" && !p.circle) {
@@ -107,14 +193,29 @@ export function gatheringUI(
         ($("clue").textContent =
           "Think of the phrase Muhammad Jan taught you for arriving guests.");
       $("sign").onclick = () => {
-        if (story.plan($("sign").textContent!) && save())
+        if (story.plan($("sign").textContent!) && save()) {
+          following = true;
           panel(
             "A place to read",
-            "<p>I’ll bring the book. Medina wants to tell us a story about the lake.</p><p>Place the brass lamp at home, then press E there to host us at 17:00.</p>",
+            "<p>I’ll bring the book. Look for Medina’s red welcome sign above your door.</p><p>" +
+              (p.quest.placed
+                ? "Your lamp is ready."
+                : p.quest.lamp
+                  ? "Place the lamp from your pack at home."
+                  : "Buy a lamp from Deena and place it at home.") +
+              " We’ll meet there at 17:00.</p>",
           );
+        }
       };
       return;
     }
+    if (
+      p.circle === "planned" &&
+      !p.quest.placed &&
+      guide()?.arrived &&
+      (near === "saleha" || near === "home")
+    )
+      return ordinary();
     if (near !== "home" || !p.circle) return normal();
     if (gathering(p)) {
       panel(
@@ -136,10 +237,16 @@ export function gatheringUI(
       return;
     }
     if (p.circle === "planned" && !p.quest.placed) return normal();
+    const time = hostingTime(p.minutes);
     panel(
       "Your home",
       (p.circle === "planned"
-        ? '<p>The lamp is ready. Rest until the next 17:00 and welcome your guests.</p><button id="host" class="primary">Host the reading circle</button>'
+        ? "<p>The lamp is ready. " +
+          (time.at === p.minutes
+            ? "Your guests can join you now."
+            : "Rest until 17:00 " +
+              (p.minutes % 1440 < 1020 ? "today." : "tomorrow.")) +
+          '</p><button id="host" class="primary">Host the reading circle</button>'
         : '<button id="readShelf" class="primary">Browse the reading shelf</button><button id="decorate">Decorate room</button>') +
         '<button id="other">Other activities</button>',
     );
@@ -150,7 +257,7 @@ export function gatheringUI(
           p.x = -7;
           p.z = 11.12;
           p.view.yaw = 0;
-          p.view.pitch = 0.115;
+          p.view.pitch = 0.225;
           if (save()) document.querySelector("dialog")!.close();
         }
       };
@@ -159,5 +266,5 @@ export function gatheringUI(
       $("decorate").onclick = decorate;
     }
   }
-  return { info, interact };
+  return { info, interact, track, pause, guide, bind };
 }

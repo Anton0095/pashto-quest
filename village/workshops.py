@@ -116,7 +116,10 @@ with sync_playwright() as w:
             page.click("#advance")
     print(page.inner_text("#result"))
     assert current()["education"]["challenges"]["1"]["passed"]
-    page.click("#close")
+    page.screenshot(path="/tmp/unlock28.jpg")
+    page.click("#findBilal")
+    page.wait_for_function("document.querySelector('#destination').textContent.includes('Bilal')")
+    print("PASS challenge offers route to Bilal")
     page.keyboard.press("j")
     page.wait_for_selector("[data-pin=school]")
     assert "STAGE 2" in page.inner_text("dialog")

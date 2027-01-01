@@ -3,11 +3,11 @@ import { part, type world } from "./world";
 import { rig } from "./batches";
 import { gathering } from "./circle";
 import type { Save } from "./save";
-import { locations } from "./quest";
+
 export function room(
   p: Save,
   sim: ReturnType<typeof world>,
-  guests: Map<string, T.Group>,
+  guests: Map<string, (seated: boolean) => void>,
 ) {
   const evening = new T.Group(),
     shelf = new T.Group();
@@ -107,9 +107,27 @@ export function room(
   }
   evening.position.set(-7, 0, 9);
   for (const s of [-1, 1]) {
-    part(evening, s * 1.2, 0.15, -0.2, 0.95, 0.19, 1.14, teal);
-    for (const z of [-0.68, 0.28])
-      part(evening, s * 1.2, 0.25, z, 0.94, 0.025, 0.06, ivory);
+    const seat = new T.Group();
+    seat.position.set(s * 1.2, 0.063, -0.28);
+    seat.rotation.y = -s * 0.74;
+    if (s === 1) seat.scale.setScalar(0.78);
+    evening.add(seat);
+    for (const i of [-1, 1])
+      for (const j of [-1, 1])
+        part(
+          seat,
+          i * 0.232,
+          0.069,
+          j * 0.15 - 0.042,
+          0.075,
+          0.138,
+          0.075,
+          wood,
+        );
+    part(seat, 0, 0.133, -0.042, 0.64, 0.064, 0.47, wood);
+    part(seat, 0, 0.207, -0.042, 0.65, 0.09, 0.48, teal);
+    for (const i of [-1, 1])
+      part(seat, i * 0.26, 0.211, -0.042, 0.039, 0.091, 0.49, ivory);
     for (let i = -3; i <= 3; i++)
       part(
         evening,
@@ -248,16 +266,6 @@ export function room(
     );
     for (const { name, rug } of rugs) rug.visible = p.decor?.rug === name;
     shelf.visible = p.circle === "hosted";
-    for (const id of ["bilal", "mina"] as const) {
-      const body = guests.get(id)!,
-        t = locations[id],
-        s = id === "bilal" ? -1 : 1;
-      body.position.set(
-        here ? -7 + s * 1.2 : t.x,
-        here ? 0.23 : 0,
-        here ? 8.72 : t.z,
-      );
-      body.rotation.y = here ? -s * 0.74 : 0;
-    }
+    for (const seat of guests.values()) seat(here);
   };
 }
