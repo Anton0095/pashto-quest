@@ -79,7 +79,7 @@ function run() {
     panel,
     line,
     save,
-    adventure.startArrival,
+    adventure.startGuests,
   );
   const route = itinerary(p, panel, line, save, circle);
   function guidedStop() {
@@ -121,8 +121,8 @@ function run() {
 
   window.onresize = sim.resize;
   function press(a: Action) {
-    if (adventure.arriving()) {
-      if (a === "use") adventure.skipArrival();
+    if (adventure.showingGuests()) {
+      if (a === "use") adventure.skipGuests();
       if (a === "journal") journal();
       if (a === "hide") document.body.classList.toggle("quiet");
       return;
@@ -242,7 +242,7 @@ function run() {
     canvas.focus();
   };
   function journal() {
-    adventure.skipArrival();
+    adventure.skipGuests();
     community.game.stop();
     ridge.stop();
     watch.stop();
@@ -351,7 +351,7 @@ ${[book, fresh]
   }
   $("#journal").onclick = journal;
   function settings() {
-    adventure.skipArrival();
+    adventure.skipGuests();
     community.game.stop();
     ridge.stop();
     watch.stop();
@@ -361,7 +361,7 @@ ${[book, fresh]
       `<small>DISPLAY &amp; CAMERA</small>
 <label>Text size <span id="textSize">${o.size}</span><input aria-label="Text size" id="size" type="range" min="15" max="26" value="${o.size}"></label>
 <label>Steady scenic views<input id="steady" type="checkbox" ${p.steady ? "checked" : ""}></label>
-<p class="hint">Skips guest arrivals, stops lake camera tracking and slows summit panning.</p>
+<p class="hint">Skips arrivals and farewells, stops lake camera tracking and slows summit panning.</p>
 <p class="hint">Controller · Up and down to move, left and right to adjust. Use the right stick to scroll.</p>
 <hr><small>LANGUAGE</small>${(["script", "roman", "english", "type"] as const).map((k, j) => "<label>" + ["Pashto script", "Roman reading", "English meaning", "Type English answers"][j] + '<input id="' + k + '" type="checkbox" ' + (o[k] ? "checked" : "") + "></label>").join("")}
 <label>Environment<input id="environment" type="range" min="0" max="1" step=".05" value="${o.environment}"></label><label>Interface<input id="ui" type="range" min="0" max="1" step=".05" value="${o.ui}"></label><label>Voice volume<input type="range" min="0" max="1" step=".1" id="volume" value="${o.voice}"></label><hr>
@@ -607,25 +607,33 @@ ${Object.entries(i.devices)
     objective = $("#objective");
   let prev: number | undefined;
   const skip = document.createElement("button");
-  skip.id = "skipArrival";
-  skip.onclick = adventure.skipArrival;
+
+  skip.onclick = adventure.skipGuests;
   function frame(now: number) {
     const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);
     prev = Math.max(now, prev ?? now);
     if (modal.open) pad.menu(modal, now, dt);
     else {
-      if (adventure.arriving()) {
+      if (adventure.showingGuests()) {
         pad.tick(dt);
         i.yaw = 0;
         i.pitch = 0.225;
         compass.hide();
         life.tick(0, 0);
-        const shot = adventure.arrival(dt);
+        const shot = adventure.guestShot(dt);
         if (shot) {
-          canvas.dataset.view = "arrival-" + shot.shot;
-          if (!skip.isConnected) {
-            skip.textContent = i.map.use.replace("Key", "") + " · Skip arrival";
-            $("footer").replaceChildren("An evening of stories　", skip);
+          canvas.dataset.view = shot.kind + "-" + shot.shot;
+          if (!skip.isConnected || skip.dataset.kind !== shot.kind) {
+            skip.dataset.kind = shot.kind;
+            skip.id = shot.kind === "arrival" ? "skipArrival" : "skipFarewell";
+            skip.textContent =
+              i.map.use.replace("Key", "") + " · Skip " + shot.kind;
+            $("footer").replaceChildren(
+              shot.kind === "arrival"
+                ? "An evening of stories　"
+                : "Until next time　",
+              skip,
+            );
           }
           sim.draw(p, i, shot);
         }

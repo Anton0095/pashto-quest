@@ -2,7 +2,7 @@ import * as T from "three";
 import { part, type world } from "./world";
 import { rig } from "./batches";
 import { seatY, seatX, seatZ, seatYaw } from "./arrival";
-import { gathering } from "./circle";
+
 import type { Save } from "./save";
 
 export function room(p: Save, sim: ReturnType<typeof world>) {
@@ -253,8 +253,7 @@ export function room(p: Save, sim: ReturnType<typeof world>) {
   rig(evening);
   rig(shelf);
   sim.scene.add(evening, shelf);
-  return () => {
-    const here = gathering(p);
+  return (here: boolean) => {
     gift.visible = p.story === "friends" && Math.hypot(p.x + 7, p.z - 9) < 7;
     service.visible = !!p.placards?.rewarded;
     document.body.classList.toggle("gathering", here);
@@ -266,6 +265,6 @@ export function room(p: Save, sim: ReturnType<typeof world>) {
       6.69,
     );
     for (const { name, rug } of rugs) rug.visible = p.decor?.rug === name;
-    shelf.visible = p.circle === "hosted";
+    shelf.visible = !here && p.circle === "hosted";
   };
 }

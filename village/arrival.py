@@ -43,26 +43,54 @@ with sync_playwright() as w:
         actual=page.get_attribute("canvas","data-view")
         print(name,actual)
         assert actual==view and not errors,errors
-        page.screenshot(path="/tmp/"+name+"29.jpg",quality=95)
+        page.screenshot(path="/tmp/"+name+"30.jpg",quality=95)
     def seated(expected=1020):
         page.wait_for_function("document.querySelector('footer').textContent.includes('Read with Medina')")
         assert saved()["circle"]=="visiting" and saved()["minutes"]==expected
         assert saved()["education"]==state["education"]
+    def finish():
+        page.keyboard.press("e")
+        page.click("#openBook")
+        assert saved()["circle"]=="hosted"
+        page.click("#close")
+    def home():
+        page.wait_for_selector("canvas[data-view=third]")
+        assert saved()["circle"]=="hosted"
+        assert saved()["education"]==state["education"]
+        page.keyboard.press("e")
+        page.wait_for_selector("#readShelf")
+        page.keyboard.press("Escape")
     start()
     page.wait_for_selector("canvas[data-view=arrival-lane]")
     for n,name,view in [(12,"lane","lane"),(28,"turn","lane"),(22,"door","door"),(20,"inside","door"),(22,"seats","seats"),(20,"sitting","seats")]:
         tick(n)
         shot(name,"arrival-"+view)
-    tick(32)
+    tick(29)
     seated()
     shot("welcome","third")
     print("PASS full walk and seating")
+    finish()
+    story_time=saved()["minutes"]
+    page.wait_for_selector("canvas[data-view=farewell-seats]")
+    for n,name,view in [(34,"medina","seats"),(24,"bilal","seats"),(40,"exit","door"),(55,"laneExit","lane")]:
+        tick(n)
+        shot(name,"farewell-"+view)
+    tick(54)
+    home()
+    assert saved()["minutes"]==story_time,(story_time,saved()["minutes"])
+    print("PASS farewell and unlocked shelf")
     start()
     page.wait_for_selector("canvas[data-view=arrival-lane]")
     tick(60)
     page.reload()
     seated()
     print("PASS reload from doorway")
+    finish()
+    page.wait_for_selector("canvas[data-view=farewell-seats]")
+    tick(20)
+    page.reload()
+    home()
+    print("PASS reload during goodbye")
     start()
     page.wait_for_selector("canvas[data-view=arrival-lane]")
     page.keyboard.press("e")
@@ -86,11 +114,19 @@ with sync_playwright() as w:
     page.click("#skipArrival")
     seated(resumed)
     print("PASS leave, host again and click skip")
+    finish()
+    page.click("#skipFarewell")
+    home()
+    print("PASS click skip farewell")
     start(steady=True)
     seated()
+    finish()
+    home()
     page.emulate_media(reduced_motion="reduce")
     start()
     seated()
+    finish()
+    home()
     print("PASS steady and reduced motion")
     assert not errors,errors
     b.close()

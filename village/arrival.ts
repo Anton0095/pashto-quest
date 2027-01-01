@@ -31,12 +31,25 @@ function approach(side: number) {
   return curve;
 }
 const paths = [approach(-1), approach(1)];
-export function guestPose(side: -1 | 1, t: number) {
+const waveTime = 1.25;
+export const farewellDuration = arrivalDuration + waveTime + 1.5;
+
+export function guestPose(side: -1 | 1, elapsed: number, leaving = false) {
   const path = paths[side < 0 ? 0 : 1];
   const length = path.getLength(),
     speed = 1.48;
   const lead = side < 0 ? 1.35 : 0;
   const stop = (length - lead) / speed + 0.2;
+  // On departure Medina leads. Pause each guest upright before turning
+  // and walking forward along the shared route in the opposite direction.
+  const waveAt = arrivalDuration - stop - 0.49;
+  const phase = elapsed - waveAt;
+  const wave = leaving
+    ? smooth(phase, 0, 0.32) * (1 - smooth(phase, 0.9, waveTime))
+    : 0;
+  const t = leaving
+    ? arrivalDuration - elapsed + T.MathUtils.clamp(phase, 0, waveTime)
+    : elapsed;
   const remaining = Math.max(0, stop - t);
   // Brake over the last 400 ms to plant the feet before turning.
   const distance =
@@ -45,7 +58,8 @@ export function guestPose(side: -1 | 1, t: number) {
   const u = T.MathUtils.clamp(distance / length, 0, 1);
   const point = path.getPointAt(u),
     dir = path.getTangentAt(u);
-  const angle = Math.atan2(dir.x, dir.z);
+  if (distance < 0) point.x -= distance;
+  const angle = Math.atan2(dir.x, dir.z) + (leaving ? Math.PI : 0);
   const delta = seatYaw(side) - angle;
   const turn = smooth(t, stop - 0.12, stop + 0.49);
   const sit = smooth(t, stop + 0.49, stop + 1.34);
@@ -58,11 +72,23 @@ export function guestPose(side: -1 | 1, t: number) {
     lift: seatY * smooth(point.z * -1, -11.75, -11.04),
     distance,
     sit,
+    wave,
   };
 }
 
 // Static shots keep the camera clear of the jambs and the guests.
-export function arrivalCamera(t: number) {
+export function guestCamera(elapsed: number, leaving: boolean) {
+  const t = leaving ? arrivalDuration + waveTime - elapsed : elapsed;
+  if (leaving && t < 3.25)
+    return {
+      shot: "lane",
+      x: -6.8,
+      y: 1.5,
+      z: 17.4,
+      pitch: -0.055,
+      yaw: 0,
+      fov: 54,
+    };
   if (t < 2.55)
     return {
       shot: "lane",

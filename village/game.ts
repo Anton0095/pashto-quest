@@ -1,6 +1,7 @@
 import { restMesh, stationary } from "./batches";
 import {
-  arrivalCamera,
+  guestCamera,
+  farewellDuration,
   arrivalDuration,
   guestPose,
   seatX,
@@ -32,7 +33,8 @@ export function game(
   const $ = (id: string) =>
     document.querySelector<HTMLButtonElement>("#" + id)!;
   const guests: ((here: boolean, dt: number) => void)[] = [];
-  let elapsed = arrivalDuration;
+  let elapsed = 0;
+  let scene: "arrival" | "farewell" | undefined;
   for (const [k, color] of [
     ["hameed", 0x913f50],
     ["bilal", 0x3775a2],
@@ -64,16 +66,17 @@ export function game(
       body.g.add(standing, reading);
       let previous: number | undefined;
       guests.push((here, dt) => {
-        const walking = here && elapsed < arrivalDuration;
+        const walking = here && !!scene;
         standing.visible = !here;
         reading.visible = here && !walking;
         for (const part of moving) part.visible = walking;
         if (walking) {
-          const frame = guestPose(side, elapsed);
+          const frame = guestPose(side, elapsed, scene === "farewell");
           const step =
-            previous === undefined ? 0 : Math.max(0, frame.distance - previous);
+            previous === undefined ? 0 : Math.abs(frame.distance - previous);
           previous = frame.distance;
           body.animate(dt, step);
+          if (frame.wave > 0) body.gesture(frame.wave, 0, elapsed);
           if (frame.sit > 0) {
             sit(frame.sit);
             body.g.position.y = -seatDrop(frame.sit) * body.g.scale.y;
@@ -82,6 +85,7 @@ export function game(
           body.g.rotation.y = frame.yaw;
           pose();
         } else if (here) {
+          previous = undefined;
           body.g.position.set(
             seatX(side),
             seatY - seatDrop(1) * body.g.scale.y,
@@ -101,27 +105,31 @@ export function game(
   const furnishings = room(p, sim);
   let seated = false;
   function drawRoom(dt = 0) {
-    const here = gathering(p);
+    const here = gathering(p) || scene === "farewell";
     if (here !== seated) {
       seated = here;
       sim.shadows();
     }
-    furnishings();
+    furnishings(here);
     for (const guest of guests) guest(here, dt);
   }
-  function skipArrival() {
-    elapsed = arrivalDuration;
+  function skipGuests() {
+    scene = undefined;
   }
-  function startArrival() {
-    if (!p.steady && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      elapsed = 0;
+  function startGuests(kind: "arrival" | "farewell") {
+    if (p.steady || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    scene = kind;
+    elapsed = 0;
   }
-  function arrival(dt: number) {
-    if (!gathering(p)) skipArrival();
-    if (elapsed >= arrivalDuration) return;
-    const view = arrivalCamera(elapsed);
+  function guestShot(dt: number) {
+    if (!scene) return;
+    const leaving = scene === "farewell";
+    if (leaving ? p.circle !== "hosted" : !gathering(p)) return skipGuests();
+    const view = { ...guestCamera(elapsed, leaving), kind: scene };
     drawRoom(dt);
     elapsed += dt;
+    if (elapsed >= (leaving ? farewellDuration : arrivalDuration)) skipGuests();
     return view;
   }
   function update() {
@@ -445,10 +453,10 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
     },
     welcomeJournal,
     drawRoom,
-    startArrival,
-    skipArrival,
-    arrival,
-    arriving: () => elapsed < arrivalDuration,
+    startGuests,
+    skipGuests,
+    guestShot,
+    showingGuests: () => !!scene,
     avatar,
     info,
     map,

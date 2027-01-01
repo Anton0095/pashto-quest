@@ -16,7 +16,7 @@ export function gatheringUI(
   panel: (title: string, body: string) => void,
   line: (c: Card, hide?: boolean) => string,
   save: () => boolean,
-  startArrival: () => void,
+  startGuests: (kind: "arrival" | "farewell") => void,
 ) {
   const story = circle(p, lesson),
     $ = (id: string) => document.getElementById(id)!;
@@ -229,11 +229,14 @@ export function gatheringUI(
         ($("clue").textContent =
           "Remember the parcel you picked up at school.");
       $("openBook").onclick = () => {
-        if (story.finish($("openBook").textContent!) && save())
+        if (story.finish($("openBook").textContent!) && save()) {
           panel(
             "Story keeper",
             "<p>Medina opens the book to a drawing of the lake.</p><p>“I saw a second village in the water. When I threw a pebble, every window shook. A minute later the houses were back, and the windows were full of stars.”</p><p>Bilal puts up a shelf for the group’s books. Your studied cards are now available here.</p><small>★ +1 REPUTATION</small>",
           );
+          $("close").textContent = "Say goodbye";
+          startGuests("farewell");
+        }
       };
       return;
     }
@@ -260,7 +263,7 @@ export function gatheringUI(
           p.view.yaw = 0;
           p.view.pitch = 0.225;
           if (save()) {
-            startArrival();
+            startGuests("arrival");
             document.querySelector("dialog")!.close();
           }
         }
