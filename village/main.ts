@@ -61,7 +61,7 @@ function run() {
   const watch = fieldJournal(p, panel, line);
   const flying = kite(p, sim.scene, save);
   const placards = labelsUI(p, panel, save);
-  const community = neighbors(placards, sim, p, lesson, panel, line);
+  const community = neighbors(placards, sim, p, lesson, panel, line, save);
   const adventure = game(p, sim, lesson, panel, line, save);
   const trade = market(
       placards,

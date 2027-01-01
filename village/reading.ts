@@ -11,13 +11,15 @@ type Row = {
     stage: number;
   };
 };
+export function inClassroom(p: Save) {
+  return Math.abs(p.x) < 3.1 && Math.abs(p.z + 6) < 2.35;
+}
 export function morning(p: Save) {
   const t = p.minutes % 1440;
   return (
     t >= 390 &&
     t < 435 &&
-    Math.abs(p.x) < 3.1 &&
-    Math.abs(p.z + 6) < 2.35 &&
+    inClassroom(p) &&
     p.quest.invited &&
     !p.visit &&
     !p.education.activeChallenge &&

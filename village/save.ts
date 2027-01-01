@@ -62,6 +62,7 @@ export type Save = ReturnType<typeof initial> & {
     rug: "clay" | "indigo" | "pine";
   };
   circle?: Circle;
+  classFrame?: "gold" | "teal";
   lakePage?: "sketch" | "bound";
   errand?: Errand;
   visit?: Visit;
@@ -99,6 +100,7 @@ export function store(ground: Ground) {
           decor: "",
           circle: "",
           lakePage: "",
+          classFrame: "",
           education: "",
           errand: "",
           visit: "",
@@ -119,6 +121,7 @@ export function store(ground: Ground) {
           decor: "",
           circle: "",
           lakePage: "",
+          classFrame: "",
           education: "",
           errand: "",
           visit: "",

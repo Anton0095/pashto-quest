@@ -13,6 +13,7 @@ import {
   houseLabel,
   doorLabel,
 } from "./lake-page";
+import { canShare, classStop } from "./story-class";
 import { target } from "./quest";
 import { book, welcome, school, type Card } from "./school";
 import type { Save } from "./save";
@@ -33,7 +34,7 @@ export function gatheringUI(
     p.circle === "planned" ||
     p.circle === "visiting";
   function guide() {
-    return following ? circleStop(p) : undefined;
+    return following ? (circleStop(p) ?? classStop(p)) : undefined;
   }
   function pause() {
     following = false;
@@ -62,7 +63,7 @@ export function gatheringUI(
   }
   function bind() {
     if ($("lakeBook")) $("lakeBook").onclick = openPage;
-    const button = $("trackCircle") || $("trackPage");
+    const button = $("trackCircle") || $("trackPage") || $("trackSchool");
     if (!button) return;
     button.onclick =
       following && !p.trackStory
@@ -81,7 +82,13 @@ export function gatheringUI(
       : hosted
         ? "★ Story keeper · +1 reputation. " +
           (p.lakePage === "bound"
-            ? "Medina’s illustrated story is on your reading shelf."
+            ? p.classFrame
+              ? "Shared with the pupils. Your " +
+                (p.classFrame === "gold" ? "gold" : "teal") +
+                " frame hangs above the school globe."
+              : canShare(p)
+                ? "Select Share the lake story under Around Saykanda."
+                : "Share the story inside school from 06:30 to 07:15. Use Timetable & wait → Morning reading."
             : p.lakePage === "sketch"
               ? "Take Bilal’s sketch to Medina beside the lake."
               : "Bilal has a sketch for you under the red awning.")
@@ -102,7 +109,20 @@ export function gatheringUI(
     const selected = following && !p.trackStory;
     const button =
       p.lakePage === "bound"
-        ? '<button id="lakeBook">Read the illustrated story</button>'
+        ? '<button id="lakeBook">Read the illustrated story</button>' +
+          (p.classFrame || canShare(p)
+            ? ""
+            : blocked
+              ? "<p>" + blocked + "</p>"
+              : '<button id="trackSchool" aria-pressed="' +
+                selected +
+                '">' +
+                (selected
+                  ? "Pause school route"
+                  : p.trackStory
+                    ? "Switch from errand to school"
+                    : "Track morning reading") +
+                "</button>")
         : here
           ? ""
           : blocked
@@ -255,7 +275,7 @@ export function gatheringUI(
             panel(
               "A page for the village",
               picture(true) +
-                '<p>“Door! Now even our youngest readers can find their way into the story. Will you keep a copy for the next circle?”</p><small>ILLUSTRATED STORY　·　JOURNAL AND HOME</small><p><button id="lakeBook">Read the illustrated story</button></p>',
+                '<p>“Door! Now even our youngest readers can find their way into the story. Will you keep a copy for the next circle?”</p><small>ILLUSTRATED STORY　·　JOURNAL AND HOME</small><p>Bring the story to morning reading at school from 06:30 to 07:15.</p><p><button id="lakeBook">Read the illustrated story</button></p>',
             );
             $("lakeBook").onclick = openPage;
           }

@@ -18,6 +18,7 @@ if "--notes" in argv:
     state["notes"] = ["duck", "fish"]
 if "--hosted" in argv:
     state["circle"]="hosted"
+    if "--bound" in argv: state["lakePage"]="bound"
     state["decor"]={"picture":"left","rug":"indigo"}
     state["quest"].update(lamp=True,placed=True)
 state.update(x=-10.4, z=1.45)
@@ -63,10 +64,10 @@ with sync_playwright() as w:
     if "--hosted" in argv:
         assert current()["circle"]==record["circle"]=="hosted"
         assert current()["decor"]==record["decor"]==state["decor"]
-        assert "lakePage" not in current()
+        assert current().get("lakePage")==record.get("lakePage")==state.get("lakePage")
         page.keyboard.press("Escape")
         page.keyboard.press("j")
-        page.wait_for_selector("#trackPage")
+        page.wait_for_selector("#trackSchool" if "--bound" in argv else "#trackPage")
         print("PASS existing Story keeper, decoration and new route availability")
     if "--story" in argv:
         assert current()["story"] == record["story"] == "apple"

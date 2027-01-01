@@ -1,3 +1,4 @@
+import { picture } from "./lake-page";
 import * as T from "three";
 import type { Card } from "./school";
 import type { Save } from "./save";
@@ -68,4 +69,38 @@ export function readingBoard(scene: T.Scene, p: Save) {
     board.material.map.colorSpace = T.SRGBColorSpace;
     board.material.needsUpdate = true;
   };
+}
+
+// Keep the print between the bilingual book sign and the ceiling beam.
+export function hangStory(
+  scene: T.Scene,
+  frame: NonNullable<Save["classFrame"]>,
+) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 480;
+  const c = canvas.getContext("2d")!;
+  const art = new Image();
+  art.onload = () => {
+    c.fillStyle = "#522c23";
+    c.fillRect(0, 0, 900, 480);
+    c.fillStyle = frame === "gold" ? "#e8a540" : "#10877c";
+    c.fillRect(7, 7, 886, 466);
+    c.fillStyle = "#ffe7ac";
+    c.fillRect(24, 24, 852, 432);
+    c.drawImage(art, 30, 30, 840, 420);
+    const map = new T.CanvasTexture(canvas);
+    map.colorSpace = T.SRGBColorSpace;
+    const print = new T.Mesh(
+      new T.PlaneGeometry(1.65, 0.88),
+      new T.MeshBasicMaterial({ map }),
+    );
+    print.position.set(-2, 2.54, -8.36);
+    scene.add(print);
+  };
+  const svg = picture(true).replace(
+    "<svg ",
+    '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" ',
+  );
+  art.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }

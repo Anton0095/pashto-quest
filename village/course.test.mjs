@@ -6,7 +6,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './story';export * from './garden';export * from './reading';export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
+        "export * from './story-class';export * from './lake-page';export * from './story';export * from './garden';export * from './reading';export * from './trail';export * from './field';export * from './post';export * from './mural';export * from './friendship';export * from './placards';export * from './circle';export * from './orders';export * from './school';export * from './course';export * from './save';export * from './physics';export * from './quest'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -21,6 +21,11 @@ const {
   trackedWorker,
   nextWork,
   morning,
+  storySession,
+  canShare,
+  classStop,
+  houseLabel,
+  doorLabel,
   tend,
   remaining,
   readingList,
@@ -487,6 +492,33 @@ for (let day = 1; day <= 14; day++) {
     ]) {
       assert(!morning({ ...seated, ...change }));
     }
+    const group = { ...sample, x: 0, z: -5, minutes: 390 };
+    assert(!canShare({ ...group, lakePage: "sketch" }));
+    assert(!classStop({ ...group, trackStory: true }));
+    assert(!classStop({ ...group, errand: { order: ["bread"] } }));
+    assert(classStop(group).arrived && !classStop(sample).arrived);
+    assert.throws(() => db.validate({ ...group, classFrame: "blue" }));
+    assert.throws(() =>
+      db.validate({ ...group, lakePage: "sketch", classFrame: "gold" }),
+    );
+    const reading = storySession(group);
+    assert(!reading.hang("gold") && !reading.choose(doorLabel));
+    assert(reading.choose(houseLabel) && !reading.choose(houseLabel));
+    group.minutes = 435;
+    assert(!reading.choose(doorLabel));
+    group.minutes = 434.99;
+    assert(reading.choose(doorLabel));
+    group.x = 17;
+    assert(!reading.hang("teal"));
+    group.x = 0;
+    assert(reading.hang("teal") && !reading.hang("gold"));
+    assert(!classStop(group) && !canShare(group));
+    assert.equal(group.classFrame, "teal");
+    db.validate(group);
+    assert.deepEqual(group.education, p.education);
+    console.log(
+      "PASS class route priority, hours, order, retries, frame validation and education isolation",
+    );
     const rows = shelf(p, school(p.education));
     if (!skip)
       writeFileSync(

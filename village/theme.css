@@ -739,3 +739,20 @@ dialog:has(.fitting) {
     gap: 1.3em;
   }
 }
+.reader {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: .8em 0;
+}
+.reader img {
+  width: min(24%, 90px);
+  border-radius: 12px;
+  background: #e0b47e;
+}
+.reader p {margin: 0;}
+#classWords {
+  display: flex;
+  flex-wrap: wrap;
+}
+#classWords button {flex: 1;}

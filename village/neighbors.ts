@@ -1,5 +1,6 @@
+import { canShare, shareStory } from "./story-class";
 import { morning, readingList, readTogether } from "./reading";
-import { readingBoard } from "./board";
+import { hangStory, readingBoard } from "./board";
 import { relay } from "./relay";
 import { canPass, shuffle } from "./pass";
 import { visit, atHouse } from "./post";
@@ -25,12 +26,18 @@ export function neighbors(
   lesson: ReturnType<typeof school>,
   panel: (title: string, body: string) => void,
   line: (c: Card, hide?: boolean) => string,
+  save: () => boolean,
 ) {
   const actors = cast(sim, p);
   const board = readingBoard(sim.scene, p);
   let pages: Card[] = [];
-  let lastReading = -1;
+  let lastReading = -1,
+    framed = false;
   function refreshReading() {
+    if (p.classFrame && !framed) {
+      hangStory(sim.scene, p.classFrame);
+      framed = true;
+    }
     if (!morning(p)) {
       if (lastReading !== -1) {
         pages = [];
@@ -286,6 +293,8 @@ export function neighbors(
     );
   }
   function bind() {
+    const share = $("shareStory");
+    if (share) share.onclick = () => shareStory(p, CAST, panel, line, save);
     const read = $("morning");
     if (read)
       read.onclick = () => {
@@ -341,9 +350,12 @@ export function neighbors(
   }
   return {
     game,
-    reading,
+    reading: () => reading() || canShare(p),
     readingButton: () =>
-      reading() ? '<button id="morning">Read with the pupils</button>' : "",
+      (canShare(p)
+        ? '<button class="primary" id="shareStory">Share the lake story</button>'
+        : "") +
+      (reading() ? '<button id="morning">Read with the pupils</button>' : ""),
     playing: () => !!deck.length,
     assembled: () => !!deck.length || gathering,
     tick,

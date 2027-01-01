@@ -11,6 +11,11 @@ export function unlocked(p: Save) {
 }
 export function validCircle(p: Save) {
   if (
+    p.classFrame !== undefined &&
+    (p.lakePage !== "bound" || !["gold", "teal"].includes(p.classFrame))
+  )
+    return false;
+  if (
     p.lakePage !== undefined &&
     (p.circle !== "hosted" || !["sketch", "bound"].includes(p.lakePage))
   )
