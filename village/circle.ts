@@ -3,12 +3,18 @@ import { stage } from "./course";
 import { school, welcome, book, content } from "./school";
 import { newcomerStop } from "./newcomer";
 import { atEdris } from "./orders";
+import { pageStop, houseLabel, doorLabel } from "./lake-page";
 import { target } from "./quest";
 export type Circle = "planned" | "visiting" | "hosted";
 export function unlocked(p: Save) {
   return p.quest.invited && stage(p) > 1;
 }
 export function validCircle(p: Save) {
+  if (
+    p.lakePage !== undefined &&
+    (p.circle !== "hosted" || !["sketch", "bound"].includes(p.lakePage))
+  )
+    return false;
   if (
     p.decor !== undefined &&
     (!p.decor ||
@@ -41,7 +47,7 @@ export function hostingTime(minutes: number) {
 export function circleStop(p: Save) {
   if (
     !unlocked(p) ||
-    p.circle === "hosted" ||
+    p.lakePage === "bound" ||
     p.circle === "visiting" ||
     p.visit ||
     p.education.activeChallenge ||
@@ -49,12 +55,20 @@ export function circleStop(p: Save) {
     (p.errand?.order.length && !p.errand.paused)
   )
     return;
-  if (!p.circle) {
+  const next = pageStop(p);
+  if (next === "mina")
+    return newcomerStop(
+      p,
+      "mina",
+      "The village in the water",
+      "Finish Medina’s illustration",
+    );
+  if (!p.circle || next === "bilal") {
     const stop = newcomerStop(
       p,
       "bilal",
-      "Check the welcome sign",
-      "Read Medina’s sign",
+      next ? "The village in the water" : "Check the welcome sign",
+      next ? "Collect the sketch" : "Read Medina’s sign",
     );
     // Coming from the library, the cycle depot takes the use action
     // until the player has cleared Edris's side of the red awning.
@@ -122,7 +136,20 @@ export function circle(p: Save, lesson: ReturnType<typeof school>) {
     p.decor = { picture: "right", rug: "clay" };
     return true;
   }
-  return { free, plan, host, finish };
+  function caption(answer: string) {
+    const stop = pageStop(p);
+    if (
+      !stop ||
+      !free() ||
+      !unlocked(p) ||
+      target(p) !== stop ||
+      !lesson.matches(stop === "bilal" ? houseLabel : doorLabel, answer)
+    )
+      return false;
+    p.lakePage = stop === "bilal" ? "sketch" : "bound";
+    return true;
+  }
+  return { free, plan, host, finish, caption };
 }
 // Study acknowledgements, not availability through a challenge shortcut, grant shelf access.
 export function shelf(p: Save, lesson: ReturnType<typeof school>) {

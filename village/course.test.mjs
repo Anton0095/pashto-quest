@@ -447,6 +447,31 @@ for (let day = 1; day <= 14; day++) {
       db.validate({ ...sample, decor: { picture: "lost", rug: "pine" } }),
     );
     assert.throws(() => db.validate({ ...sample, circle: "planned" }));
+    assert.throws(() => db.validate({ ...p, lakePage: "sketch" }));
+    assert.throws(() => db.validate({ ...sample, lakePage: "unknown" }));
+    assert(!story.caption("House"));
+    assert.equal(circleStop(sample).name, "Bilal");
+    Object.assign(sample, { x: -5.8, z: 1 });
+    assert(
+      !story.caption("Door") &&
+        story.caption("House") &&
+        !story.caption("House"),
+    );
+    db.validate(sample);
+    assert.equal(circleStop(sample).name, "Medina");
+    assert(!circleStop({ ...sample, trackStory: true }));
+    Object.assign(sample, { x: 17, z: 0 });
+    assert(
+      !story.caption("House") &&
+        story.caption("Door") &&
+        !story.caption("Door"),
+    );
+    db.validate(sample);
+    assert(!circleStop(sample));
+    assert.deepEqual(sample.education, p.education);
+    console.log(
+      "PASS story page progression, location, retries, save validation and learning isolation",
+    );
     const seated = { ...p, x: 0, z: -5, minutes: 390 };
     assert(morning(seated) && morning({ ...seated, minutes: 1830 }));
     for (const change of [

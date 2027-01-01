@@ -6,6 +6,13 @@ import {
   circleStop,
   hostingTime,
 } from "./circle";
+import {
+  pageStop,
+  picture,
+  lakeStory,
+  houseLabel,
+  doorLabel,
+} from "./lake-page";
 import { target } from "./quest";
 import { book, welcome, school, type Card } from "./school";
 import type { Save } from "./save";
@@ -21,9 +28,12 @@ export function gatheringUI(
   const story = circle(p, lesson),
     $ = (id: string) => document.getElementById(id)!;
   // The plan itself is saved. Temporary map selections last until reload.
-  let following = p.circle === "planned" || p.circle === "visiting";
+  let following =
+    p.lakePage === "sketch" ||
+    p.circle === "planned" ||
+    p.circle === "visiting";
   function guide() {
-    return following && p.circle !== "hosted" ? circleStop(p) : undefined;
+    return following ? circleStop(p) : undefined;
   }
   function pause() {
     following = false;
@@ -36,8 +46,23 @@ export function gatheringUI(
     }
     document.querySelector("dialog")!.close();
   }
+  function openPage() {
+    panel(
+      "The village in the water",
+      '<small>STORY KEEPER　 /　 MEDINA’S LAKE STORY</small><div class="pageSpread">' +
+        picture(true) +
+        "<div><p>“" +
+        lakeStory +
+        '”</p><div class="fieldGuide"><div>' +
+        line(houseLabel) +
+        "</div><div>" +
+        line(doorLabel) +
+        "</div></div></div></div><p>Story and drawing by Medina · Labels by the reading circle</p>",
+    );
+  }
   function bind() {
-    const button = $("trackCircle");
+    if ($("lakeBook")) $("lakeBook").onclick = openPage;
+    const button = $("trackCircle") || $("trackPage");
     if (!button) return;
     button.onclick =
       following && !p.trackStory
@@ -54,7 +79,12 @@ export function gatheringUI(
     const next = !p.circle
       ? "Meet Bilal under the red awning to check Medina’s sign."
       : hosted
-        ? "★ Story keeper · +1 reputation. Read your collection at home."
+        ? "★ Story keeper · +1 reputation. " +
+          (p.lakePage === "bound"
+            ? "Medina’s illustrated story is on your reading shelf."
+            : p.lakePage === "sketch"
+              ? "Take Bilal’s sketch to Medina beside the lake."
+              : "Bilal has a sketch for you under the red awning.")
         : here
           ? "Bilal and Medina are here. Speak to Medina to begin."
           : !p.quest.lamp
@@ -71,19 +101,29 @@ export function gatheringUI(
         : "";
     const selected = following && !p.trackStory;
     const button =
-      hosted || here
-        ? ""
-        : blocked
-          ? "<p>" + blocked + "</p>"
-          : '<button id="trackCircle" aria-pressed="' +
-            selected +
-            '">' +
-            (p.trackStory
-              ? "Switch from errand to circle"
-              : selected
-                ? "Pause circle route"
-                : "Track reading circle") +
-            "</button>";
+      p.lakePage === "bound"
+        ? '<button id="lakeBook">Read the illustrated story</button>'
+        : here
+          ? ""
+          : blocked
+            ? "<p>" + blocked + "</p>"
+            : '<button id="' +
+              (hosted ? "trackPage" : "trackCircle") +
+              '" aria-pressed="' +
+              selected +
+              '">' +
+              (p.trackStory
+                ? hosted
+                  ? "Switch from errand to story page"
+                  : "Switch from errand to circle"
+                : selected
+                  ? hosted
+                    ? "Pause story page route"
+                    : "Pause circle route"
+                  : hosted
+                    ? "Track story page"
+                    : "Track reading circle") +
+              "</button>";
     const checklist = hosted
       ? ""
       : '<div class="circleSteps">' +
@@ -182,6 +222,46 @@ export function gatheringUI(
   function interact(normal: () => void, ordinary: () => void) {
     const near = target(p);
     if (!unlocked(p) || !story.free()) return normal();
+    if (near && near === pageStop(p)) {
+      const first = near === "bilal";
+      panel(
+        first ? "Bilal" : "Medina",
+        '<small>STORY KEEPER　 /　 THE VILLAGE IN THE WATER</small><div class="pageSpread">' +
+          picture(false) +
+          "<div>" +
+          (first
+            ? "<p>Medina wants every child in Saykanda to hear the story you hosted. She left this sketch at my stall. Can you read the first label?</p>"
+            : "<p>You brought my sketch! I’ve drawn a way into every house. What does this last label say?</p>") +
+          '<div class="captionWord">' +
+          line(first ? houseLabel : doorLabel, true) +
+          '</div><button id="pageDoor">Door</button><button id="pageHouse">House</button><p id="pageHint" role="status"></p></div></div>',
+      );
+      for (const id of ["pageDoor", "pageHouse"])
+        $(id).onclick = () => {
+          if (!story.caption($(id).textContent!)) {
+            $("pageHint").textContent = first
+              ? "Look for the whole building, from roof to floor."
+              : "It swings open when you welcome a guest.";
+            return;
+          }
+          if (!save()) return;
+          following = first;
+          if (first)
+            panel(
+              "A sketch for Medina",
+              "<p>House! Just like the sign over your home. Take the sketch east to Medina by the lake. She’s adding the last label.</p>",
+            );
+          else {
+            panel(
+              "A page for the village",
+              picture(true) +
+                '<p>“Door! Now even our youngest readers can find their way into the story. Will you keep a copy for the next circle?”</p><small>ILLUSTRATED STORY　·　JOURNAL AND HOME</small><p><button id="lakeBook">Read the illustrated story</button></p>',
+            );
+            $("lakeBook").onclick = openPage;
+          }
+        };
+      return;
+    }
     if (near === "bilal" && !p.circle) {
       const greeting = lesson.card(welcome);
       panel(
@@ -232,9 +312,12 @@ export function gatheringUI(
         if (story.finish($("openBook").textContent!) && save()) {
           panel(
             "Story keeper",
-            "<p>Medina opens the book to a drawing of the lake.</p><p>“I saw a second village in the water. When I threw a pebble, every window shook. A minute later the houses were back, and the windows were full of stars.”</p><p>Bilal puts up a shelf for the group’s books. Your studied cards are now available here.</p><small>★ +1 REPUTATION</small>",
+            "<p>Medina opens the book to a drawing of the lake.</p><p>“" +
+              lakeStory +
+              "”</p><p>Bilal puts up a shelf for the group’s books. Your studied cards are now available here.</p><small>★ +1 REPUTATION</small>",
           );
           $("close").textContent = "Say goodbye";
+          following = false;
           startGuests("farewell");
         }
       };
@@ -252,6 +335,9 @@ export function gatheringUI(
               (p.minutes % 1440 < 1020 ? "today." : "tomorrow.")) +
           '</p><button id="host" class="primary">Host the reading circle</button>'
         : '<button id="readShelf" class="primary">Browse the reading shelf</button><button id="decorate">Decorate room</button>') +
+        (p.lakePage === "bound"
+          ? '<button id="lakeBook">Read the illustrated story</button>'
+          : "") +
         '<button id="other">Other activities</button>',
     );
     $("other").onclick = normal;
@@ -269,6 +355,7 @@ export function gatheringUI(
         }
       };
     else {
+      if ($("lakeBook")) $("lakeBook").onclick = openPage;
       $("readShelf").onclick = read;
       $("decorate").onclick = decorate;
     }

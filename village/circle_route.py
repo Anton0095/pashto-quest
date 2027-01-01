@@ -28,7 +28,7 @@ with sync_playwright() as w:
     def saved():
         return page.evaluate("key=>JSON.parse(localStorage.getItem(key))",key)
     def snap(name):
-        page.screenshot(path=f"/tmp/{name}28.jpg",quality=94)
+        page.screenshot(path=f"/tmp/{name}31.jpg",quality=94)
     def expect(name):
         page.wait_for_function("n=>!document.querySelector('#storyCompass').hidden && document.querySelector('#destination').textContent.includes(n)",arg=name)
     def travel(name):
@@ -107,4 +107,47 @@ with sync_playwright() as w:
     assert saved()["circle"]=="hosted" and saved()["education"]==state["education"]
     assert not errors,errors
     print("PASS circle route, closed stall, pause, reload, hosting, retries and learning isolation")
+    click("#trackPage")
+    travel("Bilal")
+    press("e")
+    snap("sketch")
+    click("#pageDoor")
+    assert not saved().get("lakePage") and "roof" in page.inner_text("#pageHint")
+    click("#pageHouse")
+    assert saved()["lakePage"]=="sketch"
+    click("#close")
+    page.reload()
+    travel("Medina")
+    press("e")
+    snap("caption")
+    click("#pageHouse")
+    assert saved()["lakePage"]=="sketch" and "guest" in page.inner_text("#pageHint")
+    click("#pageDoor")
+    assert saved()["lakePage"]=="bound"
+    snap("bound")
+    click("#lakeBook")
+    assert "windows were full of stars" in page.inner_text("dialog")
+    snap("illustration")
+    click("#close")
+    press("e")
+    assert "Story keeper" in page.inner_text("dialog")
+    click("#close")
+    page.reload()
+    page.wait_for_selector("canvas[data-view]")
+    press("j")
+    assert not page.locator("#trackPage").count()
+    click("#lakeBook")
+    assert page.locator(".lakePage").count()==1
+    click("#close")
+    home=saved()
+    home.update(x=-7,z=10)
+    page.goto("http://localhost:8173/")
+    page.evaluate("([key,s])=>localStorage.setItem(key,JSON.stringify(s))",[key,home])
+    page.goto("http://localhost:8173/Saykanda.html")
+    page.wait_for_selector("canvas[data-view]")
+    press("e")
+    click("#lakeBook")
+    assert "windows were full of stars" in page.inner_text("dialog")
+    assert saved()["education"]==state["education"] and not errors,errors
+    print("PASS sketch, both captions, retries, route resumption, recognition, Journal, home and learning isolation")
     b.close()

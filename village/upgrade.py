@@ -16,6 +16,10 @@ if "--story" in argv:
     state["story"] = "apple"
 if "--notes" in argv:
     state["notes"] = ["duck", "fish"]
+if "--hosted" in argv:
+    state["circle"]="hosted"
+    state["decor"]={"picture":"left","rug":"indigo"}
+    state["quest"].update(lamp=True,placed=True)
 state.update(x=-10.4, z=1.45)
 url = "http://localhost:8173/Saykanda.html"
 with sync_playwright() as w:
@@ -56,6 +60,14 @@ with sync_playwright() as w:
     assert current()["errand"]["paused"]
     assert current()["errand"]["order"] == record["errand"]["order"]
     assert current()["education"] == record["education"]
+    if "--hosted" in argv:
+        assert current()["circle"]==record["circle"]=="hosted"
+        assert current()["decor"]==record["decor"]==state["decor"]
+        assert "lakePage" not in current()
+        page.keyboard.press("Escape")
+        page.keyboard.press("j")
+        page.wait_for_selector("#trackPage")
+        print("PASS existing Story keeper, decoration and new route availability")
     if "--story" in argv:
         assert current()["story"] == record["story"] == "apple"
         assert "trackStory" not in current()

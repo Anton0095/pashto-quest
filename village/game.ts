@@ -237,7 +237,7 @@ ${(["coat", "skin", "hair"] as const)
     const next = newcomerStop(p, ...r.objective());
     return `<section class="journey" id="welcomeGoals"><small>A PLACE IN SAYKANDA　·　${count} / ${goals.length}</small>
       <div>${goals.map(([name, done]) => '<div class="goal' + (done ? " achieved" : "") + '"><span aria-label="' + (done ? "Complete" : "Open") + '">' + (done ? "✓" : "○") + "</span> " + name + "</div>").join("")}</div>
-      <p>${q.invited ? "Pass the Stage 1 library challenge, then ask Bilal about the reading circle." : next.name + " · " + (next.arrived ? next.action : next.place)}</p></section>`;
+      <p>${p.circle === "hosted" ? "You brought the reading circle together at home." : q.invited ? "Pass the Stage 1 library challenge, then ask Bilal about the reading circle." : next.name + " · " + (next.arrived ? next.action : next.place)}</p></section>`;
   }
   const info = () => `<p>${r.objective()[1]} · ${r.coins()} coins</p>
 ${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${pack()}
@@ -306,7 +306,11 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
         panel(
           "Bilal",
           q.delivered
-            ? "Thanks again, friend. Deena sells reading lamps under the green awning."
+            ? p.lakePage === "bound"
+              ? "The children are reading your lake story at the stall, Story keeper."
+              : p.lakePage === "sketch"
+                ? "Medina is waiting for the sketch by the lake."
+                : "Thanks again, friend. Deena sells reading lamps under the green awning."
             : q.parcel
               ? 'Is that the new book for our reading group?<p><button id="deliver">Hand over the book</button></p>'
               : "I’m waiting for a new book from the school.",
@@ -413,7 +417,11 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
           return panel(
             "Medina",
             q.invited
-              ? "See you at the next reading circle, my friend."
+              ? p.lakePage === "bound"
+                ? "The children have started looking for stars in the water. Thank you, Story keeper."
+                : p.circle === "hosted"
+                  ? "I left my sketch with Bilal under the red awning."
+                  : "See you at the next reading circle, my friend."
               : "Have you seen the library? It’s west of the school.",
           );
         panel(
