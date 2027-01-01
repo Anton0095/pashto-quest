@@ -14,10 +14,17 @@ const code = (
     format: "esm",
   })
 ).outputFiles[0].text;
-const { Ground, store, initial, key, packPrevious, unpackPrevious } =
-  await import(
-    "data:text/javascript;base64," + Buffer.from(code).toString("base64")
-  );
+const {
+  Ground,
+  store,
+  initial,
+  key,
+  checkpointCache,
+  packPrevious,
+  unpackPrevious,
+} = await import(
+  "data:text/javascript;base64," + Buffer.from(code).toString("base64")
+);
 let fail = "";
 const memory = new Map([
   ["pashto-town-days-v1", "original"],
@@ -38,6 +45,10 @@ for (let j = 0; j < 120; j++) {
   db.save(p);
 }
 const safe = memory.get(key);
+const bad = structuredClone(p);
+bad.education.library.attemptSequence = -1;
+assert.throws(() => db.save(bad));
+assert.equal(memory.get(key), safe);
 p.minutes++;
 for (const k of [key + ":previous", key]) {
   fail = k;
@@ -118,4 +129,21 @@ assert.equal(memory.get("pashto-town-days-v1"), "original");
 assert.equal(memory.get("pashto-quest-rpg-world-v1"), "legacy world");
 console.log(
   "PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation",
+);
+globalThis.window = globalThis;
+const cache = checkpointCache();
+cache.schedule(large);
+const fallback = cache.get(large);
+assert.equal(unpackPrevious(fallback), large);
+let native = fallback;
+for (let i = 0; i < 40 && native === fallback; i++) {
+  await new Promise((r) => setTimeout(r, 50));
+  native = cache.get(large);
+}
+assert(native !== fallback);
+assert.equal(unpackPrevious(native), large);
+assert.equal(unpackPrevious(cache.get(large + " ")), large + " ");
+delete globalThis.window;
+console.log(
+  "PASS changed education rejected, prepared and fallback backup round trips",
 );

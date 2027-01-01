@@ -22,7 +22,7 @@ import { signs } from "./signs";
 import { village } from "./village";
 import { game } from "./game";
 import { controls, defaults, deviceDefaults, type Action } from "./controls";
-import { store, type Save } from "./save";
+import { key as saveKey, store, type Save } from "./save";
 import {
   download,
   resetProgress,
@@ -37,7 +37,39 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const canvas = $<HTMLCanvasElement>("canvas"),
   modal = $<HTMLDialogElement>("dialog");
+function startupIssue(title: string, details: string, raw?: string | null) {
+  document.body.classList.add("quiet");
+  modal.innerHTML =
+    '<small>PASHTO QUEST　 /　 SAYKANDA</small><h2></h2><p></p><button id="retryBoot" class="primary">Try again</button>';
+  $("h2").textContent = title;
+  modal.querySelector("p")!.textContent = details;
+  if (raw) {
+    const button = document.createElement("button");
+    button.textContent = "Export stored data";
+    button.onclick = () => download(raw);
+    modal.append(button);
+  }
+  $("#retryBoot").onclick = () => location.reload();
+  modal.oncancel = (e) => e.preventDefault();
+  modal.showModal();
+}
 function run() {
+  let raw: string | null;
+  try {
+    raw = localStorage.getItem(saveKey);
+  } catch {
+    return startupIssue(
+      "Browser storage is unavailable",
+      "Allow site data for this game and retry in the same browser profile. If you opened a file, use the included local launcher. Keep your existing site data to preserve progress.",
+    );
+  }
+  if (!canvas.getContext("webgl2", { alpha: true, antialias: false })) {
+    return startupIssue(
+      "WebGL 2 is unavailable",
+      "Enable graphics acceleration and restart your browser, or try a browser with WebGL 2 support. You can export an existing save before switching browsers.",
+      raw,
+    );
+  }
   const sim = world(canvas);
   const db = store(sim.ground);
   let state: Save;
@@ -373,7 +405,7 @@ ${[book, fresh]
 <label>Environment<input id="environment" type="range" min="0" max="1" step=".05" value="${o.environment}"></label><label>Interface<input id="ui" type="range" min="0" max="1" step=".05" value="${o.ui}"></label><label>Voice volume<input type="range" min="0" max="1" step=".1" id="volume" value="${o.voice}"></label><hr>
 <label>Lower resolution<input id="low" type="checkbox" ${o.low ? "checked" : ""}></label>
 <label>Sun shadows<input id="shadows" type="checkbox" ${shadows && !o.low ? "checked" : ""} ${o.low ? "disabled" : ""} aria-describedby="shadowHint"></label>
-<p id="shadowHint" class="hint">Try turning shadows off if full resolution feels slow. Lower resolution always turns shadows off.</p>
+<p id="shadowHint" class="hint">Try turning shadows off if the game feels slow. Lower resolution always turns shadows off.</p>
 <label>Look speed<input id="speed" type="range" min=".2" max="3" step=".1" value="${i.sensitivity}"></label>
 
 <hr>Choose a binding and press a key. Drag to look.

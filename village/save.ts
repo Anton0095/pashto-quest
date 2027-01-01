@@ -8,7 +8,7 @@ import { validFriends, type Pupil } from "./friendship";
 import { validPlacards, type Placards } from "./placards";
 import { validCircle, type Circle } from "./circle";
 import { validErrand, type Errand } from "./orders";
-import { packPrevious } from "./checkpoint";
+import { checkpointCache } from "./checkpoint";
 import { validCourse, type Visit } from "./course";
 import { initialQuest, quest } from "./quest";
 import { school } from "./school";
@@ -77,7 +77,12 @@ function sameShape(a: any, b: any): boolean {
   );
 }
 export function store(ground: Ground) {
+  const backup = checkpointCache();
+  let educationSnapshot: string | undefined;
   function validate(s: Save) {
+    return check(s, false);
+  }
+  function check(s: Save, sameEducation: boolean) {
     const template = initial();
     if (
       s.version !== 1 ||
@@ -127,7 +132,7 @@ export function store(ground: Ground) {
           visit: "",
         },
       ) ||
-      !validEducation(s.education) ||
+      (!sameEducation && !validEducation(s.education)) ||
       (s.kite !== undefined &&
         (!s.quest.invited || !["paper", "star"].includes(s.kite))) ||
       !validFriends(s) ||
@@ -189,18 +194,29 @@ export function store(ground: Ground) {
   }
   function load() {
     const value = previous === null ? initial() : decode(previous);
+    if (previous !== null) {
+      educationSnapshot = JSON.stringify(value.education);
+      backup.schedule(previous);
+    }
     verified = true;
     return value;
   }
   function save(s: Save) {
-    const raw = JSON.stringify(validate(s));
+    // Only reuse the last successful education check for byte-identical
+    // learning data. Still check all village and course relationships.
+    const education = JSON.stringify(s.education);
+    const raw = JSON.stringify(
+      check(s, education !== undefined && education === educationSnapshot),
+    );
     if (localStorage.getItem(key) !== previous)
       throw Error("Another copy changed this save");
     if (previous === raw) return;
     if (previous !== null && verified)
-      localStorage.setItem(key + ":previous", packPrevious(previous));
+      localStorage.setItem(key + ":previous", backup.get(previous));
     localStorage.setItem(key, raw);
     previous = raw;
+    educationSnapshot = education;
+    backup.schedule(raw);
     verified = true;
   }
   function reset(current: Save) {

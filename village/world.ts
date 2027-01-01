@@ -399,7 +399,13 @@ export function world(canvas: HTMLCanvasElement) {
   let reduced = false;
   renderer.shadowMap.autoUpdate = false;
   function resize() {
-    const ratio = reduced ? 0.55 : Math.min(devicePixelRatio, 1.5);
+    if (innerWidth < 1 || innerHeight < 1) return;
+    // Bound the 3D buffer on high-DPI displays. The HUD stays at native resolution.
+    const pixels = reduced ? 1280 * 720 : 1920 * 1080;
+    const ratio = Math.min(
+      reduced ? 0.55 : Math.min(devicePixelRatio, 1.5),
+      Math.sqrt(pixels / (innerWidth * innerHeight)),
+    );
     if (
       canvas.width === Math.floor(innerWidth * ratio) &&
       canvas.height === Math.floor(innerHeight * ratio) &&
