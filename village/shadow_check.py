@@ -14,7 +14,10 @@ state["view"].update(first=False, pitch=.15, yaw=0)
 with sync_playwright() as api:
     browser = api.chromium.launch(executable_path="/usr/bin/chromium",
         args=["--no-sandbox", "--enable-unsafe-swiftshader"])
-    for version, path in enumerate(sys.argv[1:], 25):
+    start = 34 if "--current" in sys.argv else 25
+    paths = [arg for arg in sys.argv[1:] if arg != "--current"]
+    assert len(paths) == 2
+    for version, path in enumerate(paths, start):
         html = ZipFile(path).read("Saykanda.html")
         page = browser.new_page(viewport={"width":820, "height":600})
         errors = []
@@ -55,21 +58,22 @@ with sync_playwright() as api:
         page.evaluate("window.t+=75")
         check("hour",count+1)
         page.screenshot(path=f"/tmp/hour{version}.png")
-        if version == 26:
-            assert Path("/tmp/hour25.png").read_bytes()==Path("/tmp/hour26.png").read_bytes()
+        if version == start + 1:
+            assert Path(f"/tmp/hour{start}.png").read_bytes()==Path(f"/tmp/hour{version}.png").read_bytes()
+        if version >= 26:
             page.click("#settings")
             assert page.is_checked("#shadows")
             page.click("#shadows")
-            page.screenshot(path="/tmp/settings26.png")
+            page.screenshot(path=f"/tmp/settings{version}.png")
             page.click("#close")
             check("off",2)
-            page.screenshot(path="/tmp/unlit26.png")
-            assert Path("/tmp/unlit26.png").read_bytes()!=Path("/tmp/hour26.png").read_bytes()
+            page.screenshot(path=f"/tmp/unlit{version}.png")
+            assert Path(f"/tmp/unlit{version}.png").read_bytes()!=Path(f"/tmp/hour{version}.png").read_bytes()
             page.click("#settings")
             page.click("#shadows")
             page.click("#close")
             check("live re-enable",3)
-            assert page.screenshot()==Path("/tmp/hour26.png").read_bytes()
+            assert page.screenshot()==Path(f"/tmp/hour{version}.png").read_bytes()
             page.click("#settings")
             page.click("#shadows")
             page.click("#close")
@@ -82,6 +86,7 @@ with sync_playwright() as api:
             assert page.is_disabled("#shadows")
             page.click("#close")
             check("low",0,451)
+            page.screenshot(path=f"/tmp/low{version}.png")
             page.click("#settings")
             page.click("#low")
             assert not page.is_checked("#shadows")
@@ -96,5 +101,8 @@ with sync_playwright() as api:
             page.click("#close")
             check("restored",2)
         page.close()
-    assert version==26
+    if start == 34:
+        for mode in ("unlit", "low"):
+            assert Path(f"/tmp/{mode}34.png").read_bytes()==Path(f"/tmp/{mode}35.png").read_bytes()
+        print("PASS identical screenshots with shadows on, off and reduced resolution")
     browser.close()

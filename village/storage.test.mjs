@@ -147,3 +147,28 @@ delete globalThis.window;
 console.log(
   "PASS changed education rejected, prepared and fallback backup round trips",
 );
+
+// Whitespace and key order in imported data must never be
+// interpreted as a cached range in a save encoded by this session.
+const input = initial();
+memory.set(key, JSON.stringify(input, null, 2));
+const formatted = open();
+const loaded = formatted.load();
+loaded.minutes++;
+formatted.save(loaded);
+assert.deepEqual(
+  JSON.parse(memory.get(key)),
+  JSON.parse(JSON.stringify(loaded)),
+);
+const baseline = memory.get(key);
+const invalid = structuredClone(loaded);
+invalid.education.saveSchemaVersion = 8;
+assert.equal(JSON.stringify(invalid).length, baseline.length);
+assert.throws(() => formatted.save(invalid));
+assert.equal(memory.get(key), baseline);
+loaded.minutes++;
+formatted.save(loaded);
+assert.equal(unpackPrevious(memory.get(key + ":previous")), baseline);
+console.log(
+  "PASS formatted import, same-length mutation rejected, record assembly and previous snapshot",
+);

@@ -22,7 +22,9 @@ export const paint = new T.ShaderMaterial({
     uniform DirectionalLight directionalLights[1];
     struct HemisphereLight { vec3 direction; vec3 skyColor; vec3 groundColor; };
     uniform HemisphereLight hemisphereLights[1];
+    #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
     varying vec3 shade;
+    #endif
     varying vec3 lit;
     varying float distanceZ;
     void main(){
@@ -36,7 +38,9 @@ export const paint = new T.ShaderMaterial({
       DirectionalLight sun=directionalLights[0];
       vec3 ambient=mix(sky.groundColor,sky.skyColor,0.5+0.5*dot(transformedNormal,sky.direction));
       vec3 beam=sun.color*max(0.,dot(transformedNormal,sun.direction));
+      #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
       shade=pow(color*ambient*RECIPROCAL_PI,vec3(0.454545));
+      #endif
       lit=pow(color*(ambient+beam)*RECIPROCAL_PI,vec3(0.454545));
     }`,
   fragmentShader: `
@@ -63,12 +67,19 @@ export const paint = new T.ShaderMaterial({
     }
     uniform vec3 fogColor;
     uniform float fogDensity;
+    #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
     varying vec3 shade;
+    #endif
     varying vec3 lit;
     varying float distanceZ;
     void main(){
       float z=max(0.,distanceZ)*fogDensity;
-      gl_FragColor=vec4(mix(mix(shade,lit,sunlight()),fogColor,1.-exp(-z*z)),1.);
+      #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+      vec3 base=mix(shade,lit,sunlight());
+      #else
+      vec3 base=lit;
+      #endif
+      gl_FragColor=vec4(mix(base,fogColor,1.-exp(-z*z)),1.);
     }`,
 });
 
