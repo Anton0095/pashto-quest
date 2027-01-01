@@ -27,6 +27,7 @@ export function newcomerStop(
   key: Place,
   task: string,
   action?: string,
+  lessonStage = 1,
 ) {
   const indoor = key === "shelf" || key === "home";
   const door = key === "home" ? { x: -7, z: 12.8 } : { x: 0, z: -2.2 };
@@ -55,7 +56,7 @@ export function newcomerStop(
       prompt =
         key === "muhammad-jan"
           ? "Start the library challenge"
-          : "Open the Stage 1 lesson";
+          : "Open the Stage " + lessonStage + " lesson";
   }
   return {
     x: spot.x,

@@ -148,6 +148,11 @@ for (let day = 1; day <= 14; day++) {
     assert(!p.visit);
     assert(!track.available(place));
     checkpoint();
+    if (day === 2 && place === "school" && process.argv.includes("later")) {
+      writeFileSync("/tmp/later.json", JSON.stringify(p));
+      console.log("PASS Stage 2 school fixture");
+      process.exit(0);
+    }
   }
   for (let attempt = day === 1 ? 0 : 1; attempt <= 1; attempt++) {
     track.start("challenge");

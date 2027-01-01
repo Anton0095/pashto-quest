@@ -6,6 +6,7 @@ import {
   type Stop,
   type Question,
 } from "./course";
+import { newcomerStop } from "./newcomer";
 import { target, locations } from "./quest";
 import type { Save } from "./save";
 import type { Card } from "./school";
@@ -56,7 +57,9 @@ export function itinerary(
             : track.current() === place
               ? "Resume"
               : destination() === place
-                ? "Tracking"
+                ? day() === 1 || pin === place
+                  ? "Tracking"
+                  : "Next"
                 : possible
                   ? "Track"
                   : "Locked";
@@ -80,16 +83,32 @@ export function itinerary(
     document.querySelectorAll<HTMLButtonElement>("[data-pin]").forEach(
       (b) =>
         (b.onclick = () => {
+          if (p.trackStory) {
+            delete p.trackStory;
+            if (!save()) return;
+          }
           evening.pause();
           pin = b.dataset.pin as Stop;
           document.querySelector("dialog")!.close();
         }),
     );
   }
-  function firstStop() {
-    if (!p.quest.invited || day() !== 1) return;
+  // Stage 1 guides automatically. Later stages only take the compass
+  // when the player picks a stop or has unfinished work there.
+  function lessonStop() {
+    if (!active()) return;
     const next = destination();
-    if (next) return { key: stations[next], task: "Stage 1 · " + names[next] };
+    if (!next || (day() !== 1 && !track.current() && pin !== next)) return;
+    return newcomerStop(
+      p,
+      stations[next],
+      "Stage " + day() + " · " + names[next],
+      undefined,
+      day(),
+    );
+  }
+  function pinnedHere() {
+    return !!pin && track.available(pin) && target(p) === stations[pin];
   }
   function guidance() {
     if (!active()) return "";
@@ -311,5 +330,5 @@ export function itinerary(
     $("check").onclick = () => submit(words());
     refresh();
   }
-  return { interact, guidance, progress, bind, firstStop };
+  return { interact, guidance, progress, bind, lessonStop, pinnedHere };
 }

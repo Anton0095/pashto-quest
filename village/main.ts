@@ -4,7 +4,6 @@ import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
 import { kite } from "./kite";
-import { newcomerStop } from "./newcomer";
 import { routeCompass } from "./compass";
 import { bindStory, storyJournal } from "./story";
 import { talkWork } from "./work";
@@ -88,8 +87,7 @@ function run() {
     if (evening && !community.playing()) return evening;
     if (community.guidance()) return;
     if (!p.quest.invited) return adventure.newcomer();
-    const next = route.firstStop();
-    if (next) return newcomerStop(p, next.key, next.task);
+    return route.lessonStop();
   }
   function save() {
     if (reloading) return false;
@@ -169,11 +167,19 @@ function run() {
       !adventure.prompt()
     )
       return talkWork(worker, panel, line, p, save);
-    if (a === "use" && !trade.interact())
-      circle.interact(
-        () => route.interact(() => adventure.interact(meet)),
-        () => adventure.interact(meet),
-      );
+    if (a === "use" && !trade.interact()) {
+      const ordinary = () => adventure.interact(meet);
+      // A selected workshop shares its location with the shelf or
+      // Medina’s sketch. Keep both reachable through Other activities.
+      if (
+        route.pinnedHere() &&
+        !gathering(p) &&
+        !circle.guide() &&
+        !p.trackStory
+      )
+        route.interact(() => circle.interact(ordinary, ordinary));
+      else circle.interact(() => route.interact(ordinary), ordinary);
+    }
 
     if (a === "view") i.first = !i.first;
     if (a === "hide") document.body.classList.toggle("quiet");
