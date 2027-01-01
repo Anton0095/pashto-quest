@@ -1,4 +1,14 @@
 import { restMesh, stationary } from "./batches";
+import {
+  arrivalCamera,
+  arrivalDuration,
+  guestPose,
+  seatX,
+  seatY,
+  seatZ,
+  seatYaw,
+} from "./arrival";
+import { gathering } from "./circle";
 import { seatDrop } from "./rounds";
 import { room } from "./room";
 import { newcomerStop, type NewcomerStop } from "./newcomer";
@@ -21,7 +31,8 @@ export function game(
     a = p.avatar;
   const $ = (id: string) =>
     document.querySelector<HTMLButtonElement>("#" + id)!;
-  const guests = new Map<string, (seated: boolean) => void>();
+  const guests: ((here: boolean, dt: number) => void)[] = [];
+  let elapsed = arrivalDuration;
   for (const [k, color] of [
     ["hameed", 0x913f50],
     ["bilal", 0x3775a2],
@@ -39,26 +50,46 @@ export function game(
     if (k === "mina") body.g.scale.setScalar(0.78);
     const t = locations[k];
     if (k === "bilal" || k === "mina") {
-      // Bake each pose once. The courtyard rig bends hips, knees and elbows
-      // together and keeps the feet on the floor at either character scale.
+      const side = k === "bilal" ? -1 : 1;
       const standing = restMesh(body.g);
       standing.castShadow = true;
-      body.study(1, k === "mina" ? 0.55 : 0, k === "mina" ? -0.45 : 0);
+      const sit = (amount: number) =>
+        body.study(amount, side > 0 ? 0.55 : 0, side > 0 ? -0.45 : 0);
+      sit(1);
       const reading = restMesh(body.g);
-      reading.visible = false;
-      body.g.clear().add(standing, reading);
-      const side = k === "bilal" ? -1 : 1;
-      guests.set(k, (seated) => {
-        standing.visible = !seated;
-        reading.visible = seated;
-        if (seated) {
+      sit(0);
+      const pose = body.batchLimbs();
+      const moving = body.g.children.filter((c) => c.visible);
+      for (const part of moving) part.castShadow = false;
+      body.g.add(standing, reading);
+      let previous: number | undefined;
+      guests.push((here, dt) => {
+        const walking = here && elapsed < arrivalDuration;
+        standing.visible = !here;
+        reading.visible = here && !walking;
+        for (const part of moving) part.visible = walking;
+        if (walking) {
+          const frame = guestPose(side, elapsed);
+          const step =
+            previous === undefined ? 0 : Math.max(0, frame.distance - previous);
+          previous = frame.distance;
+          body.animate(dt, step);
+          if (frame.sit > 0) {
+            sit(frame.sit);
+            body.g.position.y = -seatDrop(frame.sit) * body.g.scale.y;
+          }
+          body.g.position.set(frame.x, frame.lift + body.g.position.y, frame.z);
+          body.g.rotation.y = frame.yaw;
+          pose();
+        } else if (here) {
           body.g.position.set(
-            -7 + side * 1.2,
-            0.063 - seatDrop(1) * body.g.scale.y,
-            8.72,
+            seatX(side),
+            seatY - seatDrop(1) * body.g.scale.y,
+            seatZ,
           );
-          body.g.rotation.y = -side * 0.74;
+          body.g.rotation.y = seatYaw(side);
         } else {
+          previous = undefined;
           body.g.position.set(t.x, 0, t.z);
           body.g.rotation.y = 0;
         }
@@ -67,7 +98,32 @@ export function game(
     body.g.position.set(t.x, 0, k === "saleha" ? -3.18 : t.z);
     sim.scene.add(body.g);
   }
-  const drawRoom = room(p, sim, guests);
+  const furnishings = room(p, sim);
+  let seated = false;
+  function drawRoom(dt = 0) {
+    const here = gathering(p);
+    if (here !== seated) {
+      seated = here;
+      sim.shadows();
+    }
+    furnishings();
+    for (const guest of guests) guest(here, dt);
+  }
+  function skipArrival() {
+    elapsed = arrivalDuration;
+  }
+  function startArrival() {
+    if (!p.steady && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      elapsed = 0;
+  }
+  function arrival(dt: number) {
+    if (!gathering(p)) skipArrival();
+    if (elapsed >= arrivalDuration) return;
+    const view = arrivalCamera(elapsed);
+    drawRoom(dt);
+    elapsed += dt;
+    return view;
+  }
   function update() {
     sim.lamp.visible = q.placed;
     sim.lamp.position.set(q.left ? -9.7 : -4.5, 0.05, 8.1);
@@ -389,6 +445,10 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
     },
     welcomeJournal,
     drawRoom,
+    startArrival,
+    skipArrival,
+    arrival,
+    arriving: () => elapsed < arrivalDuration,
     avatar,
     info,
     map,

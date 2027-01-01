@@ -1,3 +1,10 @@
+import {
+  guestPose,
+  arrivalDuration,
+  seatX,
+  seatZ,
+  seatYaw,
+} from "./arrival.ts";
 import { build } from "esbuild";
 import assert from "node:assert/strict";
 import { plugin } from "./bridge.mjs";
@@ -45,6 +52,41 @@ for (const x of [-22, -16, -9, -4, 4, 10, 16, 22])
   for (const z of [-11, 4.55, x <= -9 ? 23 : 17]) ground.wall(x, z, 0.46, 0.46);
 ground.wall(18.5, 10, 6.4, 1.5);
 ground.wall(7, -19.2, 10.3, 0.43);
+let minGap = Infinity;
+for (let i = 0; i <= arrivalDuration * 120; i++) {
+  const t = i / 120;
+  const pair = [-1, 1].map((side) => {
+    const p = guestPose(side, t);
+    assert(ground.free(p.x, p.z), JSON.stringify(p));
+    if (i) {
+      const prev = guestPose(side, (i - 1) / 120);
+      assert(distance(prev, p) < 2 / 120);
+      const angle = p.yaw - prev.yaw;
+      assert(Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle))) < 0.1);
+    }
+    if (p.sit > 0) {
+      const thigh = 0.262 * (side < 0 ? 1 : 0.78),
+        offset = thigh * (1 - Math.sin((p.sit * Math.PI) / 2));
+      assert(
+        distance(
+          p,
+          pt(
+            seatX(side) + offset * Math.sin(seatYaw(side)),
+            seatZ + offset * Math.cos(seatYaw(side)),
+          ),
+        ) < 1e-6,
+      );
+    }
+    if (t === arrivalDuration) assert.equal(p.sit, 1);
+    return p;
+  });
+  minGap = Math.min(minGap, distance(...pair));
+}
+assert(minGap > 0.7);
+console.log(
+  "PASS arrival clearance, motion and seating at 120 Hz, minimum separation",
+  minGap,
+);
 function check(start, end, ride, detour = false) {
   const path = route(start, end, ride);
   const title = JSON.stringify({ start, end, ride, path });

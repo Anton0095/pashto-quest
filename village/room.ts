@@ -1,14 +1,11 @@
 import * as T from "three";
 import { part, type world } from "./world";
 import { rig } from "./batches";
+import { seatY, seatX, seatZ, seatYaw } from "./arrival";
 import { gathering } from "./circle";
 import type { Save } from "./save";
 
-export function room(
-  p: Save,
-  sim: ReturnType<typeof world>,
-  guests: Map<string, (seated: boolean) => void>,
-) {
+export function room(p: Save, sim: ReturnType<typeof world>) {
   const evening = new T.Group(),
     shelf = new T.Group();
   const wood = 0x713e2a,
@@ -108,8 +105,12 @@ export function room(
   evening.position.set(-7, 0, 9);
   for (const s of [-1, 1]) {
     const seat = new T.Group();
-    seat.position.set(s * 1.2, 0.063, -0.28);
-    seat.rotation.y = -s * 0.74;
+    seat.position.set(
+      seatX(s) - evening.position.x,
+      seatY,
+      seatZ - evening.position.z,
+    );
+    seat.rotation.y = seatYaw(s);
     if (s === 1) seat.scale.setScalar(0.78);
     evening.add(seat);
     for (const i of [-1, 1])
@@ -266,6 +267,5 @@ export function room(
     );
     for (const { name, rug } of rugs) rug.visible = p.decor?.rug === name;
     shelf.visible = p.circle === "hosted";
-    for (const seat of guests.values()) seat(here);
   };
 }

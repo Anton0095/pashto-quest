@@ -16,6 +16,7 @@ export function gatheringUI(
   panel: (title: string, body: string) => void,
   line: (c: Card, hide?: boolean) => string,
   save: () => boolean,
+  startArrival: () => void,
 ) {
   const story = circle(p, lesson),
     $ = (id: string) => document.getElementById(id)!;
@@ -258,7 +259,10 @@ export function gatheringUI(
           p.z = 11.12;
           p.view.yaw = 0;
           p.view.pitch = 0.225;
-          if (save()) document.querySelector("dialog")!.close();
+          if (save()) {
+            startArrival();
+            document.querySelector("dialog")!.close();
+          }
         }
       };
     else {
