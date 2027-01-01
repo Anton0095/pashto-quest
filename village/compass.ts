@@ -1,3 +1,4 @@
+import type { NewcomerStop } from "./newcomer";
 import { deliveryStop } from "./orders";
 import { lengthOf, type Navigator } from "./path";
 import { trackedWorker, nextWork } from "./story";
@@ -14,14 +15,17 @@ export function routeCompass(p: Save, navigate: Navigator) {
   const hide = () => {
     if (!root.hidden) root.hidden = true;
   };
-  function update(worker: Worker | undefined, near?: string) {
-    const delivery = deliveryStop(p);
+  function update(
+    worker: Worker | undefined,
+    near?: string,
+    guide?: NewcomerStop,
+  ) {
+    const delivery = deliveryStop(p) ?? guide;
     const r = delivery ?? worker;
     const index = trackedWorker(p);
     if (
       (!delivery && index === undefined) ||
-      p.visit ||
-      p.education.activeChallenge
+      (!guide && (p.visit || p.education.activeChallenge))
     )
       return hide();
     if (root.hidden) root.hidden = false;
@@ -41,7 +45,7 @@ export function routeCompass(p: Save, navigate: Navigator) {
     } else if (delivery?.arrived) {
       heading += " · Nearby";
       detail = delivery.action;
-    } else if (near === name) {
+    } else if (!delivery && near === name) {
       heading += " · Nearby";
       detail = "Open Journal → Meet " + name;
     } else if (!delivery && riding && Math.hypot(p.x - r.x, p.z - r.z) < 2) {
@@ -62,7 +66,7 @@ export function routeCompass(p: Save, navigate: Navigator) {
     const arrow =
       !!next &&
       !delivery?.arrived &&
-      near !== name &&
+      (!!delivery || near !== name) &&
       !(!delivery && riding && r && Math.hypot(p.x - r.x, p.z - r.z) < 2);
     if (dial.hidden === arrow) dial.hidden = !arrow;
     if (arrow) {

@@ -4,7 +4,7 @@ import { plugin } from "./bridge.mjs";
 const out = await build({
   stdin: {
     contents:
-      "export {goods,merchant,deliveryStop,counterX,depotZ} from './orders';export {house} from './architecture';export {part} from './world';export {buildings,Ground} from './physics';export {navigatorFor,lengthOf} from './path';export {shiftAt} from './calendar'",
+      "export {newcomerStop} from './newcomer';export {goods,merchant,deliveryStop,counterX,depotZ} from './orders';export {house} from './architecture';export {part} from './world';export {buildings,Ground} from './physics';export {navigatorFor,lengthOf} from './path';export {shiftAt} from './calendar'",
     resolveDir: process.cwd(),
   },
   plugins: [plugin],
@@ -13,6 +13,7 @@ const out = await build({
   format: "esm",
 });
 const {
+  newcomerStop,
   goods,
   merchant,
   deliveryStop,
@@ -111,6 +112,53 @@ for (const riding of [false, true]) {
     riding ? "mounted" : "on foot",
   );
 }
+const arrival = {
+  x: 0,
+  z: 5,
+  minutes: 540,
+  quest: { invited: false },
+  education: {},
+};
+for (const riding of [false, true]) {
+  let current = { ...arrival, riding };
+  for (const key of [
+    "hameed",
+    "shelf",
+    "bilal",
+    "saleha",
+    "home",
+    "muhammad-jan",
+    "mina",
+    "hameed",
+  ]) {
+    const stop = newcomerStop(current, key, key);
+    check(current, stop, riding);
+    current = { ...current, x: stop.x, z: stop.z };
+    const here = newcomerStop(current, key, key);
+    assert(here.arrived, key);
+    if (riding && (key === "home" || key === "shelf")) {
+      assert.match(here.action, /Dismount/);
+      const inside = newcomerStop({ ...current, riding: false }, key, key);
+      check(current, inside, false);
+    }
+  }
+  console.log(
+    "PASS newcomer stops, school and home",
+    riding ? "with dismounts" : "on foot",
+  );
+}
+for (const minutes of [419, 420, 1139, 1140, 1440 + 420]) {
+  const stop = newcomerStop(
+    { ...arrival, x: 7, z: 0, minutes },
+    "saleha",
+    "lamp",
+  );
+  assert.equal(
+    stop.action.includes("07:00"),
+    minutes % 1440 < 420 || minutes % 1440 >= 1140,
+  );
+}
+console.log("PASS market opening boundaries");
 const a = pt(-20, 1),
   b = pt(-20, 6);
 assert.equal(check(a, b, false).length, 1);

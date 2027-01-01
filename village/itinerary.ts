@@ -84,6 +84,11 @@ export function itinerary(
         }),
     );
   }
+  function firstStop() {
+    if (!p.quest.invited || day() !== 1) return;
+    const next = destination();
+    if (next) return { key: stations[next], task: "Stage 1 · " + names[next] };
+  }
   function guidance() {
     if (!active()) return "";
     const next = destination();
@@ -294,5 +299,5 @@ export function itinerary(
     $("check").onclick = () => submit(words());
     refresh();
   }
-  return { interact, guidance, progress, bind };
+  return { interact, guidance, progress, bind, firstStop };
 }

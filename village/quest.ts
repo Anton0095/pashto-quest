@@ -61,7 +61,7 @@ export function quest(
             : !q.placed
               ? ["home", "Place your lamp at home"]
               : q.invited
-                ? ["hameed", "Reading circle • Complete"]
+                ? ["hameed", "Medina invited"]
                 : lesson.stat(welcome).correctAttempts
                   ? ["mina", "Invite Medina by the lake"]
                   : ["muhammad-jan", "Meet Muhammad Jan west of school"];

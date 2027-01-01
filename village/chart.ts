@@ -1,3 +1,4 @@
+import type { NewcomerStop } from "./newcomer";
 import { lengthOf, type Navigator } from "./path";
 import { trackedWorker, nextWork } from "./story";
 import { shifts, shiftAt } from "./calendar";
@@ -9,7 +10,12 @@ import { locations, places } from "./quest";
 import { deliveryStop, goods, merchant, counterX, depotZ } from "./orders";
 import type { Save } from "./save";
 
-export function chart(p: Save, navigate: Navigator, playing = false) {
+export function chart(
+  p: Save,
+  navigate: Navigator,
+  playing = false,
+  newcomer?: NewcomerStop,
+) {
   const open = p.quest.invited && p.education.challenges[1]?.passed;
   const points: { x: number; z: number; name: string }[] = places.map(
     (k) => locations[k],
@@ -26,11 +32,11 @@ export function chart(p: Save, navigate: Navigator, playing = false) {
     ? `<rect x="15.3" y="9.25" width="6.4" height="1.5" rx=".4" fill="#527437"/>${gul ? '<circle cx="' + gul.x + '" cy="' + gul.z + '" r=".55" fill="#1a6360" stroke="#f7ce66" stroke-width=".16"/>' : ""}`
     : "";
   const target = trackedWorker(p);
-  const delivery = deliveryStop(p);
+  const delivery = deliveryStop(p) ?? newcomer;
   const active =
     delivery ?? (target === undefined ? undefined : shiftAt(p.minutes, target));
   const mounted = !!(p.riding || p.errand?.cycling);
-  const path = active ? navigate(p, active, mounted) : [];
+  const path = active && !newcomer?.arrived ? navigate(p, active, mounted) : [];
   const pointsList = [p, ...path]
     .map((q) => q.x.toFixed(2) + "," + q.z.toFixed(2))
     .join(" ");
@@ -53,15 +59,17 @@ export function chart(p: Save, navigate: Navigator, playing = false) {
         (delivery?.name ?? shifts[target!].name) +
         " · " +
         (active?.place ?? "Off duty · " + nextWork(p.minutes, target!).label) +
-        (path.length
-          ? " · " +
-            (mounted ? "Ride" : "Walk") +
-            " · " +
-            Math.round(lengthOf(p, path)) +
-            " m"
-          : active
-            ? " · No clear route"
-            : "") +
+        (newcomer?.arrived
+          ? " · Nearby · " + newcomer.action
+          : path.length
+            ? " · " +
+              (mounted ? "Ride" : "Walk") +
+              " · " +
+              Math.round(lengthOf(p, path)) +
+              " m"
+            : active
+              ? " · No clear route"
+              : "") +
         "</div>";
   const workers = shifts
     .map(({ name }, i) => {

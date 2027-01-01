@@ -681,3 +681,19 @@ dialog:has(.fitting) {
 .marketItem bdi { line-height: 1.42; font-size: 1.95em; }
 .marketItem em { display: block; }
 #packGoods { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#welcomeGoals .goal {
+  padding: .14em 0;
+}
+#welcomeGoals .goal span {
+  display: inline-block;
+  width: 1.3em;
+  color: #ffce80;
+}
+#welcomeGoals .achieved, #welcomeGoals .achieved span {
+  color: #9be1ca;
+}
+#welcomeGoals p {
+  margin: .7em 0 0;
+  padding-top: .6em;
+  border-top: 1px solid #ffe8a94d;
+}

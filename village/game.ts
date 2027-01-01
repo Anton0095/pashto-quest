@@ -1,11 +1,12 @@
 import { stationary } from "./batches";
 import { room } from "./room";
+import { newcomerStop, type NewcomerStop } from "./newcomer";
 import { chart } from "./chart";
 import type { Save } from "./save";
 import { locations, target, quest } from "./quest";
 import { person, type world } from "./world";
 import { practice } from "./speech";
-import { school, welcome, type Card } from "./school";
+import { school, book, fresh, welcome, type Card } from "./school";
 export function game(
   p: Save,
   sim: ReturnType<typeof world>,
@@ -51,7 +52,7 @@ export function game(
   function avatar() {
     panel(
       a.created ? "Wardrobe" : "Welcome to Saykanda",
-      `${a.created ? "" : "<p>Help Ms Hameed open a reading room. Find her by the turquoise school door.</p>"}
+      `${a.created ? "" : "<p>Help Ms Hameed open a reading room. Follow the gold arrow to the turquoise school door. Open the Journal for a map.</p>"}
 <div class="fitting"><div class="mirror">
 <canvas id="look" width="360" height="500" role="img" aria-label="Outfit preview"></canvas>
 <button id="turn" type="button">↻ Turn</button></div><div class="choices">
@@ -131,14 +132,32 @@ ${(["coat", "skin", "hair"] as const)
     ]
       .filter(Boolean)
       .join(" · ") || "Empty";
+  function welcomeJournal() {
+    if (p.education.challenges[1]?.passed) return "";
+    const labels = [book, fresh].filter(
+      (id) => lesson.stat(id).correctAttempts,
+    ).length;
+    const goals: [string, boolean][] = [
+      ["Check the school labels · " + labels + "/2", labels === 2],
+      ["Bring Bilal the new book", q.delivered],
+      ["Set up a reading lamp at home", q.placed],
+      ["Learn Muhammad Jan’s greeting", !!lesson.stat(welcome).correctAttempts],
+      ["Invite Medina", q.invited],
+    ];
+    const count = goals.filter(([, done]) => done).length;
+    const next = newcomerStop(p, ...r.objective());
+    return `<section class="journey" id="welcomeGoals"><small>A PLACE IN SAYKANDA　·　${count} / ${goals.length}</small>
+      <div>${goals.map(([name, done]) => '<div class="goal' + (done ? " achieved" : "") + '"><span aria-label="' + (done ? "Complete" : "Open") + '">' + (done ? "✓" : "○") + "</span> " + name + "</div>").join("")}</div>
+      <p>${q.invited ? "Pass the Stage 1 library challenge, then ask Bilal about the reading circle." : next.name + " · " + (next.arrived ? next.action : next.place)}</p></section>`;
+  }
   const info = () => `<p>${r.objective()[1]} · ${r.coins()} coins</p>
 ${p.errand?.completed ? "<p>Edris · Friend</p>" : ""}<small>PACK</small>　${pack()}
 <p>Bilal · ${q.delivered ? "Friend" : "Acquaintance"}　 Reputation +${Number(q.delivered) + Number(q.invited) + Number(p.circle === "hosted") + Number(!!p.placards?.rewarded)}</p>
-${q.invited ? "<p>★ Circle host　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
+${q.invited ? "<p>★ Medina invited　•　Medina is a friend</p>" : q.delivered ? "<p>Bilal suggests asking Muhammad Jan at the west library how to welcome a new reader.</p>" : ""}
 ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
 <button id="outfit">Wardrobe</button><button id="wait">Wait 6 hours</button><hr>`;
-  function map(playing = false) {
-    panel("Village map", chart(p, sim.navigate, playing));
+  function map(playing = false, guide?: NewcomerStop) {
+    panel("Village map", chart(p, sim.navigate, playing, guide));
   }
   function status() {
     const [key, task] = r.objective(),
@@ -315,8 +334,8 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
         $("invite").onclick = () => {
           if (r.invite()) {
             panel(
-              "Circle host",
-              "<p>Count me in! I’ll bring a story for the group.</p>+6 coins　•　+1 reputation<p>Medina is now a friend.</p>",
+              "Medina joined the group",
+              "<p>Count me in! I’ll bring a story for the group.</p>+6 coins　•　+1 reputation<p>Medina is now a friend.</p><p>Next, meet Ms Hameed at school for Stage 1. Pass the library challenge, then ask Bilal about hosting the reading circle at home.</p>",
             );
             save();
           }
@@ -340,6 +359,10 @@ ${q.delivered ? "<p>★ First delivery　•　Iris tunic unlocked</p>" : ""}
     }
   }
   return {
+    newcomer() {
+      return newcomerStop(p, ...r.objective());
+    },
+    welcomeJournal,
     drawRoom,
     avatar,
     info,

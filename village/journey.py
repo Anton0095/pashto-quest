@@ -170,7 +170,7 @@ with sync_playwright() as w:
     page.reload()
     page.wait_for_selector("canvas[data-view]")
     key("j")
-    assert "10 coins" in page.inner_text("dialog") and "Circle host" in page.inner_text(
+    assert "10 coins" in page.inner_text("dialog") and "Medina invited" in page.inner_text(
         "dialog"
     )
     print("passed invite and once-only reward after reload")

@@ -4,6 +4,7 @@ import { lookout } from "./lookout";
 import { journal as fieldJournal, onShore } from "./field";
 import { inClub } from "./mural";
 import { kite } from "./kite";
+import { newcomerStop } from "./newcomer";
 import { routeCompass } from "./compass";
 import { bindStory, storyJournal } from "./story";
 import { talkWork } from "./work";
@@ -74,6 +75,12 @@ function run() {
     cycle = cargo(sim, p);
   const circle = gatheringUI(p, lesson, panel, line, save);
   const route = itinerary(p, panel, line, save);
+  function newcomer() {
+    if (!p.avatar.created || p.trackStory || community.guidance()) return;
+    if (!p.quest.invited) return adventure.newcomer();
+    const next = route.firstStop();
+    if (next) return newcomerStop(p, next.key, next.task);
+  }
   function save() {
     if (reloading) return false;
     try {
@@ -224,7 +231,7 @@ function run() {
       "Field journal",
       `<div class="journalBar"><small>LEVEL ${status(p.education).level}　 •　 ${p.education.xp} XP</small><button id="journalSettings">Settings</button></div>
 <div class="quick"><button id="map">Map</button><button id="timetable">Timetable &amp; wait</button><button id="manage">Save options</button></div>
-${storyJournal(p)}
+${adventure.welcomeJournal()}${storyJournal(p)}
 <section class="journey"><small>AROUND SAYKANDA</small><div>${community.readingButton()}${watch.info()}${ridge.info()}${garden.info()}${community.playing() ? "" : flying.info()}${circle.info()}${trade.info()}${trade.toggle()}${placards.info()}${placards.toggle()}</div></section>
 ${route.progress()}${adventure.info()}${community.info()}
 <hr><small>STUDY RECORD</small>
@@ -265,7 +272,7 @@ ${[book, fresh]
       p.minutes += 360;
       modal.close();
     };
-    $("#map").onclick = () => adventure.map(community.assembled());
+    $("#map").onclick = () => adventure.map(community.assembled(), newcomer());
     $("#grammar").onclick = () => reference(false, panel, line);
     $("#dictionary").onclick = () => reference(true, panel, line);
     $("#save").onclick = () => {
@@ -647,7 +654,8 @@ ${Object.entries(i.devices)
       if (p.circle === "visiting" && !gathering(p)) p.circle = "planned";
       adventure.drawRoom();
       const time = life.tick(dt, moved);
-      compass.update(life.tracked(), life.colleague()?.name);
+      const guide = newcomer();
+      compass.update(life.tracked(), life.colleague()?.name, guide);
       community.tick(dt, life.walkers);
       fx(moved);
       if (clockText.textContent !== time) clockText.textContent = time;
@@ -699,6 +707,7 @@ ${Object.entries(i.devices)
           community.guidance() ||
           placards.guide() ||
           trade.guidance() ||
+          guide?.task ||
           route.guidance() ||
           adventure.status();
       if (objective.textContent !== task) objective.textContent = task;
