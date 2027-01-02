@@ -2,6 +2,20 @@
 const puppeteer = require("puppeteer-core");
 const assert = require("node:assert/strict");
 const key = "pashto-quest:3d:prototype-1";
+function readSlot(raw) {
+  const unpack = (text) =>
+    JSON.parse(
+      text.startsWith("gzip1:")
+        ? require("node:zlib")
+            .gunzipSync(Buffer.from(text.slice(6), "base64"))
+            .toString()
+        : text,
+    );
+  const state = unpack(raw);
+  if (typeof state.education === "string")
+    state.education = unpack(state.education);
+  return state;
+}
 async function test(engine) {
   const firefox = engine === "firefox";
   const browser = await puppeteer.launch({
@@ -29,11 +43,11 @@ async function test(engine) {
     };
     const shot = (name) =>
       page.screenshot({
-        path: "/tmp/" + engine + name + "34.jpg",
+        path: "/tmp/" + engine + name + "41.jpg",
         quality: 92,
       });
     const read = () =>
-      page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
+      page.evaluate((k) => localStorage.getItem(k), key).then(readSlot);
     await page.goto("http://127.0.0.1:8174/");
     await click("#arrive");
     await page.waitForSelector("canvas[data-view=third]");
@@ -76,17 +90,20 @@ async function test(engine) {
     );
     await page.keyboard.press("j");
     await page.waitForSelector("#save");
-    const previous = await page.evaluate((k) => {
-      const prev = localStorage.getItem(k + ":previous");
-      localStorage.setItem(k, "damaged");
-      return JSON.parse(prev);
-    }, key);
+    const previous = await page
+      .evaluate((k) => {
+        const prev = localStorage.getItem(k + ":previous");
+        localStorage.setItem(k, "damaged");
+        return prev;
+      }, key)
+      .then(readSlot);
     await click("#save");
-    await page.waitForSelector("dialog output");
-    assert.match(
-      await page.$eval("dialog", (el) => el.innerText),
-      /Another copy/,
+    await page.waitForSelector("#saveConflict");
+    assert.equal(
+      await page.evaluate((k) => localStorage.getItem(k), key),
+      "damaged",
     );
+    await shot("Conflict");
     await page.reload();
     await page.waitForSelector("dialog output");
     page.once("dialog", (dialog) => dialog.accept());

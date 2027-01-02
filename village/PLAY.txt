@@ -1,6 +1,12 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 40 · Returning to Saykanda
+Update 41 · One game tab at a time
+Save and close the active game before choosing Try again in another tab.
+If the stored save changes, play pauses. Export this tab’s progress first.
+Reload from storage discards unsaved changes and opens the stored journey.
+If the stored save was removed, the game starts at character creation.
+
+Returning to Saykanda
 Switching away pauses travel. Hiding the tab saves progress and stops
 voice playback and recording. After returning, release gamepad buttons
 and centre both sticks before playing. Press movement keys again.

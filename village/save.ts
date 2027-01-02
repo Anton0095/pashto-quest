@@ -223,6 +223,9 @@ export function store(ground: Ground) {
     verified = true;
     return value;
   }
+  function changed() {
+    return localStorage.getItem(key) !== previous;
+  }
   function save(s: Save) {
     // Only reuse the last successful education check for byte-identical
     // learning data. Still check all village and course relationships.
@@ -238,8 +241,7 @@ export function store(ground: Ground) {
       (packed ? JSON.stringify(packed) : education) +
       "," +
       village;
-    if (localStorage.getItem(key) !== previous)
-      throw Error("Another copy changed this save");
+    if (changed()) throw Error("Another copy changed this save");
     if (previous === raw) return;
     if (previous !== null && verified)
       localStorage.setItem(
@@ -259,5 +261,5 @@ export function store(ground: Ground) {
     Object.assign(fresh.view, { map, devices, sensitivity, first });
     save(fresh);
   }
-  return { load, save, validate, decode, reset };
+  return { load, save, validate, decode, reset, changed };
 }

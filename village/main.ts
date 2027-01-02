@@ -127,7 +127,8 @@ function run() {
   let interrupted: HTMLDialogElement | undefined;
   let prev: number | undefined;
   let blurred = false;
-  const paused = () => blurred || document.hidden || !!interrupted;
+  let conflict = false;
+  const paused = () => conflict || blurred || document.hidden || !!interrupted;
   let autosave: number | undefined;
   function restartAutosave() {
     window.clearInterval(autosave);
@@ -136,13 +137,13 @@ function run() {
     }, 8000);
   }
   function save() {
-    if (reloading) return false;
+    if (reloading || conflict) return false;
     try {
       db.save(p);
       restartAutosave();
       return true;
     } catch (e) {
-      recovery(db, String(e));
+      if (!checkStorage()) recovery(db, String(e));
       return false;
     }
   }
@@ -161,11 +162,48 @@ function run() {
     prev = undefined;
     pad.suspend();
   }
+  // Storage events can be delayed while a page is frozen. Compare the live
+  // record on return too, and keep the write-time check inside the store.
+  function checkStorage() {
+    if (conflict || reloading) return true;
+    let unavailable = false;
+    try {
+      if (!db.changed()) return false;
+    } catch {
+      unavailable = true;
+    }
+    conflict = true;
+    resetInput();
+    stop();
+    window.clearInterval(autosave);
+    const notice = document.createElement("dialog");
+    notice.id = "saveConflict";
+    notice.setAttribute("aria-labelledby", "conflictTitle");
+    notice.innerHTML = `<small>PASHTO QUEST　 /　 SAYKANDA</small>
+      <h2 id="conflictTitle">${unavailable ? "Cannot read the save" : "The stored save changed"}</h2>
+      <p>Play and saving are paused. Export this tab’s progress to keep a separate copy. Reloading uses the browser’s stored data and discards unsaved changes and unfinished answers.</p>
+      <button id="keepProgress" class="primary">Export this tab’s progress</button>
+      <button id="loadStored">Reload from storage</button>`;
+    notice.oncancel = (e) => e.preventDefault();
+    document.body.append(notice);
+    $("#keepProgress").onclick = () => download(JSON.stringify(p));
+    $("#loadStored").onclick = () => {
+      if (confirm("Discard this tab’s unsaved changes and reload from storage?"))
+        reload();
+    };
+    notice.showModal();
+    return true;
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === null || event.key === saveKey) checkStorage();
+  });
+  window.addEventListener("pageshow", () => checkStorage());
   window.addEventListener("blur", () => {
     blurred = true;
     resetInput();
   });
   window.addEventListener("focus", () => {
+    checkStorage();
     blurred = false;
     prev = undefined;
   });
@@ -177,14 +215,17 @@ function run() {
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) leavePage();
-    else resetInput();
+    else {
+      checkStorage();
+      resetInput();
+    }
   });
   window.addEventListener("pagehide", leavePage);
 
   // Keep the original dialog, draft fields and current lesson intact.
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
-    if (interrupted) return;
+    if (interrupted || conflict) return;
     resetInput();
     stop();
     const notice = document.createElement("dialog");
@@ -427,8 +468,7 @@ ${[book, fresh]
     $("#grammar").onclick = () => reference(false, panel, line);
     $("#dictionary").onclick = () => reference(true, panel, line);
     $("#save").onclick = () => {
-      save();
-      if (modal.querySelector("#save")) $("#save").textContent = "Saved";
+      if (save() && modal.querySelector("#save")) $("#save").textContent = "Saved";
     };
     $("#resetProgress").onclick = () => {
       panel(
