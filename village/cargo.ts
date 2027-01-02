@@ -57,7 +57,19 @@ function produce(g: T.Group, item: Good, x: number, y: number, z: number) {
     );
   }
 }
-function stall(item: Good) {
+const smallFruit = new T.IcosahedronGeometry(0.5);
+function distantProduce(g: T.Group, item: Good, x: number, z: number) {
+  if (item === "bread")
+    part(g, x, 1.03, z, 0.49, 0.17, 0.32, 0xf3ac52, smallFruit);
+  else if (item === "apple")
+    part(g, x, 1.065, z, 0.25, 0.25, 0.25, 0xe24020, smallFruit);
+  else {
+    const water = item === "water";
+    part(g, x, 1.13, z, 0.23, 0.36, 0.23, water ? 0x389ed1 : 0xfff9db);
+    part(g, x, 1.37, z, 0.13, 0.12, 0.13, water ? 0x155786 : 0xc14b38);
+  }
+}
+export function stall(item: Good, distant = false) {
   const g = new T.Group();
   g.position.set(counterX(item), 0, depotZ);
   part(g, 0, 0.49, 0, 3.5, 0.92, 1.23, brown);
@@ -71,10 +83,23 @@ function stall(item: Good) {
     const c =
       j % 2 ? white : [0xcd672d, 0xbe4942, 0x3486ad, teal][goods.indexOf(item)];
     part(g, j * 0.44, 2.59, 0, 0.44, 0.11, 1.97, c).rotation.x = 0.15;
-    part(g, j * 0.44, 2.33, 0.96, 0.44, 0.31, 0.11, c, sphere);
+    part(
+      g,
+      j * 0.44,
+      2.33,
+      0.96,
+      0.44,
+      0.31,
+      0.11,
+      c,
+      distant ? smallFruit : sphere,
+    );
   }
   for (let j = -2; j <= 2; j++)
-    for (const s of [-1, 1]) produce(g, item, j * 0.58, 0.95, s * 0.26);
+    for (const s of [-1, 1]) {
+      if (distant) distantProduce(g, item, j * 0.58, s * 0.26);
+      else produce(g, item, j * 0.58, 0.95, s * 0.26);
+    }
   rig(g);
   return g;
 }
@@ -113,7 +138,11 @@ export function cargo(sim: ReturnType<typeof world>, p: Save) {
   edris.g.position.set(merchant.x, 0, merchant.z);
   const { g, wheels } = trike();
   const bazaar = new T.Group();
-  bazaar.add(g, edris.g, ...goods.map(stall));
+  bazaar.add(
+    g,
+    edris.g,
+    ...goods.map((item) => sim.landmark(stall(item), stall(item, true))),
+  );
   sim.scene.add(bazaar);
   const boxes = goods.map((item) => {
     const box = new T.Group();

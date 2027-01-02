@@ -126,6 +126,27 @@ export function rig(root: T.Group) {
     g.add(combine(list));
   }
 }
+// Static, single-batch landmarks in village coordinates. Switch geometry
+// before visibility checks so culling always sees the selected bounds.
+export function landmarkDetail(near: T.Group, far: T.Group) {
+  const mesh = near.children[0] as T.Mesh;
+  const full = mesh.geometry;
+  const simple = (far.children[0] as T.Mesh).geometry;
+  full.computeBoundingBox();
+  const bounds = full.boundingBox!.clone().translate(near.position);
+  return (camera: T.PerspectiveCamera, reduced: boolean) => {
+    // Prefer detail on approach. The two-metre band avoids flickering
+    // when the camera follows a player turning at the boundary.
+    const limit = mesh.geometry === full ? 16 : 14;
+    mesh.geometry =
+      reduced &&
+      camera.fov >= 55 &&
+      bounds.distanceToPoint(camera.position) > limit
+        ? simple
+        : full;
+  };
+}
+
 export function landscape(land: T.Group, scene: T.Scene) {
   const tiles = new Map<string, Solid[]>();
   for (const obj of land.children as Solid[]) {

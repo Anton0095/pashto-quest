@@ -29,10 +29,12 @@ const outfits: Record<Resident, [number, number, number]> = {
   sanaa: [0xd89527, 0x952728, 0x452719],
   zamir: [0x344066, 0x89562d, 0x281b1a],
 };
-function court() {
+export function court(distant = false) {
   const g = new T.Group();
   g.position.set(yard.x, 0, yard.z);
-  const disc = new T.CylinderGeometry(0.5, 0.5, 1, 32);
+  const disc = new T.CylinderGeometry(0.5, 0.5, 1, distant ? 16 : 32);
+  const top = new T.CircleGeometry(0.5, 16).rotateX(-Math.PI / 2);
+  const panel = new T.PlaneGeometry();
   for (const [j, color] of [
     brick,
     ivory,
@@ -42,7 +44,8 @@ function court() {
     brick,
   ].entries()) {
     const d = [7.6, 7.3, 7.1, 3.7, 3.48, 3.32][j];
-    part(g, 0, 0.024 + j * 0.006, 0, d, 0.042, d, color, disc);
+    if (distant && j > 0) part(g, 0, 0.045 + j * 0.006, 0, d, 1, d, color, top);
+    else part(g, 0, 0.024 + j * 0.006, 0, d, 0.042, d, color, disc);
   }
   for (let j = 0; j < 16; j++) {
     const a = (j * Math.PI) / 8;
@@ -62,8 +65,17 @@ function court() {
   part(g, 0, 0.096, 0, 1.02, 0.012, 1.02, teal, disc);
   part(g, 0, 0.108, 0, 0.56, 0.012, 0.56, ivory).rotation.y = 0.785;
   // Painted brick garden wall, open on the south and west.
+  if (distant) {
+    part(g, 0, 0.61, -4.2, 10.23, 1.22, 0.36, brick);
+    part(g, 0, 1.26, -4.2, 10.24, 0.11, 0.48, ivory);
+  }
   for (let j = -5; j <= 5; j++) {
     const x = j * 0.93;
+    if (distant) {
+      part(g, x, 0.7, -3.97, 0.52, 0.52, 1, teal, panel).rotation.z = 0.785;
+      part(g, x, 0.7, -3.935, 0.28, 0.28, 1, ivory, panel).rotation.z = 0.785;
+      continue;
+    }
     part(g, x, 0.61, -4.2, 0.93, 1.22, 0.36, brick);
     part(g, x, 1.26, -4.2, 0.94, 0.11, 0.48, ivory);
     part(g, x, 0.7, -4, 0.52, 0.52, 0.06, teal).rotation.z = 0.785;
@@ -93,7 +105,7 @@ function court() {
   return g;
 }
 export function cast(sim: ReturnType<typeof world>, p: Save) {
-  const g = court();
+  const g = sim.landmark(court(), court(true));
   const display = exhibition(sim.scene, p);
   const lights = lanterns(sim.scene, p);
   sim.scene.add(g);

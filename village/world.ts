@@ -8,7 +8,7 @@ import { terrain } from "./terrain";
 import { elevation } from "./physics";
 import { yard, courtHeight } from "./rounds";
 import * as T from "three";
-import { rig, landscape, paint, limbBatch } from "./batches";
+import { rig, landscape, paint, limbBatch, landmarkDetail } from "./batches";
 import { buildings, Ground, type Point } from "./physics";
 import type { controls } from "./controls";
 const cube = new T.BoxGeometry(),
@@ -344,6 +344,7 @@ export function world(canvas: HTMLCanvasElement) {
       );
   }
   const visibility = landscape(land, scene);
+  const landmarks: ReturnType<typeof landmarkDetail>[] = [];
   const doors = buildings.map(
     ([x, z]) =>
       new T.Box3(
@@ -434,6 +435,10 @@ export function world(canvas: HTMLCanvasElement) {
   return {
     ground,
     navigate: navigatorFor(ground),
+    landmark(near: T.Group, distant: T.Group) {
+      landmarks.push(landmarkDetail(near, distant));
+      return near;
+    },
     clock: houses[0].clock!,
     sun,
     ambient,
@@ -532,6 +537,7 @@ export function world(canvas: HTMLCanvasElement) {
       }
       valley.visible = !inside;
       visibility(camera, reduced, inside);
+      for (const select of landmarks) select(camera, reduced);
       const height = lift.toFixed(3);
       if (canvas.dataset.height !== height) canvas.dataset.height = height;
       if (canvas.dataset.enclosed !== String(inside))
