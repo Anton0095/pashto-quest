@@ -1,0 +1,150 @@
+== build37 ==
+
+> build
+> tsc && node build.mjs
+
+== package37 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-37.zip 1279755 62e95ab1a8e1a8ff94c577564dad82f1a6c16c90c1b3229c54cdde647eb4e2c9
+== unit37 ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS changed education rejected, prepared and fallback backup round trips
+PASS formatted import, same-length mutation rejected, record assembly and previous snapshot
+PASS Stage 14 fallback, compact reload, quota, mutation, stale writer, malformed data, schema, reset and backup
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'door', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== full37 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+1 30 62516 612
+2 45 156229 1318
+3 60 242512 2063
+4 75 354759 2838
+5 90 448992 3653
+6 105 555710 4508
+7 130 661920 5373
+8 145 770701 6143
+9 160 894125 6953
+10 175 994153 7713
+11 190 1092203 8363
+12 205 1191965 9043
+13 220 1292755 9663
+14 245 1351978 10043
+Max storage characters (current plus recovery) 1587756
+PASS normal
+== skip37 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+== base37 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-36.zip
+sample 1 heap MiB 17.07 nodes 76 listeners 47 legs started, autosaves, calls/triangles/geometries/textures [3, 2, '32,21984,73,5']
+sample 2 heap MiB 17.24 nodes 74 listeners 47 legs started, autosaves, calls/triangles/geometries/textures [6, 4, '37,30270,73,5']
+sample 3 heap MiB 17.36 nodes 74 listeners 47 legs started, autosaves, calls/triangles/geometries/textures [9, 6, '35,23234,73,5']
+sample 4 heap MiB 17.42 nodes 74 listeners 47 legs started, autosaves, calls/triangles/geometries/textures [12, 9, '40,27210,73,5']
+slot, characters, ms [['backup', 155106, 3.2], ['active', 1382949, 109.9], ['backup', 150354, 0.8], ['active', 1382951, 53.5], ['backup', 150358, 2.8], ['active', 1382950, 21.1], ['backup', 150354, 0.4], ['active', 1382949, 13.5], ['backup', 150354, 1.4], ['active', 1382950, 26], ['backup', 150358, 0.8], ['active', 1382951, 36.1], ['backup', 150358, 0.6], ['active', 1382950, 43.9], ['backup', 150358, 1.7], ['active', 1382949, 48.2], ['backup', 150358, 0.5], ['active', 1382950, 47.1]]
+fps 22.4 p95 ms 100.0 autosave ms [130.8, 76, 41.8, 27.8, 44.4, 49.7, 98.3, 89, 69.2] median 69.2
+PASS repeated street traversals and autosaves with unchanged learning history
+== soak37 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-37.zip
+sample 1 heap MiB 17.55 nodes 75 listeners 47 legs started, autosaves, calls/triangles/geometries/textures [4, 2, '33,21770,73,5']
+sample 2 heap MiB 17.56 nodes 74 listeners 47 legs started, autosaves, calls/triangles/geometries/textures [7, 4, '34,27422,73,5']
+sample 3 heap MiB 17.75 nodes 76 listeners 47 legs started, autosaves, calls/triangles/geometries/textures [9, 6, '37,26354,73,5']
+sample 4 heap MiB 17.61 nodes 75 listeners 47 legs started, autosaves, calls/triangles/geometries/textures [12, 9, '39,30274,73,5']
+slot, characters, ms [['backup', 155106, 1.1], ['active', 150645, 0.3], ['backup', 150645, 0.5], ['active', 150647, 0.3], ['backup', 150647, 0.2], ['active', 150646, 0.3], ['backup', 150646, 0.9], ['active', 150645, 1.9], ['backup', 150645, 0.4], ['active', 150647, 0.2], ['backup', 150647, 0.4], ['active', 150646, 0.1], ['backup', 150646, 0.2], ['active', 150645, 0.1], ['backup', 150645, 0.8], ['active', 150647, 0.6], ['backup', 150647, 0.3], ['active', 150647, 0.2]]
+fps 27.4 p95 ms 83.3 autosave ms [20.2, 24.5, 12.5, 20.4, 19.4, 39, 41.3, 16, 15.1] median 20.2
+PASS repeated street traversals and autosaves with unchanged learning history
+== recover37 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-37.zip {'characters': 150626, 'backup': 150627, 'changed': 28.899999999906868, 'repeat': 17.550000000279397}
+PASS plain Journal export matches initial learning history
+PASS independent gzip decode and Stage 14 recovery after damage
+== trans37 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-37.zip
+inside Spring　12:01　Rain
+outside Spring　16:01　Clear
+MiB 16.97 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.05913750000000262,2.3047875000000024', '26,19046,42,3']
+inside Spring　12:00　Clear
+outside Spring　16:00　Clear
+MiB 17.35 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.11827500000000479,2.6061750000000057', '25,18546,53,3']
+inside Spring　12:01　Clear
+outside Spring　16:00　Rain
+MiB 17.57 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.17741250000000774,2.6795625000000083', '26,18546,67,3']
+inside Summer　12:00　Rain
+outside Summer　16:00　Clear
+MiB 17.73 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.23655000000000992,2.3083500000000114', '24,18446,69,3']
+inside Summer　12:00　Clear
+outside Summer　16:00　Clear
+MiB 17.73 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.067687500000012,2.6097375000000156', '25,18546,69,3']
+inside Summer　12:00　Clear
+outside Summer　16:00　Rain
+MiB 17.77 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.12682500000001418,2.683125000000018', '26,18546,69,3']
+inside Autumn　12:01　Rain
+outside Autumn　16:00　Clear
+MiB 17.77 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.18596250000001713,2.3119125000000214', '24,18446,74,3']
+inside Autumn　12:01　Clear
+outside Autumn　16:00　Clear
+MiB 17.82 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.2451000000000202,2.6133000000000255', '25,18546,75,3']
+inside Autumn　12:01　Clear
+outside Autumn　16:01　Rain
+MiB 17.89 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.07623750000002227,2.686687500000029', '26,18546,76,3']
+inside Winter　12:01　Snow
+outside Winter　16:00　Clear
+MiB 17.86 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.13537500000002445,2.315475000000032', '25,18946,77,3']
+inside Winter　12:01　Clear
+outside Winter　16:00　Clear
+MiB 17.85 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.1945125000000265,2.6168625000000363', '25,18546,79,3']
+inside Winter　12:01　Clear
+outside Winter　16:00　Snow
+MiB 17.88 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.2536500000000287,2.6902500000000398', '26,18546,79,3']
+writes [auto, backup, ms] [[False, True, 0.9], [False, False, 0.2], [False, True, 0.6], [False, False, 0.2], [False, True, 2.1], [False, False, 1.5], [False, True, 0.1], [False, False, 0.1], [False, True, 0.4], [False, False, 0.1], [False, True, 0.8], [False, False, 0.3], [True, True, 0.9], [True, False, 0.3], [False, True, 0.3], [False, False, 0.1], [False, True, 0.6], [False, False, 0.1], [False, True, 0.2], [False, False, 0], [False, True, 0.3], [False, False, 0.1], [False, True, 1.5], [False, False, 0.2], [True, True, 1.3], [True, False, 0.3], [False, True, 0.7], [False, False, 0.2], [False, True, 0.4], [False, False, 0.1], [False, True, 0.6], [False, False, 0.1], [False, True, 1.4], [False, False, 32.3], [True, True, 0.4], [True, False, 0.6], [False, True, 0.2], [False, False, 0.1], [True, True, 0.3], [True, False, 3.8], [False, True, 3.9], [False, False, 0.6], [False, True, 0.5], [False, False, 0.1], [False, True, 0.9], [False, False, 0.2], [False, True, 2.7], [False, False, 2.4], [False, True, 0.4], [False, False, 0.2], [True, True, 0.6], [True, False, 0.1], [False, True, 2.5], [False, False, 0], [False, True, 0.5], [False, False, 0.1], [False, True, 0.6], [False, False, 0], [False, True, 0.3], [False, False, 0.1], [False, True, 0.3], [False, False, 0.1], [True, True, 2.6], [True, False, 0.7], [False, True, 0.2], [False, False, 0.2], [False, True, 0.4], [False, False, 0.1], [False, True, 0.4], [False, False, 0.2], [False, True, 0.3], [False, False, 0.1], [False, True, 1.5], [False, False, 34.7], [False, True, 0.7], [False, False, 0.3], [False, True, 0.5], [False, False, 3.9], [False, True, 0.3], [False, False, 0], [False, True, 0.3], [False, False, 1.9], [True, True, 0.4], [True, False, 0.1], [False, True, 15.9], [False, False, 0.3], [True, True, 0.6], [True, False, 0.1], [False, True, 0.9], [False, False, 0.4], [False, True, 0.4], [False, False, 0.1], [False, True, 0.5], [False, False, 0.1], [False, True, 0.5], [False, False, 0.1], [False, True, 0.6], [False, False, 0.2], [False, True, 1.7], [False, False, 0.1], [False, True, 0.4], [False, False, 0.1], [False, True, 0.6], [False, False, 0.2], [False, True, 0.3], [False, False, 0.1], [False, True, 6.5], [False, False, 2.9], [False, True, 0.9], [False, False, 0.3], [False, True, 0.5], [False, False, 0.2], [False, True, 0.4], [False, False, 2], [False, True, 0.2], [False, False, 0.1], [False, True, 0.4], [False, False, 0.1], [False, True, 0.8], [False, False, 0.1], [False, True, 0.4], [False, False, 0.2], [False, True, 0.6], [False, False, 0.9], [False, True, 0.2], [False, False, 3.5], [False, True, 0.3], [False, False, 0.1], [False, True, 0.3], [False, False, 0.2], [False, True, 0.4], [False, False, 0.4], [False, True, 0.3], [False, False, 0.4], [False, True, 0.3], [False, False, 0.3]]
+PASS transitions and Stage 14 reload
+== off37 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== up37 ==
+PASS existing Story keeper, decoration and new route availability
+PASS active story preserved, tracking off by default
+PASS two field notes preserved across the upgrade
+PASS five friendships and paper kite preserved across the upgrade
+PASS new client loaded order written by previous ZIP and paused without changing learning records
+== weekly37 ==
+7 Counter({'select': 17, 'build': 8})
+25 / 25 correct. Stage 8 is open at school.
+PASS week 1
+14 Counter({'select': 17, 'build': 8})
+25 / 25 correct. You completed all fourteen stages.
+PASS week 2
