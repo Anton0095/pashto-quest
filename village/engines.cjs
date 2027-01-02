@@ -43,12 +43,23 @@ async function test(engine) {
     };
     const shot = (name) =>
       page.screenshot({
-        path: "/tmp/" + engine + name + "41.jpg",
+        path: "/tmp/" + engine + name + "42.jpg",
         quality: 92,
       });
     const read = () =>
       page.evaluate((k) => localStorage.getItem(k), key).then(readSlot);
     await page.goto("http://127.0.0.1:8174/");
+    await page.waitForSelector("#arrive");
+    const waiting = await browser.newPage();
+    await waiting.goto(page.url());
+    await waiting.waitForSelector("#retryAccess");
+    await waiting.click("#retryAccess");
+    await waiting.waitForSelector("#retryAccess:enabled");
+    assert.match(
+      await waiting.$eval("dialog[open]", (el) => el.innerText),
+      /another tab/,
+    );
+    await page.bringToFront();
     await click("#arrive");
     await page.waitForSelector("canvas[data-view=third]");
     await shot("Village");
@@ -67,10 +78,50 @@ async function test(engine) {
     await page.waitForSelector("dialog bdi[lang=ps][dir=rtl]");
     await shot("Label");
     await click("#study");
+    // Force the next backup write to require new space in this disposable
+    // profile. Use the browser's real quota, without patching Storage.
+    const before = await page.evaluate((k) => {
+      localStorage.removeItem(k + ":previous");
+      let n = 0;
+      for (const size of [65536, 1024, 32]) {
+        const value = "x".repeat(size);
+        while (n < 512) {
+          try {
+            localStorage.setItem("qa-fill-" + n, value);
+            n++;
+          } catch (e) {
+            if (e.name !== "QuotaExceededError") throw e;
+            break;
+          }
+        }
+      }
+      if (!n || n === 512) throw Error("Quota not reached");
+      return localStorage.getItem(k);
+    }, key);
     await page.evaluate(() =>
       [...document.querySelectorAll("dialog button")]
         .find((b) => b.textContent === "book")
         .click(),
+    );
+    await page.waitForSelector("#storageFull[open]");
+    await page.keyboard.press("Escape");
+    await click("#retryWrite");
+    await page.waitForSelector("#storageFull [role=status]:not(:empty)");
+    assert.equal(
+      await page.evaluate((k) => localStorage.getItem(k), key),
+      before,
+    );
+    await shot("Full");
+    await page.evaluate(() => {
+      for (const k of Object.keys(localStorage))
+        if (k.startsWith("qa-fill-")) localStorage.removeItem(k);
+    });
+    await click("#retryWrite");
+    await page.waitForSelector("#storageFull", { hidden: true });
+    const answered = await read();
+    assert.notDeepEqual(answered.education, readSlot(before).education);
+    console.log(
+      "PASS real quota during lesson, failed retry, intact primary, retry after freeing space",
     );
     await click("#next");
     await click("#close");
@@ -116,6 +167,17 @@ async function test(engine) {
     await page.waitForSelector("canvas[data-view]");
     assert.deepEqual((await read()).education, previous.education);
     assert.deepEqual(errors, []);
+    await page.close();
+    await waiting.bringToFront();
+    await waiting.click("#retryAccess");
+    await waiting.waitForSelector("canvas[data-view]");
+    const resumed = readSlot(
+      await waiting.evaluate((k) => localStorage.getItem(k), key),
+    );
+    assert.deepEqual(resumed.education, previous.education);
+    console.log(
+      "PASS second tab excluded, in-place retry after close and education handoff",
+    );
     console.log(
       "PASS stale writer protection and confirmed checkpoint recovery",
     );

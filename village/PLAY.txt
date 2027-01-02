@@ -1,6 +1,12 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 41 · One game tab at a time
+Update 42 · Saving when storage is full
+If a save runs out of space, keep this tab open. Export current progress
+before closing or reloading. Allow more storage for the site if possible,
+then choose Retry save. Do not clear the game's site data. You can import
+your exported journey from the Journal in a browser with space available.
+
+One game tab at a time
 Save and close the active game before choosing Try again in another tab.
 If the stored save changes, play pauses. Export this tab’s progress first.
 Reload from storage discards unsaved changes and opens the stored journey.

@@ -128,7 +128,9 @@ function run() {
   let prev: number | undefined;
   let blurred = false;
   let conflict = false;
-  const paused = () => conflict || blurred || document.hidden || !!interrupted;
+  let pendingWrite: HTMLDialogElement | undefined;
+  const paused = () =>
+    conflict || blurred || document.hidden || !!interrupted || !!pendingWrite;
   let autosave: number | undefined;
   function restartAutosave() {
     window.clearInterval(autosave);
@@ -136,16 +138,69 @@ function run() {
       if (!modal.open && !paused()) save();
     }, 8000);
   }
+  // A lesson or quest has already applied its transaction. Let it render
+  // feedback behind the blocking notice so retry never replays the action.
   function save() {
-    if (reloading || conflict) return false;
+    return persist() !== "failed";
+  }
+  function persist() {
+    if (reloading || conflict) return "failed";
+    if (pendingWrite) return "pending";
     try {
       db.save(p);
       restartAutosave();
-      return true;
+      return "saved";
     } catch (e) {
-      if (!checkStorage()) recovery(db, String(e));
-      return false;
+      if (checkStorage()) return "failed";
+      if (e instanceof DOMException && e.name === "QuotaExceededError") {
+        pauseWrite();
+        return "pending";
+      }
+      recovery(db, String(e));
+      return "failed";
     }
+  }
+
+  function pauseWrite() {
+    resetInput();
+    stop();
+    window.clearInterval(autosave);
+    const notice = document.createElement("dialog");
+    pendingWrite = notice;
+    notice.id = "storageFull";
+    notice.setAttribute("aria-labelledby", "storageTitle");
+    notice.innerHTML = `<small>PASHTO QUEST　 /　 SAYKANDA</small>
+      <h2 id="storageTitle">Storage full</h2>
+      <p>Your latest progress is only in this tab. Export it before closing or reloading. Unfinished answers are excluded.</p>
+      <p>Allow more storage for this site, then retry. Clearing this site’s data deletes your saves.</p>
+      <button id="exportPending" class="primary">Export current progress</button>
+      <button id="retryWrite">Retry save</button>
+      <p role="status"></p>`;
+    notice.oncancel = (e) => e.preventDefault();
+    document.body.append(notice);
+    $("#exportPending").onclick = () => download(JSON.stringify(p));
+    $("#retryWrite").onclick = () => {
+      if (checkStorage()) return;
+      try {
+        db.save(p);
+      } catch {
+        if (!checkStorage())
+          notice.querySelector('[role="status"]')!.textContent =
+            "Still unable to save. Keep this tab open and export your progress.";
+        return;
+      }
+      pendingWrite = undefined;
+      notice.close();
+      notice.remove();
+      resetInput();
+      restartAutosave();
+      const button = modal.querySelector("#save");
+      if (button) button.textContent = "Saved";
+    };
+    // An action may open its feedback panel in the same event handler.
+    queueMicrotask(() => {
+      if (!conflict) notice.showModal();
+    });
   }
 
   const pad = controls(canvas, () => !modal.open && !paused(), press),
@@ -468,7 +523,8 @@ ${[book, fresh]
     $("#grammar").onclick = () => reference(false, panel, line);
     $("#dictionary").onclick = () => reference(true, panel, line);
     $("#save").onclick = () => {
-      if (save() && modal.querySelector("#save")) $("#save").textContent = "Saved";
+      if (persist() === "saved" && modal.querySelector("#save"))
+        $("#save").textContent = "Saved";
     };
     $("#resetProgress").onclick = () => {
       panel(
