@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
+from save_fixture import stored
 
 key = "pashto-quest:3d:prototype-1"
 state = json.loads(Path("/tmp/week-14.json").read_text())["state"]
@@ -35,6 +36,12 @@ with sync_playwright() as w:
             write.call(this,k,v)
             costs.push([auto,k.endsWith(':previous'),+(performance.now()-start).toFixed(1)])
         }""" % (key,key,json.dumps(json.dumps(state))))
+    repeat = "--repeat" in sys.argv
+    if repeat:
+        # Fixed simulation steps for comparing repeated routes, not FPS.
+        page.add_init_script("""const raf=window.requestAnimationFrame.bind(window)
+            let t=0
+            window.requestAnimationFrame=fn=>raf(()=>fn(t+=75))""")
     page.goto(url)
     page.wait_for_selector("canvas[data-view=first]")
     session = page.context.new_cdp_session(page)
@@ -55,7 +62,10 @@ with sync_playwright() as w:
         })""",[code,axis,dest])
     def menu(*buttons):
         for button in ("journal",*buttons):
-            page.click("#"+button)
+            if repeat:
+                page.evaluate("id=>document.getElementById(id).click()",button)
+            else:
+                page.click("#"+button)
         page.wait_for_selector("dialog",state="hidden")
         page.wait_for_timeout(250)
     def sample():
@@ -70,10 +80,10 @@ with sync_playwright() as w:
         print("inside",page.inner_text("#clock"))
         if cycle==0:
             assert "Rain" in page.inner_text("#clock")
-            page.screenshot(path="/tmp/school36.png")
+            page.screenshot(path="/tmp/school37.png")
         move("S",1,4.3)
         page.wait_for_selector("canvas[data-enclosed=false]")
-        if cycle==0: page.screenshot(path="/tmp/rain36.png")
+        if cycle==0: page.screenshot(path="/tmp/rain37.png")
         move("A",0,-1.8)
         page.keyboard.press("r")
         move("W",1,2.7)
@@ -88,12 +98,13 @@ with sync_playwright() as w:
         if cycle==0: assert "Clear" in page.inner_text("#clock")
         menu("dictionary","more","close")
         sample()
+        if cycle==9: page.screenshot(path="/tmp/winter37.png")
         assert not errors, errors
     print("writes [auto, backup, ms]",page.evaluate("costs"))
-    saved=page.evaluate("k=>JSON.parse(localStorage.getItem(k))",key)
+    saved=stored(page,key)
     assert saved["education"]==state["education"] and not saved["riding"]
     page.reload()
     page.wait_for_selector("canvas[data-view=first]")
-    assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).education",key)==state["education"]
+    assert stored(page,key)["education"]==state["education"]
     print("PASS transitions and Stage 14 reload")
     browser.close()

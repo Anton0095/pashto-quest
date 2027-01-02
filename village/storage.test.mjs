@@ -172,3 +172,64 @@ assert.equal(unpackPrevious(memory.get(key + ":previous")), baseline);
 console.log(
   "PASS formatted import, same-length mutation rejected, record assembly and previous snapshot",
 );
+
+// Opt in after generating /tmp/week-14.json with course.test.mjs weekly.
+if (process.argv.includes("--large")) {
+  const { readFileSync } = await import("node:fs");
+  const fixture = JSON.parse(readFileSync("/tmp/week-14.json", "utf8")).state;
+  const plain = JSON.stringify(fixture);
+  memory.set(key, plain);
+  const fallbackStore = open();
+  const first = fallbackStore.load();
+  first.minutes++;
+  fallbackStore.save(first);
+  assert.deepEqual(JSON.parse(memory.get(key)).education, fixture.education);
+  globalThis.window = globalThis;
+  const late = open();
+  const data = late.load();
+  async function compactAfterChange() {
+    for (let i = 0; i < 25; i++) {
+      await new Promise((r) => setTimeout(r, 80));
+      data.minutes++;
+      late.save(data);
+      if (typeof JSON.parse(memory.get(key)).education === "string") return;
+    }
+    assert.fail("Learning record did not compact");
+  }
+  await compactAfterChange();
+  const packed = memory.get(key);
+  assert(packed.length < plain.length / 3);
+  assert.deepEqual(open().load().education, fixture.education);
+  const other = open();
+  const staleData = other.load();
+  data.minutes++;
+  fail = key;
+  assert.throws(() => late.save(data), /quota/);
+  fail = "";
+  assert(memory.get(key) === packed);
+  data.education.typingPreferences.ps = true;
+  late.save(data);
+  assert(memory.get(key + ":previous") === packed);
+  assert.equal(open().load().education.typingPreferences.ps, true);
+  assert.throws(() => other.save(staleData), /Another copy/);
+  await compactAfterChange();
+  assert.deepEqual(open().load().education, data.education);
+  assert.deepEqual(late.decode(packed).education, fixture.education);
+  const corrupt = JSON.parse(packed);
+  corrupt.education = "gzip1:invalid!";
+  assert.throws(() => late.decode(JSON.stringify(corrupt)));
+  const invalid = structuredClone(data.education);
+  invalid.saveSchemaVersion = 8;
+  corrupt.education = packPrevious(JSON.stringify(invalid));
+  assert.throws(() => late.decode(JSON.stringify(corrupt)), /Invalid/);
+  late.reset(data);
+  assert.equal(open().load().education.xp, 0);
+  assert.deepEqual(
+    late.decode(memory.get(key + ":previous")).education,
+    data.education,
+  );
+  delete globalThis.window;
+  console.log(
+    "PASS Stage 14 fallback, compact reload, quota, mutation, stale writer, malformed data, schema, reset and backup",
+  );
+}

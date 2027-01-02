@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from collections import Counter
 from playwright.sync_api import sync_playwright
+from save_fixture import stored
 
 key = "pashto-quest:3d:prototype-1"
 with sync_playwright() as w:
@@ -27,9 +28,7 @@ with sync_playwright() as w:
         page.goto("http://localhost:8173/Saykanda.html")
 
         def current():
-            return page.evaluate(
-                "key=>JSON.parse(localStorage.getItem(key)).education", key
-            )
+            return stored(page,key)["education"]
 
         questions = state["education"]["activeChallenge"]["questions"]
         print(day, Counter(q["answerFormat"] for q in questions))

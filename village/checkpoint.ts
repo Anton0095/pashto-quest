@@ -1,6 +1,5 @@
 import { gzipSync, gunzipSync, strFromU8, strToU8 } from "fflate";
-// Main save and manual exports remain plain JSON. Only the private previous
-// copy gets packed, so the pair fits within typical Web Storage quotas.
+// Private slots can hold compressed JSON. Journal exports remain plain JSON.
 const prefix = "gzip1:";
 export function packPrevious(json: string) {
   if (json.length < 65536) return json;
@@ -27,9 +26,9 @@ export function checkpointCache() {
     const raw = source;
     if (!raw) return;
     try {
-      const stream = new Blob([raw])
-        .stream()
-        .pipeThrough(new CompressionStream("gzip"));
+      const blob = new Blob([raw]);
+      if (blob.size > 6 * 1024 * 1024) return;
+      const stream = blob.stream().pipeThrough(new CompressionStream("gzip"));
       const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
       if (source === raw) packed = prefix + btoa(strFromU8(bytes, true));
     } catch {
@@ -50,6 +49,9 @@ export function checkpointCache() {
         source = raw;
         timer = window.setTimeout(prepare, 120);
       }
+    },
+    ready(raw: string) {
+      return raw === source ? packed : undefined;
     },
     get(raw: string) {
       return raw === source && packed !== undefined

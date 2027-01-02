@@ -1,6 +1,11 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 36 · Journal and travel
+Update 37 · Late-game storage
+Large learning records can now be compressed in browser storage. Update 37
+can open older saves. Before switching to an older build, use Journal →
+Export and keep that plain JSON file. Older builds cannot read compact slots.
+
+Journal and travel
 Show more keeps earlier dictionary entries and expanded grammar examples
 in place. Saving or closing a menu restarts the eight-second autosave timer.
 

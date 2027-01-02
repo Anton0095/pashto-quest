@@ -1,7 +1,8 @@
 from playwright.sync_api import sync_playwright
+from save_fixture import stored, read_slot
 from zipfile import ZipFile
 from pathlib import Path
-import sys, json, gzip, base64
+import sys, json
 key="pashto-quest:3d:prototype-1"
 with sync_playwright() as w:
     b=w.chromium.launch(executable_path="/usr/bin/chromium",args=["--no-sandbox","--enable-unsafe-swiftshader"])
@@ -38,16 +39,22 @@ with sync_playwright() as w:
         }""",key)
         print(b.version,path,result)
         backup=page.evaluate("k=>localStorage.getItem(k+':previous')",key)
-        assert backup.startswith("gzip1:")
-        recovered=json.loads(gzip.decompress(base64.b64decode(backup[6:])))
+        recovered=read_slot(backup)
         assert recovered["education"]==state["education"]
+        assert stored(page,key)["education"]==state["education"]
+        page.click("#journal")
+        with page.expect_download() as download:
+            page.click("#export")
+        exported = json.loads(download.value.path().read_bytes())
+        assert exported["education"] == state["education"]
+        print("PASS plain Journal export matches initial learning history")
         page.evaluate("k=>localStorage.setItem(k,'damaged')",key)
         page.reload()
         page.wait_for_selector("dialog output", state="attached")
         page.once("dialog",lambda dialog:dialog.accept())
         page.locator("dialog button").nth(1).click()
         page.wait_for_selector("canvas[data-view]")
-        assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).education",key)==state["education"]
+        assert stored(page,key)["education"]==state["education"]
         print("PASS independent gzip decode and Stage 14 recovery after damage")
         page.close()
     b.close()

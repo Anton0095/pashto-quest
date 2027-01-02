@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
+from save_fixture import stored
 
 key = "pashto-quest:3d:prototype-1"
 state = json.loads(Path("/tmp/week-14.json").read_text())["state"]
@@ -24,6 +25,13 @@ with sync_playwright() as w:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.add_init_script("""localStorage.setItem('%s', %s);
         window.saves=[];
+        window.writes=[];
+        const write=Storage.prototype.setItem;
+        Storage.prototype.setItem=function(k,v){
+            const t=performance.now()
+            write.call(this,k,v)
+            writes.push([k.endsWith(':previous')?'backup':'active',v.length,+(performance.now()-t).toFixed(2)])
+        }
         const interval=window.setInterval;
         window.setInterval=(fn,ms,...args)=>interval(ms!==8000?fn:function(...a){
             const start=performance.now()
@@ -62,11 +70,12 @@ with sync_playwright() as w:
         print("sample", i+1, "heap MiB", round(heap["usedSize"]/2**20,2),
               "nodes", dom["nodes"], "listeners", dom["jsEventListeners"],
               "legs started, autosaves, calls/triangles/geometries/textures", stats)
+    print("slot, characters, ms", page.evaluate("writes"))
     frames, saves, turns = page.evaluate("()=>[frames,saves,turns]")
     print("fps", round(1000/statistics.mean(frames),1), "p95 ms",
           round(statistics.quantiles(frames,n=100)[94],1), "autosave ms",
           [round(n,1) for n in saves], "median", round(statistics.median(saves),1))
     assert not errors and turns >= 6 and len(saves) >= 8, errors
-    assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).education",key)==state["education"]
+    assert stored(page,key)["education"]==state["education"]
     print("PASS repeated street traversals and autosaves with unchanged learning history")
     browser.close()

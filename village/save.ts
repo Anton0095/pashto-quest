@@ -8,7 +8,7 @@ import { validFriends, type Pupil } from "./friendship";
 import { validPlacards, type Placards } from "./placards";
 import { validCircle, type Circle } from "./circle";
 import { validErrand, type Errand } from "./orders";
-import { checkpointCache } from "./checkpoint";
+import { checkpointCache, unpackPrevious } from "./checkpoint";
 import { validCourse, type Visit } from "./course";
 import { initialQuest, quest } from "./quest";
 import { school } from "./school";
@@ -78,11 +78,18 @@ function sameShape(a: any, b: any): boolean {
 }
 export function store(ground: Ground) {
   const backup = checkpointCache();
-  // Only compare a substring of saves we encoded ourselves. Imported JSON
-  // can have any key order or whitespace, so keep its validated value separately.
-  const header = '{"education":';
-  let loadedEducation: string | undefined;
-  let writtenLength = 0;
+  // A large lesson record rarely changes on a walk. Prepare it once between
+  // writes. Keep each slot self-contained so recovery never needs another key.
+  const lessons = checkpointCache();
+  let validated: string | undefined;
+  let compact: string | undefined;
+  function remember(raw: string, education: string, packed?: string) {
+    if (validated !== education)
+      lessons.schedule(!packed && education.length >= 524288 ? education : "");
+    validated = education;
+    compact = packed;
+    backup.schedule(packed ? "" : raw);
+  }
   function validate(s: Save) {
     return check(s, false);
   }
@@ -190,19 +197,29 @@ export function store(ground: Ground) {
   }
   let previous = localStorage.getItem(key);
   let verified = false;
-  function decode(raw: string) {
+  function read(raw: string) {
     const value: Save = JSON.parse(raw);
+    const packed =
+      typeof value.education === "string" ? value.education : undefined;
+    if (packed) {
+      const text = unpackPrevious(packed);
+      if (text === value.education) throw Error("Invalid learning record");
+      value.education = JSON.parse(text);
+    }
     clearPosts(value);
     clearBed(value);
-    return validate(value);
+    return { value: validate(value), packed };
+  }
+  function decode(raw: string) {
+    return read(raw).value;
   }
   function load() {
-    const value = previous === null ? initial() : decode(previous);
-    if (previous !== null) {
-      loadedEducation = JSON.stringify(value.education);
-      writtenLength = 0;
-      backup.schedule(previous);
-    }
+    const { value, packed } =
+      previous === null
+        ? { value: initial(), packed: undefined }
+        : read(previous);
+    if (previous !== null)
+      remember(previous, JSON.stringify(value.education), packed);
     verified = true;
     return value;
   }
@@ -210,27 +227,28 @@ export function store(ground: Ground) {
     // Only reuse the last successful education check for byte-identical
     // learning data. Still check all village and course relationships.
     const education = JSON.stringify(s.education);
-    const same =
-      education !== undefined &&
-      (loadedEducation !== undefined
-        ? education === loadedEducation
-        : education.length === writtenLength &&
-          !!previous?.startsWith(education, header.length));
-    check(s, same);
-    // Serialize both parts with JSON.stringify. Join at the opening brace
-    // of the nonempty village record to avoid walking education twice.
+    check(s, education !== undefined && education === validated);
+    const packed =
+      education === validated
+        ? (compact ?? lessons.ready(education))
+        : undefined;
     const village = JSON.stringify({ ...s, education: undefined }).slice(1);
-    const raw = header + education + "," + village;
+    const raw =
+      '{"education":' +
+      (packed ? JSON.stringify(packed) : education) +
+      "," +
+      village;
     if (localStorage.getItem(key) !== previous)
       throw Error("Another copy changed this save");
     if (previous === raw) return;
     if (previous !== null && verified)
-      localStorage.setItem(key + ":previous", backup.get(previous));
+      localStorage.setItem(
+        key + ":previous",
+        compact ? previous : backup.get(previous),
+      );
     localStorage.setItem(key, raw);
     previous = raw;
-    writtenLength = education.length;
-    loadedEducation = undefined;
-    backup.schedule(raw);
+    remember(raw, education, packed);
     verified = true;
   }
   function reset(current: Save) {
