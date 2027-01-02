@@ -1,0 +1,143 @@
+== build46 ==
+
+> build
+> tsc && node build.mjs
+
+== package46 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-46.zip 1283875 9e35fc26ab50e5d300ca8ea40266103e648ea51c0f232f956ad662293dc78000
+== profile46 ==
+Chrome/154.0.8037.57 scale46-55
+buffer [ 451, 330 ]
+first {"fps":29.5,"p95":75.9,"over50":13,"work95":8.1,"draw95":0.2,"calls":36,"triangles":21982}
+warm {"fps":20.1,"p95":108.4,"over50":70,"work95":8.6,"draw95":0.3,"calls":43,"triangles":22140}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,205380],[760,182400]]
+PASS three 80-frame crossings and endpoints
+Chrome/154.0.8037.57 scale46-40
+buffer [ 328, 240 ]
+first {"fps":44.8,"p95":47.3,"over50":2,"work95":4.5,"draw95":0.2,"calls":36,"triangles":21982}
+warm {"fps":35.1,"p95":61.9,"over50":17,"work95":6,"draw95":0.4,"calls":42,"triangles":22140}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,205380],[760,182400]]
+PASS three 80-frame crossings and endpoints
+Chrome/154.0.8037.57 scale46-100
+buffer [ 820, 600 ]
+first {"fps":21.4,"p95":78,"over50":34,"work95":7.3,"draw95":0.6,"calls":36,"triangles":21982}
+warm {"fps":13.8,"p95":128.6,"over50":123,"work95":11.9,"draw95":0.5,"calls":42,"triangles":22140}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,205380],[760,182400]]
+PASS three 80-frame crossings and endpoints
+firefox/153.8.0 scale46-100
+buffer [ 820, 600 ]
+first {"fps":37.2,"p95":54,"over50":7,"work95":15,"draw95":0,"calls":36,"triangles":21982}
+warm {"fps":21.1,"p95":109,"over50":53,"work95":28,"draw95":1,"calls":43,"triangles":22140}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,205380],[760,182400]]
+PASS three 80-frame crossings and endpoints
+firefox/153.8.0 scale46-40
+buffer [ 328, 240 ]
+first {"fps":38.6,"p95":67,"over50":6,"work95":23,"draw95":0,"calls":36,"triangles":21982}
+warm {"fps":55.7,"p95":24,"over50":2,"work95":7,"draw95":0,"calls":42,"triangles":22374}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,204120],[760,182400]]
+PASS three 80-frame crossings and endpoints
+firefox/153.8.0 scale46-55
+buffer [ 451, 330 ]
+first {"fps":50.7,"p95":32,"over50":1,"work95":10,"draw95":0,"calls":36,"triangles":21982}
+warm {"fps":42.1,"p95":42,"over50":5,"work95":10,"draw95":0,"calls":42,"triangles":22140}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,204750],[760,182400]]
+PASS three 80-frame crossings and endpoints
+== pace46 ==
+Chrome/154.0.8037.57 fixed46
+buffer [ 820, 600 ]
+fixed widths [ 820 ] frames 270
+first {"fps":13.1,"p95":139.4,"over50":73,"work95":20.1,"draw95":0.4,"calls":39,"triangles":27538}
+warm {"fps":11.1,"p95":175.8,"over50":150,"work95":23.1,"draw95":0.5,"calls":44,"triangles":28500}
+mesh triangles and total submitted [[2040,550800],[996,537840],[1260,519120],[1860,518940],[1368,369360],[1280,345600],[1610,339710],[2294,302808],[1230,293970],[936,252720],[916,247320],[504,240408]]
+PASS three crossings and endpoints fixed
+Chrome/154.0.8037.57 adaptive46
+buffer [ 820, 600 ]
+adaptive widths [ 820, 697, 598, 492 ] frames 431
+first {"fps":17.4,"p95":98,"over50":63,"work95":10.3,"draw95":0.5,"calls":39,"triangles":27346}
+warm {"fps":25.5,"p95":87.3,"over50":82,"work95":8.1,"draw95":0.5,"calls":44,"triangles":28744}
+mesh triangles and total submitted [[1860,881640],[2040,879240],[996,858552],[1260,824040],[1368,589608],[1280,551680],[2294,541384],[1230,520290],[1610,470120],[936,403416],[916,394796],[504,384552]]
+PASS three crossings and endpoints adaptive
+firefox/153.8.0 adaptive46
+buffer [ 820, 600 ]
+adaptive widths [ 820 ] frames 572
+first {"fps":27.7,"p95":79,"over50":27,"work95":20,"draw95":0,"calls":39,"triangles":27538}
+warm {"fps":31.3,"p95":71,"over50":47,"work95":17,"draw95":1,"calls":46,"triangles":28422}
+mesh triangles and total submitted [[2040,1166880],[996,1139424],[1860,1117860],[1260,1099980],[1368,782496],[1610,748650],[1280,732160],[2294,644614],[1230,617460],[936,535392],[916,523952],[504,510552]]
+PASS three crossings and endpoints adaptive
+firefox/153.8.0 fixed46
+buffer [ 820, 600 ]
+fixed widths [ 820 ] frames 783
+first {"fps":38,"p95":49,"over50":11,"work95":11,"draw95":0,"calls":40,"triangles":27346}
+warm {"fps":45.4,"p95":38,"over50":8,"work95":9,"draw95":0,"calls":47,"triangles":28576}
+mesh triangles and total submitted [[2040,1597320],[996,1559736],[1860,1525200],[1260,1499400],[1368,1071144],[1610,1040060],[1280,1002240],[2294,887778],[1230,837630],[936,732888],[916,717228],[504,695520]]
+PASS three crossings and endpoints fixed
+== resolution46 ==
+PASS reduced slow and fast windows, pause, suspended tab, transient stall, stable 30 fps, reset
+PASS normal slow and fast windows, pause, suspended tab, transient stall, stable 30 fps, reset
+PASS pixel ceilings, small windows, portrait, 4K and high-DPI
+== ui46 ==
+PASS default off, menu pause, normal 820 -> 697 -> 492, HUD size unchanged
+PASS reduced floor, remembered preference, recovery and fixed-size restoration
+PASS blocked preference write and feedback
+== boot46 ==
+PASS blocked storage and retry
+PASS denied WebGL 2 and exact raw export
+PASS 1440x900 DPR 2 1821 1138
+PASS 2560x1440 DPR 2 reduced [1280, 720]
+== shadow46 ==
+34 boot 1 820
+34 resize 1 740
+34 restore 1 820
+34 hour 2 820
+34 off 2 820
+34 live re-enable 3 820
+34 live disable again 3 820
+34 off after reload 0 820
+34 low 0 451
+34 on 1 820
+34 restored 2 820
+35 boot 1 820
+35 resize 1 740
+35 restore 1 820
+35 hour 2 820
+35 off 2 820
+35 live re-enable 3 820
+35 live disable again 3 820
+35 off after reload 0 820
+35 low 0 451
+35 on 1 820
+35 restored 2 820
+PASS identical screenshots with shadows on, off and reduced resolution
+== devices46 ==
+No local Pashto voice. Use the text for now.
+passed mouse and simulated gamepad, mock microphone playback and sentence replay control []
+== off46 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+PASS offline primary write failure, backup, current export and exact retry
+PASS offline retry detects external replacement before writing
+== context46 ==
+PASS initial outfit draft and new turn after recovery
+PASS pause, input clearing, export, resize and clock resume
+PASS open dictionary, reduced graphics and camera switch
+PASS cancel and confirmed save/reload while graphics are unavailable
+PASS failed write leaves lesson draft intact, answer accepted after restoration
+== life46 ==
+travel at hide [
+  '-1.5960000000000003,3.2216000000000022',
+  '-1.5960000000000003,3.2216000000000022',
+  true,
+  'Spring　09:02　Clear'
+]
+[
+  [ 'focus', 'visible' ],
+  [ 'blur', 'visible' ],
+  [ 'visibilitychange', 'hidden' ],
+  [ 'visibilitychange', 'visible' ],
+  [ 'focus', 'visible' ]
+]
+PASS mounted checkpoint, hidden tab, held controls blocked, fresh Journal, Back and movement
