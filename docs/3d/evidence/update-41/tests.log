@@ -1,0 +1,102 @@
+== build41 ==
+
+> build
+> tsc && node build.mjs
+
+== package41 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-41.zip 1282011 9c52b73e1cfabb431adc9ff4007ad3d11b2b5cfaf93eb0119b5dfefbaedc0dfb
+== unit41 ==
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS resident geometry reuse, independent poses, attribute/index differences, dynamic buffers and pool lifetime
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+Visibility cache follows transforms, geometry swaps, turns and clipping changes.
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS changed education rejected, prepared and fallback backup round trips
+PASS formatted import, same-length mutation rejected, record assembly and previous snapshot
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'door', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== life41 ==
+travel at hide [
+  '-1.57662,3.166580750000002',
+  '-1.57662,3.166580750000002',
+  true,
+  'Spring　09:02　Clear'
+]
+[
+  [ 'focus', 'visible' ],
+  [ 'blur', 'visible' ],
+  [ 'visibilitychange', 'hidden' ],
+  [ 'visibilitychange', 'visible' ],
+  [ 'focus', 'visible' ]
+]
+PASS mounted checkpoint, hidden tab, held controls blocked, fresh Journal, Back and movement
+== tabs41 ==
+PASS exclusive access, retry without navigation and Back while occupied
+PASS external write, export, cancel, confirmed reload, backup preserved
+PASS restored page detects missing save, navigation cannot resurrect it
+PASS lock API rejection and retry
+== engine41 ==
+chromium Chrome/154.0.8037.57
+PASS avatar, both cameras, low graphics, movement, RTL study, answer and reload
+PASS stale writer protection and confirmed checkpoint recovery
+== context41 ==
+PASS initial outfit draft and new turn after recovery
+PASS pause, input clearing, export, resize and clock resume
+PASS open dictionary, reduced graphics and camera switch
+PASS cancel and confirmed save/reload while graphics are unavailable
+PASS failed write leaves lesson draft intact, answer accepted after restoration
+== boot41 ==
+PASS blocked storage and retry
+PASS denied WebGL 2 and exact raw export
+PASS 1440x900 DPR 2 1821 1138
+PASS 2560x1440 DPR 2 reduced [1280, 720]
+== off41 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+== reset41 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+PASS Escape, default Cancel and export
+PASS failed write, retry, fresh character, cleared learning and world, settings and legacy isolation after reload
+PASS imported pre-reset backup restored progress
