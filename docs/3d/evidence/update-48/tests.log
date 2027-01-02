@@ -1,0 +1,124 @@
+== build48 ==
+
+> build
+> tsc && node build.mjs
+
+== package48 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-48.zip 1284134 4d60bf8336658b7f92df327ee471fad117707e34ac4d8d1f9f0f5faa57e14a5f
+== profile48 ==
+Chrome/154.0.8037.57 base48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":11.1,"p95":213.6,"over50":64,"work95":11,"draw95":0.5,"calls":39,"triangles":27524}
+warm {"fps":12.5,"p95":154.9,"over50":120,"work95":5.8,"draw95":0.2,"calls":47,"triangles":28576}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,302680],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+Chrome/154.0.8037.57 skip48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":10.6,"p95":147.4,"over50":74,"work95":28,"draw95":0.4,"calls":39,"triangles":27524}
+warm {"fps":10.5,"p95":168.2,"over50":147,"work95":8.6,"draw95":0.3,"calls":47,"triangles":28576}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,302680],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+Chrome/154.0.8037.57 flat48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":19.4,"p95":80.4,"over50":42,"work95":10.7,"draw95":0.2,"calls":39,"triangles":27524}
+warm {"fps":14.4,"p95":114.2,"over50":114,"work95":9.3,"draw95":0.6,"calls":47,"triangles":28576}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,302680],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+== ortho48 ==
+Chrome/154.0.8037.57 skiportho48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":10.9,"p95":152.2,"over50":68,"work95":14.3,"draw95":0.2,"calls":39,"triangles":27538}
+warm {"fps":13.3,"p95":144.3,"over50":115,"work95":6.5,"draw95":0.4,"calls":46,"triangles":28744}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,302680],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+Chrome/154.0.8037.57 baseortho48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":16,"p95":102.9,"over50":51,"work95":7.2,"draw95":0.3,"calls":39,"triangles":27538}
+warm {"fps":16.2,"p95":95.8,"over50":106,"work95":6.4,"draw95":0.2,"calls":46,"triangles":28744}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,302680],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+Chrome/154.0.8037.57 base48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":14.9,"p95":94.9,"over50":58,"work95":6.9,"draw95":0.3,"calls":39,"triangles":27332}
+warm {"fps":12.1,"p95":164.4,"over50":123,"work95":8.2,"draw95":0.4,"calls":41,"triangles":28252}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,296240],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+== release48 ==
+firefox/153.8.0 current48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":25.9,"p95":75,"over50":19,"work95":17,"draw95":0,"calls":39,"triangles":27332}
+warm {"fps":33.9,"p95":59,"over50":18,"work95":13,"draw95":0,"calls":41,"triangles":28252}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,296240],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+firefox/153.8.0 base48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":23.3,"p95":87,"over50":23,"work95":17,"draw95":0,"calls":39,"triangles":27332}
+warm {"fps":24.6,"p95":84,"over50":34,"work95":23,"draw95":0,"calls":41,"triangles":28252}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,296240],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+Chrome/154.0.8037.57 base48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":12,"p95":134.8,"over50":69,"work95":18.3,"draw95":0.5,"calls":39,"triangles":27332}
+warm {"fps":12.6,"p95":165.8,"over50":121,"work95":14,"draw95":0.2,"calls":41,"triangles":28252}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,296240],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+Chrome/154.0.8037.57 current48
+buffer [ 820, 600 ]
+cached shadows on no refresh during travel
+first {"fps":14.3,"p95":117.1,"over50":57,"work95":6.7,"draw95":0.4,"calls":39,"triangles":27332}
+warm {"fps":13.8,"p95":109.2,"over50":119,"work95":7,"draw95":0.2,"calls":41,"triangles":28252}
+mesh triangles and total submitted [[2040,489600],[996,478080],[1860,470580],[1260,461160],[1368,328320],[1280,307200],[1610,296240],[2294,277574],[1230,261990],[936,224640],[916,219840],[504,212688]]
+PASS three crossings and endpoints fixed simulation step
+== fpixels48 ==
+market shadow-sensitive pixels 92724 changed from baseline 19 RGB difference ((0, 1), (0, 1), (0, 1))
+PASS shadows off identical
+rain shadow-sensitive pixels 102249 changed from baseline 1 RGB difference ((0, 1), (0, 0), (0, 0))
+house shadow-sensitive pixels 484604 changed from baseline 0 RGB difference ((0, 0), (0, 0), (0, 0))
+evening shadow-sensitive pixels 145148 changed from baseline 1 RGB difference ((0, 1), (0, 0), (0, 0))
+PASS four views within one channel level on at most 0.05% of pixels
+== indoor48 ==
+Indoor shadow draws and triangles [(54, 37502), (54, 37502)]
+PASS identical shadow draw counts and sizes after indoor context recovery
+== shadow48 ==
+34 boot 1 820
+34 resize 1 740
+34 restore 1 820
+34 hour 2 820
+34 off 2 820
+34 live re-enable 3 820
+34 live disable again 3 820
+34 off after reload 0 820
+34 low 0 451
+34 on 1 820
+34 restored 2 820
+35 boot 1 820
+35 resize 1 740
+35 restore 1 820
+35 hour 2 820
+35 off 2 820
+35 live re-enable 3 820
+35 live disable again 3 820
+35 off after reload 0 820
+35 low 0 451
+35 on 1 820
+35 restored 2 820
+PASS identical screenshots with shadows on, off and reduced resolution
+== unit48 ==
+PASS 72 weather boundaries, all seasons, midnight, rain and snow
+PASS reduced slow and fast windows, pause, suspended tab, transient stall, stable 30 fps, reset
+PASS normal slow and fast windows, pause, suspended tab, transient stall, stable 30 fps, reset
+PASS pixel ceilings, small windows, portrait, 4K and high-DPI
