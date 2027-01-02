@@ -1,5 +1,7 @@
 """Run after node course.test.mjs skip weekly. Resume frozen weekly assessments."""
 
+import base64
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -13,7 +15,8 @@ with sync_playwright() as w:
         executable_path="/usr/bin/chromium",
         args=["--no-sandbox", "--enable-unsafe-swiftshader"],
     )
-    for day in (7, 14):
+    pressure = "--pressure" in sys.argv
+    for day in ((14,) if pressure else (7, 14)):
         sample = json.loads(Path(f"/tmp/week-{day}.json").read_text())
         state = sample["state"]
         state.update(x=-14, z=1)
@@ -41,19 +44,47 @@ with sync_playwright() as w:
         errors = []
         page.on("pageerror", lambda e: (print(e), errors.append(str(e))))
         page.goto("http://localhost:8173/")
+        seed = state
+        if pressure:
+            packed = gzip.compress(json.dumps(state["education"], ensure_ascii=False).encode())
+            seed = dict(state, education="gzip1:" + base64.b64encode(packed).decode())
+            page.evaluate("localStorage.setItem('qa-filler','x'.repeat(4500000))")
+
         page.evaluate(
-            "([k,s])=>localStorage.setItem(k,JSON.stringify(s))", [key, state]
+            "([k,s])=>localStorage.setItem(k,JSON.stringify(s))", [key, seed]
         )
         page.goto("http://localhost:8173/Saykanda.html")
 
         def current():
             return stored(page,key)["education"]
 
+        def recover(index):
+            # Make another world save with the same coursework, then corrupt
+            # the active slot. Only the previous copy can resume this answer.
+            expected = current()
+            page.click("#close")
+            page.wait_for_timeout(500)
+            page.keyboard.press("j")
+            page.click("#save")
+            assert stored(page, key + ":previous")["education"] == expected
+            page.evaluate("k=>localStorage.setItem(k,'damaged')", key)
+            page.reload()
+            page.wait_for_selector("dialog output", state="attached")
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.get_by_text("Restore previous copy", exact=True).click()
+            page.wait_for_selector("canvas[data-view]")
+            assert current() == expected
+            print("PASS previous checkpoint recovered after answer", index)
+
+        peak = 0
         questions = state["education"]["activeChallenge"]["questions"]
         print(day, Counter(q["answerFormat"] for q in questions))
         for i, (q, value) in enumerate(zip(questions, sample["answers"], strict=True)):
-            if i in [0, 12]:
-                if i:
+            recovery = pressure and i in (6, 12, 18, 24)
+            if i in [0, 12] or recovery:
+                if recovery:
+                    recover(i)
+                elif i:
                     page.reload()
                 page.wait_for_selector("canvas[data-view]")
                 page.keyboard.press("e")
@@ -125,12 +156,26 @@ with sync_playwright() as w:
                 page.locator("#response button").evaluate_all(
                     "(buttons,v)=>buttons.find(b=>b.textContent===v).click()", value
                 )
+            if pressure:
+                assert not page.is_visible("#storageFull")
+                sizes = page.evaluate("""k => [k,k+":previous"].map(slot => {
+                    const raw = localStorage.getItem(slot);
+                    if (typeof JSON.parse(raw).education !== 'string')
+                        throw Error('Uncompressed coursework');
+                    return raw.length;
+                })""", key)
+                peak = max(peak, sum(sizes))
+                if i < 24:
+                    assert current()["activeChallenge"]["index"] == i + 1
             assert "Correct" in page.inner_text("h2"), (i, page.inner_text("dialog"))
         if interrupt:
             assert tested == {"graphics", "blur"}
         print(page.inner_text("#result"))
         assert current()["challenges"][str(day)]["passed"]
-        page.screenshot(path=f"/tmp/week{day}.jpg")
+        page.screenshot(path="/tmp/pressure43.jpg" if pressure else f"/tmp/week{day}.jpg")
+        if pressure:
+            print("PASS 25 answers, peak combined slot characters", peak)
+            assert page.evaluate("localStorage.getItem('qa-filler').length") == 4500000
         page.click("#close")
         page.reload()
         page.wait_for_selector("canvas[data-view]")
@@ -138,6 +183,11 @@ with sync_playwright() as w:
         assert ("STAGE 8" if day == 7 else "All 14 stages complete") in page.inner_text(
             "dialog"
         )
+        if pressure:
+            with page.expect_download() as download:
+                page.click("#export")
+            assert json.loads(download.value.path().read_text())["education"] == current()
+            print("PASS plain JSON export after reload")
         assert not errors
         page.close()
         print("PASS week", day // 7)

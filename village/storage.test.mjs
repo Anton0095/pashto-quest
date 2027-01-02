@@ -233,3 +233,80 @@ if (process.argv.includes("--large")) {
     "PASS Stage 14 fallback, compact reload, quota, mutation, stale writer, malformed data, schema, reset and backup",
   );
 }
+
+if (process.argv.includes("--large")) {
+  const { readFileSync } = await import("node:fs");
+  const fixture = JSON.parse(readFileSync("/tmp/week-14.json", "utf8")).state;
+  const seed = JSON.stringify({
+    ...fixture,
+    education: packPrevious(JSON.stringify(fixture.education)),
+  });
+  const write = localStorage.setItem;
+  for (const mode of ["fits", "full", "race", "denied"]) {
+    memory.set(key, seed);
+    const session = open();
+    const course = session.load();
+    const prefs = course.education.typingPreferences;
+    prefs.ps = !prefs.ps;
+    const attempts = [];
+    localStorage.setItem = (slot, value) => {
+      if (slot === key) {
+        attempts.push(value.length);
+        if (mode === "denied") throw new DOMException("blocked", "SecurityError");
+        if (mode === "race") memory.set(key, "replacement");
+        if (value.length > 350000 || mode === "full")
+          throw new DOMException("full", "QuotaExceededError");
+      }
+      write(slot, value);
+    };
+    if (mode === "fits") {
+      session.save(course);
+      assert.deepEqual(open().load().education, course.education);
+      assert.equal(memory.get(key + ":previous"), seed);
+      const first = memory.get(key);
+      prefs.ps = !prefs.ps;
+      session.save(course);
+      assert.equal(memory.get(key + ":previous"), first);
+      assert.deepEqual(open().load().education, course.education);
+      assert.deepEqual(attempts.map(n => n > 350000), [true, false, false]);
+      console.log("Stage 14 primary write lengths", attempts);
+    } else {
+      assert.throws(() => session.save(course), mode === "race" ? /Another copy/ :
+        mode === "full" ? /QuotaExceededError/ : /SecurityError/);
+      assert.equal(attempts.length, mode === "full" ? 2 : 1);
+      assert.equal(memory.get(key), mode === "race" ? "replacement" : seed);
+    }
+    localStorage.setItem = write;
+  }
+  if (process.argv.includes("--endurance")) {
+    // Exercise two hours' worth of 8-second saves without waiting for
+    // wall-clock timers. Reopen from the preceding snapshot every 100.
+    memory.set(key, seed);
+    let session = open();
+    let course = session.load();
+    const initialTime = course.minutes;
+    let peak = 0;
+    for (let i = 1; i <= 900; i++) {
+      course.minutes += 0.5;
+      session.save(course);
+      const previous = memory.get(key + ":previous");
+      peak = Math.max(peak, previous.length + memory.get(key).length);
+      if (i % 100 !== 0) continue;
+      const expected = course.minutes - 0.5;
+      memory.set(key, "damaged");
+      session = open();
+      assert.throws(() => session.load());
+      session.save(session.decode(unpackPrevious(previous)));
+      session = open();
+      course = session.load();
+      assert.equal(course.minutes, expected);
+      assert.deepEqual(course.education, fixture.education);
+    }
+    assert.equal(course.minutes, initialTime + (900 - 9) * 0.5);
+    assert(peak < 700000);
+    console.log("PASS 900 accelerated Stage 14 writes, nine restores, peak combined characters", peak);
+  }
+  const oversized = "پ".repeat(3 * 1024 * 1024 + 1);
+  assert.equal(packPrevious(oversized), oversized);
+  console.log("PASS compact retry, repeated changes, both writes refused, conflict, non-quota denial and UTF-8 size limit");
+}

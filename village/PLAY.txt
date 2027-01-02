@@ -1,6 +1,11 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 42 · Saving when storage is full
+Update 43 · Advanced lessons in limited storage
+If a large lesson save exceeds the browser limit, Saykanda tries a smaller
+copy automatically. The Journal still exports a plain JSON file. If the
+smaller copy also fails, export your progress before leaving the tab.
+
+Saving when storage is full
 If a save runs out of space, keep this tab open. Export current progress
 before closing or reloading. Allow more storage for the site if possible,
 then choose Retry save. Do not clear the game's site data. You can import

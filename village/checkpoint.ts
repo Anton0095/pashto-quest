@@ -3,7 +3,10 @@ import { gzipSync, gunzipSync, strFromU8, strToU8 } from "fflate";
 const prefix = "gzip1:";
 export function packPrevious(json: string) {
   if (json.length < 65536) return json;
-  return prefix + btoa(strFromU8(gzipSync(strToU8(json), { level: 1 }), true));
+  const bytes = strToU8(json);
+  // Never create a compressed record that our reader would reject.
+  if (bytes.length > 6 * 1024 * 1024) return json;
+  return prefix + btoa(strFromU8(gzipSync(bytes, { level: 1 }), true));
 }
 export function unpackPrevious(value: string) {
   if (!value.startsWith(prefix)) return value;

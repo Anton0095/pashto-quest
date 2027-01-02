@@ -8,7 +8,7 @@ import { validFriends, type Pupil } from "./friendship";
 import { validPlacards, type Placards } from "./placards";
 import { validCircle, type Circle } from "./circle";
 import { validErrand, type Errand } from "./orders";
-import { checkpointCache, unpackPrevious } from "./checkpoint";
+import { checkpointCache, packPrevious, unpackPrevious } from "./checkpoint";
 import { validCourse, type Visit } from "./course";
 import { initialQuest, quest } from "./quest";
 import { school } from "./school";
@@ -83,6 +83,7 @@ export function store(ground: Ground) {
   const lessons = checkpointCache();
   let validated: string | undefined;
   let compact: string | undefined;
+  let tightStorage = false;
   function remember(raw: string, education: string, packed?: string) {
     if (validated !== education)
       lessons.schedule(!packed && education.length >= 524288 ? education : "");
@@ -231,16 +232,27 @@ export function store(ground: Ground) {
     // learning data. Still check all village and course relationships.
     const education = JSON.stringify(s.education);
     check(s, education !== undefined && education === validated);
-    const packed =
+    let packed =
       education === validated
         ? (compact ?? lessons.ready(education))
         : undefined;
     const village = JSON.stringify({ ...s, education: undefined }).slice(1);
-    const raw =
+    // Changed coursework normally writes immediately while background
+    // compression prepares the next save. Under pressure, pack it now.
+    function smallerRecord() {
+      const candidate = packPrevious(education);
+      return candidate.length + 2 < education.length ? candidate : undefined;
+    }
+    // Restoration after a failed load immediately reloads the page. No
+    // background task gets a chance to compact that first replacement.
+    if ((tightStorage || (!verified && previous !== null)) && !packed)
+      packed = smallerRecord();
+    const assemble = () =>
       '{"education":' +
       (packed ? JSON.stringify(packed) : education) +
       "," +
       village;
+    let raw = assemble();
     if (changed()) throw Error("Another copy changed this save");
     if (previous === raw) return;
     if (previous !== null && verified)
@@ -248,7 +260,21 @@ export function store(ground: Ground) {
         key + ":previous",
         compact ? previous : backup.get(previous),
       );
-    localStorage.setItem(key, raw);
+    try {
+      localStorage.setItem(key, raw);
+    } catch (error) {
+      if (
+        !(error instanceof DOMException) ||
+        error.name !== "QuotaExceededError" ||
+        packed || tightStorage
+      ) throw error;
+      packed = smallerRecord();
+      if (!packed) throw error;
+      raw = assemble();
+      if (changed()) throw Error("Another copy changed this save");
+      localStorage.setItem(key, raw);
+      tightStorage = true;
+    }
     previous = raw;
     remember(raw, education, packed);
     verified = true;
