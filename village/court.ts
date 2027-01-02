@@ -6,7 +6,7 @@ import { yieldSpace } from "./clearance";
 import type { Point } from "./physics";
 import * as T from "three";
 import { part, person, type world } from "./world";
-import { rig, restSwitch } from "./batches";
+import { rig, restSwitch, shareCastGeometry } from "./batches";
 import {
   seatDrop,
   studyMotion,
@@ -169,6 +169,7 @@ export function cast(sim: ReturnType<typeof world>, p: Save) {
       carry: adult ? undefined : supplies(actor.g, trim, actor.forearm),
     };
   });
+  shareCastGeometry(actors.map(({ actor }) => actor.g));
   const movementEnabled = new Set<Resident>();
   let lastTime = -1;
   function tick(dt: number, playing: boolean, occupied: Point[]) {

@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import * as T from "three";
-import { landscape, rig, restMesh, limbBatch } from "./batches.ts";
+import {
+  landscape,
+  rig,
+  restMesh,
+  limbBatch,
+  shareCastGeometry,
+  paint,
+} from "./batches.ts";
 
 const material = new T.MeshLambertMaterial({ color: 0x759819 });
 const root = new T.Group();
@@ -111,4 +118,54 @@ for (let i = 0; i < 90; i++) {
 }
 console.log(
   "PASS 90 articulated poses match source positions and normals in one buffer",
+);
+
+// Mesh transforms belong to actors. Only equal, immutable geometry can share.
+function castPart() {
+  const group = new T.Group();
+  const mesh = new T.Mesh(indexed.clone(), paint);
+  group.add(mesh);
+  return { group, mesh };
+}
+const cast = Array.from({ length: 9 }, castPart);
+const [
+  base,
+  twin,
+  repainted,
+  animated,
+  reordered,
+  changed,
+  partial,
+  custom,
+  separate,
+] = cast.map((c) => c.mesh);
+twin.position.y = 4;
+twin.rotation.z = 0.5;
+twin.visible = false;
+repainted.geometry.attributes.color.setX(0, 0.12);
+animated.geometry.attributes.position.setUsage(T.DynamicDrawUsage);
+reordered.geometry.index.setX(0, 1 + reordered.geometry.index.getX(0));
+changed.geometry.attributes.normal.setX(0, 0.25);
+partial.geometry.setDrawRange(0, 3);
+custom.material = material;
+shareCastGeometry(cast.slice(0, -1).map((c) => c.group));
+shareCastGeometry([cast.at(-1).group]);
+assert.equal(base.geometry, twin.geometry);
+assert.equal(base.position.y, 0);
+assert.equal(base.visible, true);
+assert.equal(twin.position.y, 4);
+assert.equal(twin.rotation.z, 0.5);
+assert.equal(twin.visible, false);
+for (const o of [
+  repainted,
+  animated,
+  reordered,
+  changed,
+  partial,
+  custom,
+  separate,
+])
+  assert.notEqual(base.geometry, o.geometry);
+console.log(
+  "PASS resident geometry reuse, independent poses, attribute/index differences, dynamic buffers and pool lifetime",
 );

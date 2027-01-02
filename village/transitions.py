@@ -18,7 +18,11 @@ with sync_playwright() as w:
         args=["--no-sandbox", "--enable-unsafe-swiftshader"])
     print(browser.version, sys.argv[1])
     page = browser.new_page(viewport={"width": 760, "height": 560})
-    html = ZipFile(sys.argv[1]).read("Saykanda.html")
+    trace = "--trace" in sys.argv
+    html = Path(sys.argv[1]).read_bytes() if trace else ZipFile(sys.argv[1]).read("Saykanda.html")
+    if trace:
+        page.add_init_script("""window.geometryTrace={live:{},added:{},freed:{}}""")
+        page.set_viewport_size({"width":380,"height":280})
     page.route(url, lambda r: r.fulfill(body=html, content_type="text/html; charset=utf-8"))
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -67,8 +71,31 @@ with sync_playwright() as w:
             else:
                 page.click("#"+button)
         page.wait_for_selector("dialog",state="hidden")
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(60 if trace else 250)
+    prior = {}
     def sample():
+        global prior
+        if trace:
+            data = page.evaluate("""()=>{
+                const {live,added,freed}=geometryTrace
+                const stats=document.querySelector("canvas").dataset.stats
+                if(Object.keys(live).length!==Number(stats.split(",")[2]))throw Error("renderer mismatch")
+                return {live,added,freed}
+            }""")
+            if cycle==0:
+                print("resident meshes, unique geometry at setup",page.evaluate(
+                    "[geometryTrace.meshes,geometryTrace.cast.length]"))
+            live = data["live"]
+            sizes = {}
+            for entry in live.values():
+                group = entry["group"]
+                sizes[group] = sizes.get(group,0)+1
+            print("loop",cycle+1,"attribute bytes",sum(e["bytes"] for e in live.values()),
+                  "live",len(live),"changes",{g:sizes.get(g,0)-prior.get(g,0)
+                  for g in sorted(set(prior)|set(sizes)) if prior.get(g)!=sizes.get(g)})
+            prior=sizes
+            if cycle+1==int(sys.argv[2]):
+                print("allocated",data["added"],"disposed",data["freed"])
         session.send("HeapProfiler.collectGarbage")
         print("MiB",round(session.send("Runtime.getHeapUsage")["usedSize"]/2**20,2),
               session.send("Memory.getDOMCounters"),
@@ -80,10 +107,10 @@ with sync_playwright() as w:
         print("inside",page.inner_text("#clock"))
         if cycle==0:
             assert "Rain" in page.inner_text("#clock")
-            page.screenshot(path="/tmp/school37.png")
+            page.screenshot(path="/tmp/school38.png")
         move("S",1,4.3)
         page.wait_for_selector("canvas[data-enclosed=false]")
-        if cycle==0: page.screenshot(path="/tmp/rain37.png")
+        if cycle==0: page.screenshot(path="/tmp/rain38.png")
         move("A",0,-1.8)
         page.keyboard.press("r")
         move("W",1,2.7)
@@ -98,7 +125,7 @@ with sync_playwright() as w:
         if cycle==0: assert "Clear" in page.inner_text("#clock")
         menu("dictionary","more","close")
         sample()
-        if cycle==9: page.screenshot(path="/tmp/winter37.png")
+        if cycle==9: page.screenshot(path="/tmp/winter38.png")
         assert not errors, errors
     print("writes [auto, backup, ms]",page.evaluate("costs"))
     saved=stored(page,key)

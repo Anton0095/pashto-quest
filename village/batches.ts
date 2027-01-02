@@ -290,3 +290,76 @@ export function limbBatch(root: T.Group, limbs: T.Group[]) {
     normal.needsUpdate = true;
   };
 }
+
+// Residents and their props live for the whole scene. Reuse matching local
+// meshes before the first draw. Keep this pool out of the replaceable player
+// and portrait rigs, which dispose their geometry independently.
+export function shareCastGeometry(roots: T.Group[]) {
+  const pool = new Map<number, T.BufferGeometry[]>();
+  function same(a: T.BufferAttribute, b: T.BufferAttribute) {
+    if (
+      a.itemSize !== b.itemSize ||
+      a.normalized !== b.normalized ||
+      a.array.constructor !== b.array.constructor ||
+      a.array.byteLength !== b.array.byteLength
+    )
+      return false;
+    const left = new Uint8Array(
+      a.array.buffer,
+      a.array.byteOffset,
+      a.array.byteLength,
+    );
+    const right = new Uint8Array(
+      b.array.buffer,
+      b.array.byteOffset,
+      b.array.byteLength,
+    );
+    for (let i = 0; i < left.length; i++)
+      if (left[i] !== right[i]) return false;
+    return true;
+  }
+  for (const root of roots)
+    root.traverse((o) => {
+      if (!(o instanceof T.Mesh) || o.material !== paint) return;
+      const g: T.BufferGeometry = o.geometry;
+      const index = g.index;
+      if (
+        !index ||
+        index.usage !== T.StaticDrawUsage ||
+        g.groups.length ||
+        g.drawRange.start ||
+        g.drawRange.count !== Infinity ||
+        Object.keys(g.morphAttributes).length
+      )
+        return;
+      const attrs = Object.keys(g.attributes);
+      if (
+        attrs.some((name) => {
+          const a = g.getAttribute(name);
+          return (
+            !(a instanceof T.BufferAttribute) || a.usage !== T.StaticDrawUsage
+          );
+        })
+      )
+        return;
+      const candidates = pool.get(index.count) ?? [];
+      const match = candidates.find(
+        (other) =>
+          Object.keys(other.attributes).length === attrs.length &&
+          same(index, other.index!) &&
+          attrs.every(
+            (name) =>
+              other.hasAttribute(name) &&
+              same(
+                g.getAttribute(name) as T.BufferAttribute,
+                other.getAttribute(name) as T.BufferAttribute,
+              ),
+          ),
+      );
+      if (match) o.geometry = match;
+      else {
+        candidates.push(g);
+        pool.set(index.count, candidates);
+      }
+    });
+}

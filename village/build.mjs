@@ -1,3 +1,5 @@
+import { trace } from "./geometry-trace.mjs";
+const audit = process.argv.includes("--trace");
 import { pack } from "./voices.mjs";
 import { plugin } from "./bridge.mjs";
 import { build } from "esbuild";
@@ -24,7 +26,7 @@ const cast = Object.fromEntries(
 );
 const js = (
   await build({
-    plugins: [plugin],
+    plugins: audit ? [plugin, trace] : [plugin],
     entryPoints: ["start.ts"],
     bundle: true,
     define: {
@@ -37,7 +39,7 @@ const js = (
   })
 ).outputFiles[0].text;
 write(
-  "Saykanda.html",
+  audit ? "/tmp/Saykanda-trace.html" : "Saykanda.html",
   file("shell.html")
     .replace(
       "<body>",
