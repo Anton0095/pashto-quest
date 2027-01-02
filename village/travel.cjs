@@ -5,7 +5,9 @@ const fs = require("node:fs");
 const state = JSON.parse(fs.readFileSync("/tmp/week-14.json")).state;
 Object.assign(state, { x: -10, z: 2.5, minutes: 540 });
 state.avatar.created = true;
-state.options.low = true;
+const mode = process.env.TRAVEL_PACING;
+if (mode) assert(["adaptive", "fixed"].includes(mode));
+state.options.low = !mode;
 state.view.yaw = 0;
 
 async function measure(engine, tag) {
@@ -24,67 +26,103 @@ async function measure(engine, tag) {
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.evaluateOnNewDocument((raw) => {
-      localStorage.setItem("pashto-quest:3d:prototype-1", raw);
-      const raf = requestAnimationFrame.bind(window);
-      let step = 0,
-        start,
-        drawing = 0,
-        sizes = [];
-      window.samples = [];
-      const proto = WebGL2RenderingContext.prototype;
-      for (const method of ["drawElements", "drawArrays"]) {
-        const fn = proto[method];
-        proto[method] = function (...args) {
-          const t = performance.now();
-          const result = fn.apply(this, args);
-          drawing += performance.now() - t;
-          sizes.push(args[method === "drawElements" ? 1 : 2] / 3);
-          return result;
-        };
-      }
-      window.requestAnimationFrame = (cb) =>
-        raf(() => {
-          const t = performance.now();
-          drawing = 0;
+    await page.evaluateOnNewDocument(
+      (raw, pacing) => {
+        if (pacing) {
+          localStorage.setItem("pashto-quest:3d:sun-shadows", "off");
+          localStorage.setItem(
+            "pashto-quest:3d:adaptive-resolution",
+            pacing === "adaptive" ? "on" : "off",
+          );
+        }
+        localStorage.setItem("pashto-quest:3d:prototype-1", raw);
+        const raf = requestAnimationFrame.bind(window);
+        let step = 0,
+          start,
+          drawing = 0,
           sizes = [];
-          cb(step++ * 75);
-          if (start && window.record) {
-            samples.push({
-              gap: t - start,
-              work: performance.now() - t,
-              drawing,
-              sizes,
-            });
-          }
-          start = t;
-        });
-      window.cross = async (code) => {
-        const key = (type) => dispatchEvent(new KeyboardEvent(type, { code }));
-        await new Promise(raf);
-        key("keydown");
-        window.record = true;
-        for (let i = 0; i < 80; i++) await new Promise(raf);
-        window.record = false;
-        key("keyup");
-        return document.querySelector("canvas").dataset.position;
-      };
-    }, JSON.stringify(state));
+        window.samples = [];
+        const proto = WebGL2RenderingContext.prototype;
+        for (const method of ["drawElements", "drawArrays"]) {
+          const fn = proto[method];
+          proto[method] = function (...args) {
+            const t = performance.now();
+            const result = fn.apply(this, args);
+            drawing += performance.now() - t;
+            sizes.push(args[method === "drawElements" ? 1 : 2] / 3);
+            return result;
+          };
+        }
+        window.requestAnimationFrame = (cb) =>
+          raf((now) => {
+            const t = performance.now();
+            drawing = 0;
+            sizes = [];
+            cb(pacing ? now : step++ * 75);
+            if (start && window.record) {
+              samples.push({
+                gap: t - start,
+                work: performance.now() - t,
+                drawing,
+                width: pacing
+                  ? document.querySelector("canvas").width
+                  : undefined,
+                sizes,
+              });
+            }
+            start = t;
+          });
+        window.cross = async (code) => {
+          const key = (type) =>
+            dispatchEvent(new KeyboardEvent(type, { code }));
+          await new Promise(raf);
+          key("keydown");
+          window.record = true;
+          if (pacing) {
+            const canvas = document.querySelector("canvas");
+            const end = performance.now() + 25000;
+            do {
+              await new Promise(raf);
+              const x = parseFloat(canvas.dataset.position);
+              if (code === "KeyD" ? x >= 7.1 : x <= -10) break;
+              if (performance.now() > end) throw Error("Route stalled at " + x);
+            } while (true);
+          } else for (let i = 0; i < 80; i++) await new Promise(raf);
+          window.record = false;
+          key("keyup");
+          return document.querySelector("canvas").dataset.position;
+        };
+      },
+      JSON.stringify(state),
+      mode || "",
+    );
     await page.goto(process.env.TRAVEL_URL || "http://127.0.0.1:8174/");
     await page.waitForSelector("canvas[data-view]");
     console.log(
       "buffer",
       await page.$eval("canvas", (c) => [c.width, c.height]),
     );
+    let first = mode ? 0 : 80;
     for (const code of ["KeyD", "KeyA", "KeyD"]) {
       const pos = await page.evaluate((code) => cross(code), code);
+      if (mode && code === "KeyD" && !first)
+        first = await page.evaluate(() => samples.length);
       assert(
-        Math.abs(parseFloat(pos) - (code === "KeyD" ? 7.1 : -10)) < 0.01,
+        Math.abs(parseFloat(pos) - (code === "KeyD" ? 7.1 : -10)) <
+          (mode ? 0.24 : 0.01),
         pos,
       );
     }
     const rows = await page.evaluate(() => samples);
-    assert.equal(rows.length, 240);
+    if (!mode) assert.equal(rows.length, 240);
+    else {
+      const widths = rows
+        .map((r) => r.width)
+        .filter((w, i) => !i || rows[i - 1].width !== w);
+      console.log(mode, "widths", widths, "frames", rows.length);
+      if (mode === "fixed") assert.deepEqual(widths, [820]);
+      assert(widths.every((w) => w >= 492 && w <= 820));
+    }
     assert.deepEqual(errors, []);
     await page.screenshot({
       path: "/tmp/" + engine + tag + ".jpg",
@@ -94,8 +132,8 @@ async function measure(engine, tag) {
       +a.sort((a, b) => a - b)[Math.ceil(q * a.length) - 1].toFixed(2);
     const sum = (a) => a.reduce((x, y) => x + y, 0);
     for (const [name, part] of [
-      ["first", rows.slice(0, 80)],
-      ["warm", rows.slice(80)],
+      ["first", rows.slice(0, first)],
+      ["warm", rows.slice(first)],
     ]) {
       const gaps = part.map((x) => x.gap),
         tris = part.map((x) => sum(x.sizes));
@@ -126,7 +164,10 @@ async function measure(engine, tag) {
       "mesh triangles and total submitted",
       JSON.stringify([...counts].sort((a, b) => b[1] - a[1]).slice(0, 12)),
     );
-    console.log("PASS three 80-frame crossings and endpoints");
+    console.log(
+      "PASS three crossings and endpoints",
+      mode || "fixed simulation step",
+    );
   } finally {
     await browser.close();
   }

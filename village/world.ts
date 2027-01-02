@@ -1,3 +1,4 @@
+import { drawingRatio, resolutionControl } from "./resolution";
 import { screenVillage } from "./visibility";
 import { navigatorFor } from "./path";
 import { house } from "./architecture";
@@ -398,14 +399,13 @@ export function world(canvas: HTMLCanvasElement) {
   player.g.traverse((o) => (o.castShadow = false));
   scene.add(player.g);
   let reduced = false;
+  const resolution = resolutionControl();
   renderer.shadowMap.autoUpdate = false;
   function resize() {
     if (innerWidth < 1 || innerHeight < 1) return;
     // Bound the 3D buffer on high-DPI displays. The HUD stays at native resolution.
-    const pixels = reduced ? 1280 * 720 : 1920 * 1080;
-    const ratio = Math.min(
-      reduced ? 0.55 : Math.min(devicePixelRatio, 1.5),
-      Math.sqrt(pixels / (innerWidth * innerHeight)),
+    const ratio = drawingRatio(
+      innerWidth, innerHeight, devicePixelRatio, reduced, resolution.scale(),
     );
     if (
       canvas.width === Math.floor(innerWidth * ratio) &&
@@ -420,6 +420,7 @@ export function world(canvas: HTMLCanvasElement) {
   }
   function quality(low: boolean, shadows: boolean) {
     reduced = low;
+    resolution.reset(true);
     const enabled = !low && shadows;
     // The shadow camera is independent of the window dimensions.
     if (enabled !== renderer.shadowMap.enabled) {
@@ -478,7 +479,14 @@ export function world(canvas: HTMLCanvasElement) {
     },
     lamp,
     quality,
-    resize,
+    resize() {
+      resolution.reset(true);
+      resize();
+    },
+    pace(now?: number) {
+      if (now === undefined) resolution.reset();
+      else if (resolution.sample(now, reduced)) resize();
+    },
     restoreGraphics() {
       // Three rebuilds the context, but the cached shadow atlas is gone.
       resize();

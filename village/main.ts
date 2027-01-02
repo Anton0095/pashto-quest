@@ -210,12 +210,15 @@ function run() {
   p.view = i;
   document.body.style.fontSize = o.size + "px";
   // Device preference, kept separate from progress and portable backups.
+  const adaptiveKey = "pashto-quest:3d:adaptive-resolution";
+  let adaptive = localStorage.getItem(adaptiveKey) === "on";
   const shadowKey = "pashto-quest:3d:sun-shadows";
   let shadows = localStorage.getItem(shadowKey) !== "off";
   sim.quality(o.low, shadows);
   restartAutosave();
   function resetInput() {
     prev = undefined;
+    sim.pace();
     pad.suspend();
   }
   // Storage events can be delayed while a page is frozen. Compare the live
@@ -591,6 +594,9 @@ ${[book, fresh]
 <p class="hint">Controller · Up and down to move, left and right to adjust. Use the right stick to scroll.</p>
 <hr><small>LANGUAGE</small>${(["script", "roman", "english", "type"] as const).map((k, j) => "<label>" + ["Pashto script", "Roman reading", "English meaning", "Type English answers"][j] + '<input id="' + k + '" type="checkbox" ' + (o[k] ? "checked" : "") + "></label>").join("")}
 <label>Environment<input id="environment" type="range" min="0" max="1" step=".05" value="${o.environment}"></label><label>Interface<input id="ui" type="range" min="0" max="1" step=".05" value="${o.ui}"></label><label>Voice volume<input type="range" min="0" max="1" step=".1" id="volume" value="${o.voice}"></label><hr>
+<small>3D GRAPHICS</small>
+<label>Adaptive resolution<input id="adaptive" type="checkbox" ${adaptive ? "checked" : ""} aria-describedby="adaptiveHint"></label>
+<p id="adaptiveHint" class="hint">Soften the 3D view when play slows and sharpen it again when performance improves. Text stays sharp.</p>
 <label>Lower resolution<input id="low" type="checkbox" ${o.low ? "checked" : ""}></label>
 <label>Sun shadows<input id="shadows" type="checkbox" ${shadows && !o.low ? "checked" : ""} ${o.low ? "disabled" : ""} aria-describedby="shadowHint"></label>
 <p id="shadowHint" class="hint">Try turning shadows off if the game feels slow. Lower resolution always turns shadows off.</p>
@@ -636,6 +642,17 @@ ${Object.entries(i.devices)
     $("#size").focus({ preventScroll: true });
     $("#steady").onchange = () =>
       (p.steady = $<HTMLInputElement>("#steady").checked);
+    const adaptiveBox = $<HTMLInputElement>("#adaptive");
+    adaptiveBox.onchange = () => {
+      adaptive = adaptiveBox.checked;
+      sim.quality(o.low, shadows);
+      try {
+        localStorage.setItem(adaptiveKey, adaptive ? "on" : "off");
+      } catch {
+        $("#adaptiveHint").textContent =
+          "Could not save this preference. It applies until reload.";
+      }
+    };
     const low = $<HTMLInputElement>("#low"),
       sun = $<HTMLInputElement>("#shadows");
     low.onchange = () => {
@@ -841,6 +858,7 @@ ${Object.entries(i.devices)
     }
     const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);
     prev = Math.max(now, prev ?? now);
+    if (adaptive) sim.pace(modal.open ? undefined : now);
     if (modal.open) pad.menu(modal, now, dt);
     else {
       if (adventure.showingGuests()) {
