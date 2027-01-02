@@ -50,13 +50,13 @@ export function controls(
     }
   });
   window.addEventListener("keyup", (e) => keys.delete(e.code));
-  window.addEventListener("blur", () => keys.clear());
   canvas.oncontextmenu = (e) => e.preventDefault();
   const device = (id: string) =>
     input.devices[id as keyof typeof deviceDefaults] as Action | undefined;
   const held = new Map<number, string>();
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId);
+    held.set(e.pointerId, "");
     const a = device("mouse" + e.button);
     if (a && active()) {
       keys.add(input.map[a]);
@@ -70,7 +70,7 @@ export function controls(
   };
 
   canvas.onpointermove = (e) => {
-    if (e.buttons && active()) {
+    if (e.buttons && canvas.hasPointerCapture(e.pointerId) && active()) {
       input.yaw += e.movementX * 0.005 * input.sensitivity;
       input.pitch = Math.max(
         -0.55,
@@ -78,12 +78,45 @@ export function controls(
       );
     }
   };
-  // A disconnected controller can leave an empty slot before the active one.
-  const gamepad = () =>
-    navigator.getGamepads?.().find((p) => p?.connected !== false && p);
   let last: boolean[] = [];
   let direction = 0,
     repeatAt = 0;
+  let awaitingRelease = false;
+  let controller: number | undefined;
+  function resetController() {
+    last = [];
+    direction = repeatAt = 0;
+    awaitingRelease = true;
+  }
+  function suspend() {
+    keys.clear();
+    for (const id of held.keys())
+      if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    held.clear();
+    resetController();
+  }
+  // Menus and movement use the same release gate. Sampling a held button
+  // after returning to the page must never count as a new confirmation.
+  function gamepad() {
+    const pad = navigator
+      .getGamepads?.()
+      .find((p) => p?.connected !== false && p);
+    if (controller !== undefined && controller !== pad?.index)
+      resetController();
+    controller = pad?.index;
+    if (pad && awaitingRelease) {
+      if (
+        pad.buttons.some((b) => b.pressed) ||
+        pad.axes.some((v, i) => i < 4 && Math.abs(v) > 0.18)
+      )
+        return;
+      awaitingRelease = false;
+    }
+    return pad;
+  }
+  window.addEventListener("gamepaddisconnected", (e) => {
+    if (controller === e.gamepad.index) resetController();
+  });
   function adjust(el: HTMLElement, delta: number) {
     if (el instanceof HTMLSelectElement) {
       let index = el.selectedIndex + delta;
@@ -99,6 +132,7 @@ export function controls(
   }
   return {
     input,
+    suspend,
     clear: () => keys.clear(),
     menu(modal: HTMLDialogElement, now: number, dt: number) {
       const pad = gamepad();

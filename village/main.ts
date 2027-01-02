@@ -125,11 +125,14 @@ function run() {
   // A close or lesson save can land just before the old timer fires.
   // Leave a full interval to prepare its recovery copy before autosaving.
   let interrupted: HTMLDialogElement | undefined;
+  let prev: number | undefined;
+  let blurred = false;
+  const paused = () => blurred || document.hidden || !!interrupted;
   let autosave: number | undefined;
   function restartAutosave() {
     window.clearInterval(autosave);
     autosave = window.setInterval(() => {
-      if (!modal.open && !interrupted) save();
+      if (!modal.open && !paused()) save();
     }, 8000);
   }
   function save() {
@@ -144,7 +147,7 @@ function run() {
     }
   }
 
-  const pad = controls(canvas, () => !modal.open && !interrupted, press),
+  const pad = controls(canvas, () => !modal.open && !paused(), press),
     i = pad.input;
   Object.assign(i, p.view);
   p.view = i;
@@ -154,16 +157,35 @@ function run() {
   let shadows = localStorage.getItem(shadowKey) !== "off";
   sim.quality(o.low, shadows);
   restartAutosave();
-  window.addEventListener("pagehide", () => {
-    if (!reloading && !modal.querySelector("output")) save();
-    stop();
+  function resetInput() {
+    prev = undefined;
+    pad.suspend();
+  }
+  window.addEventListener("blur", () => {
+    blurred = true;
+    resetInput();
   });
+  window.addEventListener("focus", () => {
+    blurred = false;
+    prev = undefined;
+  });
+  // Some browsers freeze a hidden tab without sending pagehide first.
+  function leavePage() {
+    resetInput();
+    stop();
+    if (!reloading && !modal.querySelector("output")) save();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) leavePage();
+    else resetInput();
+  });
+  window.addEventListener("pagehide", leavePage);
 
   // Keep the original dialog, draft fields and current lesson intact.
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     if (interrupted) return;
-    pad.clear();
+    resetInput();
     stop();
     const notice = document.createElement("dialog");
     interrupted = notice;
@@ -208,8 +230,7 @@ function run() {
     interrupted.close();
     interrupted.remove();
     interrupted = undefined;
-    prev = undefined;
-    pad.clear();
+    resetInput();
     restartAutosave();
   });
   window.onresize = () => {
@@ -713,12 +734,11 @@ ${Object.entries(i.devices)
   const compass = routeCompass(p, sim.navigate);
   const clockText = $("#clock"),
     objective = $("#objective");
-  let prev: number | undefined;
   const skip = document.createElement("button");
 
   skip.onclick = adventure.skipGuests;
   function frame(now: number) {
-    if (interrupted) {
+    if (paused()) {
       requestAnimationFrame(frame);
       return;
     }
