@@ -1,0 +1,189 @@
+== build45 ==
+
+> build
+> tsc && node build.mjs
+
+== package45 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-45.zip 1283272 02060a1704326445892b6a88b20c351aa069c39720be18714357b40f0fef8a5d
+== base45 ==
+Chrome/154.0.8037.57 before45
+buffer [ 451, 330 ]
+first {"fps":33.3,"p95":58.8,"over50":10,"work95":5.1,"draw95":0.1,"calls":36,"triangles":24640}
+warm {"fps":36,"p95":54.2,"over50":11,"work95":4.9,"draw95":0.2,"calls":42,"triangles":25688}
+mesh triangles and total submitted [[2040,489600],[1860,470580],[1260,461160],[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[878,210720],[630,205380]]
+PASS three 80-frame crossings and endpoints
+firefox/153.8.0 before45
+buffer [ 451, 330 ]
+first {"fps":42.1,"p95":42,"over50":3,"work95":11,"draw95":0,"calls":36,"triangles":24640}
+warm {"fps":58.9,"p95":20,"over50":0,"work95":6,"draw95":0,"calls":43,"triangles":25688}
+mesh triangles and total submitted [[2040,489600],[1860,470580],[1260,461160],[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[878,210720],[630,204120]]
+PASS three 80-frame crossings and endpoints
+== after45 ==
+firefox/153.8.0 after45
+buffer [ 451, 330 ]
+first {"fps":52.7,"p95":32,"over50":3,"work95":8,"draw95":0,"calls":36,"triangles":21982}
+warm {"fps":49.4,"p95":37,"over50":2,"work95":9,"draw95":0,"calls":42,"triangles":22356}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,204750],[760,182400]]
+PASS three 80-frame crossings and endpoints
+Chrome/154.0.8037.57 after45
+buffer [ 451, 330 ]
+first {"fps":30,"p95":69.5,"over50":10,"work95":8.9,"draw95":0.2,"calls":36,"triangles":21982}
+warm {"fps":19.7,"p95":102.9,"over50":66,"work95":18.9,"draw95":0.3,"calls":43,"triangles":22140}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,204750],[760,182400]]
+PASS three 80-frame crossings and endpoints
+== repeat45 ==
+Chrome/154.0.8037.57 current45
+buffer [ 451, 330 ]
+first {"fps":30.9,"p95":60.3,"over50":8,"work95":6.8,"draw95":0.2,"calls":36,"triangles":21982}
+warm {"fps":36.4,"p95":55.2,"over50":11,"work95":4.9,"draw95":0.2,"calls":42,"triangles":22140}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,205380],[760,182400]]
+PASS three 80-frame crossings and endpoints
+Chrome/154.0.8037.57 prior45
+buffer [ 451, 330 ]
+first {"fps":23.6,"p95":91.5,"over50":26,"work95":21.7,"draw95":0.2,"calls":36,"triangles":24640}
+warm {"fps":24.2,"p95":77.9,"over50":49,"work95":7.1,"draw95":0.2,"calls":43,"triangles":25688}
+mesh triangles and total submitted [[2040,489600],[1860,470580],[1260,461160],[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[878,210720],[630,205380]]
+PASS three 80-frame crossings and endpoints
+firefox/153.8.0 prior45
+buffer [ 451, 330 ]
+first {"fps":48.8,"p95":42,"over50":2,"work95":10,"draw95":0,"calls":36,"triangles":24640}
+warm {"fps":36.5,"p95":65,"over50":14,"work95":19,"draw95":1,"calls":43,"triangles":25688}
+mesh triangles and total submitted [[2040,489600],[1860,470580],[1260,461160],[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[878,210720],[630,204120]]
+PASS three 80-frame crossings and endpoints
+firefox/153.8.0 current45
+buffer [ 451, 330 ]
+first {"fps":54.5,"p95":30,"over50":1,"work95":8,"draw95":0,"calls":36,"triangles":21982}
+warm {"fps":42.4,"p95":50,"over50":8,"work95":11,"draw95":0,"calls":42,"triangles":22140}
+mesh triangles and total submitted [[996,449196],[2294,277574],[1280,270080],[1230,261990],[1368,244872],[936,224640],[916,219840],[596,218136],[892,214080],[878,210720],[630,203490],[760,182400]]
+PASS three 80-frame crossings and endpoints
+== models45 ==
+PASS bread one mesh, stable bounds, 100 switches, zoom, normal quality, triangles 1260 596
+PASS apple one mesh, stable bounds, 100 switches, zoom, normal quality, triangles 1260 596
+PASS water one mesh, stable bounds, 100 switches, zoom, normal quality, triangles 1860 636
+PASS milk2 one mesh, stable bounds, 100 switches, zoom, normal quality, triangles 1860 636
+PASS court one mesh, stable bounds, 100 switches, zoom, normal quality, triangles 2040 892
+== unit45 ==
+PASS identical five collision footprints, finite geometry, doorways and single furnishing batch per room
+PASS school clock hour and minute hands, noon, midnight and next day
+PASS desk range, north wall, riding and lesson gates
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS resident geometry reuse, independent poses, attribute/index differences, dynamic buffers and pool lifetime
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+Visibility cache follows transforms, geometry swaps, turns and clipping changes.
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS changed education rejected, prepared and fallback backup round trips
+PASS formatted import, same-length mutation rejected, record assembly and previous snapshot
+PASS travel reuse, school edits, manual checks, replacement, failure, world validation and conflict
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'door', 'house' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== delivery45 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+['apple', 'bread']
+[225, '-11.794465742976813,-17.274274613202657', 'Item 1 of 2 · Nearby\nCheck the list and pack']
+options ['milk', 'apple', 'water', 'bread']
+options ['apple', 'water', 'milk', 'bread']
+PASS wrong answer, retry and one learning attempt per choice
+Packed
+PASS paused order, restored cargo and lesson availability
+[37, '-16.247471936804956,-17.84941888791079', 'Item 2 of 2 · Nearby\nCheck the list and pack']
+options ['bread', 'apple', 'water', 'milk']
+[143, '-9.671105972085385,-1.0666122529865463', 'Edris · Nearby\nHand over supplies']
+PASHTO QUEST　 /　 SAYKANDA
+Edris
+
+That’s everything for the reading group. Ready to unload?
+
+Hand over supplies
+Meet Laila · Fruit packerBack to village
+PASS cycle, cargo, reload and single delivery
+== court45 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+0 A match
+1 Keep looking
+2 A match
+3 Keep looking
+4 Keep looking
+5 Keep looking
+6 Three matches
+PASS three matches, visited ['Afiya', 'Nayab', 'Omar', 'Sanaa', 'Sara']
+Fly through the gold rings　1 / 3
+Fly through the gold rings　2 / 3
+★ Star kite · Free flight
+PASS launch, three rings, landing, persistent star and education isolation
+Making a lantern with Nayab
+Making a lantern with Sara
+Making a lantern with Omar
+Making a lantern with Afiya
+Making a lantern with Sanaa
+PASS retry, five friendships, partial reload, evening lights and unchanged study record
+Stand -18,-17.5 PASHTO QUEST
+Saykanda
+Spring　07:00　Clear
+Stage 2 · School　↘ 27 m
+Journal Settings
+E　 Inspect supplies
+PASHTO QUEST　 /　 SAYKANDA
+Growers’ market
+Speak with Edris west of Bilal for today’s list.
+Meet ZamirBack to village
+PASS closing time, wall clearance, market dialogue
