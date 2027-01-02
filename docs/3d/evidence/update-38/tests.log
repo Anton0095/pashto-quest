@@ -1,0 +1,302 @@
+== build38 ==
+
+> build
+> tsc && node build.mjs
+
+== package38 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-38.zip 1280173 cc05036742b2622da58f55d1712b484e9b53c031933d68370925dd82de191c8e
+== unit38 ==
+== batches.test.mjs ==
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS resident geometry reuse, independent poses, attribute/index differences, dynamic buffers and pool lifetime
+== gait.test.mjs ==
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+== architecture.test.mjs ==
+PASS identical five collision footprints, finite geometry, doorways and single furnishing batch per room
+PASS school clock hour and minute hands, noon, midnight and next day
+PASS desk range, north wall, riding and lesson gates
+== pass.test.mjs ==
+PASS time, location, invitation, lesson and transport gates, 1300 decks, symmetric flight, contact and return
+== rounds.test.mjs ==
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+== shifts.test.mjs ==
+PASS Laila daily path, repeatability, speed, clearance and lunch
+PASS Farid daily path, repeatability, speed, clearance and lunch
+PASS workers maintain separation through lunch and both commutes
+== physics.test.mjs ==
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+== visibility.test.mjs ==
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+Visibility cache follows transforms, geometry swaps, turns and clipping changes.
+== path.test.mjs ==
+PASS arrival clearance, motion and seating at 120 Hz, minimum separation 1.216759143640328
+PASS departure clearance 1.216759143640328
+door 0 { x: 0, z: -2.5 }
+door -7 { x: -7, z: 12.5 }
+door 8 { x: 8, z: 12.5 }
+door -14 { x: -14, z: -1.5 }
+door 14 { x: 14, z: -1.5 }
+PASS market, lake, school, nursery, trees and both workers across shifts on foot
+PASS market, lake, school, nursery, trees and both workers across shifts mounted
+Mounted west lane [
+  { x: -9.75, z: -4.5 },
+  { x: -9.75, z: -2.25 },
+  { x: -9.5, z: -1 },
+  { x: -8.6, z: -0.9 }
+] 8.469166997562818
+PASS 12 ordered pairs from Edris through both stands and back on foot
+PASS 12 ordered pairs from Edris through both stands and back mounted
+PASS newcomer stops, school and home on foot
+PASS newcomer stops, school and home with dismounts
+PASS market opening boundaries
+PASS new wall invalidates cache and sealed route returns no bearing
+PASS switching travel mode changes the route and preserves player and target coordinates
+== flight.test.mjs ==
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+== storage.test.mjs ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS changed education rejected, prepared and fallback backup round trips
+PASS formatted import, same-length mutation rejected, record assembly and previous snapshot
+== verify.mjs ==
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'house', 'book', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== trace38 ==
+154.0.8037.57 /tmp/Saykanda-trace.html
+inside Spring　12:01　Rain
+outside Spring　16:00　Clear
+loop 1 attribute bytes 2660256 live 49 changes {'batches exterior': 21, 'cargo bazaar': 4, 'court actor.g': 9, 'court g': 1, 'game body.g': 2, 'signs sign': 3, 'village rain': 1, 'village ride': 1, 'world model.shell, model.room': 5, 'world valley': 2}
+MiB 17.07 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.05913750000000262,2.3047875000000024', '26,19046,49,3']
+inside Spring　12:01　Clear
+outside Spring　16:00　Clear
+loop 2 attribute bytes 2879808 live 65 changes {'court actor.g': 16}
+MiB 17.4 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.11827500000000479,2.6061750000000057', '25,18546,65,3']
+inside Spring　12:01　Clear
+outside Spring　16:00　Rain
+loop 3 attribute bytes 2890320 live 67 changes {'court actor.g': 2}
+MiB 17.62 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.17741250000000774,2.6795625000000083', '26,18546,67,3']
+inside Summer　12:01　Rain
+outside Summer　16:01　Clear
+loop 4 attribute bytes 2895576 live 68 changes {'court actor.g': 1}
+MiB 17.79 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.23655000000000992,2.3083500000000114', '24,18446,68,3']
+inside Summer　12:01　Clear
+outside Summer　16:00　Clear
+loop 5 attribute bytes 2895576 live 68 changes {}
+MiB 17.8 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.067687500000012,2.6097375000000156', '25,18546,68,3']
+inside Summer　12:01　Clear
+outside Summer　16:01　Rain
+loop 6 attribute bytes 2895576 live 68 changes {}
+MiB 17.88 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.12682500000001418,2.683125000000018', '26,18546,68,3']
+inside Autumn　12:00　Rain
+outside Autumn　16:01　Clear
+loop 7 attribute bytes 2895576 live 68 changes {}
+MiB 17.94 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.18596250000001713,2.3119125000000214', '24,18446,68,3']
+inside Autumn　12:00　Clear
+outside Autumn　16:00　Clear
+loop 8 attribute bytes 2901072 live 69 changes {'court actor.g': 1}
+MiB 17.91 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.2451000000000202,2.6133000000000255', '25,18546,69,3']
+inside Autumn　12:01　Clear
+outside Autumn　16:00　Rain
+loop 9 attribute bytes 2906328 live 70 changes {'court actor.g': 1}
+MiB 17.91 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.07623750000002227,2.686687500000029', '26,18546,70,3']
+inside Winter　12:01　Snow
+outside Winter　16:00　Clear
+loop 10 attribute bytes 2906328 live 70 changes {}
+MiB 17.98 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.13537500000002445,2.315475000000032', '25,18946,70,3']
+inside Winter　12:01　Clear
+outside Winter　16:00　Clear
+loop 11 attribute bytes 2979204 live 72 changes {'court actor.g': 2}
+MiB 17.97 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.1945125000000265,2.6168625000000363', '25,18546,72,3']
+inside Winter　12:01　Clear
+outside Winter　16:00　Snow
+loop 12 attribute bytes 2979204 live 72 changes {}
+MiB 17.98 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.2536500000000287,2.6902500000000398', '26,18546,72,3']
+inside Spring　12:00　Rain
+outside Spring　16:00　Clear
+loop 13 attribute bytes 2984700 live 73 changes {'court actor.g': 1}
+MiB 18.0 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.08478750000003077,2.319037500000044', '25,18946,73,3']
+inside Spring　12:00　Clear
+outside Spring　16:00　Clear
+loop 14 attribute bytes 2984700 live 73 changes {}
+MiB 17.99 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.14392500000003294,2.620425000000048', '25,18546,73,3']
+inside Spring　12:00　Clear
+outside Spring　16:00　Rain
+loop 15 attribute bytes 2984700 live 73 changes {}
+MiB 18.0 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.20306250000003512,2.6938125000000515', '26,18546,73,3']
+inside Summer　12:00　Rain
+outside Summer　16:00　Clear
+loop 16 attribute bytes 2984700 live 73 changes {}
+MiB 18.02 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.2622000000000372,2.3226000000000555', '24,18446,73,3']
+inside Summer　12:00　Clear
+outside Summer　16:00　Clear
+loop 17 attribute bytes 2984700 live 73 changes {}
+MiB 17.97 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.09333750000003926,2.6239875000000596', '25,18546,73,3']
+inside Summer　12:00　Clear
+outside Summer　16:00　Rain
+loop 18 attribute bytes 2984700 live 73 changes {}
+MiB 17.99 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.15247500000004144,2.697375000000063', '26,18546,73,3']
+inside Autumn　12:00　Rain
+outside Autumn　16:00　Clear
+loop 19 attribute bytes 2984700 live 73 changes {}
+MiB 18.02 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.2116125000000436,2.326162500000067', '24,18446,73,3']
+inside Autumn　12:00　Clear
+outside Autumn　16:00　Clear
+loop 20 attribute bytes 2984700 live 73 changes {}
+MiB 18.0 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['0.17384999999995432,2.6275500000000713', '24,17966,73,3']
+inside Autumn　12:00　Clear
+outside Autumn　16:00　Rain
+loop 21 attribute bytes 3016524 live 74 changes {'batches exterior': 1}
+MiB 18.04 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.11328750000004795,2.2563375000000754', '26,18946,74,3']
+inside Winter　12:00　Snow
+outside Winter　16:00　Clear
+loop 22 attribute bytes 3016524 live 74 changes {}
+MiB 18.02 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.1724250000000509,2.5577250000000795', '25,18546,74,3']
+inside Winter　12:00　Clear
+outside Winter　16:00　Clear
+loop 23 attribute bytes 3016524 live 74 changes {}
+MiB 18.03 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.23156250000005307,2.631112500000083', '25,18546,74,3']
+inside Winter　12:00　Clear
+outside Winter　16:00　Snow
+loop 24 attribute bytes 3016524 live 74 changes {}
+allocated {'world valley': 2, 'world model.shell, model.room': 5, 'batches exterior': 22, 'signs sign': 3, 'court g': 1, 'game body.g': 2, 'cargo bazaar': 4, 'court actor.g': 33, 'village rain': 1, 'village ride': 1, 'portrait body, sun, new T.HemisphereLight(0xfff4e4, 0xffcfad, 1.77)': 792} disposed {'portrait body, sun, new T.HemisphereLight(0xfff4e4, 0xffcfad, 1.77)': 792}
+MiB 18.04 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.06270000000005516,2.259900000000087', '26,18946,74,3']
+PASS transitions and Stage 14 reload
+== after38 ==
+154.0.8037.57 /tmp/Saykanda-trace.html
+inside Spring　12:00　Rain
+outside Spring　16:00　Clear
+resident meshes, unique geometry at setup [117, 59]
+loop 1 attribute bytes 2646024 live 46 changes {'batches exterior': 21, 'cargo bazaar': 4, 'court actor.g': 6, 'court g': 1, 'game body.g': 2, 'signs sign': 3, 'village rain': 1, 'village ride': 1, 'world model.shell, model.room': 5, 'world valley': 2}
+MiB 17.0 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.05913750000000262,2.3047875000000024', '26,19046,46,3']
+inside Spring　12:00　Clear
+outside Spring　16:00　Clear
+loop 2 attribute bytes 2829672 live 54 changes {'court actor.g': 8}
+MiB 17.31 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.11827500000000479,2.6061750000000057', '25,18546,54,3']
+inside Spring　12:00　Clear
+outside Spring　16:00　Rain
+loop 3 attribute bytes 2829672 live 54 changes {}
+MiB 17.49 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.17741250000000774,2.6795625000000083', '26,18546,54,3']
+inside Summer　12:00　Rain
+outside Summer　16:00　Clear
+loop 4 attribute bytes 2829672 live 54 changes {}
+MiB 17.7 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.23655000000000992,2.3083500000000114', '24,18446,54,3']
+inside Summer　12:00　Clear
+outside Summer　16:00　Clear
+loop 5 attribute bytes 2829672 live 54 changes {}
+MiB 17.72 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.067687500000012,2.6097375000000156', '25,18546,54,3']
+inside Summer　12:00　Clear
+outside Summer　16:00　Rain
+loop 6 attribute bytes 2829672 live 54 changes {}
+MiB 17.72 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.12682500000001418,2.683125000000018', '26,18546,54,3']
+inside Autumn　12:00　Rain
+outside Autumn　16:00　Clear
+loop 7 attribute bytes 2829672 live 54 changes {}
+MiB 17.84 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.18596250000001713,2.3119125000000214', '24,18446,54,3']
+inside Autumn　12:00　Clear
+outside Autumn　16:00　Clear
+loop 8 attribute bytes 2829672 live 54 changes {}
+MiB 17.78 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.2451000000000202,2.6133000000000255', '25,18546,54,3']
+inside Autumn　12:00　Clear
+outside Autumn　16:00　Rain
+loop 9 attribute bytes 2829672 live 54 changes {}
+MiB 17.79 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.07623750000002227,2.686687500000029', '26,18546,54,3']
+inside Winter　12:00　Snow
+outside Winter　16:00　Clear
+loop 10 attribute bytes 2829672 live 54 changes {}
+MiB 17.84 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.13537500000002445,2.315475000000032', '25,18946,54,3']
+inside Winter　12:00　Clear
+outside Winter　16:00　Clear
+loop 11 attribute bytes 2829672 live 54 changes {}
+MiB 17.82 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.1945125000000265,2.6168625000000363', '25,18546,54,3']
+inside Winter　12:00　Clear
+outside Winter　16:00　Snow
+loop 12 attribute bytes 2829672 live 54 changes {}
+MiB 17.87 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.2536500000000287,2.6902500000000398', '26,18546,54,3']
+inside Spring　12:00　Rain
+outside Spring　16:00　Clear
+loop 13 attribute bytes 2829672 live 54 changes {}
+MiB 17.9 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.08478750000003077,2.319037500000044', '25,18946,54,3']
+inside Spring　12:00　Clear
+outside Spring　16:00　Clear
+loop 14 attribute bytes 2829672 live 54 changes {}
+MiB 17.86 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.14392500000003294,2.620425000000048', '25,18546,54,3']
+inside Spring　12:00　Clear
+outside Spring　16:00　Rain
+loop 15 attribute bytes 2829672 live 54 changes {}
+MiB 17.81 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.20306250000003512,2.6938125000000515', '26,18546,54,3']
+inside Summer　12:00　Rain
+outside Summer　16:00　Clear
+loop 16 attribute bytes 2829672 live 54 changes {}
+MiB 17.88 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.2622000000000372,2.3226000000000555', '24,18446,54,3']
+inside Summer　12:01　Clear
+outside Summer　16:00　Clear
+loop 17 attribute bytes 2835168 live 55 changes {'court actor.g': 1}
+MiB 17.89 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.09333750000003926,2.6239875000000596', '25,18546,55,3']
+inside Summer　12:00　Clear
+outside Summer　16:00　Rain
+loop 18 attribute bytes 2835168 live 55 changes {}
+MiB 17.87 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.15247500000004144,2.697375000000063', '26,18546,55,3']
+inside Autumn　12:00　Rain
+outside Autumn　16:00　Clear
+loop 19 attribute bytes 2835168 live 55 changes {}
+MiB 17.94 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.2116125000000436,2.326162500000067', '24,18446,55,3']
+inside Autumn　12:00　Clear
+outside Autumn　16:00　Clear
+loop 20 attribute bytes 2835168 live 55 changes {}
+MiB 17.91 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['0.17384999999995432,2.6275500000000713', '24,17966,55,3']
+inside Autumn　12:01　Clear
+outside Autumn　16:00　Rain
+loop 21 attribute bytes 2866992 live 56 changes {'batches exterior': 1}
+MiB 17.92 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.11328750000004795,2.2563375000000754', '26,18946,56,3']
+inside Winter　12:00　Snow
+outside Winter　16:00　Clear
+loop 22 attribute bytes 2866992 live 56 changes {}
+MiB 17.82 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.1724250000000509,2.5577250000000795', '25,18546,56,3']
+inside Winter　12:00　Clear
+outside Winter　16:00　Clear
+loop 23 attribute bytes 2866992 live 56 changes {}
+MiB 17.8 {'documents': 1, 'nodes': 78, 'jsEventListeners': 47} ['-0.23156250000005307,2.631112500000083', '25,18546,56,3']
+inside Winter　12:00　Clear
+outside Winter　16:00　Snow
+loop 24 attribute bytes 2866992 live 56 changes {}
+allocated {'world valley': 2, 'world model.shell, model.room': 5, 'batches exterior': 22, 'signs sign': 3, 'court g': 1, 'game body.g': 2, 'cargo bazaar': 4, 'court actor.g': 15, 'village rain': 1, 'village ride': 1, 'portrait body, sun, new T.HemisphereLight(0xfff4e4, 0xffcfad, 1.77)': 792} disposed {'portrait body, sun, new T.HemisphereLight(0xfff4e4, 0xffcfad, 1.77)': 792}
+MiB 17.85 {'documents': 1, 'nodes': 77, 'jsEventListeners': 47} ['-0.06270000000005516,2.259900000000087', '26,18946,56,3']
+PASS transitions and Stage 14 reload
+== visual38 ==
+37 reading 38,20346,86,3
+37 yard 53,19674,108,2
+37 painting 41,20414,101,3
+38 reading 38,20346,86,3
+PASS pixel match reading
+38 yard 53,19674,82,2
+PASS pixel match yard
+38 painting 41,20414,92,3
+PASS pixel match painting
+== ward38 ==
+geometries,textures per costume change ['68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6']
+PASS stable renderer counts at fixed time and location
+== off38 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
