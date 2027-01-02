@@ -9,7 +9,11 @@ Object.assign(state, { x: -10, z: 2.5, minutes: noon ? 704 : 540 });
 state.avatar.created = true;
 const mode = process.env.TRAVEL_PACING;
 if (mode) assert(["adaptive", "fixed"].includes(mode));
-state.options.low = !mode;
+// Lock the simulation step and graphics level to compare cached shadow
+// sampling at identical camera positions without an hourly refresh.
+const cached = process.env.TRAVEL_CACHED;
+if (cached) assert(["on", "off"].includes(cached) && !mode && !noon);
+state.options.low = !mode && !cached;
 state.view.yaw = 0;
 
 async function measure(engine, tag) {
@@ -28,9 +32,13 @@ async function measure(engine, tag) {
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (/GL_INVALID|VALIDATE_STATUS|Shader Error/.test(m.text()))
+        errors.push(m.text());
+    });
     await page.evaluateOnNewDocument(
       (raw, pacing, shadows) => {
-        if (pacing) {
+        if (pacing || shadows) {
           localStorage.setItem("pashto-quest:3d:sun-shadows", shadows);
           localStorage.setItem(
             "pashto-quest:3d:adaptive-resolution",
@@ -46,9 +54,13 @@ async function measure(engine, tag) {
         window.samples = [];
         const proto = WebGL2RenderingContext.prototype;
         let passes = 0;
+        window.shadowPasses = 0;
         const viewport = proto.viewport;
         proto.viewport = function (x, y, w, h) {
-          if (w === 1024 && h === 1024) passes++;
+          if (w === 1024 && h === 1024) {
+            passes++;
+            window.shadowPasses++;
+          }
           return viewport.call(this, x, y, w, h);
         };
         for (const method of ["drawElements", "drawArrays"]) {
@@ -67,7 +79,10 @@ async function measure(engine, tag) {
             passes = 0;
             drawing = 0;
             sizes = [];
-            cb(pacing ? now : step++ * 75);
+            // During cached-map comparisons only movement advances the
+            // simulation. Browser startup and screenshot latency vary.
+            if (!pacing && shadows && window.record) step++;
+            cb(pacing ? now : (shadows ? step : step++) * 75);
             if (start && window.record) {
               samples.push({
                 passes,
@@ -105,7 +120,7 @@ async function measure(engine, tag) {
       },
       JSON.stringify(state),
       mode || "",
-      noon || "off",
+      noon || cached || (mode ? "off" : ""),
     );
     await page.goto(process.env.TRAVEL_URL || "http://127.0.0.1:8174/");
     await page.waitForSelector("canvas[data-view]");
@@ -125,6 +140,14 @@ async function measure(engine, tag) {
       );
     }
     const rows = await page.evaluate(() => samples);
+    if (cached) {
+      assert.equal(
+        await page.evaluate(() => window.shadowPasses),
+        cached === "on" ? 1 : 0,
+      );
+      assert(rows.every((r) => r.passes === 0));
+      console.log("cached shadows", cached, "no refresh during travel");
+    }
     if (noon) {
       const updates = rows.filter((r) => r.passes);
       console.log(

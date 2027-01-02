@@ -56,8 +56,9 @@ export const paint = new T.ShaderMaterial({
     float sunlight(){
       #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
       if(receiveShadow){
-        vec4 projected=vDirectionalShadowCoord[0];
-        vec3 coord=projected.xyz/projected.w;
+        // The directional sun uses an orthographic shadow camera. Its
+        // affine world-to-atlas transform preserves w=1 at every vertex.
+        vec3 coord=vDirectionalShadowCoord[0].xyz;
         coord.z+=directionalLightShadows[0].shadowBias;
         if(any(lessThan(coord.xy,vec2(0.)))||any(greaterThan(coord,vec3(1.))))return 1.;
         return texture(sunDepth,coord);
