@@ -45,5 +45,5 @@ export function portrait(
       pixels.subarray(i * row, (i + 1) * row),
       (height - i - 1) * row,
     );
-  ctx.putImageData(image, 0, 0);
+  return image;
 }

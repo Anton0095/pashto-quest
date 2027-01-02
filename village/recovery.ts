@@ -13,7 +13,7 @@ export function resetProgress(db: ReturnType<typeof store>, current: Save) {
   db.reset(current);
   reload();
 }
-function reload() {
+export function reload() {
   reloading = true;
   location.reload();
 }

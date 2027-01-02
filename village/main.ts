@@ -25,6 +25,7 @@ import { controls, defaults, deviceDefaults, type Action } from "./controls";
 import { key as saveKey, store, type Save } from "./save";
 import {
   download,
+  reload,
   resetProgress,
   restore,
   recovery,
@@ -123,11 +124,12 @@ function run() {
   }
   // A close or lesson save can land just before the old timer fires.
   // Leave a full interval to prepare its recovery copy before autosaving.
+  let interrupted: HTMLDialogElement | undefined;
   let autosave: number | undefined;
   function restartAutosave() {
     window.clearInterval(autosave);
     autosave = window.setInterval(() => {
-      if (!modal.open) save();
+      if (!modal.open && !interrupted) save();
     }, 8000);
   }
   function save() {
@@ -142,7 +144,7 @@ function run() {
     }
   }
 
-  const pad = controls(canvas, () => !modal.open, press),
+  const pad = controls(canvas, () => !modal.open && !interrupted, press),
     i = pad.input;
   Object.assign(i, p.view);
   p.view = i;
@@ -157,7 +159,62 @@ function run() {
     stop();
   });
 
-  window.onresize = sim.resize;
+  // Keep the original dialog, draft fields and current lesson intact.
+  canvas.addEventListener("webglcontextlost", (event) => {
+    event.preventDefault();
+    if (interrupted) return;
+    pad.clear();
+    stop();
+    const notice = document.createElement("dialog");
+    interrupted = notice;
+    notice.id = "graphicsPause";
+    notice.setAttribute("aria-labelledby", "graphicsTitle");
+    notice.innerHTML = `<small>PASHTO QUEST　 /　 SAYKANDA</small>
+      <h2 id="graphicsTitle">Graphics paused</h2>
+      <p>Saykanda will resume when your browser restores graphics. If the wait continues, export your progress before reloading.</p>
+      <button id="graphicsExport" class="primary">Export progress</button>
+      <button id="graphicsReload">Save and reload</button>
+      <p role="status"></p>`;
+    notice.oncancel = (e) => e.preventDefault();
+    document.body.append(notice);
+    $("#graphicsExport").onclick = () => download(JSON.stringify(p));
+    $("#graphicsReload").onclick = () => {
+      if (
+        !confirm(
+          "Reload the game? Unsubmitted answers and outfit edits will be lost.",
+        )
+      )
+        return;
+      // A failed write must leave the underlying menu or lesson intact.
+      try {
+        db.save(p);
+        reload();
+      } catch {
+        notice.querySelector('[role="status"]')!.textContent =
+          "Save failed. Export your progress before reloading.";
+      }
+    };
+    notice.showModal();
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    if (!interrupted) return;
+    try {
+      sim.restoreGraphics();
+    } catch {
+      interrupted.querySelector('[role="status"]')!.textContent =
+        "Graphics could not restart. Export your progress and reload.";
+      return;
+    }
+    interrupted.close();
+    interrupted.remove();
+    interrupted = undefined;
+    prev = undefined;
+    pad.clear();
+    restartAutosave();
+  });
+  window.onresize = () => {
+    if (!interrupted) sim.resize();
+  };
   function press(a: Action) {
     if (adventure.showingGuests()) {
       if (a === "use") adventure.skipGuests();
@@ -661,6 +718,10 @@ ${Object.entries(i.devices)
 
   skip.onclick = adventure.skipGuests;
   function frame(now: number) {
+    if (interrupted) {
+      requestAnimationFrame(frame);
+      return;
+    }
     const dt = Math.min(0.08, Math.max(0, now - (prev ?? now)) / 1000);
     prev = Math.max(now, prev ?? now);
     if (modal.open) pad.menu(modal, now, dt);

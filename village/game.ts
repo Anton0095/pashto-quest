@@ -176,26 +176,37 @@ ${(["coat", "skin", "hair"] as const)
     );
     const look = document.querySelector<HTMLCanvasElement>("#look")!;
     const hat = document.querySelector<HTMLInputElement>("#hat")!;
-    let turn = -0.22;
+    // Only this open fitting owns the four most recent images. No GPU
+    // render targets or models survive a preview render.
+    const recent = new Map<string, ImageData>();
+    let side = 0;
     function show() {
-      sim.preview(
-        look,
-        turn,
-        Number($("coat").value),
-        Number($("skin").value),
-        Number($("hair").value),
-        hat.checked,
-      );
+      const coat = Number($("coat").value),
+        skin = Number($("skin").value),
+        hair = Number($("hair").value);
+      const key = [side, coat, skin, hair, hat.checked].join();
+      let image = recent.get(key);
+      if (image) recent.delete(key);
+      else {
+        image = sim.preview(
+          look,
+          -0.22 + (side * Math.PI) / 2,
+          coat,
+          skin,
+          hair,
+          hat.checked,
+        );
+        if (recent.size === 4) recent.delete(recent.keys().next().value!);
+      }
+      recent.set(key, image);
+      look.getContext("2d")!.putImageData(image, 0, 0);
       look.setAttribute(
         "aria-label",
-        "Outfit preview · " +
-          ["Front", "Side", "Back", "Side"][
-            Math.round((turn * 2) / Math.PI) % 4
-          ],
+        "Outfit preview · " + ["Front", "Side", "Back", "Side"][side],
       );
     }
     $("turn").onclick = () => {
-      turn += Math.PI / 2;
+      side = (side + 1) % 4;
       show();
     };
     for (const key of ["coat", "hair", "skin", "hat"]) $(key).onchange = show;

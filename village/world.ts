@@ -454,7 +454,7 @@ export function world(canvas: HTMLCanvasElement) {
     ) {
       const model = dressed(coat, skin, hair, hat);
       model.animate(0, 0);
-      portrait(renderer, target, model.g, turn);
+      return portrait(renderer, target, model.g, turn);
     },
     dress(coat: number, skin: number, hair: number, hat: boolean) {
       const next = [coat, skin, hair, hat].join();
@@ -474,6 +474,12 @@ export function world(canvas: HTMLCanvasElement) {
     lamp,
     quality,
     resize,
+    restoreGraphics() {
+      // Three rebuilds the context, but the cached shadow atlas is gone.
+      resize();
+      renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
+      renderer.render(scene, camera);
+    },
     draw(
       p: Point & { riding: boolean; errand?: { cycling: boolean } },
       i: ReturnType<typeof controls>["input"],

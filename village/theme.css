@@ -756,3 +756,17 @@ dialog:has(.fitting) {
   flex-wrap: wrap;
 }
 #classWords button {flex: 1;}
+
+/* While WebGL is unavailable, cover the browser's empty drawing buffer. */
+#graphicsPause::backdrop {
+  background:
+    repeating-linear-gradient(45deg, #eec5720b 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(-45deg, #eec5720b 0 1px, transparent 1px 38px),
+    radial-gradient(ellipse at center, #22575a, #092829);
+}
+#graphicsPause {
+  border-top: 4px solid #e9b962;
+}
+#graphicsPause [role="status"]:empty {
+  display: none;
+}
