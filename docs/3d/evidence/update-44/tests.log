@@ -1,0 +1,182 @@
+== build44 ==
+
+> build
+> tsc && node build.mjs
+
+== package44 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-44.zip 1282882 5bedc095af40a96db352e60d27aa4bf179bf99c69f60905072decb7fe476b17c
+== base44 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-43.zip
+sample 1 heap MiB 17.53 nodes 76 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [4, 2, '32,21768,73,5']
+sample 2 heap MiB 17.55 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [7, 4, '39,30630,73,5']
+sample 3 heap MiB 17.6 nodes 76 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [10, 6, '33,22588,73,5']
+sample 4 heap MiB 17.37 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [13, 9, '40,31014,73,5']
+slot, characters, ms [['backup', 155106, 1.3], ['active', 150645, 0.4], ['backup', 150645, 0.6], ['active', 150647, 0.1], ['backup', 150647, 0.3], ['active', 150645, 0.3], ['backup', 150645, 0.9], ['active', 150645, 0.4], ['backup', 150645, 0.2], ['active', 150646, 0.1], ['backup', 150646, 2.2], ['active', 150646, 0.1], ['backup', 150646, 0.3], ['active', 150645, 0.1], ['backup', 150645, 0.3], ['active', 150646, 0.2], ['backup', 150646, 0.6], ['active', 150646, 0.1]]
+fps 36.6 p95 ms 50.1 autosave ms [18.6, 30.5, 19.6, 12.7, 11.7, 29.6, 22.6, 12.8, 15.1] median 18.6
+course serializations 9 total ms 130.2 of 173.2 frame gaps spanning autosaves ms [33.3, 66.6, 33.4, 16.6, 33.3, 50, 33.4, 33.4, 33.3]
+PASS repeated street traversals and autosaves with unchanged learning history
+== soak44 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-44.zip
+sample 1 heap MiB 14.88 nodes 76 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [4, 2, '33,21770,73,5']
+sample 2 heap MiB 14.66 nodes 76 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [7, 4, '39,30630,73,5']
+sample 3 heap MiB 14.94 nodes 76 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [10, 7, '31,21766,73,5']
+sample 4 heap MiB 14.72 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [12, 9, '39,30630,73,5']
+slot, characters, ms [['backup', 155106, 0.7], ['active', 150636, 0.8], ['backup', 150636, 0.4], ['active', 150646, 0.1], ['backup', 150646, 1.9], ['active', 150646, 0.6], ['backup', 150646, 1.1], ['active', 150646, 0], ['backup', 150646, 1], ['active', 150647, 0.4], ['backup', 150647, 3.3], ['active', 150647, 0.2], ['backup', 150647, 0.3], ['active', 150645, 0.2], ['backup', 150645, 1], ['active', 150637, 0.1], ['backup', 150637, 2.3], ['active', 150646, 0.3]]
+fps 27.9 p95 ms 83.3 autosave ms [3.8, 4, 4.3, 3.2, 5.7, 6.4, 6.9, 16.5, 4.4] median 4.4
+course serializations 0 total ms 0 of 55.2 frame gaps spanning autosaves ms [33.3, 16.7, 33.3, 33.4, 16.7, 66.6, 66.6, 100, 66.7]
+PASS repeated street traversals and autosaves with unchanged learning history
+== repeat44 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-44.zip
+sample 1 heap MiB 14.89 nodes 76 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [4, 2, '31,21766,73,5']
+sample 2 heap MiB 14.63 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [6, 4, '39,30630,73,5']
+slot, characters, ms [['backup', 155106, 6.2], ['active', 150645, 6.7], ['backup', 150645, 2.2], ['active', 150647, 0.2], ['backup', 150647, 1.6], ['active', 150645, 0], ['backup', 150645, 0.3], ['active', 150645, 0.1]]
+fps 32.0 p95 ms 66.7 autosave ms [15.5, 3.8, 3.8, 1.8] median 3.8
+course serializations 0 total ms 0 of 24.9 frame gaps spanning autosaves ms [100, 50, 49.9, 16.6]
+frames outside autosaves 1187 p95 ms 66.7 over 50.5 ms 110
+PASS no learning encodes, active write every interval and matching backup
+PASS repeated street traversals and autosaves with unchanged learning history
+== reverse44 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-43.zip
+sample 1 heap MiB 17.52 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [4, 2, '33,21770,73,5']
+sample 2 heap MiB 17.55 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [7, 4, '39,31012,73,5']
+slot, characters, ms [['backup', 155106, 1], ['active', 150645, 0.6], ['backup', 150645, 0.2], ['active', 150646, 1.7], ['backup', 150646, 0.3], ['active', 150645, 0.5], ['backup', 150645, 0.3], ['active', 150646, 0.1]]
+fps 33.1 p95 ms 66.7 autosave ms [20, 31.9, 25.8, 33.5] median 28.9
+course serializations 4 total ms 88.7 of 111.2 frame gaps spanning autosaves ms [33.3, 66.7, 66.7, 50]
+frames outside autosaves 1231 p95 ms 66.7 over 50.5 ms 84
+PASS repeated street traversals and autosaves with unchanged learning history
+== storage44 ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS changed education rejected, prepared and fallback backup round trips
+PASS formatted import, same-length mutation rejected, record assembly and previous snapshot
+PASS Stage 14 fallback, compact reload, quota, mutation, stale writer, malformed data, schema, reset and backup
+Stage 14 primary write lengths [ 1382918, 210363, 210363 ]
+PASS compact retry, repeated changes, both writes refused, conflict, non-quota denial and UTF-8 size limit
+PASS travel reuse, school edits, manual checks, replacement, failure, world validation and conflict
+== normal44 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+1 30 63688 612
+2 45 156096 1318
+3 60 242993 2063
+4 75 358630 2838
+5 90 453419 3653
+6 105 560798 4508
+7 130 666806 5373
+8 145 774516 6143
+9 160 899157 6953
+10 175 998546 7713
+11 190 1095820 8363
+12 205 1195322 9053
+13 220 1295418 9673
+14 245 1354502 10053
+PASS travel saves matching education after reload 270
+Max storage characters (current plus recovery) 1590077
+PASS normal
+== skip44 ==
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market navigation, wrong answer, pause and story restoration
+1 30 34034 295
+2 45 84996 650
+3 60 126842 965
+4 75 179709 1310
+5 90 227148 1645
+6 105 278393 2020
+7 130 337826 2395
+8 145 388253 2665
+9 160 464056 3105
+10 175 522426 3485
+11 190 572295 3765
+12 205 630320 4115
+13 220 684996 4395
+14 245 711064 4655
+PASS travel saves matching education after reload 102
+Max storage characters (current plus recovery) 842849
+PASS skip
+== unit44 ==
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS resident geometry reuse, independent poses, attribute/index differences, dynamic buffers and pool lifetime
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+Visibility cache follows transforms, geometry swaps, turns and clipping changes.
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'door', 'house', 'book' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== pressure44 ==
+14 Counter({'select': 17, 'build': 8})
+PASS previous checkpoint recovered after answer 6
+PASS previous checkpoint recovered after answer 12
+PASS previous checkpoint recovered after answer 18
+PASS previous checkpoint recovered after answer 24
+25 / 25 correct. You completed all fourteen stages.
+PASS 25 answers, peak combined slot characters 426230
+PASS plain JSON export after reload
+PASS week 2
+== off44 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+PASS offline primary write failure, backup, current export and exact retry
+PASS offline retry detects external replacement before writing
+== life44 ==
+travel at hide [
+  '-1.7382150000000007,3.2216000000000022',
+  '-1.7382150000000007,3.2216000000000022',
+  true,
+  'Spring　09:02　Clear'
+]
+[
+  [ 'focus', 'visible' ],
+  [ 'blur', 'visible' ],
+  [ 'visibilitychange', 'hidden' ],
+  [ 'visibilitychange', 'visible' ],
+  [ 'focus', 'visible' ]
+]
+PASS mounted checkpoint, hidden tab, held controls blocked, fresh Journal, Back and movement
