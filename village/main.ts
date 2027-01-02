@@ -121,10 +121,20 @@ function run() {
     if (!p.quest.invited) return adventure.newcomer();
     return route.lessonStop();
   }
+  // A close or lesson save can land just before the old timer fires.
+  // Leave a full interval to prepare its recovery copy before autosaving.
+  let autosave: number | undefined;
+  function restartAutosave() {
+    window.clearInterval(autosave);
+    autosave = window.setInterval(() => {
+      if (!modal.open) save();
+    }, 8000);
+  }
   function save() {
     if (reloading) return false;
     try {
       db.save(p);
+      restartAutosave();
       return true;
     } catch (e) {
       recovery(db, String(e));
@@ -141,9 +151,7 @@ function run() {
   const shadowKey = "pashto-quest:3d:sun-shadows";
   let shadows = localStorage.getItem(shadowKey) !== "off";
   sim.quality(o.low, shadows);
-  setInterval(() => {
-    if (!modal.open) save();
-  }, 8000);
+  restartAutosave();
   window.addEventListener("pagehide", () => {
     if (!reloading && !modal.querySelector("output")) save();
     stop();
@@ -274,6 +282,11 @@ function run() {
     if (!p.avatar.created) e.preventDefault();
   };
   modal.onclose = () => {
+    // A queued close can follow a new panel opening. Keep that panel intact.
+    if (!modal.open) {
+      modal.onkeydown = null;
+      modal.replaceChildren();
+    }
     stop();
     redraw();
     save();

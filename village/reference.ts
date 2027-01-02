@@ -19,11 +19,11 @@ export function reference(
           .filter((e) =>
             [e.ps, e.roman, e.en].join(" ").toLowerCase().includes(needle),
           )
-          .map((e) => line(e))
+          .map((e) => () => line(e))
       : grammar
           .filter((g) => JSON.stringify(g).toLowerCase().includes(needle))
           .map(
-            (g) =>
+            (g) => () =>
               "<small>DAY " +
               g.day +
               "</small><p>" +
@@ -36,16 +36,25 @@ export function reference(
           );
     count.textContent =
       result.length + (words ? " approved bases" : " concepts");
-    let end = 0;
+    items.replaceChildren();
+    let start = 0;
     function more() {
-      end += 20;
-      items.innerHTML =
-        result.slice(0, end).join("<hr>") +
-        (result.length > end
-          ? '<p><button id="more">Show more</button></p>'
-          : "");
-      const button = document.querySelector<HTMLButtonElement>("#more");
-      if (button) button.onclick = more;
+      const next = result.slice(start, start + 20);
+      const rows = next.map((render) => render()).join("<hr>");
+      items.insertAdjacentHTML("beforeend", (start ? "<hr>" : "") + rows);
+      start += next.length;
+      if (start < result.length) {
+        const wrapper = document.createElement("p");
+        const button = document.createElement("button");
+        button.id = "more";
+        button.textContent = "Show more";
+        button.onclick = () => {
+          wrapper.remove();
+          more();
+        };
+        wrapper.append(button);
+        items.append(wrapper);
+      }
     }
     more();
   }
