@@ -1,0 +1,378 @@
+Saykanda 1.0.0-rc.1 | consolidated final cycle
+
+Linux Chromium 154 SwiftShader and Firefox ESR 153.8 Xvfb software GL. Fresh test profiles.
+
+The campaign read the Update 48 ZIP. The extracted RC HTML was compared byte for byte.
+
+Initial harness failures before targeted checks follow. See M7-FINAL.md for disposition.
+
+RUN node engines.cjs chromium
+TimeoutError: Waiting for selector `#arrive` failed
+cause: TimeoutError: Waiting failed: 30000ms exceeded
+
+RUN python -u access.py
+playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 18000ms exceeded.
+- waiting for locator("#arrive") to be visible
+
+RUN python -u reset.py
+playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 45000ms exceeded.
+- waiting for locator("#arrive") to be visible
+
+RUN python -u access.py
+assert focus()=="coat"
+AssertionError
+
+RUN python3 docs/3d/rc1.py /workspace
+ValueError: Check candidate boundary
+
+Final results
+
+== build ==
+RUN npm run build
+
+> build
+> tsc && node build.mjs
+
+== legacy ==
+RUN bash -ec git diff --exit-code 93cec1c HEAD -- . ":!village" ":!docs/3d"; git bundle verify /workspace/legacy-93cec1c.bundle; sha256sum index.html /workspace/legacy-93cec1c.bundle; python3 tools/build.py --check
+/workspace/legacy-93cec1c.bundle is okay
+The bundle contains these 2 refs:
+93cec1cd97ac18b4bfd0b7e7f37655b61733c570 refs/heads/legacy/saykanda-93cec1c
+efce8e8b9468cf2e4d5c6b4b96bca49e9583c0e1 refs/tags/legacy-93cec1c
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+26e4392381f024eb234571460e1503fdb2d934dfd29146d92972d35d7066e077  index.html
+a2b34d200a8caccb23e9b73922d8e3b65afc68fdab74168ff2761bdbb0def3e5  /workspace/legacy-93cec1c.bundle
+Offline release synchronized.
+
+== campaign ==
+RUN python -u campaign.py /workspace/Saykanda-3D-Update-48.zip
+Testing /workspace/Saykanda-3D-Update-48.zip
+[6, '0.33208182879417303,3.776027992528858', 'Ms Hameed · Nearby\nStudy the two labels']
+[38, '0.158064025010764,-4.747142598841944', 'School shelf · Nearby\nRead the parcel note']
+[26, '-3.363314997825333,-0.851376530638019', 'Bilal · Nearby\nHand over the new book']
+[35, '4.4376886011926295,-0.5033409230712023', 'Deena’s stall · Nearby\nBuy a lamp for 8 coins']
+[87, '-6.6557468323850255,11.183604134207087', 'Your home · Nearby\nChoose a side for your lamp']
+[67, '-13.327902113066616,2.791562981558338', 'Muhammad Jan · Nearby\nLearn the welcome sign']
+[123, '14.25974371800002,0.5293315323740276', 'Medina · Nearby\nInvite Medina']
+[46, '3.9012009091292077,0.5293315323740276', 'Ms Hameed · Nearby\nOpen the Stage 1 lesson']
+PASS fresh arrival, wrong answers, reloads, invitation and Stage 1 resumption
+PASS 1 school 4
+[81, '-6.6684075337934825,11.346579596057365', 'Your home · Nearby\nOpen the Stage 1 lesson']
+PASS 1 residential 13
+[87, '6.330792124158455,1.4018073687834172', 'Deena’s stall · Nearby\nOpen the Stage 1 lesson']
+PASS 1 business 11
+[36, '14.312445447722983,0.5317183498663723', 'Medina · Nearby\nOpen the Stage 1 lesson']
+PASS 1 nature 12
+[113, '-11.307278983193923,0.5317183498663723', 'Muhammad Jan · Nearby\nStart the library challenge']
+15 / 15 correct. Stage 2 is open at school.
+[16, '-7.7633078697082905,0.5317183498663723', 'Bilal · Nearby\nRead Medina’s sign']
+[77, '-7.334007970082308,11.348892498618543', 'Your home · Nearby\nToday at 17:00']
+[68, '-5.113502905519174,3.4066424337501835', 'Bilal · Nearby\nCollect the sketch']
+[87, '14.280671526169566,0.5353486713239485', 'Medina · Nearby\nFinish Medina’s illustration']
+[68, '0.3405211031472551,-3.769430300932153', 'School · Nearby\nTimetable · Morning reading at 06:30']
+PASS single fresh save through class story, decoration, friendships and unchanged education
+[10, '0.5963524258963002,-1.6348312427081317', 'Ms Hameed · Nearby\nOpen the Stage 2 lesson']
+PASS 2 school 11
+[85, '-6.67539644731231,11.303766459584754', 'Your home · Nearby\nOpen the Stage 2 lesson']
+PASS Stage 2 compass, worker switch, home lesson priority, shelf access and lesson reload
+
+== physics ==
+RUN node physics.test.mjs
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+
+== path ==
+RUN node path.test.mjs
+PASS arrival clearance, motion and seating at 120 Hz, minimum separation 1.216759143640328
+PASS departure clearance 1.216759143640328
+door 0 { x: 0, z: -2.5 }
+door -7 { x: -7, z: 12.5 }
+door 8 { x: 8, z: 12.5 }
+door -14 { x: -14, z: -1.5 }
+door 14 { x: 14, z: -1.5 }
+PASS market, lake, school, nursery, trees and both workers across shifts on foot
+PASS market, lake, school, nursery, trees and both workers across shifts mounted
+Mounted west lane [
+  { x: -9.75, z: -4.5 },
+  { x: -9.75, z: -2.25 },
+  { x: -9.5, z: -1 },
+  { x: -8.6, z: -0.9 }
+] 8.469166997562818
+PASS 12 ordered pairs from Edris through both stands and back on foot
+PASS 12 ordered pairs from Edris through both stands and back mounted
+PASS newcomer stops, school and home on foot
+PASS newcomer stops, school and home with dismounts
+PASS market opening boundaries
+PASS new wall invalidates cache and sealed route returns no bearing
+PASS switching travel mode changes the route and preserves player and target coordinates
+
+== shifts ==
+RUN node shifts.test.mjs
+PASS Laila daily path, repeatability, speed, clearance and lunch
+PASS Farid daily path, repeatability, speed, clearance and lunch
+PASS workers maintain separation through lunch and both commutes
+
+== rounds ==
+RUN node rounds.test.mjs
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+
+== pass ==
+RUN node pass.test.mjs
+PASS time, location, invitation, lesson and transport gates, 1300 decks, symmetric flight, contact and return
+
+== flight ==
+RUN node flight.test.mjs
+PASS three rings and bounded free flight at four aspect ratios and four frame rates
+
+== gait ==
+RUN node gait.test.mjs
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+
+== atmosphere ==
+RUN node atmosphere.test.mjs
+PASS 72 weather boundaries, all seasons, midnight, rain and snow
+
+== approvals ==
+RUN node tests/approval-status.test.mjs
+PASS synthetic inventory approval/evidence policy; no real approval written
+
+== approvals_py ==
+RUN python3 tests/approval-status.test.py
+PASS synthetic canonical approval, evidence rejection and audit counts; real lexicon unchanged
+
+== form-lifecycle ==
+RUN node tests/form-lifecycle.test.mjs
+PASS acknowledged per-form study, preview/reference separation, finite-first introduction, stable sequence, voluntary SRS without unlock and honest challenge catch-up
+
+== assessment-options ==
+RUN node tests/assessment-options.test.mjs
+8 false { '4': 155 }
+8 true { '4': 310 }
+12 false { '4': 464 }
+12 true { '4': 618 }
+16 false { '4': 772 }
+16 true { '4': 926 }
+20 false { '4': 1080 }
+20 true { '4': 1234 }
+24 false { '4': 1388 }
+24 true { '4': 1542 }
+PASS assessment choices 140 { '4': 1542 }
+
+== approved-sentences ==
+RUN node tests/approved-sentences.test.mjs
+PASS approved nun in new composition, exact current snapshot display, arbitrary pronunciation rejection, Day-5/7 response translation selection
+
+== verify ==
+RUN node verify.mjs
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'house', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+
+== normal ==
+RUN node course.test.mjs weekly travel
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+1 30 63445 612
+2 45 157626 1332
+3 60 244373 2077
+4 75 357287 2852
+5 90 452380 3667
+6 105 558395 4522
+7 130 667088 5387
+8 145 774785 6157
+9 160 900766 6967
+10 175 1000932 7727
+11 190 1099441 8377
+12 205 1198531 9057
+13 220 1296503 9677
+14 245 1352470 10047
+PASS travel saves matching education after reload 270
+Max storage characters (current plus recovery) 1587174
+PASS normal
+
+== skip ==
+RUN node course.test.mjs skip
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation guided
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS story, validation and shelf 3
+PASS market navigation, wrong answer, pause and story restoration
+1 30 33017 295
+2 45 83331 650
+3 60 126243 945
+4 75 180405 1280
+5 90 226769 1615
+6 105 278420 1990
+7 130 331118 2365
+8 145 381484 2635
+9 160 458760 3075
+10 175 517070 3445
+11 190 568176 3725
+12 205 625580 4065
+13 220 680060 4345
+14 245 705521 4595
+Max storage characters (current plus recovery) 840534
+PASS skip
+
+== weekly ==
+RUN python -u weekly.py --pressure --interrupt
+14 Counter({'select': 17, 'build': 8})
+PASS blur, reconnect, held confirm blocked, fresh confirm once
+PASS draft, focus and assessment state after graphics loss
+PASS previous checkpoint recovered after answer 6
+PASS previous checkpoint recovered after answer 12
+PASS previous checkpoint recovered after answer 18
+PASS previous checkpoint recovered after answer 24
+25 / 25 correct. You completed all fourteen stages.
+PASS 25 answers, peak combined slot characters 422522
+PASS plain JSON export after reload
+PASS week 2
+
+== storage ==
+RUN node storage.test.mjs --large --endurance
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS changed education rejected, prepared and fallback backup round trips
+PASS formatted import, same-length mutation rejected, record assembly and previous snapshot
+PASS Stage 14 fallback, compact reload, quota, mutation, stale writer, malformed data, schema, reset and backup
+Stage 14 primary write lengths [ 1377423, 208891, 208891 ]
+PASS 900 accelerated Stage 14 writes, nine restores, peak combined characters 417784
+PASS compact retry, repeated changes, both writes refused, conflict, non-quota denial and UTF-8 size limit
+PASS travel reuse, school edits, manual checks, replacement, failure, world validation and conflict
+
+== reset-clean ==
+RUN python -u reset.py
+PASS track validation, handoff targets, midnight waits and automatic removal
+PASS story handoffs, missed shifts, retries, gates, validation, replay and education isolation
+PASS nursery gates, invalid saves, growth boundary and one bouquet
+PASS trail access, order, retries, duplicate prevention, validation and education isolation
+PASS lake gates, approved labels, wrong answers, duplicates and learning isolation
+PASS steady lake holds framing for 100 frames and allows manual pan
+PASS signed stalls, opening hours, duplicate rewards and learning isolation recall
+PASS circle hours, Edris overlap, route priority and lamp steps
+PASS story page progression, location, retries, save validation and learning isolation
+PASS class route priority, hours, order, retries, frame validation and education isolation
+PASS reading gates, distinct prompts, due and missed priority, one retry per word and learning isolation
+PASS mural hours, location, lesson and friendship gates, matching, completion and save validation
+PASS post gates, malformed ids, next evening, one delivery and education isolation
+PASS friendship gates, hours, retries, duplicate rewards, save shape and learning isolation
+PASS story, validation and shelf 27
+PASS market navigation, wrong answer, pause and story restoration
+PASS market
+PASS Escape, default Cancel and export
+PASS failed write, retry, fresh character, cleared learning and world, settings and legacy isolation after reload
+PASS imported pre-reset backup restored progress
+
+== tabs ==
+RUN python -u tabs.py
+PASS exclusive access, retry without navigation and Back while occupied
+PASS external write, export, cancel, confirmed reload, backup preserved
+PASS restored page detects missing save, navigation cannot resurrect it
+PASS lock API rejection and retry
+
+== offline ==
+RUN python -u offline.py
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+PASS offline primary write failure, backup, current export and exact retry
+PASS offline retry detects external replacement before writing
+
+== firefox ==
+RUN node engines.cjs firefox
+firefox firefox/153.8.0
+PASS real quota during lesson, failed retry, intact primary, retry after freeing space
+PASS avatar, both cameras, low graphics, movement, RTL study, answer and reload
+PASS second tab excluded, in-place retry after close and education handoff
+PASS stale writer protection and confirmed checkpoint recovery
+
+== chromium-clean ==
+RUN node engines.cjs chromium
+chromium Chrome/154.0.8037.57
+PASS real quota during lesson, failed retry, intact primary, retry after freeing space
+PASS avatar, both cameras, low graphics, movement, RTL study, answer and reload
+PASS second tab excluded, in-place retry after close and education handoff
+PASS stale writer protection and confirmed checkpoint recovery
+
+== access-current ==
+RUN python -u access.py
+journal [622, 622] journalSettings
+settings [620, 620] steady
+PASS outfit, settings, slider, toggle and right stick scroll
+map [620, 620]
+cancel [620, 620] close
+guide [620, 620]
+wide [986, 986] journalSettings
+PASS stick navigation, map, save shortcut, safe cancel, lake and large text
+
+== queue ==
+PASS Stage 14 fixture generated recording requests, all missing and review required: 232
+
+== package-final ==
+RUN python3 docs/3d/rc1.py /workspace
+PASS 473 base IDs, 18 phrases, 2 scoped prompts, 59 awaiting translation and one retired candidate excluded
+Form metadata {'needs_native_review': 318, 'provisional_playable': 347}
+685 static inventory rows and 4 starter voice requests missing
+PASS Saykanda.html 3438208 2a90dd10e756196fd36dd1e90c40324eab47d95b5837750aa4c4219d46c58b63
+PASS serve.py 1177 8f32de2dd5417438e559a1142c59415afc67ecb033dfd1d8e6dde1c931913545
+PASS THREE-LICENSE.txt 1081 bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601
+PASS FFLATE-LICENSE.txt 1069 0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551
+PASS START-HERE.txt 4361 de7a1feded137b402747991de2514ab60b5c4495c8139bff4db2669e4a8d8f6c
+PASS PLAY.txt 16426 37b6a1832fe97096d9fa76c1e495a4622d020039d840dec46cb04f59ac91c404
+PASS RELEASE-NOTES.txt 1492 4a708b7a46b9419a81ce58f0020112ae6ebd3a81b3455300970694e2b9b3e688
+PASS KNOWN-LIMITATIONS.txt 2058 0be231cbcb2d6ff06f17611525d323ff1e3353c875aba577fa095a434a4a8b7f
+PASS OWNER-CHECKLIST.txt 1693 c20a33018610a5f9409cb8455075a84323f3c2172803f69be42af7cb8a60d216
+PASS SHA256SUMS.txt 738 996434dfb692389b91ea1960f016dbf0703842f552169451da4f821cb4389bbf
+ZIP 1286015 8a2fd2d32fa388e7c9044dbd82781fc0b57dfb487e35ac7549837fd0d9fefbb2  Saykanda-1.0.0-rc.1.zip
+
+== integrity ==
+Saykanda-1.0.0-rc.1.zip: OK
+Saykanda.html: OK
+serve.py: OK
+THREE-LICENSE.txt: OK
+FFLATE-LICENSE.txt: OK
+START-HERE.txt: OK
+PLAY.txt: OK
+RELEASE-NOTES.txt: OK
+KNOWN-LIMITATIONS.txt: OK
+OWNER-CHECKLIST.txt: OK
+PASS game, launcher and both notices byte-identical to tested build and Update 48
+PASS extracted launcher served exact HTML
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+PASS offline primary write failure, backup, current export and exact retry
+PASS offline retry detects external replacement before writing

@@ -1,0 +1,84 @@
+PASHTO QUEST  /  SAYKANDA                               1.0.0-rc.1
+First playable desktop candidate for owner evaluation
+
+Begin in the school courtyard. Look for Ms Hameed and follow the gold
+compass. The first two labels will help you deliver a book, earn coins
+and furnish your home. PLAY.txt has the controls and a fuller walkthrough.
+
+START OFFLINE
+
+1. Extract the entire ZIP into its own folder. Keep the files together.
+   Use a current desktop browser with WebGL 2, Web Locks, JavaScript and
+   local site storage enabled. Install Python 3 first if needed. No Python
+   packages or internet connection are required to play.
+2. Open a terminal in the extracted folder. On Windows run
+
+       py -3 serve.py
+
+   On Linux or macOS with Python installed, the command is
+
+       python3 serve.py
+
+3. Keep the terminal open and visit http://127.0.0.1:8174/ in your browser.
+   The launcher serves only the game on this computer. If the port is busy,
+   close your previous launcher before starting this one. Opening the HTML
+   directly may fail. Do not change browser security settings.
+4. Pick your outfit and enter the village. Drag to look, walk with WASD,
+   press E to interact and J for the Journal. Press V to switch cameras.
+   If you lose your way, press H to bring back a hidden display, then
+   open Journal and choose Map. Enter buildings on foot from the south.
+5. Save in the Journal, close the game tab, then press Ctrl+C in the terminal.
+
+YOUR FIRST SESSION
+
+Use a separate browser profile for a fresh evaluation. Earlier 3D builds
+can share the same storage. Export an existing journey before switching.
+A fresh profile starts at character creation. The original Pashto Quest
+has separate saves. Do not import its files here.
+
+Settings lets you adjust the text size, steady scenic views, look speed,
+key and device bindings, script, Roman reading, English meanings, typed
+English answers and environment, interface and voice volumes. Use Lower
+resolution for simpler scenery and no sun shadows. You can also switch
+Sun shadows off separately or enable Adaptive resolution. Adaptive mode
+adjusts the 3D image while leaving menus and text sharp. Independent
+shadow and adaptive preferences stay in the browser.
+
+BACK UP AND RESTORE
+
+* Use the same browser profile and exact address each time. One game tab
+  can write at a time. Progress saves locally during play about every
+  eight seconds. J > Save options > Save makes a manual checkpoint.
+* Choose Export to download Saykanda.json. Rename it with a date and
+  keep a separate copy. Export before updating, resetting or clearing
+  site data. Temporary answers and unconfirmed outfit edits are excluded.
+* To restore, start the launcher. If needed, create a temporary character.
+  Open J > Save options. Export the current journey first. Choose Import,
+  select a trusted 3D JSON export and confirm replacement. After reload
+  check your location, quest and learning record. Import replaces progress.
+* If Save paused appears, use Export stored data before doing anything
+  else. Keep this raw recovery file separate from a good export. Choose
+  Restore previous copy or Import a valid backup. The previous copy can
+  be older or unavailable. Corrupt bytes may not be importable.
+* If storage fills, keep the tab open and Export current progress. Free
+  space without clearing game data, then Retry save. If another tab has
+  changed the save, export first. Reload from storage loses unsaved work.
+  Close the active game tab before choosing Try again in a waiting tab.
+* Reset Progress requires confirmation and clears this 3D journey. Choose
+  Export a copy first. Cancel or Escape backs out before confirmation.
+
+CHECK YOUR COPY
+
+Compare the ZIP's SHA-256 with the separate checksum supplied with RC1.
+On Windows use Get-FileHash on the ZIP. After extracting, this PowerShell
+command checks each file listed in SHA256SUMS.txt from the game folder.
+
+    Get-Content SHA256SUMS.txt | ForEach-Object {
+      $hash, $file = $_ -split '  ', 2
+      if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file -ErrorAction Stop).Hash -ne $hash) { throw "Mismatch $file" }
+    }
+
+On Linux use sha256sum -c SHA256SUMS.txt or on macOS shasum -a 256 -c
+SHA256SUMS.txt. A mismatch means you should get a fresh copy before play.
+
+Read KNOWN-LIMITATIONS.txt before using this candidate for language study.

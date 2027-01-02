@@ -44,6 +44,9 @@ with sync_playwright() as w:
     def saved():
         return page.evaluate("k=>JSON.parse(localStorage.getItem(k))",key)
 
+    # The rotating outfit preview precedes the tunic selector.
+    assert focus()=="turn", focus()
+    tap(13)
     assert focus()=="coat"
     tap(15)
     assert page.input_value("#coat")=="1"
