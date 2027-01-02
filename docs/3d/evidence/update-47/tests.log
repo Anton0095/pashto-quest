@@ -1,0 +1,104 @@
+== build47 ==
+
+> build
+> tsc && node build.mjs
+
+== package47 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-47.zip 1284082 28654efb76bdb4daa54ecfe650295ad97c4645ca83948e0b33bda01a8351fb1f
+== atmos47 ==
+PASS 72 weather boundaries, all seasons, midnight, rain and snow
+== resolution47 ==
+PASS reduced slow and fast windows, pause, suspended tab, transient stall, stable 30 fps, reset
+PASS normal slow and fast windows, pause, suspended tab, transient stall, stable 30 fps, reset
+PASS pixel ceilings, small windows, portrait, 4K and high-DPI
+== before47 ==
+Chrome/154.0.8037.57 before47
+buffer [ 820, 600 ]
+noon shadows on refresh frames 1 calls [ 96 ]
+adaptive widths [ 820, 697, 598, 492 ] frames 375
+first {"fps":16.4,"p95":104.4,"over50":68,"work95":15.5,"draw95":0.3,"calls":51,"triangles":28344}
+warm {"fps":21.5,"p95":88.4,"over50":115,"work95":7.7,"draw95":0.5,"calls":41,"triangles":27700}
+mesh triangles and total submitted [[2040,767040],[996,748992],[1860,727260],[1260,718200],[1230,541200],[1368,513000],[1280,480000],[1610,454020],[1298,420552],[936,351000],[916,344416],[504,332640]]
+PASS three crossings and endpoints adaptive
+== pace47 ==
+Chrome/154.0.8037.57 on47
+buffer [ 820, 600 ]
+noon shadows on refresh frames 1 calls [ 95 ]
+adaptive widths [ 820, 697, 598, 492 ] frames 387
+first {"fps":21.5,"p95":77.5,"over50":58,"work95":10.8,"draw95":0.2,"calls":51,"triangles":28378}
+warm {"fps":20,"p95":95.8,"over50":117,"work95":12.6,"draw95":0.3,"calls":40,"triangles":27700}
+mesh triangles and total submitted [[2040,791520],[996,772896],[1260,749700],[1860,740280],[1230,530130],[1368,529416],[1280,495360],[1610,483000],[1298,421850],[936,362232],[916,355408],[504,342216]]
+PASS three crossings and endpoints adaptive
+Chrome/154.0.8037.57 off47
+buffer [ 820, 600 ]
+noon shadows off refresh frames 0 calls []
+adaptive widths [ 820, 697, 598, 492 ] frames 501
+first {"fps":23.2,"p95":89.2,"over50":45,"work95":10.1,"draw95":0.4,"calls":49,"triangles":28344}
+warm {"fps":29.3,"p95":68.9,"over50":56,"work95":6.3,"draw95":0.3,"calls":41,"triangles":27700}
+mesh triangles and total submitted [[2040,1022040],[996,997992],[1260,970200],[1860,931860],[1230,694950],[1368,685368],[1280,641280],[1610,639170],[1298,577610],[936,468936],[916,458916],[878,439878]]
+PASS three crossings and endpoints adaptive
+firefox/153.8.0 on47
+buffer [ 820, 600 ]
+noon shadows on refresh frames 1 calls [ 98 ]
+adaptive widths [ 820, 697, 598 ] frames 619
+first {"fps":33.6,"p95":59,"over50":23,"work95":14,"draw95":1,"calls":51,"triangles":28412}
+warm {"fps":32,"p95":81,"over50":49,"work95":17,"draw95":1,"calls":41,"triangles":27700}
+mesh triangles and total submitted [[2040,1264800],[996,1235040],[1260,1228500],[1860,1166220],[1230,895440],[1368,846792],[1280,792320],[1298,719092],[1610,701960],[936,579384],[916,567920],[878,544360]]
+PASS three crossings and endpoints adaptive
+firefox/153.8.0 off47
+buffer [ 820, 600 ]
+noon shadows off refresh frames 0 calls []
+adaptive widths [ 820 ] frames 681
+first {"fps":33.4,"p95":65,"over50":23,"work95":20,"draw95":0,"calls":50,"triangles":28412}
+warm {"fps":38.3,"p95":49,"over50":21,"work95":14,"draw95":0,"calls":41,"triangles":28224}
+mesh triangles and total submitted [[2040,1389240],[996,1356552],[1860,1324320],[1260,1301580],[1230,1013520],[1368,931608],[1280,871680],[1610,803390],[1298,738562],[936,637416],[916,623796],[504,608328]]
+PASS three crossings and endpoints adaptive
+== baseline47 ==
+Indoor shadow draws and triangles [(54, 37502), (25, 18786)]
+== indoor47 ==
+Indoor shadow draws and triangles [(54, 37502), (54, 37502)]
+PASS identical shadow draw counts and sizes after indoor context recovery
+== shadow47 ==
+34 boot 1 820
+34 resize 1 740
+34 restore 1 820
+34 hour 2 820
+34 off 2 820
+34 live re-enable 3 820
+34 live disable again 3 820
+34 off after reload 0 820
+34 low 0 451
+34 on 1 820
+34 restored 2 820
+35 boot 1 820
+35 resize 1 740
+35 restore 1 820
+35 hour 2 820
+35 off 2 820
+35 live re-enable 3 820
+35 live disable again 3 820
+35 off after reload 0 820
+35 low 0 451
+35 on 1 820
+35 restored 2 820
+PASS identical screenshots with shadows on, off and reduced resolution
+== context47 ==
+PASS initial outfit draft and new turn after recovery
+PASS pause, input clearing, export, resize and clock resume
+PASS open dictionary, reduced graphics and camera switch
+PASS cancel and confirmed save/reload while graphics are unavailable
+PASS failed write leaves lesson draft intact, answer accepted after restoration
+== ui47 ==
+PASS default off, menu pause, normal 820 -> 697 -> 492, HUD size unchanged
+PASS reduced floor, remembered preference, recovery and fixed-size restoration
+PASS blocked preference write and feedback
+== weather47log ==
+clear Spring　11:54　Clear 0.8274535019821239
+noon Spring　12:00　Rain 0.751429469602672
+rain Spring　12:06　Rain 0.670592580857491
+PASS gradual sky transition across noon
