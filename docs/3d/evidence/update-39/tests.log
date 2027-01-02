@@ -1,0 +1,54 @@
+== build39 ==
+
+> build
+> tsc && node build.mjs
+
+== package39 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-39.zip 1280954 baba95fb8ed02feb28b81775da0e468ecba875041db570f845e894404d56ba14
+== unit39 ==
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS resident geometry reuse, independent poses, attribute/index differences, dynamic buffers and pool lifetime
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+Visibility cache follows transforms, geometry swaps, turns and clipping changes.
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS changed education rejected, prepared and fallback backup round trips
+PASS formatted import, same-length mutation rejected, record assembly and previous snapshot
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'house', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== profile39 ==
+/workspace/Saykanda-3D-Update-38.zip [readbacks, elapsed ms] {'turns': [12, 203.2], 'cap': [12, 179.2]}
+/workspace/Saykanda-3D-Update-39.zip [readbacks, elapsed ms] {'turns': [0, 1.2], 'cap': [1, 11.7]}
+PASS seven matching views, including new clothing, skin tone and hair
+== ward39 ==
+geometries,textures per costume change ['68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6', '68,6']
+PASS stable renderer counts at fixed time and location
+== context39 ==
+PASS initial outfit draft and new turn after recovery
+PASS pause, input clearing, export, resize and clock resume
+PASS open dictionary, reduced graphics and camera switch
+PASS cancel and confirmed save/reload while graphics are unavailable
+PASS failed write leaves lesson draft intact, answer accepted after restoration
+== boot39 ==
+PASS blocked storage and retry
+PASS denied WebGL 2 and exact raw export
+PASS 1440x900 DPR 2 1821 1138
+PASS 2560x1440 DPR 2 reduced [1280, 720]
+== off39 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
