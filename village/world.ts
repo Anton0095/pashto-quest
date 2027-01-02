@@ -491,6 +491,13 @@ export function world(canvas: HTMLCanvasElement) {
       // Three rebuilds the context, but the cached shadow atlas is gone.
       resize();
       renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
+      if (renderer.shadowMap.enabled) {
+        // Loss can occur in an enclosed room. Restore outdoor casters before
+        // caching the atlas, even if a menu has paused normal draw calls.
+        buildingVisibility(false);
+        valley.visible = true;
+        visibility(camera, reduced, false);
+      }
       renderer.render(scene, camera);
     },
     draw(

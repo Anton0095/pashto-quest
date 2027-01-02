@@ -1,9 +1,35 @@
 export const seasons = ["Spring", "Summer", "Autumn", "Winter"];
+function wetAt(minutes: number) {
+  return (Math.floor(minutes / 240) + Math.floor(minutes / 1440)) % 3 === 0;
+}
+
+// Use game time so loading a save or waiting until a shift gives the same sky.
+// Clouds gather before a shower. Drops start and finish within its scheduled slot.
+function ease(t: number) {
+  return t * t * (3 - 2 * t);
+}
+export function atmosphere(minutes: number) {
+  const wet = wetAt(minutes);
+  const offset = minutes % 240;
+  const distance = Math.min(offset, 240 - offset);
+  if (distance < 6) {
+    const boundary = minutes - offset + (offset < 6 ? 0 : 240);
+    const other = offset < 6 ? boundary - 1 : boundary;
+    if (other >= 0 && wetAt(other) !== wet) {
+      return {
+        clouds: ease(0.5 + (wet ? distance : -distance) / 12),
+        drops: wet ? ease(distance / 6) : 0,
+      };
+    }
+  }
+  return { clouds: Number(wet), drops: Number(wet) };
+}
+
 export function calendar(minutes: number) {
   const day = Math.floor(minutes / 1440),
     hour = Math.floor(minutes / 60) % 24;
   const season = Math.floor(day / 3) % 4;
-  const wet = (Math.floor(minutes / 240) + day) % 3 === 0;
+  const wet = wetAt(minutes);
   const weather = wet ? (season === 3 ? "Snow" : "Rain") : "Clear";
   const phase = ((minutes % 1440) / 720) * Math.PI - Math.PI / 2;
   const light = Math.max(0, Math.min(1, Math.sin(phase) * 2 + 0.18));

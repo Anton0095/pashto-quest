@@ -3,7 +3,9 @@ const puppeteer = require("puppeteer-core");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const state = JSON.parse(fs.readFileSync("/tmp/week-14.json")).state;
-Object.assign(state, { x: -10, z: 2.5, minutes: 540 });
+const noon = process.env.TRAVEL_NOON;
+if (noon) assert(["on", "off"].includes(noon) && process.env.TRAVEL_PACING);
+Object.assign(state, { x: -10, z: 2.5, minutes: noon ? 704 : 540 });
 state.avatar.created = true;
 const mode = process.env.TRAVEL_PACING;
 if (mode) assert(["adaptive", "fixed"].includes(mode));
@@ -27,9 +29,9 @@ async function measure(engine, tag) {
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.evaluateOnNewDocument(
-      (raw, pacing) => {
+      (raw, pacing, shadows) => {
         if (pacing) {
-          localStorage.setItem("pashto-quest:3d:sun-shadows", "off");
+          localStorage.setItem("pashto-quest:3d:sun-shadows", shadows);
           localStorage.setItem(
             "pashto-quest:3d:adaptive-resolution",
             pacing === "adaptive" ? "on" : "off",
@@ -43,6 +45,12 @@ async function measure(engine, tag) {
           sizes = [];
         window.samples = [];
         const proto = WebGL2RenderingContext.prototype;
+        let passes = 0;
+        const viewport = proto.viewport;
+        proto.viewport = function (x, y, w, h) {
+          if (w === 1024 && h === 1024) passes++;
+          return viewport.call(this, x, y, w, h);
+        };
         for (const method of ["drawElements", "drawArrays"]) {
           const fn = proto[method];
           proto[method] = function (...args) {
@@ -56,11 +64,13 @@ async function measure(engine, tag) {
         window.requestAnimationFrame = (cb) =>
           raf((now) => {
             const t = performance.now();
+            passes = 0;
             drawing = 0;
             sizes = [];
             cb(pacing ? now : step++ * 75);
             if (start && window.record) {
               samples.push({
+                passes,
                 gap: t - start,
                 work: performance.now() - t,
                 drawing,
@@ -95,6 +105,7 @@ async function measure(engine, tag) {
       },
       JSON.stringify(state),
       mode || "",
+      noon || "off",
     );
     await page.goto(process.env.TRAVEL_URL || "http://127.0.0.1:8174/");
     await page.waitForSelector("canvas[data-view]");
@@ -114,6 +125,20 @@ async function measure(engine, tag) {
       );
     }
     const rows = await page.evaluate(() => samples);
+    if (noon) {
+      const updates = rows.filter((r) => r.passes);
+      console.log(
+        "noon shadows",
+        noon,
+        "refresh frames",
+        updates.length,
+        "calls",
+        updates.map((r) => r.sizes.length),
+      );
+      assert.equal(updates.length, noon === "on" ? 1 : 0);
+      assert(updates.every((r) => r.passes === 1));
+      assert.match(await page.$eval("#clock", (e) => e.textContent), /Rain/);
+    }
     if (!mode) assert.equal(rows.length, 240);
     else {
       const widths = rows

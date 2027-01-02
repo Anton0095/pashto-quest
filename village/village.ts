@@ -11,7 +11,7 @@ import { part, type world } from "./world";
 import type { Save } from "./save";
 import { buildings } from "./physics";
 import { worker, type Worker } from "./work";
-import { calendar, shifts, shiftAt } from "./calendar";
+import { atmosphere, calendar, shifts, shiftAt } from "./calendar";
 
 export function village(sim: ReturnType<typeof world>, p: Save) {
   const { scene, sun, ambient } = sim;
@@ -20,6 +20,8 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
   const sky = scene.background as T.Color;
   const night = new T.Color(0x243555),
     day = new T.Color(0x92d3eb),
+    haze = new T.Color(0xffedca),
+    daylight = new T.Color(),
     storm = new T.Color(0x90abb8);
   const seasonColors = [0xfff6ec, 0xffeac2, 0xffc99c, 0xcbdeff];
   const disc = (color: number) => {
@@ -123,15 +125,17 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     shore();
     const state = calendar(p.minutes);
     const { light, phase, weather, season, hour } = state;
-    sky.copy(night).lerp(weather === "Clear" ? day : storm, light);
-    scene.fog!.color.copy(sky).lerp(new T.Color(0xffedca), light * 0.54);
+    const { clouds, drops: density } = atmosphere(p.minutes);
+    daylight.copy(day).lerp(storm, clouds);
+    sky.copy(night).lerp(daylight, light);
+    scene.fog!.color.copy(sky).lerp(haze, light * 0.54);
     ambient.color.setHex(seasonColors[season]);
     ambient.intensity = 1.04 + light * 0.82;
-    sun.intensity = 0.12 + light * (weather === "Clear" ? 2 : 0.6);
-    stars.visible = weather === "Clear" && light < 0.5;
+    sun.intensity = 0.12 + light * (2 - 1.4 * clouds);
+    stars.visible = clouds < 1 && light < 0.5;
     if (stars.visible) {
       stars.position.set(p.x, 0, p.z);
-      stars.material.opacity = 0.76 * (1 - light * 2);
+      stars.material.opacity = 0.76 * (1 - light * 2) * (1 - clouds);
     }
     solar.position.set(Math.cos(phase) * 49, Math.sin(phase) * 49, -20);
     moon.position.copy(solar.position).negate();
@@ -147,8 +151,9 @@ export function village(sim: ReturnType<typeof world>, p: Save) {
     const indoor = buildings.some(
       ([x, z]) => Math.abs(p.x - x) < 3.3 && Math.abs(p.z - z) < 2.65,
     );
-    rain.visible = !p.options.low && weather !== "Clear" && !indoor;
+    rain.visible = !p.options.low && density > 0 && !indoor;
     if (rain.visible) {
+      rain.material.opacity = 0.7 * density;
       rain.position.set(p.x, 3 + elevation(p.x, p.z), p.z);
       rain.material.size = weather === "Snow" ? 0.09 : 0.048;
       for (let i = 1; i < drops.length; i += 3) {
