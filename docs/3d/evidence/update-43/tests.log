@@ -1,0 +1,92 @@
+== build43 ==
+
+> build
+> tsc && node build.mjs
+
+== package43 ==
+PASS Saykanda.html
+PASS PLAY.txt
+PASS serve.py
+PASS THREE-LICENSE.txt
+PASS FFLATE-LICENSE.txt
+Saykanda-3D-Update-43.zip 1282707 3b8a892fb6fef1ea45323709db194249cf3df75721eb7ddfd83581e3db3d0635
+== unit43 ==
+PASS indexed faces, reusable source, pose and transformed flat normals
+PASS near/far geometry reuse, hysteresis, detail distance and indoor exit
+PASS 90 articulated poses match source positions and normals in one buffer
+PASS resident geometry reuse, independent poses, attribute/index differences, dynamic buffers and pool lifetime
+PASS 30000 poses, bilateral symmetry, walk and run contacts, toe clearance, flight and continuity
+Wall, doorway, frustum, shadow and restoration checks passed. 1083 occluded boxes verified by ray tests.
+Visibility cache follows transforms, geometry swaps, turns and clipping changes.
+Pass: doorway, swept movement, wall slide and camera
+Pass: weather, seasons, schedule, lake and riding boundary
+PASS ridge heights, terrain bounds and mount direction
+PASS six daily schedules at 15-second intervals, repeatability, movement bounds, market circuit and game positions
+PASS school hours, indoor positions and daily repeatability
+Minimum centre separation 0.8092300631653585
+Minimum centre separation 0.8092300631653585
+PASS inbound and outbound routes, walls, doorways, separation and trading hours
+PASS player at route centre mounted 1823
+PASS player at route centre walking 1823
+PASS continuous sidestep and shared space
+PASS five seated schedules, 72000 posture samples, fixed foot height, page and brush motion
+PASS Gul's commute and rounds at 14400 times
+A description places a noun before an adjective and a present equative. Choose the equative and adjective form that agree with the noun. Feminine singular, masculine singular and inherent plural nouns have different agreement.
+[ 'grammar-day-1' ]
+passed The book is new. [ 'book', 'house', 'door' ]
+passed quest, reward identity, reload, invalid import and stale writer
+Voice manifest and incomplete review rejection passed
+== stress43 ==
+PASS: 120 writes, two interrupted writes, protected recovery, RTL compression and legacy isolation
+PASS old save import at a post, nearby or mounted
+PASS older foot and mounted saves at the nursery
+PASS reset, settings, checkpoint, interrupted writes, stale writer and legacy isolation
+PASS changed education rejected, prepared and fallback backup round trips
+PASS formatted import, same-length mutation rejected, record assembly and previous snapshot
+PASS Stage 14 fallback, compact reload, quota, mutation, stale writer, malformed data, schema, reset and backup
+Stage 14 primary write lengths [ 1382918, 210363, 210363 ]
+PASS 900 accelerated Stage 14 writes, nine restores, peak combined characters 420728
+PASS compact retry, repeated changes, both writes refused, conflict, non-quota denial and UTF-8 size limit
+== baseline43 ==
+14 Counter({'select': 17, 'build': 8})
+Update 42 reached Storage full at answer 1 and left stored index at zero
+== pressure43 ==
+14 Counter({'select': 17, 'build': 8})
+PASS previous checkpoint recovered after answer 6
+PASS previous checkpoint recovered after answer 12
+PASS previous checkpoint recovered after answer 18
+PASS previous checkpoint recovered after answer 24
+25 / 25 correct. You completed all fourteen stages.
+PASS 25 answers, peak combined slot characters 426246
+PASS plain JSON export after reload
+PASS week 2
+== soak43 ==
+154.0.8037.57 /workspace/Saykanda-3D-Update-43.zip
+sample 1 heap MiB 17.49 nodes 77 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [3, 2, '33,21624,73,5']
+sample 2 heap MiB 17.66 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [6, 4, '33,25416,73,5']
+sample 3 heap MiB 17.55 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [8, 7, '38,30272,73,5']
+sample 4 heap MiB 17.65 nodes 75 listeners 55 legs started, autosaves, calls/triangles/geometries/textures [10, 9, '40,31206,73,5']
+slot, characters, ms [['backup', 155106, 0.6], ['active', 150644, 0], ['backup', 150644, 0.3], ['active', 150646, 0.3], ['backup', 150646, 0.5], ['active', 150647, 0.3], ['backup', 150647, 0.9], ['active', 150645, 0.1], ['backup', 150645, 0.2], ['active', 150646, 0.1], ['backup', 150646, 4.4], ['active', 150646, 0.2], ['backup', 150646, 0.2], ['active', 150646, 0], ['backup', 150646, 0.5], ['active', 150646, 0.2], ['backup', 150646, 1.5], ['active', 150646, 0.1]]
+fps 14.8 p95 ms 166.7 autosave ms [18.2, 35.4, 15.6, 60.2, 39.8, 40.9, 25.3, 75.9, 155.3] median 39.8
+PASS repeated street traversals and autosaves with unchanged learning history
+== firefox43 ==
+firefox firefox/153.8.0
+PASS real quota during lesson, failed retry, intact primary, retry after freeing space
+PASS avatar, both cameras, low graphics, movement, RTL study, answer and reload
+PASS second tab excluded, in-place retry after close and education handoff
+PASS stale writer protection and confirmed checkpoint recovery
+== chromium43 ==
+chromium Chrome/154.0.8037.57
+PASS real quota during lesson, failed retry, intact primary, retry after freeing space
+PASS avatar, both cameras, low graphics, movement, RTL study, answer and reload
+PASS second tab excluded, in-place retry after close and education handoff
+PASS stale writer protection and confirmed checkpoint recovery
+== tabs43 ==
+PASS exclusive access, retry without navigation and Back while occupied
+PASS external write, export, cancel, confirmed reload, backup preserved
+PASS restored page detects missing save, navigation cannot resurrect it
+PASS lock API rejection and retry
+== off43 ==
+Pass: localhost packaged boot, no extra requests, offline dictionary and camera
+PASS offline primary write failure, backup, current export and exact retry
+PASS offline retry detects external replacement before writing
