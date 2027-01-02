@@ -5,7 +5,7 @@ const code = (
   await build({
     stdin: {
       contents:
-        "export * from './save';export * from './physics';export * from './checkpoint'",
+        "export * from './save';export * from './physics';export * from './checkpoint';export * from './school'",
       resolveDir: process.cwd(),
     },
     write: false,
@@ -15,6 +15,8 @@ const code = (
   })
 ).outputFiles[0].text;
 const {
+  school,
+  book,
   Ground,
   store,
   initial,
@@ -309,4 +311,64 @@ if (process.argv.includes("--large")) {
   const oversized = "پ".repeat(3 * 1024 * 1024 + 1);
   assert.equal(packPrevious(oversized), oversized);
   console.log("PASS compact retry, repeated changes, both writes refused, conflict, non-quota denial and UTF-8 size limit");
+}
+
+// Only the travel timer is allowed to skip encoding. Count actual calls
+// on the active education object, independent of elapsed time and machine.
+{
+  memory.delete(key);
+  const session = open();
+  const player = session.load();
+  session.save(player);
+  const lesson = school(player.education);
+  const stringify = JSON.stringify;
+  let calls = 0;
+  JSON.stringify = (value, ...args) => {
+    if (value === player.education) calls++;
+    return stringify(value, ...args);
+  };
+  try {
+    for (let i = 0; i < 10; i++) {
+      player.minutes++;
+      session.saveTravel(player);
+    }
+    assert.equal(calls, 0);
+    assert.equal(JSON.parse(memory.get(key)).minutes, player.minutes);
+    for (const edit of [
+      () => lesson.begin(),
+      () => lesson.preview(book),
+      () => lesson.ack(book),
+      () => lesson.answer(book, "book"),
+    ]) {
+      edit();
+      calls = 0;
+      session.saveTravel(player);
+      assert(calls > 0);
+      assert.deepEqual(JSON.parse(memory.get(key)).education,
+        JSON.parse(stringify(player.education)));
+    }
+    calls = 0;
+    session.save(player);
+    assert(calls > 0);
+    player.education = structuredClone(player.education);
+    calls = 0;
+    session.saveTravel(player);
+    assert(calls > 0);
+    player.minutes++;
+    fail = key;
+    assert.throws(() => session.saveTravel(player), /quota/);
+    fail = "";
+    calls = 0;
+    session.saveTravel(player);
+    assert(calls > 0);
+    player.minutes = -1;
+    assert.throws(() => session.saveTravel(player), /Invalid/);
+    player.minutes = 540;
+    memory.set(key, "external");
+    assert.throws(() => session.saveTravel(player), /Another copy/);
+    assert.equal(memory.get(key), "external");
+  } finally {
+    JSON.stringify = stringify;
+  }
+  console.log("PASS travel reuse, school edits, manual checks, replacement, failure, world validation and conflict");
 }

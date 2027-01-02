@@ -4,7 +4,7 @@ import {
   LibraryEngine as E,
   QuestionEngine as Q,
 } from "legacy";
-import { content, progression, type Card } from "./school";
+import { changingEducation, content, progression, type Card } from "./school";
 import type { Save } from "./save";
 import type { Place } from "./quest";
 
@@ -168,6 +168,7 @@ export function course(p: Save) {
     );
   }
   function start(place: Stop) {
+    changingEducation(progress);
     if (!available(place)) throw Error("Visit is not available");
     const day = stage(p);
     state.day = day;
@@ -215,6 +216,7 @@ export function course(p: Save) {
     return content.wordById[curriculumIds(p, v)[v.index]] as Card;
   }
   function study() {
+    changingEducation(progress);
     const v = p.visit;
     if (v?.phase !== "study") throw Error("No card to study");
     session(v);
@@ -272,6 +274,7 @@ export function course(p: Save) {
     return q.tileSequence!.map((index) => all[index]);
   }
   function submit(value: string) {
+    changingEducation(progress);
     const q = question(),
       a = progress.activeChallenge,
       v = p.visit;
@@ -354,6 +357,7 @@ export function course(p: Save) {
     goal: () => content.dayById[stage(p)],
     spec: () => progression.getChallengeSpec(stage(p)),
     retryWithoutTyping() {
+      changingEducation(progress);
       progress.typingPreferences = { en: false, ps: false };
       state.session = progress.activeChallenge;
       state.day = stage(p);

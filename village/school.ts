@@ -12,6 +12,19 @@ export const content = createContent(data, NARRATIVE_DATA),
   progression = createProgression(content, E);
 export const validEducation = createSaveValidator({ content, progression });
 export const freshEducation = () => progression.fresh();
+// Travel can reuse a validated snapshot until the next learning transaction.
+// Invalidate before calling the learning engine, including partial failures.
+// Keep this identity local to the running game and out of exported saves.
+const revisions = new WeakMap<object, symbol>();
+export function educationRevision(progress: object) {
+  let revision = revisions.get(progress);
+  if (!revision) revisions.set(progress, (revision = Symbol()));
+  return revision;
+}
+export function changingEducation(progress: object) {
+  revisions.delete(progress);
+}
+
 export type Card = {
   recallContext?: string;
   id: string;
@@ -33,12 +46,14 @@ export function school(progress: ReturnType<typeof freshEducation>) {
   const card = (id: string): Card => content.wordById[id];
   const pool = (): string[] => learning.libraryLessonPool(1, "school");
   function begin() {
+    changingEducation(progress);
     progression.completeOnboarding(progress);
     E.unlock(progress, 1, "acknowledged-school-concept");
     if (![book, fresh].every((id) => pool().includes(id)))
       throw Error("School plan changed");
   }
   function preview(id: string) {
+    changingEducation(progress);
     if (!progress.library.grammar["grammar-day-1"] || !pool().includes(id))
       throw Error("Unavailable");
     learning.libraryExpose(id, "lesson-preview");
@@ -46,6 +61,7 @@ export function school(progress: ReturnType<typeof freshEducation>) {
   }
   let welcomeStudied = false;
   function answer(id: string, value: string) {
+    changingEducation(progress);
     if (
       (id === welcome
         ? !welcomeStudied

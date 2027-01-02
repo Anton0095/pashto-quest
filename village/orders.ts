@@ -1,5 +1,5 @@
 import { createLearning, LibraryEngine as E } from "legacy";
-import { content, progression, type Card } from "./school";
+import { changingEducation, content, progression, type Card } from "./school";
 import { stage } from "./course";
 import type { Save } from "./save";
 
@@ -154,6 +154,7 @@ export function orders(p: Save) {
       p.education.activeChallenge
     )
       throw Error("No accessible order");
+    changingEducation(p.education);
     const progress = p.education,
       day = stage(p) - 1;
     const session = {

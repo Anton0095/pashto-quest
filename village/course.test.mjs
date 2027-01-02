@@ -94,9 +94,13 @@ if (process.argv.includes("fixture")) {
 }
 const skip = process.argv.includes("skip");
 p.options.type = skip;
+const travel = process.argv.includes("travel");
+let travelChecks = 0;
 const checkpoint = () => {
+  const expected = travel ? JSON.stringify(p.education) : undefined;
   try {
-    db.save(p);
+    if (travel) db.saveTravel(p);
+    else db.save(p);
   } catch (e) {
     console.error(
       "validation",
@@ -112,6 +116,11 @@ const checkpoint = () => {
     Array.from(memory.values()).reduce((a, s) => a + s.length, 0),
   );
   p = db.load();
+  if (travel) {
+    if (JSON.stringify(p.education) !== expected)
+      throw Error("Stale learning record at checkpoint " + travelChecks);
+    travelChecks++;
+  }
   track = course(p);
 };
 let submitted = 0,
@@ -708,6 +717,7 @@ for (let day = 1; day <= 14; day++) {
   console.log(day, submitted, JSON.stringify(p).length, p.education.xp);
 }
 assert.equal(stage(p), 15);
+if (travel) console.log("PASS travel saves matching education after reload", travelChecks);
 console.log("Max storage characters (current plus recovery)", peak);
 assert(peak < 2400000);
 console.log("PASS", skip ? "skip" : "normal");

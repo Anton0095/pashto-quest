@@ -1,6 +1,11 @@
 PASHTO QUEST   /   SAYKANDA   •   DESKTOP DEVELOPMENT BUILD
 
-Update 43 · Advanced lessons in limited storage
+Update 44 · Travel autosaves
+While you travel, Saykanda saves the village every eight seconds and
+reuses unchanged lesson history. The Journal’s Save button still checks
+your current progress. Export a copy before changing browser profiles.
+
+Advanced lessons in limited storage
 If a large lesson save exceeds the browser limit, Saykanda tries a smaller
 copy automatically. The Journal still exports a plain JSON file. If the
 smaller copy also fails, export your progress before leaving the tab.

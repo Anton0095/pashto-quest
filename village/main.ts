@@ -135,7 +135,7 @@ function run() {
   function restartAutosave() {
     window.clearInterval(autosave);
     autosave = window.setInterval(() => {
-      if (!modal.open && !paused()) save();
+      if (!modal.open && !paused()) persist(true);
     }, 8000);
   }
   // A lesson or quest has already applied its transaction. Let it render
@@ -143,11 +143,12 @@ function run() {
   function save() {
     return persist() !== "failed";
   }
-  function persist() {
+  function persist(travel = false) {
     if (reloading || conflict) return "failed";
     if (pendingWrite) return "pending";
     try {
-      db.save(p);
+      if (travel) db.saveTravel(p);
+      else db.save(p);
       restartAutosave();
       return "saved";
     } catch (e) {

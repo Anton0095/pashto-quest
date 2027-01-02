@@ -11,8 +11,7 @@ import { validErrand, type Errand } from "./orders";
 import { checkpointCache, packPrevious, unpackPrevious } from "./checkpoint";
 import { validCourse, type Visit } from "./course";
 import { initialQuest, quest } from "./quest";
-import { school } from "./school";
-import { freshEducation, validEducation } from "./school";
+import { educationRevision, school, freshEducation, validEducation } from "./school";
 import { defaults, deviceDefaults } from "./controls";
 import type { Ground } from "./physics";
 export const key = "pashto-quest:3d:prototype-1";
@@ -82,6 +81,7 @@ export function store(ground: Ground) {
   // writes. Keep each slot self-contained so recovery never needs another key.
   const lessons = checkpointCache();
   let validated: string | undefined;
+  let revision: symbol | undefined;
   let compact: string | undefined;
   let tightStorage = false;
   function remember(raw: string, education: string, packed?: string) {
@@ -222,15 +222,28 @@ export function store(ground: Ground) {
     if (previous !== null)
       remember(previous, JSON.stringify(value.education), packed);
     verified = true;
+    revision = educationRevision(value.education);
     return value;
   }
   function changed() {
     return localStorage.getItem(key) !== previous;
   }
   function save(s: Save) {
-    // Only reuse the last successful education check for byte-identical
-    // learning data. Still check all village and course relationships.
-    const education = JSON.stringify(s.education);
+    // Explicit saves always inspect current data, including imports.
+    commit(s, false);
+  }
+  function saveTravel(s: Save) {
+    commit(s, true);
+  }
+  function commit(s: Save, travel: boolean) {
+    const last = revision;
+    revision = undefined; // Failed writes must never authorize reuse.
+    const current = educationRevision(s.education);
+    const education =
+      travel && last === current && validated !== undefined
+        ? validated
+        : JSON.stringify(s.education);
+    // The village and its relationships to the course can still change.
     check(s, education !== undefined && education === validated);
     let packed =
       education === validated
@@ -254,7 +267,10 @@ export function store(ground: Ground) {
       village;
     let raw = assemble();
     if (changed()) throw Error("Another copy changed this save");
-    if (previous === raw) return;
+    if (previous === raw) {
+      revision = current;
+      return;
+    }
     if (previous !== null && verified)
       localStorage.setItem(
         key + ":previous",
@@ -277,6 +293,7 @@ export function store(ground: Ground) {
     }
     previous = raw;
     remember(raw, education, packed);
+    revision = current;
     verified = true;
   }
   function reset(current: Save) {
@@ -287,5 +304,5 @@ export function store(ground: Ground) {
     Object.assign(fresh.view, { map, devices, sensitivity, first });
     save(fresh);
   }
-  return { load, save, validate, decode, reset, changed };
+  return { load, save, saveTravel, validate, decode, reset, changed };
 }

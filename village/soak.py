@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 from save_fixture import stored
 
 key = "pashto-quest:3d:prototype-1"
+samples = 2 if "--short" in sys.argv else 4
 state = json.loads(Path("/tmp/week-14.json").read_text())["state"]
 state.update(x=-10, z=2.5, minutes=540)
 state["avatar"]["created"] = True
@@ -25,6 +26,18 @@ with sync_playwright() as w:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.add_init_script("""localStorage.setItem('%s', %s);
         window.saves=[];
+        window.lessonTimes=[];
+        window.markers=[];
+        const encode=JSON.stringify;
+        let timing=false;
+        JSON.stringify=function(v,...args){
+            if(!timing || !v?.library || !v?.saveSchemaVersion)
+                return encode(v,...args)
+            const t=performance.now()
+            const result=encode(v,...args)
+            lessonTimes.push(performance.now()-t)
+            return result
+        };
         window.writes=[];
         const write=Storage.prototype.setItem;
         Storage.prototype.setItem=function(k,v){
@@ -35,7 +48,9 @@ with sync_playwright() as w:
         const interval=window.setInterval;
         window.setInterval=(fn,ms,...args)=>interval(ms!==8000?fn:function(...a){
             const start=performance.now()
-            fn.apply(this,a)
+            timing=true
+            markers.push(start)
+            try {fn.apply(this,a)} finally {timing=false}
             saves.push(performance.now()-start)
         },ms,...args)""" % (key, json.dumps(json.dumps(state))))
     page.goto(url)
@@ -45,9 +60,15 @@ with sync_playwright() as w:
         const c=document.querySelector('canvas[data-view]')
         let last, direction='', turns=0
         const send=(type,code)=>window.dispatchEvent(new KeyboardEvent(type,{code}))
+        window.gaps=[]
+        window.ordinary=[]
         window.frames=[]
         function tick(t){
-            if(last) frames.push(t-last)
+            if(last) {
+                frames.push(t-last)
+                if(markers.some(start=>last<=start && start<t)) gaps.push(t-last)
+                else ordinary.push(t-last)
+            }
             last=t
             const x=parseFloat(c.dataset.position)
             const next=x>=7?'KeyA':x<=-10?'KeyD':direction
@@ -61,7 +82,7 @@ with sync_playwright() as w:
         }
         requestAnimationFrame(tick)
     }""")
-    for i in range(4):
+    for i in range(samples):
         page.wait_for_timeout(18000)
         session.send("HeapProfiler.collectGarbage")
         heap = session.send("Runtime.getHeapUsage")
@@ -75,7 +96,18 @@ with sync_playwright() as w:
     print("fps", round(1000/statistics.mean(frames),1), "p95 ms",
           round(statistics.quantiles(frames,n=100)[94],1), "autosave ms",
           [round(n,1) for n in saves], "median", round(statistics.median(saves),1))
-    assert not errors and turns >= 6 and len(saves) >= 8, errors
+    encoding, gaps = page.evaluate("()=>[lessonTimes,gaps]")
+    print("course serializations", len(encoding), "total ms", round(sum(encoding),1),
+          "of", round(sum(saves),1), "frame gaps spanning autosaves ms", [round(g,1) for g in gaps])
+    ordinary = page.evaluate("ordinary")
+    print("frames outside autosaves", len(ordinary), "p95 ms",
+          round(statistics.quantiles(ordinary,n=100)[94],1),
+          "over 50.5 ms", sum(g > 50.5 for g in ordinary))
+    assert not errors and turns >= samples + 2 and len(saves) >= 2 * samples, errors
+    if "--reuse" in sys.argv:
+        assert not encoding and len([w for w in page.evaluate("writes") if w[0]=="active"]) == len(saves)
+        assert stored(page,key + ":previous")["education"] == state["education"]
+        print("PASS no learning encodes, active write every interval and matching backup")
     assert stored(page,key)["education"]==state["education"]
     print("PASS repeated street traversals and autosaves with unchanged learning history")
     browser.close()
